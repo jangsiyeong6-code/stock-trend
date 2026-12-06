@@ -6,7 +6,7 @@
   - 직전 N주 평균이 최소값(기본 5) 미만이면 급증에서 제외
   - 급증이 여러 주 연속이면 첫 주만 센다
 수익률 기준:
-  - 급증한 주의 "다음 주" 첫 거래일 시가에 사서, 그 주 마지막 거래일 종가에 판다
+  - 급증한 주 마지막 거래일 종가부터 다음 주 마지막 거래일 종가까지 비교한다
   - 초과 수익률 = 종목 수익률 - SPY 수익률
 급증 전 흐름 (급증한 주 "앞의 주" 기준, 급증한 주 자체는 포함하지 않음):
   - 직전 1주 수익률: 앞 주 마지막 종가 / 그보다 1주 전 마지막 종가 - 1
@@ -14,8 +14,10 @@
   - 직전 1주 거래량 변화율: 앞 주 하루 평균 거래량 / 그 앞 4주 하루 평균 거래량 - 1
 """
 
+from functools import lru_cache
 from pathlib import Path
 
+import exchange_calendars as xcals
 import numpy as np
 import pandas as pd
 import yfinance as yf
@@ -67,17 +69,56 @@ def load_trends(ticker):
     return df.set_index("week")["search"]
 
 
-def load_prices(start):
-    """분석 종목 전체 + SPY 의 일별 시가/종가/거래량을 야후 파이낸스에서 받아온다 (배당·분할 반영)."""
-    tickers = TICKERS + [MARKET]
-    # threads=False: 한 종목씩 차례로 받는다 (동시에 받으면 가끔 "database is locked" 오류가 난다)
-    prices = yf.download(tickers, start=start, auto_adjust=True, progress=False, threads=False)
-    prices = prices[["Open", "Close", "Volume"]]
+def load_prices(start, tickers=None, end=None):
+    """Download adjusted daily prices and keep missing tickers as empty columns."""
+    symbols = list(dict.fromkeys([*(TICKERS if tickers is None else tickers), MARKET]))
+    prices = yf.download(
+        symbols, start=start, end=end, auto_adjust=True, progress=False, threads=False,
+        multi_level_index=True,
+    )
+    columns = pd.MultiIndex.from_product([["Open", "Close", "Volume"], symbols])
+    return prices.reindex(columns=columns)
 
-    missing = [t for t in tickers if prices["Close"][t].dropna().empty]
-    if missing:
-        raise RuntimeError(f"주가를 받지 못한 종목: {missing}. 잠시 후 다시 실행해 보세요.")
-    return prices
+
+@lru_cache(maxsize=16)
+def final_sessions(start, end):
+    """Return the final scheduled NYSE close for each Sunday-start week."""
+    calendar = xcals.get_calendar("XNYS", start=start, end=end)
+    closes = calendar.schedule.loc[start:end, "close"]
+    return closes.groupby(closes.index.to_period("W-SAT").start_time).tail(1)
+
+
+def next_week_performance(weeks, prices, ticker, *, as_of=None):
+    """Compare adjusted closes on the same two scheduled sessions for both symbols."""
+    weeks = pd.DatetimeIndex(weeks)
+    if weeks.empty:
+        return pd.DataFrame(index=weeks, columns=[
+            "start_session", "end_session", "stock_ret", "spy_ret", "excess", "beat_spy",
+        ])
+    next_weeks = weeks + pd.Timedelta(weeks=1)
+    sessions = final_sessions(weeks.min(), next_weeks.max() + pd.Timedelta(days=6))
+    session_by_week = sessions.set_axis(sessions.index.to_period("W-SAT").start_time)
+    dates_by_week = sessions.index.to_series().set_axis(session_by_week.index)
+    start_dates = dates_by_week.reindex(weeks)
+    end_dates = dates_by_week.reindex(next_weeks).set_axis(weeks)
+    as_of = pd.Timestamp.now(tz="UTC") if as_of is None else pd.Timestamp(as_of)
+    finished = session_by_week.reindex(next_weeks).set_axis(weeks).le(as_of)
+
+    closes = prices["Close"].reindex(columns=[ticker, MARKET])
+    closes = closes.set_axis(pd.DatetimeIndex(closes.index).tz_localize(None))
+    closes = closes.where(np.isfinite(closes) & closes.gt(0))
+    start = closes.reindex(start_dates).set_axis(weeks)
+    end = closes.reindex(end_dates).set_axis(weeks)
+    returns = (end / start - 1).where(finished, axis=0)
+    result = pd.DataFrame({
+        "start_session": start_dates,
+        "end_session": end_dates,
+        "stock_ret": returns[ticker],
+        "spy_ret": returns[MARKET],
+    }, index=weeks)
+    result["excess"] = result["stock_ret"] - result["spy_ret"]
+    result["beat_spy"] = result["excess"].gt(0).astype("boolean").where(result["excess"].notna())
+    return result
 
 
 def weekly_stats(prices, ticker):
@@ -134,7 +175,6 @@ def analyze(ticker, prices, window=8, multiplier=2.0, min_baseline=5,
     weeks = df.index
 
     stock = weekly_stats(prices, ticker)
-    spy = weekly_stats(prices, MARKET)
 
     def at(table, column, weeks_offset):
         """각 주 기준으로 weeks_offset 주 떨어진 주의 값을 가져온다 (예: -1 = 앞의 주)."""
@@ -153,16 +193,7 @@ def analyze(ticker, prices, window=8, multiplier=2.0, min_baseline=5,
 
     df["trend_group"] = df["prev_4w_ret"].map(lambda r: trend_group(r, trend_threshold))
 
-    # ---- 다음 주 수익률: 첫 거래일 시가 -> 마지막 거래일 종가 ----
-    df["stock_ret"] = at(stock, "close", 1) / at(stock, "open", 1) - 1
-    df["spy_ret"] = at(spy, "close", 1) / at(spy, "open", 1) - 1
-    df["excess"] = df["stock_ret"] - df["spy_ret"]
-
-    # 다음 주가 아직 다 끝나지 않았으면 수익률을 비운다.
-    today = pd.Timestamp.today().normalize()
-    unfinished = weeks + pd.Timedelta(days=13) >= today
-    df.loc[unfinished, ["stock_ret", "spy_ret", "excess"]] = np.nan
-    return df
+    return df.join(next_week_performance(weeks, prices, ticker))
 
 
 def summarize(df):
@@ -178,7 +209,7 @@ def summarize(df):
             "구분": name,
             "횟수": len(g),
             "평균 초과수익률(%)": g["excess"].mean() * 100,
-            "SPY보다 더 오른 비율(%)": (g["excess"] > 0).mean() * 100 if len(g) else np.nan,
+            "SPY보다 더 오른 비율(%)": g["beat_spy"].mean() * 100 if len(g) else np.nan,
         })
     return pd.DataFrame(rows)
 

@@ -29,7 +29,7 @@ min_baseline = st.sidebar.slider("직전 평균 검색량 최소값", 0, 20, 5)
 st.sidebar.caption(
     f"이번 주 검색량이 직전 {window}주 평균의 {multiplier:.1f}배 이상이면 급증. "
     f"단, 직전 {window}주 평균이 {min_baseline} 미만이면 제외. "
-    "연속 급증은 첫 주만 셉니다. 수익률은 다음 주 첫 거래일 시가 → 마지막 거래일 종가."
+    "연속 급증은 첫 주만 셉니다. 급증한 주 마지막 거래일 종가 → 다음 주 마지막 거래일 종가."
 )
 
 st.sidebar.header("급증 전 흐름 그룹")
@@ -83,13 +83,17 @@ events = pd.DataFrame({
     "직전 4주 수익률(%)": pct(events["prev_4w_ret"]),
     "직전 1주 거래량 변화(%)": pct(events["prev_1w_vol_change"]),
     "급증 전 4주 흐름": events["trend_group"],
+    "시작 거래일": events["start_session"].dt.date,
+    "종료 거래일": events["end_session"].dt.date,
     f"{ticker} 다음 주(%)": pct(events["stock_ret"]),
     "SPY 다음 주(%)": pct(events["spy_ret"]),
-    "초과(%)": pct(events["excess"]),
+    "초과(%p)": pct(events["excess"]),
+    "SPY 초과": events["beat_spy"],
 })
 st.dataframe(events, hide_index=True, width="stretch")
 st.caption(
     "'직전'은 급증한 주의 앞 주까지입니다 (급증한 주 자체는 포함하지 않음). "
+    "종목과 SPY는 같은 거래일로 비교하며, 해당 종가가 없으면 수익률이 비어 있습니다. "
     "거래량 변화 = 앞 주 하루 평균 거래량 ÷ 그 앞 4주 하루 평균 거래량 − 1."
 )
 
