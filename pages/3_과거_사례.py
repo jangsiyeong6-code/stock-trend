@@ -16,7 +16,7 @@ def historical_returns(start, tickers):
     frames = []
     for ticker in tickers:
         weeks = analyze(ticker, prices)
-        events = weeks.loc[weeks['spike'], ['stock_ret', 'spy_ret', 'excess']].copy()
+        events = weeks.loc[weeks['spike'], ['start_session', 'end_session', 'stock_ret', 'spy_ret', 'excess', 'beat_spy']].copy()
         frames.append(events.rename_axis(WEEK).reset_index().assign(종목=ticker))
     return pd.concat(frames, ignore_index=True)
 
@@ -40,11 +40,6 @@ cutoff = st.date_input('비교 기준일', value=date.today(), max_value=date.to
 selected = news.loc[news['분류'].eq(reason)].copy()
 if name != '전체 종목':
     selected = selected[selected['종목'].eq(name)]
-# 일요일 기준 14일이 지나면 다음 주가 끝나 있다.
-selected = selected[selected[WEEK] + pd.Timedelta(days=14) <= pd.Timestamp(cutoff)]
-if selected.empty:
-    st.info('이 조건에서 다음 주까지 끝난 과거 사례가 없습니다.')
-    st.stop()
 try:
     start = (news[WEEK].min() - pd.Timedelta(weeks=10)).date().isoformat()
     with st.spinner('과거 주가를 확인하고 있습니다.'):
@@ -53,17 +48,18 @@ except Exception as exc:
     st.error(f'주가 또는 검색량 자료를 읽지 못했습니다. {exc}')
     st.stop()
 matched = selected.merge(returns, on=KEY, how='left', validate='one_to_one')
-cases = matched.dropna(subset=['stock_ret', 'spy_ret', 'excess']).copy()
+matched = matched[matched['end_session'] < pd.Timestamp(cutoff)]
+cases = matched.dropna(subset=['beat_spy']).copy()
 n = len(cases)
-st.caption(f'분류 자료 {len(selected)}건 중 급증 기준과 가격 자료가 모두 확인된 {n}건을 집계했습니다. 한 종목의 한 주를 한 사례로 셉니다.')
+st.caption(f'비교 기준일 이전에 종료 거래일이 있는 분류 사례 {len(matched)}건 중 가격 자료가 확인된 {n}건을 집계했습니다. 한 종목의 한 주를 한 사례로 셉니다.')
 if not n:
     st.info('비교에 사용할 수 있는 수익률이 없습니다.')
     st.stop()
-hits = int((cases['excess'] > 0).sum())
+hits = int(cases['beat_spy'].sum())
 st.subheader(f'과거 {n}건 중 다음 주에 SPY를 웃돈 사례는 {hits}건 ({hits/n:.0%})')
 if n < 20:
     st.warning('표본 부족 · 20건 미만이므로 참고만 하세요.')
-st.caption('수익률은 다음 주 첫 거래일 시가부터 마지막 거래일 종가까지 계산합니다. 종목이 하락해도 SPY보다 덜 하락하면 초과 성과로 집계합니다. 과거 관측 비율은 미래 상승 확률을 뜻하지 않습니다.')
+st.caption('수익률은 급증한 주 마지막 거래일 종가부터 다음 주 마지막 거래일 종가까지 계산합니다. 종목이 하락해도 SPY보다 덜 하락하면 초과 성과로 집계합니다. 과거 관측 비율은 미래 상승 확률을 뜻하지 않습니다.')
 for col, label in [('stock_ret', '종목 수익률(%)'), ('spy_ret', 'SPY 수익률(%)'), ('excess', '차이(%p)')]:
     cases[label] = (cases[col] * 100).round(2)
 cases = cases.sort_values(WEEK, ascending=False)
