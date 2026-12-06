@@ -1,0 +1,25 @@
+# 파이썬이 자동으로 만드는 임시 파일 (올릴 필요 없음)
+__pycache__/
+*.py[cod]
+
+# 가상환경 (각자 컴퓨터에서 직접 만들면 됨)
+.venv/
+venv/
+env/
+ENV/
+
+# 비밀번호/키 파일 (절대 올리지 않음)
+.streamlit/secrets.toml
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# 노트북/편집기/운영체제가 만드는 파일
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

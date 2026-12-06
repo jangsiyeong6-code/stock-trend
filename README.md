@@ -1,0 +1,75 @@
+# 검색량 급증 vs SPY
+
+구글 트렌드 검색량이 갑자기 늘어난 다음 주에 AMD·NVDA·TSLA 주가가 시장(SPY)보다 더 올랐는지 확인하는 Streamlit 앱이에요.
+
+## 폴더 구성
+
+| 파일 | 설명 |
+|---|---|
+| `app.py` | 웹 화면 (Streamlit 앱) |
+| `analysis.py` | 급증 찾기와 수익률 계산 |
+| `data/AMD.csv`, `data/NVDA.csv`, `data/TSLA.csv` | 구글 트렌드 주간 검색량 (앱이 읽는 파일) |
+| `data/spikes.csv`, `data/news_classification.csv` | 급증한 주 목록과 그 주의 뉴스 정리 (참고 자료) |
+
+## 처음 실행하는 방법 (Windows)
+
+### 1. 준비물 설치
+
+- **Python 3.10 이상**: https://www.python.org/downloads/
+  설치 첫 화면에서 **"Add python.exe to PATH"를 꼭 체크**하세요.
+- **Git**: https://git-scm.com/download/win (설치 중 옵션은 기본값 그대로 두면 돼요)
+
+### 2. 프로젝트 내려받기
+
+PowerShell을 열고(시작 메뉴에서 "PowerShell" 검색) 아래를 한 줄씩 붙여 넣고 Enter를 누르세요.
+
+> **주의:** OneDrive 안의 폴더(바탕 화면, 문서 등)는 피하세요. Git과 OneDrive가 동시에 파일을 건드리면 충돌이 생길 수 있어요.
+
+```powershell
+mkdir C:\projects -Force
+cd C:\projects
+git clone https://github.com/<저장소주인아이디>/stock-trend.git
+cd stock-trend
+```
+
+`<저장소주인아이디>` 부분은 이 저장소 주소에 있는 아이디로 바꿔 쓰세요.
+
+### 3. 필요한 패키지 설치 (처음 한 번만)
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 4. 앱 실행
+
+```powershell
+python -m streamlit run app.py
+```
+
+잠시 후 브라우저가 자동으로 열려요. 열리지 않으면 화면에 나온 주소(보통 http://localhost:8501)를 브라우저에 붙여 넣으세요.
+앱을 끄려면 PowerShell 창에서 **Ctrl + C**를 누르세요.
+
+> 처음 실행할 때는 인터넷에서 주가를 받아오느라 시간이 조금 걸려요(yfinance 사용).
+
+## 같이 작업하는 방법
+
+작업 시작 전에 항상 최신 내용을 먼저 받아오세요.
+
+```powershell
+git pull
+```
+
+수정한 뒤 올리기:
+
+```powershell
+git add .
+git commit -m "무엇을 바꿨는지 짧게"
+git push
+```
+
+## 문제가 생기면
+
+- **`python`을 찾을 수 없다고 나올 때**: Python 설치 때 "Add to PATH"를 체크하지 않은 경우예요. Python을 다시 설치하면서 체크하세요.
+- **`No module named ...` 오류**: 3단계(`python -m pip install -r requirements.txt`)를 다시 실행하세요.
+- **주가 데이터 오류**: 인터넷 연결을 확인하고 잠시 뒤 다시 실행하세요.
+- **비밀 키 파일**(`.env`, `.streamlit/secrets.toml`)은 `.gitignore`에 들어 있어서 GitHub에 올라가지 않아요. 필요하면 서로 따로 전달하세요.
