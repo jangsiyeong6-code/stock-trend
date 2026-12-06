@@ -55,8 +55,9 @@ results = {
 st.header("1. 요약")
 summary = pd.concat(
     [analysis.summarize(df).assign(종목=t) for t, df in results.items()]
-)[["종목", "구분", "횟수", "평균 초과수익률(%)", "SPY보다 더 오른 비율(%)"]]
+)[["종목", "구분", "횟수", "비교 가능 건수", "평균 초과수익률(%)", "SPY보다 더 오른 비율(%)"]]
 st.dataframe(summary.round(2), hide_index=True, width="stretch")
+st.caption("비교 가능 건수는 종목과 SPY 수익률이 모두 있는 경우의 수이며, SPY보다 더 오른 비율의 분모입니다.")
 st.caption(
     "초과수익률 = 종목 다음 주 수익률 − SPY 다음 주 수익률. "
     "'급증한 주'가 '평범한 주'보다 확실히 높아야 의미가 있습니다. 횟수가 적으면 우연일 수 있어요."

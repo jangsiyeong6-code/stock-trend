@@ -2,7 +2,28 @@ import unittest
 
 import pandas as pd
 
-from analysis import next_week_performance
+from analysis import next_week_performance, summarize
+
+
+class WeeklySummaryTests(unittest.TestCase):
+    def test_counts_and_percentage_with_missing_comparisons(self):
+        data = pd.DataFrame({
+            "baseline": [10.0, 10.0, 10.0, 10.0, float("nan"), 10.0],
+            "spike": [True, True, True, False, False, False],
+            "spike_continued": [False, False, False, False, False, True],
+            "excess": [0.04, 0.0, None, None, 0.02, 0.03],
+            "beat_spy": pd.array([True, False, None, None, True, True], dtype="boolean"),
+        })
+
+        spike, ordinary = summarize(data).to_dict("records")
+        self.assertEqual(spike["횟수"], 3)
+        self.assertEqual(spike["비교 가능 건수"], 2)
+        self.assertEqual(spike["SPY보다 더 오른 비율(%)"], 50.0)
+        self.assertEqual(spike["평균 초과수익률(%)"], 2.0)
+        self.assertEqual(ordinary["횟수"], 1)
+        self.assertEqual(ordinary["비교 가능 건수"], 0)
+        self.assertTrue(pd.isna(ordinary["SPY보다 더 오른 비율(%)"]))
+        self.assertTrue(pd.isna(ordinary["평균 초과수익률(%)"]))
 
 
 class WeeklyPerformanceTests(unittest.TestCase):

@@ -198,18 +198,20 @@ def analyze(ticker, prices, window=8, multiplier=2.0, min_baseline=5,
 
 def summarize(df):
     """급증한 주 vs 평범한 주 의 다음 주 성과를 요약한다."""
-    usable = df.dropna(subset=["excess", "baseline"])
+    usable = df.dropna(subset=["baseline"])
     groups = {
         "급증한 주": usable[usable["spike"]],
         "평범한 주": usable[~usable["spike"] & ~usable["spike_continued"]],
     }
     rows = []
     for name, g in groups.items():
+        comparable = g["beat_spy"].count()
         rows.append({
             "구분": name,
             "횟수": len(g),
+            "비교 가능 건수": comparable,
             "평균 초과수익률(%)": g["excess"].mean() * 100,
-            "SPY보다 더 오른 비율(%)": g["beat_spy"].mean() * 100 if len(g) else np.nan,
+            "SPY보다 더 오른 비율(%)": g["beat_spy"].mean() * 100 if comparable else np.nan,
         })
     return pd.DataFrame(rows)
 
