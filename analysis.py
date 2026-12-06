@@ -38,7 +38,7 @@ def load_trends(ticker):
     if (DATA_DIR / f"{ticker}.csv").exists():
         df = pd.read_csv(DATA_DIR / f"{ticker}.csv", skiprows=2, encoding="utf-8-sig")
     else:
-        df = pd.read_csv(DATA_DIR.parent / "ata" / "weekly_us_stock_search.csv", encoding="utf-8-sig")[ ["week", ticker] ]
+        df = pd.read_csv(DATA_DIR.parent / "ata" / "weekly_us_stock_search.csv", encoding="utf-8-sig")[["week", ticker]]
     df.columns = ["week", "search"]
     df["week"] = pd.to_datetime(df["week"])
     # 구글 트렌드는 아주 작은 값을 "<1" 로 적는다 -> 0으로 바꾼다.
@@ -51,7 +51,7 @@ def load_trends(ticker):
 
 
 def load_prices(start):
-    """3종목 + SPY 의 일별 시가/종가/거래량을 야후 파이낸스에서 받아온다 (배당·분할 반영)."""
+    """대상 종목 + SPY 의 일별 시가/종가/거래량을 야후 파이낸스에서 받아온다 (배당·분할 반영)."""
     tickers = TICKERS + [MARKET]
     # threads=False: 한 종목씩 차례로 받는다 (동시에 받으면 가끔 "database is locked" 오류가 난다)
     prices = yf.download(tickers, start=start, auto_adjust=True, progress=False, threads=False)
@@ -161,7 +161,7 @@ def summarize(df):
 
 
 def summarize_by_trend(results):
-    """급증한 주를 '급증 전 4주 흐름' 그룹으로 나눠 종목별 + 3종목 합산으로 요약한다.
+    """급증한 주를 '급증 전 4주 흐름' 그룹으로 나눠 종목별 + 전체 종목 합산으로 요약한다.
 
     results: {종목: analyze() 결과}
     """
@@ -169,7 +169,7 @@ def summarize_by_trend(results):
         t: df[df["spike"]].dropna(subset=["excess", "trend_group"])
         for t, df in results.items()
     }
-    spikes["3종목 합산"] = pd.concat(spikes.values())
+    spikes["전체 종목 합산"] = pd.concat(spikes.values())
 
     rows = []
     for name, s in spikes.items():
@@ -181,4 +181,71 @@ def summarize_by_trend(results):
                 "횟수": len(g),
                 "다음 주 평균 초과수익률(%)": g["excess"].mean() * 100 if len(g) else np.nan,
             })
+    return pd.DataFrame(rows)
+
+
+# ---- 급증 이유(뉴스 분류)별 ----
+# 분류는 결과를 보기 전에 확정한 것이므로 여기서 절대 고치지 않는다.
+NEWS_FILE = DATA_DIR / "news_classification.csv"
+EARNINGS = "실적·매출 전망"
+REASON_GROUPS = [EARNINGS, "루머·테마", "계약·투자 확대", "소송·규제·사고", "신제품·기술 발표"]
+GROUP_EARNINGS = "실적 주"
+GROUP_OTHER = "그 외"
+# 분류 파일은 이 기본 급증 기준에서 찾은 급증에 맞춰 만들었다 (슬라이더와 상관없이 고정)
+DEFAULT_SPIKE_SETTINGS = dict(window=8, multiplier=2.0, min_baseline=5)
+SMALL_SAMPLE = 20  # 이보다 적으면 "참고만" 표시
+MIN_COUNT_FOR_MEAN = 3  # 이보다 적으면 평균 대신 "건수 부족"
+
+
+def load_news_classification():
+    """data/news_classification.csv -> 종목, week(일요일 시작, 날짜), 분류."""
+    news = pd.read_csv(NEWS_FILE, encoding="utf-8-sig")
+    news = news.rename(columns={"급증한 주(일요일 시작)": "week"})
+    news["week"] = pd.to_datetime(news["week"])
+    return news
+
+
+def merge_spikes_with_news(results, news):
+    """급증 표(종목 + 급증한 주)와 분류 표를 합친다.
+
+    results: {종목: analyze() 결과}
+    반환: (합쳐진 표, 급증 표에만 있는 행, 분류 표에만 있는 행)
+    """
+    spikes = pd.concat(
+        [df[df["spike"]].assign(종목=t) for t, df in results.items()]
+    ).rename_axis("week").reset_index()[["종목", "week", "excess"]]
+
+    merged = spikes.merge(news, on=["종목", "week"], how="outer", indicator=True)
+    only_spikes = merged[merged["_merge"] == "left_only"][["종목", "week"]]
+    only_news = merged[merged["_merge"] == "right_only"][["종목", "week", "분류"]]
+    both = merged[merged["_merge"] == "both"].drop(columns="_merge")
+    both["그룹"] = np.where(both["분류"] == EARNINGS, GROUP_EARNINGS, GROUP_OTHER)
+    return both, only_spikes, only_news
+
+
+def summarize_earnings_vs_other(merged):
+    """실적 주 vs 그 외: 건수, 다음 주 초과수익률 평균/중앙값, SPY보다 높았던 비율."""
+    usable = merged.dropna(subset=["excess"])
+    rows = []
+    for name in [GROUP_EARNINGS, GROUP_OTHER]:
+        g = usable[usable["그룹"] == name]["excess"]
+        rows.append({
+            "그룹": name,
+            "건수": len(g),
+            "평균 초과수익률(%)": g.mean() * 100 if len(g) else np.nan,
+            "중앙값 초과수익률(%)": g.median() * 100 if len(g) else np.nan,
+            "SPY보다 높았던 비율(%)": (g > 0).mean() * 100 if len(g) else np.nan,
+            "참고": "표본이 적어 참고만 하세요" if len(g) < SMALL_SAMPLE else "",
+        })
+    return pd.DataFrame(rows)
+
+
+def summarize_by_reason(merged):
+    """분류 다섯 개별 건수와 평균. 건수가 3건 미만이면 평균 대신 '건수 부족'."""
+    usable = merged.dropna(subset=["excess"])
+    rows = []
+    for reason in REASON_GROUPS:
+        g = usable[usable["분류"] == reason]["excess"]
+        mean = f"{g.mean() * 100:.2f}" if len(g) >= MIN_COUNT_FOR_MEAN else "건수 부족"
+        rows.append({"분류": reason, "건수": len(g), "평균 초과수익률(%)": mean})
     return pd.DataFrame(rows)
