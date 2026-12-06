@@ -28,11 +28,11 @@ PowerShell을 열고(시작 메뉴에서 "PowerShell" 검색) 아래를 한 줄�
 ```powershell
 mkdir C:\projects -Force
 cd C:\projects
-git clone https://github.com/<저장소주인아이디>/stock-trend.git
+git clone https://github.com/Kst0302/stock-trend.git
 cd stock-trend
 ```
 
-`<저장소주인아이디>` 부분은 이 저장소 주소에 있는 아이디로 바꿔 쓰세요.
+비공개 저장소라서, 먼저 이메일로 온 **협업자 초대를 수락**해야 내려받을 수 있어요. `git clone` 중 로그인 창이 뜨면 본인 GitHub 계정으로 로그인하세요.
 
 ### 3. 필요한 패키지 설치 (처음 한 번만)
 
