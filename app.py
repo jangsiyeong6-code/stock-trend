@@ -51,7 +51,7 @@ results = {
     for t in analysis.TICKERS
 }
 
-# ---- 1. 세 종목 요약 ----
+# ---- 1. 대상 종목 요약 ----
 st.header("1. 요약")
 summary = pd.concat(
     [analysis.summarize(df).assign(종목=t) for t, df in results.items()]
@@ -102,4 +102,44 @@ st.caption(
 )
 by_trend = analysis.summarize_by_trend(results)
 st.dataframe(by_trend.round(2), hide_index=True, width="stretch")
-st.caption("그룹마다 횟수가 매우 적습니다. 3종목 합산 행을 중심으로 보세요.")
+st.caption("그룹마다 횟수가 매우 적습니다. 전체 종목 합산 행을 중심으로 보세요.")
+
+# ---- 4. 급증 이유별 ----
+st.header("4. 급증 이유별")
+d = analysis.DEFAULT_SPIKE_SETTINGS
+st.caption(
+    f"이 섹션은 왼쪽 슬라이더와 상관없이 항상 기본 급증 기준(직전 {d['window']}주, "
+    f"{d['multiplier']:.0f}배, 직전 평균 최소 {d['min_baseline']})으로 계산합니다. "
+    "뉴스 분류가 이 기준에서 찾은 급증에 맞춰 만들어졌기 때문이에요. "
+    "분류는 결과를 보기 전에 확정했습니다."
+)
+default_results = {
+    t: analysis.analyze(t, prices, **d) for t in analysis.TICKERS
+}
+news = analysis.load_news_classification()
+merged, only_spikes, only_news = analysis.merge_spikes_with_news(default_results, news)
+
+if len(only_spikes) or len(only_news):
+    st.warning("합쳐지지 않은 행이 있어요. 이 행들은 아래 표에서 빠졌습니다.")
+    if len(only_spikes):
+        st.write("급증 표에만 있고 분류가 없는 행:")
+        st.dataframe(only_spikes.assign(week=only_spikes["week"].dt.strftime("%Y-%m-%d")),
+                     hide_index=True)
+    if len(only_news):
+        st.write("분류 표에만 있고 급증 표에 없는 행:")
+        st.dataframe(only_news.assign(week=only_news["week"].dt.strftime("%Y-%m-%d")),
+                     hide_index=True)
+else:
+    st.caption(f"급증 {len(merged)}건이 모두 분류 표와 합쳐졌습니다.")
+
+st.subheader("실적 주 vs 그 외")
+by_group = analysis.summarize_earnings_vs_other(merged)
+st.dataframe(by_group.round(2), hide_index=True, width="stretch")
+for _, row in by_group.iterrows():
+    if row["건수"] < analysis.SMALL_SAMPLE:
+        st.warning(f"{row['그룹']}: {row['건수']}건 — 표본이 적어 참고만 하세요")
+st.caption("'실적 주' = 분류가 '실적·매출 전망'인 급증, '그 외' = 나머지 분류 전부.")
+
+st.subheader("분류 다섯 개별")
+st.dataframe(analysis.summarize_by_reason(merged), hide_index=True, width="stretch")
+st.caption(f"건수가 {analysis.MIN_COUNT_FOR_MEAN}건 미만인 분류는 평균 대신 '건수 부족'으로 표시합니다.")
