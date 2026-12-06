@@ -21,7 +21,16 @@ import pandas as pd
 import yfinance as yf
 
 DATA_DIR = Path(__file__).parent / "data"
-TICKERS = ["AMD", "NVDA", "TSLA"]
+ORIGINAL_TICKERS = ["AMD", "NVDA", "TSLA"]
+# 새 27종목: data/weekly_us_stock_search.csv 에 한 열씩 들어 있다 (출처는 data/DATA_LOG.md)
+NEW_TICKERS = [
+    "AAPL", "MSFT", "AMZN", "GOOGL", "ADBE", "CRM", "ORCL", "IBM", "INTC",
+    "QCOM", "TXN", "AVGO", "AMAT", "LRCX", "KLAC", "MU", "NFLX", "DIS",
+    "JPM", "BAC", "V", "MA", "WMT", "COST", "HD", "CAT", "XOM",
+]
+TICKERS = ORIGINAL_TICKERS + NEW_TICKERS
+WIDE_TRENDS_FILE = DATA_DIR / "weekly_us_stock_search.csv"
+ALL_TICKERS_LABEL = "전체 종목 합산"
 MARKET = "SPY"
 
 # 직전 4주 수익률로 나누는 그룹
@@ -33,10 +42,21 @@ TREND_THRESHOLD = 0.08  # 기본 ±8% (화면 슬라이더로 바꿀 수 있음)
 
 
 def load_trends(ticker):
-    """data/<ticker>.csv 를 읽어서 '주 시작일(일요일) -> 검색량' 표로 만든다."""
-    # 맨 위 2줄(카테고리 줄, 빈 줄)은 설명이라 건너뛴다.
-    df = pd.read_csv(DATA_DIR / f"{ticker}.csv", skiprows=2, encoding="utf-8-sig")
-    df.columns = ["week", "search"]
+    """검색량을 읽어서 '주 시작일(일요일) -> 검색량' 표로 만든다.
+
+    data/<ticker>.csv 가 있으면 그 파일을, 없으면 data/weekly_us_stock_search.csv 의
+    <ticker> 열을 읽는다.
+    """
+    own_file = DATA_DIR / f"{ticker}.csv"
+    if own_file.exists():
+        # 맨 위 2줄(카테고리 줄, 빈 줄)은 설명이라 건너뛴다.
+        df = pd.read_csv(own_file, skiprows=2, encoding="utf-8-sig")
+        df.columns = ["week", "search"]
+    else:
+        wide = pd.read_csv(WIDE_TRENDS_FILE, encoding="utf-8-sig")
+        if ticker not in wide.columns:
+            raise KeyError(f"{ticker} 검색량이 {own_file.name} 에도 {WIDE_TRENDS_FILE.name} 에도 없습니다.")
+        df = wide[["week", ticker]].rename(columns={ticker: "search"})
     df["week"] = pd.to_datetime(df["week"])
     # 구글 트렌드는 아주 작은 값을 "<1" 로 적는다 -> 0으로 바꾼다.
     df["search"] = pd.to_numeric(df["search"].astype(str).replace("<1", "0"))
@@ -48,7 +68,7 @@ def load_trends(ticker):
 
 
 def load_prices(start):
-    """3종목 + SPY 의 일별 시가/종가/거래량을 야후 파이낸스에서 받아온다 (배당·분할 반영)."""
+    """분석 종목 전체 + SPY 의 일별 시가/종가/거래량을 야후 파이낸스에서 받아온다 (배당·분할 반영)."""
     tickers = TICKERS + [MARKET]
     # threads=False: 한 종목씩 차례로 받는다 (동시에 받으면 가끔 "database is locked" 오류가 난다)
     prices = yf.download(tickers, start=start, auto_adjust=True, progress=False, threads=False)
@@ -76,6 +96,26 @@ def weekly_stats(prices, ticker):
     )
 
 
+def detect_spikes(search, window=8, multiplier=2.0, min_baseline=5):
+    """검색량만으로 급증을 찾는다 (주가는 쓰지 않는다).
+
+    반환 열: search, baseline(직전 N주 평균), spike(급증 첫 주), spike_continued(연속 급증 2주차 이후)
+    """
+    df = pd.DataFrame({"search": search})
+    # 직전 N주 평균 (이번 주는 포함하지 않으려고 shift(1))
+    df["baseline"] = df["search"].shift(1).rolling(window).mean()
+    above = (
+        (df["search"] >= df["baseline"] * multiplier)
+        & (df["baseline"] >= min_baseline)  # 평소 검색량이 너무 낮으면 제외
+        & (df["baseline"] > 0)
+    )
+    # 연속 급증이면 첫 주만 True
+    df["spike"] = above & ~above.shift(1, fill_value=False)
+    # 급증이 이어지는 2주차 이후 (평범한 주 비교에서도 뺀다)
+    df["spike_continued"] = above & ~df["spike"]
+    return df
+
+
 def trend_group(ret_4w, threshold=TREND_THRESHOLD):
     """직전 4주 수익률 -> 그룹 이름. threshold=0.08 이면 -8% 미만 / ±8% / +8% 초과."""
     if pd.isna(ret_4w):
@@ -90,22 +130,8 @@ def trend_group(ret_4w, threshold=TREND_THRESHOLD):
 def analyze(ticker, prices, window=8, multiplier=2.0, min_baseline=5,
             trend_threshold=TREND_THRESHOLD):
     """종목 하나에 대해 주별 표를 만든다. 급증 여부 + 급증 전 흐름 + 다음 주 수익률 포함."""
-    search = load_trends(ticker)
-    df = pd.DataFrame({"search": search})
+    df = detect_spikes(load_trends(ticker), window, multiplier, min_baseline)
     weeks = df.index
-
-    # ---- 급증 판정 ----
-    # 직전 N주 평균 (이번 주는 포함하지 않으려고 shift(1))
-    df["baseline"] = df["search"].shift(1).rolling(window).mean()
-    above = (
-        (df["search"] >= df["baseline"] * multiplier)
-        & (df["baseline"] >= min_baseline)  # 평소 검색량이 너무 낮으면 제외
-        & (df["baseline"] > 0)
-    )
-    # 연속 급증이면 첫 주만 True
-    df["spike"] = above & ~above.shift(1, fill_value=False)
-    # 급증이 이어지는 2주차 이후 (평범한 주 비교에서도 뺀다)
-    df["spike_continued"] = above & ~df["spike"]
 
     stock = weekly_stats(prices, ticker)
     spy = weekly_stats(prices, MARKET)
@@ -158,7 +184,7 @@ def summarize(df):
 
 
 def summarize_by_trend(results):
-    """급증한 주를 '급증 전 4주 흐름' 그룹으로 나눠 종목별 + 3종목 합산으로 요약한다.
+    """급증한 주를 '급증 전 4주 흐름' 그룹으로 나눠 종목별 + 전체 종목 합산으로 요약한다.
 
     results: {종목: analyze() 결과}
     """
@@ -166,7 +192,7 @@ def summarize_by_trend(results):
         t: df[df["spike"]].dropna(subset=["excess", "trend_group"])
         for t, df in results.items()
     }
-    spikes["3종목 합산"] = pd.concat(spikes.values())
+    spikes[ALL_TICKERS_LABEL] = pd.concat(spikes.values())
 
     rows = []
     for name, s in spikes.items():
