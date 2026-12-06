@@ -1,0 +1,43 @@
+﻿종목,급증한 주(일요일 시작),분류,뉴스 성격/요약,출처(날짜),링크,확신도
+AAPL,2024-06-09,신제품·기술 발표,"WWDC 개막 주간, Apple Intelligence 발표",2024-06 (요약 전 검색),,높음
+AAPL,2025-04-06,소송·규제·사고,미국 상호관세 발표 주간(시장 전체 충격 겸함),2025-04 (요약 전 검색),,중간
+AAPL,2026-03-15,기타,"시장 전체 이벤트 주간(이란전쟁·유가, FOMC, 쿼드러플 위칭 등). AirPods Max 2 발표(3/16)가 있었으나 주된 원인으로 보기 어려움",2026-03 (요약 전 검색),https://www.apple.com/newsroom/archive/?page=5,낮음
+GOOGL,2022-07-17,기타,주식분할 발표(20대1) 주간,2022-07 (요약 전 검색),,낮음
+GOOGL,2026-03-15,기타,시장 전체 이벤트 주간,2026-03 (요약 전 검색),,낮음
+ADBE,2023-06-04,신제품·기술 발표,Firefly 등 생성형 AI 기능 발표 주간,2023-06 (요약 전 검색),,중간
+CRM,2026-02-01,루머·테마,AI가 소프트웨어를 대체한다는 우려로 소프트웨어주 전반 약세,2026-02 (요약 전 검색),,중간
+ORCL,2025-01-19,계약·투자 확대,스타게이트(Stargate) AI 인프라 투자 발표,2025-01 (요약 전 검색),,높음
+IBM,2026-02-22,루머·테마,Anthropic의 COBOL 현대화 관련 게시글 후 우려/관심,2026-02 (요약 전 검색),,중간
+IBM,2026-05-31,계약·투자 확대,양자 파운드리·CHIPS 관련 발표와 트럼프 발언 영상이 섞임,2026-05 (요약 전 검색),,낮음
+IBM,2026-07-12,실적·매출 전망,2분기 실적 사전 공지(프리어닝) 성격의 발표,2026-07 (요약 전 검색),,중간
+INTC,2025-08-10,소송·규제·사고,트럼프 대통령의 CEO 사임 요구 후 백악관 면담(정치·규제 이슈),2025-08-11~15,https://fortune.com/2025/08/15/intel-trump-white-house-acquisition-stake/,중간
+INTC,2026-04-12,계약·투자 확대,"구글과 Xeon 제휴, Terafab, 아일랜드 공장 관련 발표",2026-04 (요약 전 검색),,높음
+QCOM,2025-10-26,신제품·기술 발표,AI200/AI250 데이터센터 AI 가속기 발표,2025-10-27 (요약 전 검색),,높음
+AVGO,2023-12-10,실적·매출 전망,"직전 주(12/7) 실적 뒤 시티 매수 재개·목표가 상향, AI 매출 2배 전망 보도",2023-12-11~15,https://www.fool.com/investing/2023/12/11/why-broadcom-stock-was-moving-higher-today,중간
+LRCX,2024-05-19,기타,100억달러 자사주 매입 승인과 10대1 주식분할 발표(5/21),2024-05-21,https://www.sec.gov/Archives/edgar/data/707549/000070754924000076/0000707549-24-000076.txt,높음
+KLAC,2023-05-21,루머·테마,엔비디아 실적(5/24) 후 AI 반도체·장비주 동반 강세,2023-05-25~31,https://www.marketbeat.com/originals/kla-shares-soars-as-chip-equipment-makers-surge-21-in-may,중간
+KLAC,2024-10-13,실적·매출 전망,ASML 3분기 실적·전망이 사전 유출돼(10/15) 반도체 장비주 충격(동종사 실적),2024-10-15,https://www.aol.com/finance/why-semiconductor-stocks-micron-applied-195935471.html,중간
+KLAC,2026-01-04,루머·테마,"엔비디아 CES 기조연설 앞둔 반도체 장비주 랠리, 목표가 상향 보도",2026-01-05~09,https://finviz.com/news/272280/kla-corporation-klac-shares-skyrocket-what-you-need-to-know,중간
+KLAC,2026-04-19,루머·테마,인텔 실적과 반도체 업황 전망 상향으로 업종 동반 강세. 미국 수출규제 뉴스는 전주(4/16),2026-04-20~25,,낮음
+KLAC,2026-06-07,기타,10대1 주식분할 시행(6/12) 주간. 전주 브로드컴 가이던스로 반도체 급락 뒤 반등,2026-06-08~12,https://www.tradingkey.com/news/market-movers/261953453-market-movers-klac-20260608,높음
+MU,2024-06-16,실적·매출 전망,"6/26 실적 발표를 앞둔 기대감, 직전 주 미국 투자 확대(2000억달러) 발표",2024-06-14~18,https://www.fool.com/investing/2024/06/14/will-micron-technologys-magnificent-stock-market-r,낮음
+MU,2026-05-03,루머·테마,"샌디스크 실적 호조 등 메모리 슈퍼사이클 기대, 245TB SSD 출하 발표 병행",2026-05-04~08,https://stocktwits.com/news-articles/markets/equity/mu-stock-eyes-best-week-in-8-months-on-strong-chip-earnings-traders-await-dip-to-buy/cZX2h3iReXZ,중간
+MU,2026-05-24,루머·테마,"UBS 목표가 3배 상향, 시총 1조달러 돌파, 투자은행 목표가 상향 연쇄",2026-05-26~29,https://stockstory.org/us/stocks/nasdaq/mu/news/why-up-down/micron-mu-stock-is-up-what-you-need-to-know-7,중간
+NFLX,2022-01-23,실적·매출 전망,직전 주 실적(가입자 전망 부진) 여파와 애크먼 지분 매입 공개(1/26),2022-01-26~27,https://www.fool.com/investing/2022/01/27/why-netflix-stock-surged-higher-on-thursday,중간
+DIS,2022-04-17,소송·규제·사고,플로리다주 법안·Reedy Creek 특별지구 폐지 논란 주간(이 건은 검색 없이 기존 지식으로 분류),미검색,,낮음
+DIS,2022-11-20,기타,밥 아이거 CEO 복귀 발표(11/20)(이 건은 검색 없이 기존 지식으로 분류),미검색,,중간
+DIS,2026-03-15,기타,"시장 전체 이벤트 주간, 3/18 디즈니 CEO 교체(다마로 취임) 겹침",2026-03-18,https://fortune.com/2026/03/18/bob-igers-leaving-retirement-josh-damaro-new-ceo-disney-transition-last-day/,낮음
+JPM,2023-03-05,소송·규제·사고,"실리콘밸리은행(SVB) 파산 주간, 은행 위기(이 건은 검색 없이 기존 지식으로 분류)",미검색,,중간
+JPM,2026-03-15,기타,시장 전체 이벤트 주간,2026-03 (요약 전 검색),,낮음
+BAC,2023-03-12,소송·규제·사고,SVB·시그니처은행 파산 여파와 당국 지원책 주간(이 건은 검색 없이 기존 지식으로 분류),미검색,,중간
+V,2025-07-20,소송·규제·사고,"스테이블코인 법(GENIUS Act) 서명(7/18) 직후, 카드 네트워크 위협론",2025-06~07,https://www.streetinsider.com/General+News/Visa%2C+Mastercard+stocks+fall+after+stablecoin+report/24934211.html,중간
+V,2026-03-15,기타,시장 전체 이벤트 주간,2026-03 (요약 전 검색),,낮음
+WMT,2022-07-24,실적·매출 전망,7/25 이익 전망 하향 사전 공지(이 건은 검색 없이 기존 지식으로 분류),미검색,,높음
+WMT,2024-01-28,기타,1/30 3대1 주식분할 발표,2024-01-30,https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-24-000019/earningsreleasefy24q4.htm,높음
+WMT,2026-03-15,기타,시장 전체 이벤트 주간,2026-03 (요약 전 검색),,낮음
+HD,2026-03-15,기타,시장 전체 이벤트 주간,2026-03 (요약 전 검색),,낮음
+COST,2025-07-20,기타,"뚜렷한 회사 뉴스 없음(배당 공시, 밸류에이션 기사 정도)",2025-07-16~23,https://finviz.com/news/111772/costco-is-one-of-the-largest-consumer-goods-companies-by-market-cap-but-is-it-a-buy,낮음
+COST,2025-11-30,소송·규제·사고,관세 환급 소송 제기 보도(12/1),2025-12-01,https://fortune.com/2025/12/01/costco-trump-tariff-refunds-lawsuit-supreme-court-case-ieepa/,높음
+CAT,2025-07-27,실적·매출 전망,8/5 실적 발표를 앞둔 프리뷰·관세 부담 우려(해당 주 직접 기사는 못 찾음),2025-08-01,https://finviz.com/news/125081/caterpillar-is-set-to-report-q2-earnings-buy-sell-or-hold-the-stock,낮음
+XOM,2026-01-04,기타,미국의 베네수엘라 군사작전·마두로 체포(1/3)와 석유기업 투자 논의(1/9 백악관),2026-01-05~09,https://corporate.exxonmobil.com/news/news-releases/2026/our-perspective-regarding-the-situation-in-venezuela,중간
+XOM,2026-03-01,기타,미국·이스라엘의 이란 공격과 유가 급등(지정학),2026-03-02,https://www.nasdaq.com/articles/why-exxonmobil-group-stock-bumped-higher-today,높음
