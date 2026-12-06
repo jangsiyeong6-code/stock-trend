@@ -21,7 +21,7 @@ import pandas as pd
 import yfinance as yf
 
 DATA_DIR = Path(__file__).parent / "data"
-TICKERS = ["AMD", "NVDA", "TSLA"]
+TICKERS = ["AMD", "NVDA", "TSLA"] + ["AAPL","MSFT","AMZN","GOOGL","ADBE","CRM","ORCL","IBM","INTC","QCOM","TXN","AVGO","AMAT","LRCX","KLAC","MU","NFLX","DIS","JPM","BAC","V","MA","WMT","COST","HD","CAT","XOM"]
 MARKET = "SPY"
 
 # 직전 4주 수익률로 나누는 그룹
@@ -35,7 +35,10 @@ TREND_THRESHOLD = 0.08  # 기본 ±8% (화면 슬라이더로 바꿀 수 있음)
 def load_trends(ticker):
     """data/<ticker>.csv 를 읽어서 '주 시작일(일요일) -> 검색량' 표로 만든다."""
     # 맨 위 2줄(카테고리 줄, 빈 줄)은 설명이라 건너뛴다.
-    df = pd.read_csv(DATA_DIR / f"{ticker}.csv", skiprows=2, encoding="utf-8-sig")
+    if (DATA_DIR / f"{ticker}.csv").exists():
+        df = pd.read_csv(DATA_DIR / f"{ticker}.csv", skiprows=2, encoding="utf-8-sig")
+    else:
+        df = pd.read_csv(DATA_DIR / "weekly_us_stock_search.csv", encoding="utf-8-sig")[ ["week", ticker] ]
     df.columns = ["week", "search"]
     df["week"] = pd.to_datetime(df["week"])
     # 구글 트렌드는 아주 작은 값을 "<1" 로 적는다 -> 0으로 바꾼다.
