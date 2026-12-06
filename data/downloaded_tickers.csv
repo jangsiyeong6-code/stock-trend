@@ -1,0 +1,146 @@
+﻿종목,그룹,차수,상태
+CBOE,대형,v3,사용
+ALB,대형,v3,사용
+ARE,대형,v3,사용
+BKR,대형,v3,사용
+CDW,대형,v3,사용
+CNP,대형,v3,사용
+CVS,대형,v3,사용
+DOW,대형,v3,사용
+EQIX,대형,v3,사용
+FDS,대형,v3,사용
+HBAN,대형,v3,사용
+JKHY,대형,v3,사용
+LIN,대형,v3,사용
+MDLZ,대형,v3,사용
+MTD,대형,v3,사용
+NXPI,대형,v3,사용
+RCL,대형,v3,사용
+SJM,대형,v3,사용
+SWKS,대형,v3,사용
+TRMB,대형,v3,사용
+UPS,대형,v3,사용
+WDC,대형,v3,사용
+AMCR,대형,v3,사용
+DASH,대형,v3,사용
+ATI,중형,v3,사용
+BJ,중형,v3,사용
+CBSH,중형,v3,사용
+CMC,중형,v3,사용
+CUBE,중형,v3,사용
+DTM,중형,v3,사용
+FLR,중형,v3,사용
+GLPI,중형,v3,사용
+HOMB,중형,v3,사용
+LECO,중형,v3,사용
+MOH,중형,v3,사용
+NJR,중형,v3,사용
+OKTA,중형,v3,사용
+PCTY,중형,v3,사용
+SIRI,중형,v3,사용
+STAG,중형,v3,사용
+TREX,중형,v3,사용
+VAL,중형,v3,사용
+AMH,중형,v3,사용
+CACI,중형,v3,사용
+APLE,소형,v3,사용
+COCO,소형,v3,사용
+CWEN,소형,v3,사용
+DXC,소형,v3,사용
+EYE,소형,v3,사용
+HCC,소형,v3,사용
+IIPR,소형,v3,사용
+LPG,소형,v3,사용
+MDU,소형,v3,사용
+PENN,소형,v3,사용
+PRLB,소형,v3,사용
+SEI,소형,v3,사용
+TRIP,소형,v3,사용
+VAC,소형,v3,사용
+WEN,소형,v3,사용
+AIR,소형,v3,사용
+LDOS,대형,v3,사용
+HUBS,중형,v3,사용
+ONB,중형,v3,사용
+ROIV,중형,v3,사용
+BXMT,소형,v3,사용
+CZR,소형,v3,사용
+FORM,소형,v3,사용
+RELY,소형,v3,사용
+IEX,-,v3,검색량 낮아 제외
+ALSN,-,v3,검색량 낮아 제외
+ESNT,-,v3,검색량 낮아 제외
+JEF,-,v3,검색량 낮아 제외
+QLYS,-,v3,검색량 낮아 제외
+RRX,-,v3,검색량 낮아 제외
+AAMI,-,v3,검색량 낮아 제외
+AGNT,-,v3,검색량 낮아 제외
+BFAM,-,v3,검색량 낮아 제외
+CALY,-,v3,검색량 낮아 제외
+FUL,-,v3,검색량 낮아 제외
+KMPR,-,v3,검색량 낮아 제외
+NABL,-,v3,검색량 낮아 제외
+RHP,-,v3,검색량 낮아 제외
+STAA,-,v3,검색량 낮아 제외
+FHI,-,v3,검색량 낮아 제외
+MIDD,-,v3,검색량 낮아 제외
+INVX,-,v3,검색량 낮아 제외
+MBGL,-,v3,검색량 낮아 제외
+OMCL,-,v3,검색량 낮아 제외
+SXI,-,v3,검색량 낮아 제외
+VYX,-,v3,검색량 낮아 제외
+AEE,대형,v4,사용
+ARES,대형,v4,사용
+CDNS,대형,v4,사용
+DVN,대형,v4,사용
+FFIV,대형,v4,사용
+GWW,대형,v4,사용
+IQV,대형,v4,사용
+LULU,대형,v4,사용
+MSCI,대형,v4,사용
+PAYX,대형,v4,사용
+RJF,대형,v4,사용
+STX,대형,v4,사용
+TXN,대형,v4,사용
+WEC,대형,v4,사용
+AGNC,중형,v4,사용
+AXTA,중형,v4,검색량 낮아 제외
+CBT,중형,v4,사용
+CRBG,중형,v4,검색량 낮아 제외
+EHC,중형,v4,검색량 낮아 제외
+HIMS,중형,v4,사용
+KNX,중형,v4,사용
+MSA,중형,v4,사용
+NXT,중형,v4,사용
+PLNT,중형,v4,사용
+SAIA,중형,v4,사용
+STRL,중형,v4,사용
+UBSI,중형,v4,사용
+WHR,중형,v4,사용
+ADAM,소형,v4,사용
+ARR,소형,v4,사용
+CAKE,소형,v4,사용
+CRSR,소형,v4,사용
+ECPG,소형,v4,검색량 낮아 제외
+FRPT,소형,v4,사용
+HTH,소형,v4,검색량 낮아 제외
+KRMN,소형,v4,사용
+MFP,소형,v4,사용
+NPK,소형,v4,검색량 낮아 제외
+PJT,소형,v4,사용
+REYN,소형,v4,검색량 낮아 제외
+SKYW,소형,v4,검색량 낮아 제외
+TRNO,소형,v4,검색량 낮아 제외
+WABC,소형,v4,검색량 낮아 제외
+CRL,대형,v4,사용
+FLG,중형,v4,사용
+ANF,중형,v4,사용
+BMRN,중형,v4,사용
+CHH,중형,v4,검색량 낮아 제외
+ALG,소형,v4,검색량 낮아 제외
+BCC,소형,v4,사용
+CHEF,소형,v4,사용
+CXW,소형,v4,사용
+ESI,소형,v4,사용
+GRBK,소형,v4,검색량 낮아 제외
+IOSP,소형,v4,검색량 낮아 제외
