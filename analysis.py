@@ -38,7 +38,7 @@ def load_trends(ticker):
     if (DATA_DIR / f"{ticker}.csv").exists():
         df = pd.read_csv(DATA_DIR / f"{ticker}.csv", skiprows=2, encoding="utf-8-sig")
     else:
-        df = pd.read_csv(DATA_DIR / "weekly_us_stock_search.csv", encoding="utf-8-sig")[ ["week", ticker] ]
+        df = pd.read_csv(DATA_DIR.parent / "ata" / "weekly_us_stock_search.csv", encoding="utf-8-sig")[ ["week", ticker] ]
     df.columns = ["week", "search"]
     df["week"] = pd.to_datetime(df["week"])
     # 구글 트렌드는 아주 작은 값을 "<1" 로 적는다 -> 0으로 바꾼다.
