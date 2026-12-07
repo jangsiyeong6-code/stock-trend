@@ -93,7 +93,7 @@ def next_week_performance(weeks, prices, ticker, *, as_of=None):
     weeks = pd.DatetimeIndex(weeks)
     if weeks.empty:
         return pd.DataFrame(index=weeks, columns=[
-            "start_session", "end_session", "stock_ret", "spy_ret", "excess", "beat_spy",
+            "start_session", "end_session", "stock_ret", "spy_ret", "excess", "beat_spy", "unavailable_reason",
         ])
     next_weeks = weeks + pd.Timedelta(weeks=1)
     sessions = final_sessions(weeks.min(), next_weeks.max() + pd.Timedelta(days=6))
@@ -118,6 +118,12 @@ def next_week_performance(weeks, prices, ticker, *, as_of=None):
     }, index=weeks)
     result["excess"] = result["stock_ret"] - result["spy_ret"]
     result["beat_spy"] = result["excess"].gt(0).astype("boolean").where(result["excess"].notna())
+    reason = pd.Series("", index=weeks, dtype="string")
+    reason.loc[finished & returns[ticker].isna()] = "종목 종가 없음"
+    reason.loc[finished & returns[MARKET].isna()] = "SPY 종가 없음"
+    reason.loc[finished & returns[ticker].isna() & returns[MARKET].isna()] = "종목·SPY 종가 없음"
+    reason.loc[~finished] = "다음 주가 아직 안 끝남"
+    result["unavailable_reason"] = reason
     return result
 
 
@@ -337,7 +343,7 @@ def load_extra_trends(ticker, version):
 
 
 def load_news_returns():
-    """급증 주 + 뉴스 분류 + 실적주여부 + 다음 주 초과수익률 (시가→종가 기준, returns_v3_v4.py 결과)."""
+    """급증 주 + 뉴스 분류 + 실적주여부 + 다음 주 초과수익률 (종가→종가 기준, returns_v3_v4.py 결과)."""
     df = pd.read_csv(NEWS_RETURNS_FILE, encoding="utf-8-sig")
     df["급증한 주(일요일 시작)"] = pd.to_datetime(df["급증한 주(일요일 시작)"])
     return df

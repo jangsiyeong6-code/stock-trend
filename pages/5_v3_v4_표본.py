@@ -11,9 +11,8 @@ st.title("v3·v4 추가 표본: 급증 주와 뉴스 분류")
 st.caption(
     f"급증 기준은 고정입니다: 직전 {SETTINGS['window']}주 평균의 {SETTINGS['multiplier']:.0f}배 이상, "
     f"직전 평균 {SETTINGS['min_baseline']} 이상, 연속 급증은 첫 주만. "
-    "다음 주 초과수익률 = 다음 주 첫 거래일 시가 → 마지막 거래일 종가 수익률 − 같은 구간 SPY 수익률 "
-    "(`data/news_returns_v3_v4.csv`에 미리 계산해 둔 값). "
-    "메인 화면과 '추가 표본' 페이지는 종가→종가 기준이라 숫자가 다를 수 있어요."
+    "급증 주 마지막 거래일 수정 종가부터 다음 주 마지막 거래일 수정 종가까지 종목과 SPY를 비교합니다. "
+    "초과수익률은 같은 구간의 종목 수익률에서 SPY 수익률을 뺀 값입니다."
 )
 st.info(analysis.UNVERIFIED_NOTE)
 
@@ -61,15 +60,10 @@ else:
         "확신도": events["확신도"],
         "검색상태": events["검색상태"].fillna(""),
         "다음 주 초과수익률(%p)": (events["다음주_초과수익률"] * 100).round(2),
+        "빈칸 사유": events["수익률_빈칸_사유"].fillna(""),
         "뉴스 성격/요약": events["뉴스 성격/요약"],
         "출처(날짜)": events["출처(날짜)"],
     })
     st.dataframe(table, hide_index=True, width="stretch")
-    blanks = events["다음주_초과수익률"].isna().sum()
-    if blanks:
-        st.caption(
-            f"초과수익률 빈칸 {blanks}건: 다음 주가 아직 끝나지 않았거나 yfinance 주가가 없는 주입니다 "
-            "(자세한 이유는 docs/RETURNS_SUMMARY.md)."
-        )
     if row["차수"] == "v3" and n_spikes > len(events):
         st.caption(f"v3는 실적 주를 분류하지 않아서, 급증 주 {n_spikes}건 중 {len(events)}건만 표에 있어요.")

@@ -3,11 +3,8 @@ v3·v4 뉴스 분류 행마다 '다음 주 초과수익률'을 붙이고, 요약
 
 실행: python returns_v3_v4.py
 
-수익률 정의 (처음 정한 기준, PR #9 이전 방식):
-  급증한 주 '다음 주'의 첫 거래일 시가 -> 마지막 거래일 종가 수익률 - 같은 구간 SPY 수익률.
-  (PR #9 이후 analysis.next_week_performance 는 종가->종가라서 여기서는 쓰지 않는다.)
-  analysis.load_prices / weekly_stats / detect_spikes 를 쓴다.
-  다음 주가 아직 끝나지 않은 행(토요일이 오늘 이후)은 빈칸.
+급증 주 마지막 거래일 수정 종가부터 다음 주 마지막 거래일 수정 종가까지
+종목과 SPY의 수익률을 비교한다. PR #9과 같은 analysis.next_week_performance를 사용한다.
 베이스라인: 같은 종목들의 '급증이 아닌 주'(급증 첫 주와 연속 급증 주 제외, 직전 8주 평균이 있는 주).
 뉴스 분류 파일의 분류는 고치지 않는다.
 """
@@ -26,6 +23,7 @@ OUT_FILE = DATA / "news_returns_v3_v4.csv"
 SUMMARY_FILE = DOCS / "RETURNS_SUMMARY.md"
 WEEK = "급증한 주(일요일 시작)"
 COL = "다음주_초과수익률"
+REASON = "수익률_빈칸_사유"
 GROUPS = ["대형", "중형", "소형"]
 SMALL_N = 15
 N_BOOT = 10_000
@@ -39,24 +37,6 @@ def load_weekly(version):
     return w[w.index + pd.Timedelta(days=6) < today]  # 마지막 미완성 주 제외
 
 
-def next_week_open_to_close(prices, ticker, weeks):
-    """각 주 기준 다음 주 첫 시가 -> 마지막 종가 수익률 (종목, SPY). 끝나지 않은 다음 주는 NaN."""
-    def ret(symbol):
-        if prices["Close"][symbol].dropna().empty:
-            return pd.Series(np.nan, index=weeks)
-        w = analysis.weekly_stats(prices, symbol)
-        nxt = weeks + pd.Timedelta(weeks=1)
-        r = w["close"].reindex(nxt).to_numpy() / w["open"].reindex(nxt).to_numpy() - 1
-        return pd.Series(r, index=weeks)
-
-    stock, spy = ret(ticker), ret(analysis.MARKET)
-    excess = stock - spy
-    today = pd.Timestamp.today().normalize()
-    unfinished = weeks + pd.Timedelta(days=13) >= today  # 다음 주 토요일이 오늘 이후
-    excess[unfinished] = np.nan
-    return excess
-
-
 def stats(x, with_ci=False, rng=None):
     x = pd.Series(x).dropna() * 100
     n = len(x)
@@ -68,7 +48,11 @@ def stats(x, with_ci=False, rng=None):
     }
     if with_ci:
         if n >= 2:
-            boots = rng.choice(x.to_numpy(), size=(N_BOOT, n), replace=True).mean(axis=1)
+            values = x.to_numpy()
+            boots = np.concatenate([
+                rng.choice(values, size=(min(256, N_BOOT - i), n), replace=True).mean(axis=1)
+                for i in range(0, N_BOOT, 256)
+            ])
             lo, hi = np.percentile(boots, [2.5, 97.5])
         else:
             lo = hi = np.nan
@@ -132,36 +116,39 @@ def main():
     print("주가가 없거나 늦게 시작하는 종목:", late_text)
 
     # ---- 1. 각 행의 다음 주 초과수익률 ----
+    as_of = pd.Timestamp.now(tz="UTC")
     excess_rows = []
     baseline_rows = []
     for v in ["v3", "v4"]:
         for t in universe[v]:
             search = weekly[v][t]
-            ex = next_week_open_to_close(prices, t, search.index)
-            excess_rows.append(pd.DataFrame({"차수": v, "종목": t, WEEK: ex.index, COL: ex.to_numpy()}))
+            weeks = search.index.union(news.loc[(news["차수"] == v) & (news["종목"] == t), WEEK])
+            performance = analysis.next_week_performance(weeks, prices, t, as_of=as_of)
+            excess_rows.append(pd.DataFrame({
+                "차수": v, "종목": t, WEEK: weeks,
+                COL: performance["excess"].to_numpy(),
+                REASON: performance["unavailable_reason"].to_numpy(),
+            }))
             sp = analysis.detect_spikes(search, **analysis.DEFAULT_SPIKE_SETTINGS)
             normal = sp["baseline"].notna() & ~sp["spike"] & ~sp["spike_continued"]
-            baseline_rows.append(pd.DataFrame({"그룹": groups[v][t], COL: ex[normal].to_numpy()}))
+            baseline_rows.append(pd.DataFrame({
+                "그룹": groups[v][t], COL: performance.loc[sp.index[normal], "excess"].to_numpy(),
+            }))
     excess = pd.concat(excess_rows, ignore_index=True)
     baseline = pd.concat(baseline_rows, ignore_index=True)
 
     out = news.merge(excess, on=["차수", "종목", WEEK], how="left", validate="one_to_one")
     assert len(out) == len(news) and (out["분류"].values == news["분류"].values).all()
-    out[COL] = out[COL].round(6)
+    assert out[REASON].notna().all()
     out_save = out.copy()
     out_save[WEEK] = out_save[WEEK].dt.strftime("%Y-%m-%d")
-    out_save.to_csv(OUT_FILE, index=False, encoding="utf-8-sig")
+    out_save[COL] = out_save[COL].round(6)
     blank = out[out[COL].isna()]
-    last_week = out[WEEK].max()
-    blank_table = blank.groupby("종목").agg(
+    blank_table = blank.groupby([REASON, "종목"]).agg(
         건수=(WEEK, "size"),
-        급증한_주=(WEEK, lambda w: ", ".join(d.strftime("%Y-%m-%d") for d in sorted(w))),
-    ).reset_index()
-    blank_table["이유"] = [
-        "다음 주가 아직 안 끝남" if (blank.loc[blank["종목"] == t, WEEK] == last_week).all() else "주가 없음"
-        for t in blank_table["종목"]
-    ]
-    blank_table = blank_table.sort_values(["이유", "종목"]).rename(columns={"급증한_주": "급증한 주"})
+        급증주=(WEEK, lambda w: ", ".join(d.strftime("%Y-%m-%d") for d in sorted(w))),
+    ).reset_index().rename(columns={REASON: "이유", "급증주": "급증한 주"})
+    blank_table = blank_table[["종목", "건수", "급증한 주", "이유"]]
     print(f"\n전체 {len(out)}행, 다음주_초과수익률 빈칸 {len(blank)}건")
     if len(blank):
         print(blank[["차수", "종목", WEEK]].assign(**{WEEK: blank[WEEK].dt.date}).to_string(index=False))
@@ -202,7 +189,8 @@ def main():
     md = f"""# 다음 주 초과수익률 요약 (v3·v4)
 
 - 입력: `data/news_classification_v3_v4_with_earnings.csv` (977행, 분류는 고치지 않음) → 결과 `data/news_returns_v3_v4.csv`
-- 수익률: 급증한 주 다음 주의 첫 거래일 시가 → 마지막 거래일 종가 수익률 − 같은 구간 SPY 수익률 (처음 정한 기준). PR #9 이후 `analysis.next_week_performance`는 종가→종가이며, 여기서는 쓰지 않았다.
+- 수익률은 급증 주 마지막 거래일 수정 종가 → 다음 주 마지막 거래일 수정 종가로 계산한다. 종목과 SPY에 같은 NYSE 거래일을 적용하고, 종목 수익률에서 SPY 수익률을 뺀다. 급증이 아닌 주의 베이스라인에도 같은 계산을 적용한다.
+- 전체 {out[COL].count()}건에서 비교 가능하며 평균 초과수익률은 {out[COL].mean() * 100:+.2f}%p, SPY 상회 비율은 {out[COL].dropna().gt(0).mean() * 100:.1f}%다.
 - 다음 주가 끝나지 않았거나 주가가 없는 행은 빈칸이며 표에서 빠진다 (빈칸 {len(blank)}건, 이유는 아래 "빈칸과 빠진 종목" 참고).
 - 95% CI: 평균의 부트스트랩 신뢰구간 ({N_BOOT:,}회 재추출, 시드 {SEED}). ⚠ = n<{SMALL_N}.
 - 만든 스크립트: `returns_v3_v4.py`
@@ -213,9 +201,6 @@ def main():
 
 {md_table(blank_table)}
 
-- 2026-11-29 주: 다음 주(2026-12-06 ~ 12-12)가 아직 끝나지 않아 계산하지 않았다.
-- MFP: yfinance 주가가 {first_price.get("MFP").date() if pd.notna(first_price.get("MFP")) else "없음"}부터만 있다 (2026년 상장). 그 전의 급증 주는 다음 주 주가가 없다. `docs/NIGHT_SUMMARY.md`에도 상장 전 급증은 다른 뜻의 "MFP" 검색일 가능성이 크다고 적혀 있다.
-- VAL: yfinance에 주가가 {first_price.get("VAL").date() if pd.notna(first_price.get("VAL")) else "없음"}부터 이틀치만 있다 ("possibly delisted" 경고). 그래서 VAL의 모든 급증 주가 빈칸이고, 베이스라인에도 VAL은 들어가지 않는다.
 - 주가가 없거나 늦게 시작하는 종목 전체: {late_text}. 이 종목들의 주가 없는 기간은 베이스라인에서도 빠진다.
 
 ### 뉴스 분류 파일에 없는 종목 {len(absent)}개
@@ -246,6 +231,7 @@ v3·v4 전체 {len(tickers)}종목(v3 {len(universe["v3"])} + v4 {len(universe["
 {md_table(table_d)}
 """
     DOCS.mkdir(exist_ok=True)
+    out_save.to_csv(OUT_FILE, index=False, encoding="utf-8-sig")
     SUMMARY_FILE.write_text(md, encoding="utf-8")
     print("\n" + md)
 

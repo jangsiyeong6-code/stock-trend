@@ -152,10 +152,12 @@ st.caption(f"건수가 {analysis.MIN_COUNT_FOR_MEAN}건 미만인 분류는 평�
 # ---- 5. v3·v4 추가 표본 요약 ----
 st.header("5. v3·v4 추가 표본 요약 (108종목)")
 st.caption(
-    "docs/RETURNS_SUMMARY.md의 핵심 표입니다. 위 섹션 1~4와 달리 다음 주 수익률은 "
-    "'다음 주 첫 거래일 시가 → 마지막 거래일 종가' 기준이고, 급증 기준은 기본값(8주, 2배, 최소 5)으로 고정입니다. "
+    "급증 주 마지막 거래일 수정 종가부터 다음 주 마지막 거래일 수정 종가까지 종목과 SPY를 비교합니다. "
+    "베이스라인에도 같은 구간을 적용합니다. 급증 기준은 기본값(8주, 2배, 최소 5)으로 고정입니다. "
     "종목별 자세한 내용은 왼쪽 메뉴의 'v3 v4 표본' 페이지에서 그룹별로 골라 볼 수 있어요."
 )
+extra_returns = analysis.load_news_returns()["다음주_초과수익률"]
+st.caption(f"뉴스 분류 {len(extra_returns)}건 중 {extra_returns.count()}건을 비교할 수 있습니다.")
 st.subheader("실적주여부 × 그룹 (표 a)")
 st.dataframe(analysis.load_summary_table("a"), hide_index=True, width="stretch")
 st.caption("실적주여부 '예'는 v4만 해당합니다 (v3 실적 주는 뉴스 분류 파일에 없음). ⚠ = 표본 15건 미만.")
