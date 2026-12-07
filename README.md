@@ -59,11 +59,12 @@ python refresh_news.py --ticker AAPL --since "$since" --through "$through"
 python returns_v3_v4.py --output-dir ../stock-trend-refresh
 ```
 
-검토본의 표본 수, 빈칸 사유, 기존 결과와의 차이를 확인한 뒤 결과 CSV와 요약 문서를 함께 반영합니다. 원본 자료의 수집 조건과 기간은 [데이터 기록](data/DATA_LOG.md)에 있습니다. [Google Trends 공식 API](https://developers.google.com/search/apis/trends)는 알파 접근 승인이 필요하므로 현재 검색량 갱신은 위의 CSV 방식으로 진행합니다.
+검토본의 표본 수, 빈칸 사유, 기존 결과와의 차이를 확인한 뒤 결과 CSV와 요약 문서를 함께 반영합니다. 원본 자료의 수집 조건과 기간은 [데이터 기록](data/DATA_LOG.md)에 있습니다. [Google Trends 공식 API](https://developers.google.com/search/apis/trends)는 알파 접근 승인이 필요하므로 현재 검색량 갱신은 위의 CSV 방식으로 진행합니다. 승인 뒤 확인할 설정과 검증 순서는 [Google Trends API 알파 연동 계획](docs/GOOGLE_TRENDS_ALPHA.md)에 있습니다.
 
 ## 문제 확인하기
 
 - 패키지가 없다는 오류가 나면 `python -m pip install -r requirements.txt`를 다시 실행합니다.
 - 갱신 화면에 가져온 자료가 없으면 앱을 시작한 PowerShell의 `STOCK_TREND_SNAPSHOT` 경로를 확인합니다.
+- 가져오기나 법무부 조회가 실패하면 갱신 화면의 **최근 갱신 기록 (UTC)**에서 이유를 확인합니다. 로컬 갱신 폴더의 `refresh-status/`에도 기록이 남습니다.
 - 주가 또는 보도자료 요청이 실패하면 연결을 확인하고 다시 실행합니다.
 - 변경 후 테스트는 저장소 폴더에서 `python -m unittest discover -s tests -v`로 실행합니다.
