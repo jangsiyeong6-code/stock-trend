@@ -46,7 +46,7 @@ eligible = weekly.dropna(subset=["search", "baseline"])
 if eligible.empty:
     st.info("기준일까지 급증을 비교할 수 있는 완료 주가 없습니다.")
     st.stop()
-week = st.selectbox("검색량·보도자료를 볼 주", eligible.index[::-1].date.tolist())
+week = st.selectbox("검색량·뉴스를 볼 주", eligible.index[::-1].date.tolist())
 current = eligible.loc[pd.Timestamp(week)]
 events = eligible[eligible["spike"]]
 st.subheader("검색 관심 급증")
@@ -54,7 +54,7 @@ status = "새 급증" if current["spike"] else "연속 급증" if current["spike
 st.metric(f"{week:%Y-%m-%d} 시작 주 · {status}", f"{current['search']:g}", f"직전 8주 평균 {current['baseline']:.2f}", delta_color="off")
 st.caption(f"기준일까지 비교 가능 {len(eligible)}주 · 신규 급증 {len(events)}주")
 
-st.subheader("보도자료의 투자심리 표현")
+st.subheader("뉴스·게시글의 투자심리 표현")
 try:
     feed, items = news_for_week(root, ticker, week, cutoff)
 except (OSError, ValueError, KeyError) as exc:
@@ -64,11 +64,11 @@ else:
         st.info(f"{ticker}에 연결된 보도자료 자료가 없습니다.")
     else:
         st.caption(
-            f"미국 법무부 보도자료 · 조회 범위 {feed['since']} ~ {feed['through']} · "
+            f"미국 법무부 자료 · 조회 범위 {feed['since']} ~ {feed['through']} · "
             f"선택한 주 제목 {len(items)}건"
         )
         if items:
-            text = pd.DataFrame(items)[["published_on", "title", "url"]]
+            text = pd.DataFrame(items)[["published_on", "title", "url"]].assign(자료=[row.get("kind", "보도자료") for row in items])
             text["표현"] = text["title"].map(title_direction)
             st.dataframe(text, hide_index=True, column_config={"url": st.column_config.LinkColumn("원문")})
             st.caption("영문 제목에서 정해진 실적·전망 표현만 확인합니다. 규제 관련 제목은 판단 보류일 수 있습니다.")
