@@ -1,7 +1,6 @@
-﻿"""Shared point-in-time inputs for the operational Streamlit view."""
+"""Shared point-in-time inputs for the operational Streamlit view."""
 import hashlib
 import json
-import re
 from datetime import date, timedelta
 
 import pandas as pd
@@ -40,15 +39,3 @@ def news_for_week(root, ticker, week, cutoff):
         item for item in source["items"]
         if item["ticker"] == ticker and first <= item["published_on"] <= last
     ]
-
-
-def title_direction(title):
-    positive = bool(re.search(r"\b(?:raises (?:its )?(?:guidance|outlook)|beats (?:earnings )?expectations)\b", title, re.I))
-    negative = bool(re.search(r"\b(?:cuts (?:its )?(?:guidance|outlook)|misses (?:earnings )?expectations)\b", title, re.I))
-    if positive and negative:
-        return "양방향 표현"
-    if positive:
-        return "긍정 표현"
-    if negative:
-        return "부정 표현"
-    return "판단 보류"

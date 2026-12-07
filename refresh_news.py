@@ -17,6 +17,10 @@ from refresh_status import record_refresh
 API = "https://www.justice.gov/api/v1/press_releases.json"
 BLOG_API = "https://www.justice.gov/api/v1/blog_entries.json"
 POLICY = "https://www.justice.gov/legalpolicies"
+DOJ_SCOPE_NOTE = (
+    "미국 법무부가 공개한 법 집행·규제 관련 자료입니다. 자동 연결은 제목에 Apple Inc.가 명시된 AAPL 자료만 다룹니다. "
+    "이 목록은 공식 자료를 찾는 데 쓰며, 투자심리 분석이나 수익률 집계에 포함하지 않습니다."
+)
 COMPANIES = {"AAPL": ("Apple", r"\bApple\s+Inc\b")}
 
 
