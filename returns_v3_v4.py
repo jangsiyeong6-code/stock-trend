@@ -92,6 +92,25 @@ def md_table(df):
     return "\n".join(lines)
 
 
+def describe_absent(news, universe):
+    """뉴스 분류 파일에 없는 종목과 그 사정 (급증 주 수, 실적주여부)."""
+    rows = []
+    for v, tickers in universe.items():
+        flags = pd.read_csv(DATA / f"new_spikes_{v}_earnings.csv", encoding="utf-8-sig")
+        in_news = set(news.loc[news["차수"] == v, "종목"])
+        for t in tickers:
+            if t in in_news:
+                continue
+            f = flags.loc[flags["종목"] == t, "실적주여부"]
+            if f.empty:
+                reason = "급증 주 없음"
+            else:
+                counts = ", ".join(f"{k} {n}건" for k, n in f.value_counts().items())
+                reason = f"급증 주 {len(f)}건이 모두 실적 주 ({counts}). v3는 실적 주를 뉴스 분류에서 뺐다"
+            rows.append({"차수": v, "종목": t, "사정": reason})
+    return pd.DataFrame(rows, columns=["차수", "종목", "사정"])
+
+
 def main():
     news = pd.read_csv(NEWS_FILE, encoding="utf-8-sig")
     news[WEEK] = pd.to_datetime(news[WEEK])
@@ -100,7 +119,10 @@ def main():
         v: pd.read_csv(DATA / f"ticker_groups_{v}.csv", index_col=0, encoding="utf-8-sig")["그룹"]
         for v in ["v3", "v4"]
     }
-    tickers = sorted(set(news["종목"]))
+    # 베이스라인 대상: v3·v4 전체 종목 (기존 30종목과 겹친 TXN 제외)
+    universe = {v: [t for t in weekly[v].columns if t not in analysis.TICKERS] for v in ["v3", "v4"]}
+    tickers = sorted(set(universe["v3"]) | set(universe["v4"]))
+    absent = describe_absent(news, universe)
     first_week = min(w.index.min() for w in weekly.values())
     print(f"종목 {len(tickers)}개 주가 받는 중...")
     prices = analysis.load_prices((first_week - pd.Timedelta(weeks=1)).strftime("%Y-%m-%d"), tickers=tickers)
@@ -113,7 +135,7 @@ def main():
     excess_rows = []
     baseline_rows = []
     for v in ["v3", "v4"]:
-        for t in sorted(set(news.loc[news["차수"] == v, "종목"])):
+        for t in universe[v]:
             search = weekly[v][t]
             ex = next_week_open_to_close(prices, t, search.index)
             excess_rows.append(pd.DataFrame({"차수": v, "종목": t, WEEK: ex.index, COL: ex.to_numpy()}))
@@ -130,6 +152,16 @@ def main():
     out_save[WEEK] = out_save[WEEK].dt.strftime("%Y-%m-%d")
     out_save.to_csv(OUT_FILE, index=False, encoding="utf-8-sig")
     blank = out[out[COL].isna()]
+    last_week = out[WEEK].max()
+    blank_table = blank.groupby("종목").agg(
+        건수=(WEEK, "size"),
+        급증한_주=(WEEK, lambda w: ", ".join(d.strftime("%Y-%m-%d") for d in sorted(w))),
+    ).reset_index()
+    blank_table["이유"] = [
+        "다음 주가 아직 안 끝남" if (blank.loc[blank["종목"] == t, WEEK] == last_week).all() else "주가 없음"
+        for t in blank_table["종목"]
+    ]
+    blank_table = blank_table.sort_values(["이유", "종목"]).rename(columns={"급증한_주": "급증한 주"})
     print(f"\n전체 {len(out)}행, 다음주_초과수익률 빈칸 {len(blank)}건")
     if len(blank):
         print(blank[["차수", "종목", WEEK]].assign(**{WEEK: blank[WEEK].dt.date}).to_string(index=False))
@@ -171,12 +203,26 @@ def main():
 
 - 입력: `data/news_classification_v3_v4_with_earnings.csv` (977행, 분류는 고치지 않음) → 결과 `data/news_returns_v3_v4.csv`
 - 수익률: 급증한 주 다음 주의 첫 거래일 시가 → 마지막 거래일 종가 수익률 − 같은 구간 SPY 수익률 (처음 정한 기준). PR #9 이후 `analysis.next_week_performance`는 종가→종가이며, 여기서는 쓰지 않았다.
-- 다음 주가 끝나지 않았거나 주가가 없는 행은 빈칸이며 표에서 빠진다 (빈칸 {len(blank)}건).
-  - 다음 주가 아직 안 끝난 행 (급증한 주 2026-11-29): {int((blank[WEEK] == blank[WEEK].max()).sum()) if len(blank) else 0}건
-  - 그 밖의 빈칸 종목: {", ".join(f"{t} {n}건" for t, n in blank[blank[WEEK] != blank[WEEK].max()]["종목"].value_counts().items()) or "없음"}
-  - yfinance 주가가 없거나 늦게 시작하는 종목: {late_text}. 이 종목들의 해당 기간은 베이스라인에서도 빠진다.
+- 다음 주가 끝나지 않았거나 주가가 없는 행은 빈칸이며 표에서 빠진다 (빈칸 {len(blank)}건, 이유는 아래 "빈칸과 빠진 종목" 참고).
 - 95% CI: 평균의 부트스트랩 신뢰구간 ({N_BOOT:,}회 재추출, 시드 {SEED}). ⚠ = n<{SMALL_N}.
 - 만든 스크립트: `returns_v3_v4.py`
+
+## 빈칸과 빠진 종목
+
+### 다음주_초과수익률 빈칸 {len(blank)}건
+
+{md_table(blank_table)}
+
+- 2026-11-29 주: 다음 주(2026-12-06 ~ 12-12)가 아직 끝나지 않아 계산하지 않았다.
+- MFP: yfinance 주가가 {first_price.get("MFP").date() if pd.notna(first_price.get("MFP")) else "없음"}부터만 있다 (2026년 상장). 그 전의 급증 주는 다음 주 주가가 없다. `docs/NIGHT_SUMMARY.md`에도 상장 전 급증은 다른 뜻의 "MFP" 검색일 가능성이 크다고 적혀 있다.
+- VAL: yfinance에 주가가 {first_price.get("VAL").date() if pd.notna(first_price.get("VAL")) else "없음"}부터 이틀치만 있다 ("possibly delisted" 경고). 그래서 VAL의 모든 급증 주가 빈칸이고, 베이스라인에도 VAL은 들어가지 않는다.
+- 주가가 없거나 늦게 시작하는 종목 전체: {late_text}. 이 종목들의 주가 없는 기간은 베이스라인에서도 빠진다.
+
+### 뉴스 분류 파일에 없는 종목 {len(absent)}개
+
+아래 종목은 표 a~c에는 행이 없고, 표 d(베이스라인)에만 들어간다.
+
+{md_table(absent) if len(absent) else "없음"}
 
 ## a. 실적주여부 × 그룹
 
@@ -193,9 +239,9 @@ def main():
 {md_table(table_c)}
 {f"(확신도가 위 네 값이 아닌 행 {other_conf}건은 뺐다.)" if other_conf else ""}
 
-## d. 베이스라인: 급증이 아닌 주 (같은 종목들, 그룹별)
+## d. 베이스라인: 급증이 아닌 주 (v3·v4 전체 종목, 그룹별)
 
-같은 v3·v4 종목들({len(tickers)}개)에서 급증 첫 주와 연속 급증 주를 뺀, 직전 8주 평균이 있는 모든 주.
+v3·v4 전체 {len(tickers)}종목(v3 {len(universe["v3"])} + v4 {len(universe["v4"])}, 기존 종목과 겹친 TXN 제외)에서, 급증 첫 주와 연속 급증 주를 뺀 주 가운데 직전 8주 평균이 있는 모든 주.
 
 {md_table(table_d)}
 """
