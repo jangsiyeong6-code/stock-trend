@@ -18,7 +18,7 @@ def historical_returns(start, tickers):
         weeks = analyze(ticker, prices)
         events = weeks.loc[weeks['spike'], ['start_session', 'end_session', 'stock_ret', 'spy_ret', 'excess', 'beat_spy']].copy()
         frames.append(events.rename_axis(WEEK).reset_index().assign(종목=ticker))
-    return pd.concat(frames, ignore_index=True)
+    return pd.concat(frames, ignore_index=True), pd.Timestamp.now(tz="UTC")
 
 
 st.title('같은 이유로 검색량이 급증했던 주')
@@ -33,12 +33,12 @@ if extra:
     news['end_session'] = (news[WEEK] + pd.Timedelta(weeks=1)).map(dates)
     news['beat_spy'] = news['excess'].gt(0).astype('boolean').where(news['excess'].notna())
     tickers = sorted(news['종목'].unique())
-    st.caption(f'출처는 저장소의 v3·v4 뉴스 분류와 Yahoo Finance 수정 종가입니다. 주가 조회 기준일(UTC) {load_returns_snapshot_date()}.')
+    st.caption(f'보관된 v3·v4 뉴스 분류와 사전 계산 수익률입니다. 주가 조회 기준일(UTC) {load_returns_snapshot_date()}.')
 else:
     news = pd.read_csv(DATA_DIR / 'news_classification.csv', encoding='utf-8-sig')
     news[WEEK] = pd.to_datetime(news[WEEK], errors='raise')
     tickers = tuple(t for t in TICKERS if t in set(news['종목']))
-    st.caption('출처는 저장소의 기존 뉴스 분류와 조회 시점의 Yahoo Finance 수정 종가입니다.')
+    st.caption('보관된 뉴스 분류와 검색량을 사용합니다. 뉴스 분류일은 기록에 없으며 각 행에 원문 게시 정보가 있습니다.')
 news = news[news['종목'].isin(tickers)].dropna(subset=KEY + ['분류']).drop_duplicates()
 if news.duplicated(KEY).any():
     st.error('같은 종목과 주에 뉴스 분류가 여러 개 있습니다. 자료를 확인해 주세요.')
@@ -56,10 +56,11 @@ if not extra:
     try:
         start = (news[WEEK].min() - pd.Timedelta(weeks=10)).date().isoformat()
         with st.spinner('과거 주가를 확인하고 있습니다.'):
-            returns = historical_returns(start, tickers)
+            returns, price_checked = historical_returns(start, tickers)
     except Exception as exc:
         st.error(f'주가 또는 검색량 자료를 읽지 못했습니다. {exc}')
         st.stop()
+    st.caption(f"Yahoo Finance 수정 종가 조회 시각(UTC) {price_checked:%Y-%m-%d %H:%M}")
     selected = selected.merge(returns, on=KEY, how='left', validate='one_to_one')
 matched = selected[selected['end_session'] < pd.Timestamp(cutoff)]
 cases = matched.dropna(subset=['beat_spy']).copy()

@@ -14,7 +14,8 @@ EASTERN = ZoneInfo("America/New_York")
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def prices_for(ticker, first_date, end_date):
-    return analysis.load_prices(first_date, tickers=[ticker], end=end_date)
+    prices = analysis.load_prices(first_date, tickers=[ticker], end=end_date)
+    return prices, pd.Timestamp.now(tz="UTC")
 
 
 st.title("갱신 데이터 한눈에 보기")
@@ -33,11 +34,11 @@ st.caption(f"{ticker} · 공통 기준일 {cutoff:%Y-%m-%d} (미국 동부)")
 try:
     if is_imported:
         source, downloaded, search = imported_search(imports[ticker], ticker)
-        st.markdown(f"[Google Trends 원본]({source}) · 다운로드일 {downloaded:%Y-%m-%d}")
+        st.markdown(f"[Google Trends 원본]({source}) · 다운로드일 {downloaded:%Y-%m-%d} · 가져온 자료")
     else:
         search = analysis.load_trends(ticker)
         downloaded = None
-        st.caption("출처는 저장소에 보관된 Google Trends 주간 지수입니다.")
+        st.caption(analysis.ARCHIVED_TRENDS_NOTE)
     weekly = observed_search(search, cutoff, downloaded)
 except (OSError, ValueError, KeyError) as exc:
     st.error(f"검색량 자료를 읽지 못했습니다. {exc}")
@@ -52,7 +53,7 @@ events = eligible[eligible["spike"]]
 st.subheader("검색 관심 급증")
 status = "새 급증" if current["spike"] else "연속 급증" if current["spike_continued"] else "기준 미충족"
 st.metric(f"{week:%Y-%m-%d} 시작 주 · {status}", f"{current['search']:g}", f"직전 8주 평균 {current['baseline']:.2f}", delta_color="off")
-st.caption(f"기준일까지 비교 가능 {len(eligible)}주 · 신규 급증 {len(events)}주")
+st.caption(f"사용한 마지막 완료 주 {weekly.index.max():%Y-%m-%d} 시작 · 기준일까지 비교 가능 {len(eligible)}주 · 신규 급증 {len(events)}주")
 
 st.subheader("뉴스·게시글의 투자심리 표현")
 try:
@@ -65,7 +66,7 @@ else:
     else:
         st.caption(
             f"미국 법무부 자료 · 조회 범위 {feed['since']} ~ {feed['through']} · "
-            f"선택한 주 제목 {len(items)}건"
+            f"조회 시각(UTC) {feed['retrieved_at']} · 선택한 주 제목 {len(items)}건"
         )
         if items:
             text = pd.DataFrame(items)[["published_on", "title", "url"]].assign(자료=[row.get("kind", "보도자료") for row in items])
@@ -86,11 +87,12 @@ as_of = min(pd.Timestamp.now(tz="UTC"), pd.Timestamp(exclusive, tz=EASTERN))
 st.caption("Yahoo Finance 배당·분할 조정 종가 · 급증 주 마지막 거래일에서 다음 주 마지막 거래일까지 같은 날짜의 SPY와 비교")
 try:
     with st.spinner("과거 종가를 조회하고 있습니다."):
-        prices = prices_for(ticker, events.index.min().date().isoformat(), exclusive.isoformat())
+        prices, price_checked = prices_for(ticker, events.index.min().date().isoformat(), exclusive.isoformat())
         results = analysis.next_week_performance(events.index, prices, ticker, as_of=as_of)
 except Exception as exc:
     st.error(f"과거 종가를 확인하지 못했습니다. {exc}")
     st.stop()
+st.caption(f"수정 종가 조회 시각(UTC) {price_checked:%Y-%m-%d %H:%M}")
 n = results["excess"].count()
 hits = int(results["beat_spy"].sum())
 st.caption(f"{ticker} · 신규 급증 {len(results)}건 중 비교 가능 {n}건 · SPY 상회 {hits}건")

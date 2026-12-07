@@ -36,7 +36,7 @@ def load_weekly(version):
     w = pd.read_csv(DATA / f"weekly_us_stock_search_{version}.csv", index_col=0, encoding="utf-8-sig")
     w.index = pd.to_datetime(w.index)
     today = pd.Timestamp.today().normalize()
-    return w[w.index + pd.Timedelta(days=6) < today]  # 마지막 미완성 주 제외
+    return w[(w.index <= analysis.ARCHIVED_EXTRA_LAST_WEEK) & (w.index + pd.Timedelta(days=6) < today)]
 
 
 def stats(x, with_ci=False, rng=None):

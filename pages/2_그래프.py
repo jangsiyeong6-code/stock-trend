@@ -22,12 +22,15 @@ st.caption(
 
 @st.cache_data(ttl=60 * 60 * 12, show_spinner=False)
 def get_prices(start):
-    return analysis.load_prices(start)
+    prices = analysis.load_prices(start)
+    return prices, pd.Timestamp.now(tz="UTC")
 
 
 first_week = min(analysis.load_trends(t).index.min() for t in analysis.TICKERS)
 with st.spinner("주가 데이터를 받는 중..."):
-    prices = get_prices((first_week - pd.Timedelta(weeks=6)).strftime("%Y-%m-%d"))
+    prices, price_checked = get_prices((first_week - pd.Timedelta(weeks=6)).strftime("%Y-%m-%d"))
+st.caption(analysis.ARCHIVED_TRENDS_NOTE)
+st.caption(f"Yahoo Finance 수정 종가 조회 시각(UTC) {price_checked:%Y-%m-%d %H:%M}")
 
 results = {t: analysis.analyze(t, prices, **SETTINGS) for t in analysis.TICKERS}
 spikes = {t: df[df["spike"]] for t, df in results.items()}

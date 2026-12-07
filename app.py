@@ -14,7 +14,8 @@ st.page_link("pages/8_갱신_데이터.py", label="갱신 데이터 보기")
 
 @st.cache_data(ttl=60 * 60 * 12)  # 주가는 12시간 동안 다시 받지 않는다
 def get_prices(start):
-    return analysis.load_prices(start)
+    prices = analysis.load_prices(start)
+    return prices, pd.Timestamp.now(tz="UTC")
 
 
 def pct(series):
@@ -45,7 +46,9 @@ first_week = min(analysis.load_trends(t).index.min() for t in analysis.TICKERS)
 # 급증 전 4주 흐름을 보려면 첫 주보다 6주 앞의 주가도 필요하다
 price_start = first_week - pd.Timedelta(weeks=6)
 with st.spinner("주가 데이터를 받는 중..."):
-    prices = get_prices(price_start.strftime("%Y-%m-%d"))
+    prices, price_checked = get_prices(price_start.strftime("%Y-%m-%d"))
+st.caption(analysis.ARCHIVED_TRENDS_NOTE)
+st.caption(f"Yahoo Finance 수정 종가 조회 시각(UTC) {price_checked:%Y-%m-%d %H:%M}")
 
 results = {
     t: analysis.analyze(t, prices, window, multiplier, min_baseline, trend_pct / 100)
@@ -160,7 +163,7 @@ st.caption(
 extra_returns = analysis.load_news_returns()["다음주_초과수익률"]
 st.caption(
     f"뉴스 분류 {len(extra_returns)}건 중 {extra_returns.count()}건을 비교할 수 있습니다. "
-    f"주가 조회 기준일(UTC) {analysis.load_returns_snapshot_date()}."
+    f"보관된 뉴스 분류와 사전 계산 수익률입니다. 주가 조회 기준일(UTC) {analysis.load_returns_snapshot_date()}."
 )
 st.subheader("실적주여부 × 그룹 (표 a)")
 st.dataframe(analysis.load_summary_table("a"), hide_index=True, width="stretch")
