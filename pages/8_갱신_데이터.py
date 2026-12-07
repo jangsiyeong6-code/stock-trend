@@ -1,0 +1,106 @@
+"""Inspect one ticker and cutoff across search, sourced text and historical returns."""
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import streamlit as st
+
+import analysis
+from import_trends import snapshot_path
+from snapshot_analysis import imported_search, news_for_week, observed_search, title_direction
+
+EASTERN = ZoneInfo("America/New_York")
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def prices_for(ticker, first_date, end_date):
+    return analysis.load_prices(first_date, tickers=[ticker], end=end_date)
+
+
+st.title("갱신 데이터 한눈에 보기")
+root = snapshot_path()
+st.caption(f"로컬 갱신 폴더 · {root.resolve()}")
+imports = {p.parent.name: p.parent for p in (root / "trends").glob("*/provenance.json")}
+options = ["가져온 Google Trends", "저장소의 기존 30종목"] if imports else ["저장소의 기존 30종목"]
+sample = st.selectbox("검색량 자료", options)
+if not imports:
+    st.info("새 Google Trends CSV를 가져오면 여기에서 선택할 수 있습니다.")
+is_imported = sample == "가져온 Google Trends"
+ticker = st.selectbox("종목", sorted(imports) if is_imported else sorted(analysis.TICKERS))
+today = datetime.now(EASTERN).date()
+cutoff = st.date_input("공통 기준일 (미국 동부)", value=today, max_value=today)
+st.caption(f"{ticker} · 공통 기준일 {cutoff:%Y-%m-%d} (미국 동부)")
+try:
+    if is_imported:
+        source, downloaded, search = imported_search(imports[ticker], ticker)
+        st.markdown(f"[Google Trends 원본]({source}) · 다운로드일 {downloaded:%Y-%m-%d}")
+    else:
+        search = analysis.load_trends(ticker)
+        downloaded = None
+        st.caption("출처는 저장소에 보관된 Google Trends 주간 지수입니다.")
+    weekly = observed_search(search, cutoff, downloaded)
+except (OSError, ValueError, KeyError) as exc:
+    st.error(f"검색량 자료를 읽지 못했습니다. {exc}")
+    st.stop()
+eligible = weekly.dropna(subset=["search", "baseline"])
+if eligible.empty:
+    st.info("기준일까지 급증을 비교할 수 있는 완료 주가 없습니다.")
+    st.stop()
+week = st.selectbox("검색량·보도자료를 볼 주", eligible.index[::-1].date.tolist())
+current = eligible.loc[pd.Timestamp(week)]
+events = eligible[eligible["spike"]]
+st.subheader("검색 관심 급증")
+status = "새 급증" if current["spike"] else "연속 급증" if current["spike_continued"] else "기준 미충족"
+st.metric(f"{week:%Y-%m-%d} 시작 주 · {status}", f"{current['search']:g}", f"직전 8주 평균 {current['baseline']:.2f}", delta_color="off")
+st.caption(f"기준일까지 비교 가능 {len(eligible)}주 · 신규 급증 {len(events)}주")
+
+st.subheader("보도자료의 투자심리 표현")
+try:
+    feed, items = news_for_week(root, ticker, week, cutoff)
+except (OSError, ValueError, KeyError) as exc:
+    st.error(f"보도자료를 읽지 못했습니다. {exc}")
+else:
+    if feed is None:
+        st.info(f"{ticker}에 연결된 보도자료 자료가 없습니다.")
+    else:
+        st.caption(
+            f"미국 법무부 보도자료 · 조회 범위 {feed['since']} ~ {feed['through']} · "
+            f"선택한 주 제목 {len(items)}건"
+        )
+        if items:
+            text = pd.DataFrame(items)[["published_on", "title", "url"]]
+            text["표현"] = text["title"].map(title_direction)
+            st.dataframe(text, hide_index=True, column_config={"url": st.column_config.LinkColumn("원문")})
+            st.caption("영문 제목에서 정해진 실적·전망 표현만 확인합니다. 규제 관련 제목은 판단 보류일 수 있습니다.")
+        elif feed["through"] < (week + timedelta(days=6)).isoformat() or feed["since"] > week.isoformat():
+            st.info("보도자료 조회 기간에 선택한 주 전체가 포함되지 않습니다.")
+        else:
+            st.info("선택한 주에 연결된 제목이 없습니다.")
+
+st.subheader("과거 급증 사례 성과")
+if events.empty:
+    st.info("기준일까지 기록된 신규 급증이 없습니다.")
+    st.stop()
+exclusive = cutoff + timedelta(days=1)
+as_of = min(pd.Timestamp.now(tz="UTC"), pd.Timestamp(exclusive, tz=EASTERN))
+st.caption("Yahoo Finance 배당·분할 조정 종가 · 급증 주 마지막 거래일에서 다음 주 마지막 거래일까지 같은 날짜의 SPY와 비교")
+try:
+    with st.spinner("과거 종가를 조회하고 있습니다."):
+        prices = prices_for(ticker, events.index.min().date().isoformat(), exclusive.isoformat())
+        results = analysis.next_week_performance(events.index, prices, ticker, as_of=as_of)
+except Exception as exc:
+    st.error(f"과거 종가를 확인하지 못했습니다. {exc}")
+    st.stop()
+n = results["excess"].count()
+hits = int(results["beat_spy"].sum())
+st.caption(f"{ticker} · 신규 급증 {len(results)}건 중 비교 가능 {n}건 · SPY 상회 {hits}건")
+table = results.rename_axis("급증 주 시작일").reset_index()
+for column in ["급증 주 시작일", "start_session", "end_session"]:
+    table[column] = table[column].dt.date
+table["초과수익률(%p)"] = (table["excess"] * 100).round(2)
+st.dataframe(
+    table.sort_values("급증 주 시작일", ascending=False)[
+        ["급증 주 시작일", "start_session", "end_session", "초과수익률(%p)", "unavailable_reason"]
+    ].rename(columns={"start_session": "비교 시작일", "end_session": "비교 종료일", "unavailable_reason": "빈칸 사유"}),
+    hide_index=True,
+)
