@@ -1,0 +1,85 @@
+﻿"""Refresh a local index of public US Department of Justice press-release titles."""
+import argparse
+from datetime import date, datetime, timezone
+from html import unescape
+import json
+from pathlib import Path
+import re
+from tempfile import NamedTemporaryFile
+from time import sleep
+from urllib.error import URLError
+from urllib.parse import urlencode, urlparse
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+from import_trends import snapshot_path
+
+API = "https://www.justice.gov/api/v1/press_releases.json"
+POLICY = "https://www.justice.gov/legalpolicies"
+COMPANIES = {"AAPL": ("Apple", r"\bApple\s+Inc\b")}
+
+
+def fetch_releases(ticker, since, through):
+    query, company = COMPANIES[ticker]
+    records = {}
+    page = 0
+    eastern = ZoneInfo("America/New_York")
+    while True:
+        url = f"{API}?{urlencode({'fields': 'uuid,title,date,url', 'parameters[title]': query, 'sort': 'date', 'direction': 'DESC', 'pagesize': 50, 'page': page})}"
+        request = Request(url, headers={"User-Agent": "stock-trend local refresh", "Accept": "application/json"})
+        with urlopen(request, timeout=20) as response:
+            payload = json.load(response)
+        info = payload["metadata"]["resultset"]
+        if int(info["page"]) != page or int(payload["metadata"]["responseInfo"]["status"]) != 200:
+            raise ValueError("DOJ 응답의 페이지 또는 상태가 예상과 다릅니다.")
+        items = payload["results"]
+        for item in items:
+            published = datetime.fromtimestamp(int(item["date"]), tz=eastern).date()
+            title = " ".join(unescape(re.sub(r"<[^>]+>", " ", item["title"])).split())
+            link = urlparse(item["url"])
+            if (since <= published <= through and re.search(company, title, flags=re.I)
+                    and link.scheme == "https" and link.netloc in {"www.justice.gov", "justice.gov"}):
+                records[item["uuid"]] = {
+                    "id": item["uuid"], "ticker": ticker, "published_on": published.isoformat(),
+                    "title": title, "url": item["url"],
+                }
+        if not items or 50 * (page + 1) >= int(info["count"]):
+            break
+        page += 1
+        sleep(0.3)
+    return sorted(records.values(), key=lambda row: (row["published_on"], row["id"]), reverse=True)
+
+
+def refresh(ticker, since, through, root):
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    if ticker not in COMPANIES or not since <= through <= today:
+        raise ValueError("지원 종목과 조회 날짜 범위를 확인하세요.")
+    rows = fetch_releases(ticker, since, through)
+    folder = root / "news"
+    folder.mkdir(parents=True, exist_ok=True)
+    destination = folder / f"{ticker}.json"
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as file:
+        stage = Path(file.name)
+    try:
+        stage.write_text(json.dumps({
+            "source": API, "reuse_policy": POLICY, "ticker": ticker, "since": since.isoformat(),
+            "through": through.isoformat(), "retrieved_at": datetime.now(timezone.utc).isoformat(), "items": rows,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        stage.replace(destination)
+    finally:
+        stage.unlink(missing_ok=True)
+    return destination, len(rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ticker", choices=sorted(COMPANIES), required=True)
+    parser.add_argument("--since", type=date.fromisoformat, required=True)
+    parser.add_argument("--through", type=date.fromisoformat, required=True)
+    parser.add_argument("--snapshot", type=Path, default=snapshot_path())
+    args = parser.parse_args()
+    try:
+        path, count = refresh(args.ticker, args.since, args.through, args.snapshot)
+        print(f"{path}: {count}건")
+    except (OSError, ValueError, KeyError, URLError) as exc:
+        parser.exit(1, f"DOJ 갱신 실패: {exc}\n")
