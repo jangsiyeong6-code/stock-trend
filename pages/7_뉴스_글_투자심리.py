@@ -1,8 +1,11 @@
 ﻿"""저장된 뉴스 요약과 직접 입력한 글에서 방향성 표현을 찾는다."""
+import json
+
 import pandas as pd
 import streamlit as st
 
 from analysis import DATA_DIR, load_news_returns
+from import_trends import snapshot_path
 
 WEEK = "급증한 주(일요일 시작)"
 POSITIVE = ("목표가 상향", "목표가를 올", "투자의견 상향", "예상을 웃돌", "기대치를 웃돌", "전망을 상향")
@@ -28,7 +31,7 @@ st.caption(
     "목표가·투자의견 변경, 실적 기대치 대비 결과, 전망 변경에 관한 정해진 한국어 표현을 찾습니다. "
     "문맥, 인용, 부정 표현은 해석에 한계가 있으며 집계는 선택한 글에 나타난 표현의 빈도입니다."
 )
-mode = st.radio("자료", ["저장된 뉴스 요약", "직접 입력한 글"], horizontal=True)
+mode = st.radio("자료", ["저장된 뉴스 요약", "직접 입력한 글", "미국 법무부 보도자료"], horizontal=True)
 if mode == "직접 입력한 글":
     with st.form("text-to-review"):
         source = st.text_input("출처 또는 원문 URL")
@@ -44,6 +47,23 @@ if mode == "직접 입력한 글":
             st.write(label)
             if matches:
                 st.write(matches)
+    st.stop()
+
+if mode == "미국 법무부 보도자료":
+    path = snapshot_path() / "news" / "AAPL.json"
+    if not path.is_file():
+        st.info("이 폴더에 저장된 법무부 보도자료가 없습니다.")
+        st.stop()
+    feed = json.loads(path.read_text(encoding="utf-8"))
+    st.caption(
+        f"{feed['ticker']} · {feed['since']} ~ {feed['through']} · {len(feed['items'])}건 · "
+        f"조회 시각(UTC) {feed['retrieved_at']}"
+    )
+    st.markdown("[미국 법무부 뉴스 API](https://www.justice.gov/developer) · 제목에 Apple Inc.가 명시된 보도자료")
+    if feed["items"]:
+        st.dataframe(pd.DataFrame(feed["items"])[["published_on", "title", "url"]], hide_index=True)
+    else:
+        st.info("조회 기간에 회사명이 제목에 명시된 보도자료가 없습니다.")
     st.stop()
 
 sample = st.selectbox("표본", ["기존 30종목", "v3·v4 추가 표본"])
