@@ -148,3 +148,17 @@ st.caption("'실적 주' = 분류가 '실적·매출 전망'인 급증, '그 외
 st.subheader("분류 다섯 개별")
 st.dataframe(analysis.summarize_by_reason(merged), hide_index=True, width="stretch")
 st.caption(f"건수가 {analysis.MIN_COUNT_FOR_MEAN}건 미만인 분류는 평균 대신 '건수 부족'으로 표시합니다.")
+
+# ---- 5. v3·v4 추가 표본 요약 ----
+st.header("5. v3·v4 추가 표본 요약 (108종목)")
+st.caption(
+    "docs/RETURNS_SUMMARY.md의 핵심 표입니다. 위 섹션 1~4와 달리 다음 주 수익률은 "
+    "'다음 주 첫 거래일 시가 → 마지막 거래일 종가' 기준이고, 급증 기준은 기본값(8주, 2배, 최소 5)으로 고정입니다. "
+    "종목별 자세한 내용은 왼쪽 메뉴의 'v3 v4 표본' 페이지에서 그룹별로 골라 볼 수 있어요."
+)
+st.subheader("실적주여부 × 그룹 (표 a)")
+st.dataframe(analysis.load_summary_table("a"), hide_index=True, width="stretch")
+st.caption("실적주여부 '예'는 v4만 해당합니다 (v3 실적 주는 뉴스 분류 파일에 없음). ⚠ = 표본 15건 미만.")
+st.subheader("베이스라인: 급증이 아닌 주 (표 d)")
+st.dataframe(analysis.load_summary_table("d"), hide_index=True, width="stretch")
+st.caption("v3·v4 전체 108종목에서 급증 첫 주와 연속 급증 주를 뺀 모든 주입니다. " + analysis.UNVERIFIED_NOTE)
