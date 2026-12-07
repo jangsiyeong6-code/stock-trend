@@ -349,6 +349,13 @@ def load_news_returns():
     return df
 
 
+def load_returns_snapshot_date():
+    """Return the UTC observation date recorded with the v3/v4 return tables."""
+    prefix = "- 주가 조회 기준일 (UTC): "
+    lines = RETURNS_SUMMARY_FILE.read_text(encoding="utf-8").splitlines()
+    return next((line.removeprefix(prefix) for line in lines if line.startswith(prefix)), "기록 없음")
+
+
 def load_summary_table(letter):
     """docs/RETURNS_SUMMARY.md 에서 '## <letter>.' 절의 첫 번째 마크다운 표를 DataFrame 으로 읽는다."""
     lines = RETURNS_SUMMARY_FILE.read_text(encoding="utf-8").splitlines()

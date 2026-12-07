@@ -4,7 +4,7 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
-from analysis import DATA_DIR, TICKERS, analyze, final_sessions, load_news_returns, load_prices
+from analysis import DATA_DIR, TICKERS, analyze, final_sessions, load_news_returns, load_prices, load_returns_snapshot_date
 
 WEEK = '급증한 주(일요일 시작)'
 KEY = ['종목', WEEK]
@@ -33,7 +33,7 @@ if extra:
     news['end_session'] = (news[WEEK] + pd.Timedelta(weeks=1)).map(dates)
     news['beat_spy'] = news['excess'].gt(0).astype('boolean').where(news['excess'].notna())
     tickers = sorted(news['종목'].unique())
-    st.caption('출처는 저장소의 v3·v4 뉴스 분류 및 2026-12-07에 생성한 Yahoo Finance 수정 종가 기반 결과입니다.')
+    st.caption(f'출처는 저장소의 v3·v4 뉴스 분류와 Yahoo Finance 수정 종가입니다. 주가 조회 기준일(UTC) {load_returns_snapshot_date()}.')
 else:
     news = pd.read_csv(DATA_DIR / 'news_classification.csv', encoding='utf-8-sig')
     news[WEEK] = pd.to_datetime(news[WEEK], errors='raise')
