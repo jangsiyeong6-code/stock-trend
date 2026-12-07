@@ -305,3 +305,55 @@ def summarize_by_reason(merged):
         mean = f"{g.mean() * 100:.2f}" if len(g) >= MIN_COUNT_FOR_MEAN else "건수 부족"
         rows.append({"분류": reason, "건수": len(g), "평균 초과수익률(%)": mean})
     return pd.DataFrame(rows)
+
+
+# ---- v3·v4 추가 표본 (화면 연결용, 주가를 새로 받지 않는다) ----
+EXTRA_VERSIONS = ["v3", "v4"]
+EXTRA_GROUPS = ["대형", "중형", "소형"]
+NEWS_RETURNS_FILE = DATA_DIR / "news_returns_v3_v4.csv"
+RETURNS_SUMMARY_FILE = Path(__file__).parent / "docs" / "RETURNS_SUMMARY.md"
+UNVERIFIED_NOTE = "'미확인'은 '뉴스 없음'이 아니라, 검색했지만 그 주 날짜에 맞는 뉴스를 못 찾았다는 뜻입니다."
+
+
+def load_extra_tickers():
+    """v3·v4 종목표: 종목, 그룹, 차수. 기존 종목(TICKERS)과 겹치는 종목(v4 TXN)은 뺀다."""
+    frames = [
+        pd.read_csv(DATA_DIR / f"ticker_groups_{v}.csv", index_col=0, encoding="utf-8-sig")
+        .rename_axis("종목").reset_index().assign(차수=v)
+        for v in EXTRA_VERSIONS
+    ]
+    table = pd.concat(frames, ignore_index=True)
+    table = table[~table["종목"].isin(TICKERS)].drop_duplicates("종목")
+    return table[["종목", "그룹", "차수"]].reset_index(drop=True)
+
+
+def load_extra_trends(ticker, version):
+    """v3/v4 검색량 파일에서 한 종목의 주간 검색량. 아직 끝나지 않은 주는 load_trends 처럼 뺀다."""
+    wide = pd.read_csv(DATA_DIR / f"weekly_us_stock_search_{version}.csv", index_col=0, encoding="utf-8-sig")
+    s = wide[ticker].rename("search")
+    s.index = pd.to_datetime(s.index).rename("week")
+    today = pd.Timestamp.today().normalize()
+    return s[s.index + pd.Timedelta(days=6) < today]
+
+
+def load_news_returns():
+    """급증 주 + 뉴스 분류 + 실적주여부 + 다음 주 초과수익률 (시가→종가 기준, returns_v3_v4.py 결과)."""
+    df = pd.read_csv(NEWS_RETURNS_FILE, encoding="utf-8-sig")
+    df["급증한 주(일요일 시작)"] = pd.to_datetime(df["급증한 주(일요일 시작)"])
+    return df
+
+
+def load_summary_table(letter):
+    """docs/RETURNS_SUMMARY.md 에서 '## <letter>.' 절의 첫 번째 마크다운 표를 DataFrame 으로 읽는다."""
+    lines = RETURNS_SUMMARY_FILE.read_text(encoding="utf-8").splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith(f"## {letter}."))
+    rows = []
+    for line in lines[start + 1:]:
+        if line.startswith("## "):
+            break
+        if line.startswith("|"):
+            rows.append([c.strip() for c in line.strip().strip("|").split("|")])
+        elif rows:
+            break  # 표가 끝남
+    header, body = rows[0], [r for r in rows[2:]]  # rows[1] 은 |---| 줄
+    return pd.DataFrame(body, columns=header)
