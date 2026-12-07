@@ -1,4 +1,4 @@
-﻿"""Import a single-ticker, US weekly Google Trends export into a local snapshot."""
+"""Import a single-ticker, US weekly Google Trends export into a local snapshot."""
 import argparse
 import csv
 import hashlib
@@ -10,6 +10,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlparse
+
+from refresh_status import record_refresh
 
 DEFAULT_SNAPSHOT = Path(__file__).resolve().parent / "refresh-data"
 
@@ -23,10 +25,10 @@ def parse_export(raw, ticker, downloaded_on):
     header = next((row for row in reader if row), [])
     if len(header) == 1 and header[0].startswith(("Category:", "카테고리:")):
         header = next((row for row in reader if row), [])
-    if len(header) != 2 or header[0] not in {"Week", "주"} or header[1].casefold() not in {
-        f"{ticker.lower()} stock: ({region})" for region in ("united states", "미국")
-    }:
-        raise ValueError("미국 웹 검색의 단일 종목 주간 CSV 헤더를 확인하세요.")
+    if len(header) != 2 or header[0] not in {"Week", "주"}:
+        raise ValueError("형식 오류: 주 시작일과 지수 열 하나가 필요합니다.")
+    if header[1].casefold() not in {f"{ticker.lower()} stock: ({region})" for region in ("united states", "미국")}:
+        raise ValueError(f"종목·검색어 불일치: CSV에 미국 {ticker} stock 열이 필요합니다. 확인한 열: {header[1]}")
     values = {}
     previous = None
     for row in reader:
@@ -37,11 +39,15 @@ def parse_export(raw, ticker, downloaded_on):
         week = date.fromisoformat(row[0])
         if week in values:
             raise ValueError(f"중복 주 시작일: {week}")
-        if week.weekday() != 6 or week > downloaded_on or (previous and week - previous != timedelta(days=7)):
-            raise ValueError(f"{week}: 일요일부터 시작하는 연속된 주간 자료가 필요합니다.")
+        if week.weekday() != 6 or week > downloaded_on:
+            raise ValueError(f"날짜 오류: {week}은 다운로드일 이전의 일요일이어야 합니다.")
+        if previous and week < previous:
+            raise ValueError(f"날짜 순서 오류: {previous} 뒤에 {week}이 있습니다.")
+        if previous and week - previous != timedelta(days=7):
+            raise ValueError(f"누락된 주: {previous + timedelta(days=7)}을 예상했으나 {week}이 있습니다.")
         value = row[1].strip()
         if value != "<1" and not re.fullmatch(r"(100|[0-9]{1,2})", value):
-            raise ValueError(f"{reader.line_num}행의 검색 지수는 0~100 또는 <1이어야 합니다.")
+            raise ValueError(f"{reader.line_num}행 검색 지수 누락 또는 형식 오류: 0~100 또는 <1이 필요합니다.")
         values[week] = 0 if value == "<1" else int(value)
         previous = week
     if sum(week + timedelta(days=7) <= downloaded_on for week in values) < 9:
@@ -58,7 +64,7 @@ def import_export(path, ticker, downloaded_on, source, root):
     if (url.scheme != "https" or url.netloc != "trends.google.com" or url.path.rstrip("/") != "/trends/explore"
             or query.get("geo") != ["US"] or query.get("q", [""])[0].casefold() != f"{ticker.lower()} stock"
             or len(query.get("q", [])) != 1 or query.get("gprop", [""]) != [""]):
-        raise ValueError("미국 웹 검색과 해당 종목 검색어가 포함된 Google Trends 공유 URL이 필요합니다.")
+        raise ValueError(f"출처·검색어 불일치: 미국 웹 검색의 {ticker} stock 공유 URL이 필요합니다.")
     raw = path.read_bytes()
     values = parse_export(raw, ticker, downloaded_on)
     parent = root / "trends"
@@ -89,6 +95,9 @@ if __name__ == "__main__":
     parser.add_argument("--snapshot", type=Path, default=snapshot_path())
     args = parser.parse_args()
     try:
-        print(import_export(args.csv, args.ticker, args.downloaded_on, args.source, args.snapshot))
+        target = import_export(args.csv, args.ticker, args.downloaded_on, args.source, args.snapshot)
     except (ValueError, OSError, csv.Error) as exc:
+        record_refresh(args.snapshot, "Google Trends", args.ticker, "실패", str(exc))
         parser.exit(1, f"{exc}\n")
+    record_refresh(args.snapshot, "Google Trends", args.ticker, "완료", f"{args.csv.name} 가져오기 완료")
+    print(target)

@@ -1,5 +1,6 @@
 """Inspect one ticker and cutoff across search, sourced text and historical returns."""
 from datetime import datetime, timedelta
+import re
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -7,6 +8,7 @@ import streamlit as st
 
 import analysis
 from import_trends import snapshot_path
+from refresh_status import recent_refreshes
 from snapshot_analysis import imported_search, news_for_week, observed_search, title_direction
 
 EASTERN = ZoneInfo("America/New_York")
@@ -21,7 +23,29 @@ def prices_for(ticker, first_date, end_date):
 st.title("갱신 데이터 한눈에 보기")
 root = snapshot_path()
 st.caption(f"로컬 갱신 폴더 · {root.resolve()}")
-imports = {p.parent.name: p.parent for p in (root / "trends").glob("*/provenance.json")}
+try:
+    refresh_events = recent_refreshes(root)
+except (OSError, ValueError) as exc:
+    st.warning(f"갱신 기록을 읽지 못했습니다. {exc}")
+else:
+    if refresh_events:
+        latest = refresh_events[0]
+        if latest["status"] == "실패":
+            st.warning(f"최근 갱신 실패 · {latest['operation']} · {latest['ticker']} · {latest['detail']}")
+        with st.expander("최근 갱신 기록 (UTC)"):
+            frame = pd.DataFrame(refresh_events).rename(columns={
+                "time_utc": "기록 시각", "operation": "자료", "ticker": "종목", "status": "상태", "detail": "상세",
+            })
+            st.dataframe(frame, hide_index=True)
+
+imports = {}
+for folder in (root / "trends").glob("*"):
+    if folder.is_dir() and re.fullmatch(r"[A-Z][A-Z0-9.-]{0,9}", folder.name):
+        missing = [name for name in ("provenance.json", "original.csv") if not (folder / name).is_file()]
+        if missing:
+            st.warning(f"{folder.name} 가져온 자료의 파일 누락 · {', '.join(missing)}")
+        else:
+            imports[folder.name] = folder
 options = ["가져온 Google Trends", "저장소의 기존 30종목"] if imports else ["저장소의 기존 30종목"]
 sample = st.selectbox("검색량 자료", options)
 if not imports:
@@ -64,6 +88,9 @@ else:
     if feed is None:
         st.info(f"{ticker}에 연결된 보도자료 자료가 없습니다.")
     else:
+        mismatches = sum(item["ticker"] != ticker for item in feed["items"])
+        if mismatches:
+            st.warning(f"공식 자료 종목 불일치 · {ticker}와 다른 항목 {mismatches}건을 제외했습니다.")
         st.caption(
             f"미국 법무부 자료 · 조회 범위 {feed['since']} ~ {feed['through']} · "
             f"조회 시각(UTC) {feed['retrieved_at']} · 선택한 주 제목 {len(items)}건"
