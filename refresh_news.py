@@ -7,12 +7,12 @@ from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
 from time import sleep
-from urllib.error import URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from import_trends import snapshot_path
+from refresh_status import record_refresh
 
 API = "https://www.justice.gov/api/v1/press_releases.json"
 BLOG_API = "https://www.justice.gov/api/v1/blog_entries.json"
@@ -91,6 +91,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         path, count = refresh(args.ticker, args.since, args.through, args.snapshot, include_blog=args.include_blog)
-        print(f"{path}: {count}건")
-    except (OSError, ValueError, KeyError, URLError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        record_refresh(args.snapshot, "미국 법무부", args.ticker, "실패", str(exc))
         parser.exit(1, f"DOJ 갱신 실패: {exc}\n")
+    record_refresh(args.snapshot, "미국 법무부", args.ticker, "완료", f"{args.since} ~ {args.through}, 제목 {count}건")
+    print(f"{path}: {count}건")
