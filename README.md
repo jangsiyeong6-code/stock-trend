@@ -63,6 +63,26 @@ python -m streamlit run app.py
 
 > 처음 실행할 때는 인터넷에서 주가를 받아오느라 시간이 조금 걸려요(yfinance 사용).
 
+## 데이터 갱신
+
+저장소의 뉴스 분류와 검색량 CSV를 그대로 사용해 최신 Yahoo Finance 수정 종가로
+v3·v4 결과 CSV와 요약 문서의 검토본을 만듭니다. 새 폴더 이름을 사용하세요.
+
+```powershell
+python returns_v3_v4.py --output-dir ../stock-trend-refresh
+```
+
+검토본의 표본 수와 빈칸 사유를 확인하고, 기존 결과와 대조한 뒤 결과 CSV와 요약
+문서를 함께 반영합니다. 확인할 종가가 없는 행은 빈칸과 사유를 유지합니다.
+
+검색량은 [Google Trends CSV 내보내기](https://support.google.com/trends/answer/4365538)로
+별도 확보합니다. `data/DATA_LOG.md`의 종목별 검색어·지역·검색 유형에 맞춰 동일한
+범위의 전체 시계열을 다시 받고, 해당 기간과 검색 조건을 기록합니다. 다운로드 기간에
+따라 0~100 척도가 달라질 수 있어 다른 기간으로 내보낸 지수는 이어 붙이지 않습니다.
+신규 뉴스 분류에는 게시일과 원문 링크를 기록하고, 실제 확보한 자료를 검토한 뒤 반영합니다.
+[Google Trends API](https://developers.google.com/search/apis/trends)는 알파 접근 승인이
+필요합니다.
+
 ## 같이 작업하는 방법
 
 작업 시작 전에 항상 최신 내용을 먼저 받아오세요.

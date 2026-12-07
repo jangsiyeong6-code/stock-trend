@@ -1,6 +1,7 @@
 # 다음 주 초과수익률 요약 (v3·v4)
 
-- 입력: `data/news_classification_v3_v4_with_earnings.csv` (977행, 분류는 고치지 않음) → 결과 `data/news_returns_v3_v4.csv`
+- 입력: `data/news_classification_v3_v4_with_earnings.csv` (977행) → 결과 `data/news_returns_v3_v4.csv`
+- 주가 조회 기준일 (UTC): 2026-12-07
 - 수익률은 급증 주 마지막 거래일 수정 종가 → 다음 주 마지막 거래일 수정 종가로 계산한다. 종목과 SPY에 같은 NYSE 거래일을 적용하고, 종목 수익률에서 SPY 수익률을 뺀다. 급증이 아닌 주의 베이스라인에도 같은 계산을 적용한다.
 - 전체 960건에서 비교 가능하며 평균 초과수익률은 -0.05%p, SPY 상회 비율은 49.6%다.
 - 다음 주가 끝나지 않았거나 주가가 없는 행은 빈칸이며 표에서 빠진다 (빈칸 17건, 이유는 아래 "빈칸과 빠진 종목" 참고).

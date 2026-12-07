@@ -42,6 +42,10 @@ st.caption("검색량은 종목별로 따로 0~100 정규화한 값이라 종목
 
 # ---- 급증 주 목록 ----
 events = news[(news["종목"] == ticker) & (news["차수"] == row["차수"])].sort_values(WEEK)
+st.caption(
+    f"이 종목의 뉴스 분류 {len(events)}건 중 {events['다음주_초과수익률'].count()}건 비교 가능 · "
+    f"Yahoo Finance 주가 조회 기준일(UTC) {analysis.load_returns_snapshot_date()}"
+)
 n_spikes = int(spikes["spike"].sum())
 st.subheader(f"{ticker} 급증한 주 ({n_spikes}건)")
 if events.empty:

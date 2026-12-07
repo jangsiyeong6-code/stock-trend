@@ -157,7 +157,10 @@ st.caption(
     "종목별 자세한 내용은 왼쪽 메뉴의 'v3 v4 표본' 페이지에서 그룹별로 골라 볼 수 있어요."
 )
 extra_returns = analysis.load_news_returns()["다음주_초과수익률"]
-st.caption(f"뉴스 분류 {len(extra_returns)}건 중 {extra_returns.count()}건을 비교할 수 있습니다.")
+st.caption(
+    f"뉴스 분류 {len(extra_returns)}건 중 {extra_returns.count()}건을 비교할 수 있습니다. "
+    f"주가 조회 기준일(UTC) {analysis.load_returns_snapshot_date()}."
+)
 st.subheader("실적주여부 × 그룹 (표 a)")
 st.dataframe(analysis.load_summary_table("a"), hide_index=True, width="stretch")
 st.caption("실적주여부 '예'는 v4만 해당합니다 (v3 실적 주는 뉴스 분류 파일에 없음). ⚠ = 표본 15건 미만.")
