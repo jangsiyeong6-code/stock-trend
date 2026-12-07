@@ -43,7 +43,7 @@ $through = Read-Host "조회 종료일 (YYYY-MM-DD)"
 python refresh_news.py --ticker AAPL --since "$since" --through "$through"
 ```
 
-현재 자동 연결은 미국 법무부 공식 보도자료의 AAPL 검색입니다. 명령 끝에 `--include-blog`를 붙이면 같은 기간의 공식 블로그도 확인합니다. 회사명이 제목에 명시된 항목의 제목, 게시일, 문서 ID, 원문 주소를 저장합니다. 일반 기사·소셜 게시글은 이용 권한과 접근 방법이 확인된 출처가 필요합니다. 미국 법무부 제목은 규제·법 집행 자료이므로 방향성 표현이 없으면 판단 보류로 표시합니다. [미국 법무부 뉴스 API](https://www.justice.gov/developer) · [미국 법무부 이용 정책](https://www.justice.gov/legalpolicies)
+현재 자동 연결은 미국 법무부 공식 보도자료의 AAPL 검색입니다. 명령 끝에 `--include-blog`를 붙이면 같은 기간의 공식 블로그도 확인합니다. 회사명이 제목에 명시된 항목의 제목, 게시일, 문서 ID, 원문 주소를 저장합니다. 일반 기사·소셜 게시글은 이용 권한과 접근 방법이 확인된 출처가 필요합니다. 미국 법무부 항목은 규제·법 집행 관련 공식 자료 목록에 표시합니다. 방향성 표현 분석은 보관 뉴스 요약과 직접 입력한 글에 제공됩니다. [미국 법무부 뉴스 API](https://www.justice.gov/developer) · [미국 법무부 이용 정책](https://www.justice.gov/legalpolicies)
 
 ### 3. 같은 기준일로 화면 확인하기
 
