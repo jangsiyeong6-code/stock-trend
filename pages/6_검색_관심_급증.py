@@ -29,6 +29,8 @@ st.caption(
     "직전 8주 평균이 5 이상이고 이번 주 지수가 그 평균의 2배 이상이면 급증으로 표시하며, "
     "연속 급증은 첫 주만 표시합니다. 주간 지수는 종목별로 정규화됩니다."
 )
+st.caption(analysis.ARCHIVED_TRENDS_NOTE)
+st.caption(analysis.ARCHIVED_EXTRA_NOTE)
 data = spike_snapshot(pd.Timestamp.today().date())
 samples = st.multiselect("표본", ["기존", "v3", "v4"], default=["기존", "v3", "v4"])
 pool = data[data["표본"].isin(samples)]

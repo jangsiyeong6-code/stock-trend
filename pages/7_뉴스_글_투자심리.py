@@ -84,7 +84,7 @@ eligible = rows.loc[
     linked & rows["확신도"].isin(["높음", "중간"]) & rows["뉴스 요약"].fillna("").str.strip().ne("")
 ].copy()
 st.caption(
-    f"{cutoff:%Y-%m-%d}까지 선택 사례 {len(rows)}건 중 출처 링크와 중간 이상 확신도가 있는 요약 "
+    f"보관 뉴스 요약 · 분류일은 기록에 없습니다. {cutoff:%Y-%m-%d}까지 선택 사례 {len(rows)}건 중 출처 링크와 중간 이상 확신도가 있는 요약 "
     f"{len(eligible)}건 · 출처는 저장소 뉴스 분류 CSV와 각 행에 기록된 원문 링크"
 )
 if eligible.empty:

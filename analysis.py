@@ -34,6 +34,12 @@ TICKERS = ORIGINAL_TICKERS + NEW_TICKERS
 WIDE_TRENDS_FILE = DATA_DIR / "weekly_us_stock_search.csv"
 ALL_TICKERS_LABEL = "전체 종목 합산"
 MARKET = "SPY"
+ARCHIVED_TRENDS_NOTE = "보관 검색량 · 기존 30종목은 2026-11-22 시작 주까지 기록되어 있습니다. 전체 다운로드일은 기록에 없습니다."
+ARCHIVED_EXTRA_NOTE = (
+    "보관 검색량 · v3는 2026-12-07에 다운로드했습니다. v4의 정확한 다운로드일은 기록에 없습니다. "
+    "두 표본 모두 2026-11-29 시작 주까지 완료된 자료를 사용합니다."
+)
+ARCHIVED_EXTRA_LAST_WEEK = pd.Timestamp("2026-11-29")
 
 # 직전 4주 수익률로 나누는 그룹
 TREND_DOWN = "하락 후 관심 증가"
@@ -339,7 +345,7 @@ def load_extra_trends(ticker, version):
     s = wide[ticker].rename("search")
     s.index = pd.to_datetime(s.index).rename("week")
     today = pd.Timestamp.today().normalize()
-    return s[s.index + pd.Timedelta(days=6) < today]
+    return s[(s.index <= ARCHIVED_EXTRA_LAST_WEEK) & (s.index + pd.Timedelta(days=6) < today)]
 
 
 def load_news_returns():

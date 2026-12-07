@@ -14,6 +14,7 @@ st.caption(
     "급증 주 마지막 거래일 수정 종가부터 다음 주 마지막 거래일 수정 종가까지 종목과 SPY를 비교합니다. "
     "초과수익률은 같은 구간의 종목 수익률에서 SPY 수익률을 뺀 값입니다."
 )
+st.caption(analysis.ARCHIVED_EXTRA_NOTE)
 st.info(analysis.UNVERIFIED_NOTE)
 
 tickers = analysis.load_extra_tickers()
@@ -43,7 +44,7 @@ st.caption("검색량은 종목별로 따로 0~100 정규화한 값이라 종목
 # ---- 급증 주 목록 ----
 events = news[(news["종목"] == ticker) & (news["차수"] == row["차수"])].sort_values(WEEK)
 st.caption(
-    f"이 종목의 뉴스 분류 {len(events)}건 중 {events['다음주_초과수익률'].count()}건 비교 가능 · "
+    f"이 종목의 보관 뉴스 분류 {len(events)}건 중 {events['다음주_초과수익률'].count()}건 비교 가능 · "
     f"Yahoo Finance 주가 조회 기준일(UTC) {analysis.load_returns_snapshot_date()}"
 )
 n_spikes = int(spikes["spike"].sum())
