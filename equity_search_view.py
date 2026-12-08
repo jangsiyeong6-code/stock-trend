@@ -9,7 +9,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from equity_brief import search_briefs
+from equity_brief import search_briefs, situation_summary
+import equity_history
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, find_listings
 from official_news import Coverage, SEC_SOURCE, deduplicate, lookup_filings
@@ -80,7 +81,7 @@ def render():
 
 
 def show_equity(listing, result):
-    checked, official, coverage, (bars, price_error), articles = result
+    checked, official, coverage, (bars, price_error), articles, history = result
     st.header(f"{listing.issuer} ({listing.symbol})")
     if listing.current_directory:
         st.caption(f"{listing.exchange} · Nasdaq Trader 상장 목록")
@@ -103,7 +104,16 @@ def show_equity(listing, result):
     show_brief(current, "최근 7일간 조회한 자료에서 공개일과 사건 내용을 확인할 수 있는 뉴스가 없습니다.")
 
     st.subheader("상황 요약")
-    show_brief(brief, "최근 14일간 조회한 자료에 추가로 요약할 회사 발표나 관련 보도가 없습니다.")
+    if price_error or bars.empty:
+        show_brief(brief, "최근 14일간 조회한 자료에 추가로 요약할 회사 발표나 관련 보도가 없습니다.")
+    else:
+        for heading, text in situation_summary(bars, current, brief, history if "error" not in history else None):
+            st.markdown(f"**{heading}** · {escape_markdown(text)}")
+        if brief:
+            st.markdown("**뉴스 근거**")
+            show_brief(brief, "")
+        st.caption("규칙 기반 요약입니다. 조회한 가격·거래량·뉴스 제목과 과거 통계에서만 만들며 AI 모델을 쓰지 않습니다.")
+    show_history(history)
 
     st.subheader("발행사 공식 뉴스")
     if official:
@@ -137,6 +147,53 @@ def show_equity(listing, result):
         show_comparison(listing.symbol, checked, evidence, recent_by_source(evidence), equity_search=True)
     else:
         poll_sec()
+
+
+def escape_markdown(text):
+    return re.sub(r"([\\\[\]_*<>`$~])", r"\\\1", text)
+
+
+def show_history(history):
+    st.subheader("분류와 과거 유사 사례")
+    if "error" in history:
+        st.info(f"과거 유사 사례를 계산하지 못했습니다 ({history['error']}).")
+        return
+    profile = history["profile"]
+    cap = f"시가총액 ${profile.market_cap / 1e9:,.1f}B" if profile.market_cap else "시가총액 확인 불가"
+    st.markdown(f"**{profile.size or '규모 미분류'}주** · {profile.sector or '업종 미확인'} · "
+                f"{profile.industry or '세부 업종 미확인'} · {cap}")
+    st.caption("규모 기준(미국 시가총액): 소형 $2B 미만, 중형 $2B~$10B, 대형 $10B 이상. "
+               "비교 종목의 규모·업종은 현재 시점 값이라 과거 사례 당시와 다를 수 있습니다.")
+    move = history["current_move"]
+    st.write(f"현재 상황: 최근 완료 주({history['current_week']:%Y-%m-%d} 시작 · 일~토 기준) 종가 "
+             f"{move * 100:+.1f}% · 거래량은 직전 4주 평균의 {history['volume_ratio']:.1f}배")
+    cases, odds = history["cases"], history["probability"]
+    if not cases or odds is None:
+        st.info(f"같은 방향으로 비슷한 크기(±{equity_history.MIN_MOVE * 100:.0f}% 이상, 현재 변동의 "
+                f"{equity_history.SIZE_RATIO[0]}~{equity_history.SIZE_RATIO[1]}배)의 과거 사례가 없어 확률을 계산하지 않습니다.")
+        return
+
+    st.subheader("상승 확률 / 하락 확률")
+    up, down = st.columns(2)
+    up.metric("상승 확률", f"{odds['up'] * 100:.0f}%")
+    down.metric("하락 확률", f"{odds['down'] * 100:.0f}%")
+    st.write(f"표본 {odds['n']}건 (같은 종목 {odds['n_same']}건)")
+    if odds["low_confidence"]:
+        st.warning(f"표본이 {equity_history.LOW_CONFIDENCE_N}건 미만이라 신뢰도가 낮습니다.")
+    weights = ", ".join(f"{label} ×{weight:g}" for label, weight in equity_history.TIERS.values())
+    st.caption(f"산출 방식: 유사 사례 다음 주 수익률이 SPY보다 높았던 비율(가중 평균, {weights}). 사례 당시 이미 "
+               "마감된 주간 데이터만 씁니다. 과거 통계적 기준율이며 예측이나 투자 권유가 아닙니다.")
+
+    st.markdown("**과거 유사 사례** (같은 종목 우선, 그다음 최신순 · 최대 15건)")
+    st.dataframe(pd.DataFrame([
+        {"구분": equity_history.TIERS[c["tier"]][0], "종목": c["symbol"], "주 시작일": f"{c['week']:%Y-%m-%d}",
+         "당시 상황": f"그 주 {c['move'] * 100:+.1f}% (SPY {c['spy_move'] * 100:+.1f}%)"
+                    + (f" · 거래량 {c['volume_ratio']:.1f}배" if c["volume_ratio"] == c["volume_ratio"] else ""),
+         "이후 1주": f"{c['next_ret'] * 100:+.1f}% (SPY 대비 {c['next_excess'] * 100:+.1f}%p)",
+         "이후 1개월": f"{c['month_ret'] * 100:+.1f}% (SPY 대비 {c['month_excess'] * 100:+.1f}%p)"
+                    if c["month_ret"] == c["month_ret"] else "아직 진행 중"}
+        for c in cases[:15]
+    ]), hide_index=True)
 
 
 def show_brief(items, empty_message):

@@ -127,3 +127,59 @@ def search_briefs(official, articles, checked, *, current_limit=2):
         selected.append(BriefItem("회사 발표 제목" if issuer else "보도 제목", item.title, item.source, item.url,
                                   published.astimezone(EASTERN).date().isoformat()))
     return current, selected
+
+
+def pct(value):
+    return f"{value * 100:+.1f}%"
+
+
+def situation_summary(bars, current, brief, history=None):
+    """Rule-based multi-paragraph Korean summary from data the search already holds (no LLM).
+
+    Returns a list of (heading, text) pairs. Everything is derived from completed daily bars,
+    attributed news items and the optional similar-case lookup result.
+    """
+    sections = []
+    close, volume = bars["Close"], bars.get("Volume")
+    if len(close) >= 2:
+        last = close.iloc[-1]
+        parts = [f"최근 완료 종가 ${last:,.2f}, 전일 대비 {pct(last / close.iloc[-2] - 1)}"]
+        if len(close) > 5:
+            parts.append(f"5거래일 {pct(last / close.iloc[-6] - 1)}")
+        if len(close) > 20:
+            parts.append(f"20거래일 {pct(last / close.iloc[-21] - 1)}")
+        high, low = bars["High"].max(), bars["Low"].min()
+        position = (last - low) / (high - low) if high > low else 0.5
+        where = "고점권" if position >= 0.8 else "저점권" if position <= 0.2 else "중간 구간"
+        sections.append(("가격 흐름", ". ".join([", ".join(parts), f"조회 구간 고가 ${high:,.2f}~저가 ${low:,.2f} 중 {where}({position * 100:.0f}%)에 있습니다"]) + "."))
+    if volume is not None and volume.notna().sum() >= 6:
+        recent, base = volume.iloc[-1], volume.iloc[:-1].tail(20).mean()
+        if base > 0:
+            ratio = recent / base
+            tone = "평소보다 크게 늘었습니다" if ratio >= 1.5 else "평소보다 적었습니다" if ratio <= 0.7 else "평소와 비슷했습니다"
+            sections.append(("거래량", f"최근 거래일 거래량은 {recent:,.0f}주로 직전 20거래일 평균의 {ratio:.1f}배, {tone}."))
+    news = [*current, *[item for item in brief if item not in current]]
+    if news:
+        lines = " ".join(f"({i}) {item.text} ({item.day}, {item.kind})" for i, item in enumerate(news[:4], 1))
+        sections.append(("뉴스 재료", lines))
+    else:
+        sections.append(("뉴스 재료", "최근 14일간 조회한 자료에서 사건 내용을 확인할 수 있는 뉴스가 없어 가격 변동의 원인을 뉴스로 설명하지 않습니다."))
+    if history and history.get("profile") is not None:
+        profile = history["profile"]
+        label = " · ".join(x for x in (profile.size and f"{profile.size}주", profile.sector, profile.industry) if x)
+        context = [f"분류: {label or '정보 없음'}."]
+        if history.get("current_move") is not None:
+            week = f"최근 완료 주({history['current_week']:%Y-%m-%d} 시작) 이 종목 {pct(history['current_move'])}"
+            if history.get("spy_move") is not None and history["spy_move"] == history["spy_move"]:
+                week += f", SPY {pct(history['spy_move'])}"
+            if history.get("peer_move") is not None:
+                week += f", 비교 동종 종목 중앙값 {pct(history['peer_move'])}"
+            context.append(week + ".")
+        sections.append(("업종·시장", " ".join(context)))
+    watch = []
+    if history and history.get("probability"):
+        p = history["probability"]
+        watch.append(f"비슷한 과거 {p['n']}건 기준 다음 주 SPY 대비 상승 {p['up'] * 100:.0f}% / 하락 {p['down'] * 100:.0f}% (과거 기준율, 예측 아님)")
+    watch.append("관련 후속 공시·보도와 거래량이 유지되는지, 직전 고가·저가 부근에서 가격이 어떻게 반응하는지")
+    sections.append(("다음에 볼 점", "; ".join(watch) + "."))
+    return sections
