@@ -424,7 +424,8 @@ def lookup(ticker, *, request=fetch, clock=lambda: datetime.now(timezone.utc)):
         cik = ARCHIVE_CIKS.get(ticker)
         if cik is None:
             mapping = json.loads(request(endpoint))
-            cik = next((int(row["cik_str"]) for row in mapping.values() if row["ticker"] == ticker), None)
+            cik = next((int(row["cik_str"]) for row in mapping.values()
+                        if row["ticker"].replace("-", ".") == ticker.replace("-", ".")), None)
         if cik is None:
             coverage.append(Coverage(SEC_SOURCE, endpoint, "종목 미확인", "SEC 종목 목록에서 일치 항목 없음"))
         else:

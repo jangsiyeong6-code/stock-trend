@@ -19,7 +19,9 @@ from official_news_comparison import (
     load_search_observations,
     post_news_search,
 )
-from ticker_search import resolve_ticker
+
+
+NO_HISTORICAL_CASES = "이 종목의 과거 사례 데이터가 아직 없습니다"
 
 
 def display_time(value):
@@ -128,34 +130,26 @@ def render_archive(ticker, checked, recent):
         return items, max([checked, *(row[0] for row in archives.values())])
 
 
-def render(*, home=False):
-    if not home:
-        st.header("최신 공식 뉴스")
-    result_key = "home_news_result" if home else "official_news_result"
-    with st.container(key="stock_search" if home else None):
-        with st.form(f"{result_key}_form", border=not home):
-            if home:
-                entered = st.text_input("종목 코드 또는 회사명", placeholder="종목 코드 또는 회사명",
-                                        label_visibility="collapsed", max_chars=150)
-                submitted = st.form_submit_button("검색", type="primary", width="stretch")
-            else:
-                entered = st.text_input("미국 종목 코드", value="NVDA")
-                submitted = st.form_submit_button("최신 뉴스 분석")
-        if submitted:
-            st.session_state.pop(result_key, None)
-            with st.spinner("발행사·SEC 공식 자료 조회 중…"):
-                try:
-                    ticker = resolve_ticker(entered) if home else normalize_ticker(entered)
-                except ValueError as exc:
-                    st.error(str(exc))
-                    return
-                st.session_state[result_key] = (ticker, *lookup(ticker))
+def render():
+    st.header("최신 공식 뉴스")
+    result_key = "official_news_result"
+    with st.form(f"{result_key}_form"):
+        entered = st.text_input("미국 종목 코드", value="NVDA")
+        submitted = st.form_submit_button("최신 뉴스 분석")
+    if submitted:
+        st.session_state.pop(result_key, None)
+        with st.spinner("발행사·SEC 공식 자료 조회 중…"):
+            try:
+                ticker = normalize_ticker(entered)
+            except ValueError as exc:
+                st.error(str(exc))
+                return
+            st.session_state[result_key] = (ticker, *lookup(ticker))
     if result_key in st.session_state:
-        with st.container(key="stock_search_results" if home else None):
-            show_result(*st.session_state[result_key])
+        show_result(*st.session_state[result_key])
 
 
-def show_result(ticker, checked, items, coverage):
+def show_result(ticker, checked, items, coverage, *, equity_search=False):
     st.header(f"{ticker} 최신 공식 뉴스")
     displayed = []
     counts = Counter()
@@ -173,7 +167,8 @@ def show_result(ticker, checked, items, coverage):
         st.warning(f"공식 출처 조회 실패 · {' · '.join(failures)}")
     st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
     show_coverage(coverage)
-    st.header("같은 이유의 과거 사례 비교")
+    if not equity_search:
+        st.header("같은 이유의 과거 사례 비교")
     archive, checked = render_archive(ticker, checked, items)
     evidence = deduplicate([*archive, *items])
 
@@ -182,6 +177,11 @@ def show_result(ticker, checked, items, coverage):
         st.warning(error)
     available = [(values.index[-1], observation) for observation in observations
                  if not (values := completed_search(observation, checked)).empty]
+    if equity_search:
+        st.header("같은 이유의 과거 사례 비교")
+        if not available:
+            st.info(NO_HISTORICAL_CASES)
+            return
     if available:
         week, observation = max(available, key=lambda row: row[0])
         downloaded = observation.downloaded or "미확인"
@@ -193,7 +193,7 @@ def show_result(ticker, checked, items, coverage):
     if not evidence:
         st.info("이번 조회에서 표시할 공식 자료가 없습니다.")
         st.info("검색 반응 확인 불가")
-        st.info("SPY 초과 N/M · 0/0 (공식 자료 없음)")
+        st.info(NO_HISTORICAL_CASES if equity_search else "SPY 초과 N/M · 0/0 (공식 자료 없음)")
         return
 
     by_url = {item.url: item for item in evidence}
@@ -206,4 +206,7 @@ def show_result(ticker, checked, items, coverage):
     else:
         week, value, source = later
         st.write(f"공개 이후 완료 검색 주간 {week:%Y-%m-%d} 시작 · 검색 지수 {value:g} · {source}")
-    compare(ticker, observations, evidence, current, checked)
+    if equity_search and not historical_cases(observations, evidence, current, checked):
+        st.info(NO_HISTORICAL_CASES)
+    else:
+        compare(ticker, observations, evidence, current, checked)
