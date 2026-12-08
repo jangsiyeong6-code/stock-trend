@@ -15,6 +15,14 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 브라우저에서 `http://localhost:8501`을 엽니다. 종료하려면 PowerShell에서 Ctrl+C를 누르세요. 과거 주가 조회에는 인터넷 연결이 필요합니다.
 
+## 최신 공식 뉴스
+
+홈 화면에서 미국 종목 코드를 입력하고 **최신 뉴스 분석**을 누르면 그때 공식 출처에 요청합니다. 발행사 뉴스룸은 NVDA와 AAPL을 지원합니다. SEC는 공식 종목 목록에서 CIK를 찾은 뒤 해당 기업의 최근 8-K, 6-K, 10-Q, 10-K, 20-F, 40-F, NT 10-Q, NT 10-K를 읽습니다. 조회 결과는 출처별로 표시하며, 표시 목록은 출처별 최대 10건입니다. SEC 요청에 사용할 운영 주체와 연락처를 `STOCK_TREND_SEC_USER_AGENT` 환경 변수로 설정할 수 있습니다. 앱은 프로세스 안에서 SEC 요청 간격을 제한합니다. [SEC EDGAR API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC 접근 정책과 종목 파일](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) · [NVIDIA 발행사 피드 안내](https://investor.nvidia.com/investor-resources/rss/default.aspx) · [Apple Newsroom](https://www.apple.com/newsroom/)
+
+NVIDIA RSS의 항목별 `pubDate`를 공개 시각으로 표시합니다. Apple Atom의 `updated`는 업데이트 시각으로 표시합니다. SEC 제출 자료의 `acceptanceDateTime`은 접수 시각이며 별도 열에 표시합니다. 공개 시각은 피드에서 확인되는 경우에 표시합니다. 유형은 뉴스 제목 또는 공시 항목(예: 8-K의 2.02)에서 추정합니다. 뉴스 조회 시각과 종목 검색 지수의 관측 주간을 따로 표시합니다. 공개 시각 이후에 시작한 완료 검색 주간이 있어야 이후의 검색 지수를 표시합니다. [SEC 접수와 배포 일정](https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/determine-status-my-filing) · [SEC 양식 8-K](https://www.sec.gov/files/form8-k.pdf)
+
+최신 뉴스의 과거 비교에는 같은 종목과 유형에서 공식 자료의 공개 시각이 급증 주 안에 있고 검색 지수를 확인할 수 있었던 사례를 사용합니다. 급증 판정에는 기본 8주·2배·최소 5 기준을 적용합니다. 다운로드일만 기록된 검색 파일은 미국 동부 기준 그날이 지난 뒤 확인할 수 있었던 것으로 처리합니다. 정확한 공개 시각이나 검색 자료 확보 시점이 없는 사례는 제외합니다. 진입은 급증 주 바로 다음 주에서 신호 시각을 지난 첫 NYSE 종가이며, 종료는 같은 주 마지막 예정 종가입니다. 구간의 종목과 SPY 수정 종가가 모두 있어야 비교합니다. 선택한 자료의 확인된 공개 시각까지 완료된 비교를 집계하며, SEC 자료는 확인된 접수 시각을 보수적인 기준으로 사용합니다. 결과는 SPY 초과 건수/비교 가능 건수/비율로 표시하고, 20건 미만이면 표본 경고를 표시합니다. 집계 가능 사례가 없으면 해당 이유를 보여줍니다.
+
 ## 데이터를 갱신하는 순서
 
 ### 1. Google Trends에서 CSV를 내려받기
