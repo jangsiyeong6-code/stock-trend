@@ -216,10 +216,10 @@ def show_history(history):
         {"구분": equity_history.TIERS[c["tier"]][0], "종목": c["symbol"], "주 시작일": f"{c['week']:%Y-%m-%d}",
          "당시 상황": f"그 주 {c['move'] * 100:+.1f}% (SPY {c['spy_move'] * 100:+.1f}%)"
                     + (f" · 거래량 {c['volume_ratio']:.1f}배" if c["volume_ratio"] == c["volume_ratio"] else ""),
+         "실적": ("실적: " + equity_history.earnings_label(c["earnings"])) if c.get("earnings") else "",
          "이후 1주": f"{c['next_ret'] * 100:+.1f}% (SPY 대비 {c['next_excess'] * 100:+.1f}%p)",
          "이후 1개월": f"{c['month_ret'] * 100:+.1f}% (SPY 대비 {c['month_excess'] * 100:+.1f}%p)"
-                    if c["month_ret"] == c["month_ret"] else "아직 진행 중",
-         "실적": ("실적: " + equity_history.earnings_label(c["earnings"])) if c.get("earnings") else ""}
+                    if c["month_ret"] == c["month_ret"] else "아직 진행 중"}
         for c in cases[:15]
     ]), hide_index=True)
 
