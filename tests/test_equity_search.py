@@ -1,12 +1,14 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
 import pandas as pd
 
-from equity_market import completed_closes, parse_articles, unique_articles
+from equity_brief import situation_brief
+from equity_market import Article, completed_daily_bars, parse_articles, unique_articles
 from equity_search import Listing, ListingUnavailable, NASDAQ, OTHER, find_listings
+from official_news import News
 
 
 NASDAQ_ROWS = b"""Symbol|Security Name|ETF|Test Issue|NextShares
@@ -46,18 +48,30 @@ class EquitySearchTests(TestCase):
         self.assertEqual(listing.symbol, "MSFT")
         self.assertFalse(listing.current_directory)
 
-    def test_price_bar_uses_close_and_eastern_offset(self):
-        # Thanksgiving Friday closes at 13:00 Eastern.
-        index = pd.to_datetime(["2026-11-27T17:00Z", "2026-11-27T17:30Z",
-                                "2026-11-27T17:30Z", "2026-11-27T18:00Z"])
-        frame = pd.DataFrame({"Close": [float("inf"), 11, 12, 99]}, index=index)
-        close = completed_closes(frame, pd.Timestamp("2026-11-27T18:01Z"))
-        self.assertEqual(list(close), [12])
-        self.assertEqual(close.index[0].isoformat(), "2026-11-27T13:00:00-05:00")
-        self.assertTrue(completed_closes(frame, pd.Timestamp("2026-11-27T17:59Z")).empty)
-        self.assertTrue(completed_closes(pd.DataFrame(), CHECKED).empty)
+    def test_daily_price_uses_regular_and_early_closes_and_skips_holidays(self):
+        index = pd.DatetimeIndex(["2026-11-25", "2026-11-26", "2026-11-27",
+                                  "2026-11-27", "2026-11-28", "2026-11-30"], tz="America/New_York")
+        frame = pd.DataFrame({"Open": [8, 8, 10, 11, 8, 13], "High": [10, 10, 13, 14, 10, 15],
+                              "Low": [7, 7, 9, 10, 7, 12], "Close": [9, 99, 11, 12, 99, 14]}, index=index)
+        before_early_close = completed_daily_bars(frame, pd.Timestamp("2026-11-27T17:59:59Z"))
+        self.assertEqual(before_early_close["Close"].tolist(), [9])
+        self.assertEqual(before_early_close.index[0].isoformat(), "2026-11-25T16:00:00-05:00")
+        at_early_close = completed_daily_bars(frame, pd.Timestamp("2026-11-27T18:00Z"))
+        self.assertEqual(at_early_close.iloc[-1].tolist(), [11, 14, 10, 12])
+        self.assertEqual(at_early_close.index[-1].isoformat(), "2026-11-27T13:00:00-05:00")
+        self.assertEqual(len(completed_daily_bars(frame, pd.Timestamp("2026-11-30T20:59:59Z"))), 2)
+        self.assertEqual(len(completed_daily_bars(frame, pd.Timestamp("2026-11-30T21:00Z"))), 3)
+        self.assertTrue(completed_daily_bars(pd.DataFrame(), CHECKED).empty)
         with self.assertRaises(ValueError):
-            completed_closes(frame.tz_localize(None), CHECKED)
+            completed_daily_bars(frame.tz_localize(None), CHECKED)
+
+    def test_daily_price_keeps_valid_close_with_missing_ohlc_and_uses_dst(self):
+        index = pd.DatetimeIndex(["2026-07-06", "2026-07-07"], tz="America/New_York")
+        frame = pd.DataFrame({"Close": [12, float("inf")]}, index=index)
+        bars = completed_daily_bars(frame, pd.Timestamp("2026-07-07T21:00Z"))
+        self.assertEqual(bars["Close"].tolist(), [12])
+        self.assertTrue(bars["Open"].isna().all())
+        self.assertEqual(bars.index[0].isoformat(), "2026-07-06T16:00:00-04:00")
 
     def test_news_relevance_and_deduplication_keep_original_metadata(self):
         listing = Listing("GOOG", "Alphabet Inc.", "Capital Stock", "Nasdaq")
@@ -83,6 +97,23 @@ class EquitySearchTests(TestCase):
         self.assertEqual(first.source, "Publisher")
         self.assertEqual(first.published, datetime(2026, 12, 8, 17, 30, tzinfo=timezone.utc))
         self.assertIsNone(second.published)
+
+    def test_situation_brief_leads_with_dated_event_and_attributes_viewpoint(self):
+        day = CHECKED - timedelta(days=1)
+        link = "https://example.org/official"
+        issuer = News("Acme launches Project Orion AI", "Acme newsroom", link, "", day)
+        duplicate = News("Introducing Project Orion AI", "Acme newsroom", "https://example.org/mirror", "", day)
+        older = News("Acme reports 2026 financial results", "Acme newsroom", link, "", CHECKED - timedelta(days=15))
+        viewpoint = Article("Is Acme stock underperforming the S&P 500?", "Example News",
+                            "https://example.org/analysis", CHECKED)
+        recommendation = Article("Why investors should buy Acme now", "Example News", link, CHECKED)
+        unknown = Article("Acme up 12% since last earnings report", "Example News", link, None)
+        first, second = situation_brief([older, issuer, duplicate], [viewpoint, recommendation, unknown], CHECKED)
+        self.assertEqual((first.kind, first.url, first.day), ("회사 발표", link, "2026-12-07"))
+        self.assertIn("Project Orion AI", first.text)
+        self.assertEqual((second.kind, second.source, second.url), ("보도 관점", "Example News", viewpoint.url))
+        self.assertIn("대비 성과를 비교", second.text)
+        self.assertEqual(situation_brief([older], [unknown], CHECKED), [])
 
     @patch("equity_search_view.find_listings", side_effect=ListingUnavailable("종목 목록 조회에 실패했습니다."))
     def test_outage_stays_distinct_in_ui(self, directory):

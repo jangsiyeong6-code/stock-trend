@@ -1,0 +1,113 @@
+"""Build an attributed Korean brief from headline metadata."""
+
+from dataclasses import dataclass
+from datetime import timedelta
+import re
+
+from equity_search import company_key
+from official_news import EASTERN
+
+
+@dataclass(frozen=True)
+class BriefItem:
+    kind: str
+    text: str
+    source: str
+    url: str
+    day: str
+
+
+# Prefer complete headline claims and retain named products and counterparties.
+# Partial matches for opinions are explicitly described as the source's angle.
+ISSUER_EVENTS = (
+    (r"(.+?) completes (?:the )?acquisition of (.+)", r"\1 측이 \2 인수 완료를 발표했습니다."),
+    (r"(.+?) to acquire (.+?)(?: to .+)?", r"\1 측이 \2 인수 계획을 발표했습니다."),
+    (r"(.+?) reports (.+?) financial results", r"\1 측이 \2 실적을 발표했습니다."),
+    (r"(.+?) to report (.+?) financial results", r"\1 측이 \2 실적 발표를 예고했습니다."),
+    (r"(.+?) and (.+?) accelerate AI deployment and enterprise modernization(?: for customers)?",
+     r"\1·\2 양사가 기업 고객의 AI 도입과 시스템 현대화를 지원한다고 발표했습니다."),
+    (r"join (.+?) and (.+?)[’']s new AI evaluation intensive",
+     r"\1·\2 공동 AI 평가 집중 교육 프로그램을 안내했습니다."),
+    (r"(.+?) adds smarter workout controls, automatic bedtime mode(?:,? and more)?",
+     r"\1에 운동 제어 개선과 자동 취침 모드가 추가됐습니다."),
+    (r"(.+?) can now turn your photos and video clips into short promo videos",
+     r"\1에 사진과 영상 클립으로 짧은 홍보 영상을 만드는 기능이 추가됐습니다."),
+    (r"introducing mid-conversation instructions in the (.+)",
+     r"\1에 대화 도중 지시를 추가하는 기능이 공개됐습니다."),
+    (r"introducing ([^:]+?)(?:: .+)?", r"\1 공개 소식을 전했습니다."),
+    (r"(.+?) (?:launches|unveils|introduces) ([^:]+?)(?:: .+)?", r"\1 측이 \2 공개 소식을 전했습니다."),
+    (r"(.+?) (?:announces|expands) (?:a |its )?(?:strategic )?partnership with ([^:]+?)(?:: .+)?",
+     r"\1가 \2와의 협력 소식을 발표했습니다."),
+)
+PUBLISHER_EVENTS = (
+    (r"(.+?) (?:agrees to acquire|agrees to buy) (.+?)(?: for .+)?",
+     r"\1 측이 \2 인수에 합의했다고 보도했습니다.", "보도"),
+    (r"(.+?) completes (?:the )?acquisition of (.+)",
+     r"\1 측이 \2 인수를 완료했다고 보도했습니다.", "보도"),
+    (r".+?\bARK Invest buys (.+?) shares worth over \$(\d+(?:\.\d+)?)M\b.*",
+     r"ARK Invest가 \1 주식을 \2백만 달러 넘게 매입했다고 보도했습니다.", "보도"),
+    (r".*?\b(.+?) expands into physical AI with (.+?) deal",
+     r"\1의 \2 계약과 물리 AI 사업 확대를 보도했습니다.", "보도"),
+    (r"is (.+?) stock underperforming the (S&P 500)\?",
+     r"\1 주가의 \2 대비 성과를 비교했습니다.", "보도 관점"),
+    (r"(.+?) up (\d+(?:\.\d+)?)% since (?:its )?last earnings report(?:: .+)?",
+     r"\1 주가가 직전 실적 발표 이후 \2% 올랐다고 보도했습니다.", "보도"),
+    (r"is (.+?) stock facing a China problem like (.+?)\? analysts say no",
+     r"애널리스트들이 \1의 중국 사업 위험을 \2와 같게 보지 않는다고 전했습니다.", "보도 관점"),
+    (r"(.+?)[’']s .+?P/E .+? by (?:its )?(.+?) and (.+?) stakes(?:[.!].*)?",
+     r"\1의 주가수익비율(P/E)을 \2·\3 지분의 영향을 고려해 해석했습니다.", "보도 관점"),
+    (r"(.+?)[’']s sensor stack is [“\"]an albatross[”\"], says (.+?)(?:[.!].*)?",
+     r"\2가 \1의 센서 구성이 부담이라고 평가했다고 전했습니다.", "보도 관점"),
+)
+TOPIC_STOP_WORDS = set("a an and for in of on the to with after stock shares report says".split())
+
+
+def matches_topic(left, right):
+    shared = left & right
+    return len(shared) >= 3 and len(shared) / len(left | right) >= 0.65
+
+
+def situation_brief(official, articles, checked):
+    dated = []
+    for issuer, items in ((True, official), (False, articles)):
+        for item in items:
+            if item.published and checked - timedelta(days=14) <= item.published <= checked:
+                dated.append((item.published, issuer, item))
+    dated.sort(key=lambda row: row[:2], reverse=True)
+
+    selected, topics = [], []
+    candidates = []
+    for published, issuer, item in dated:
+        title = item.title.rstrip(".")
+        rules = ((pattern, text, "회사 발표") for pattern, text in ISSUER_EVENTS) if issuer else PUBLISHER_EVENTS
+        for pattern, translation, kind in rules:
+            match = re.fullmatch(pattern, title, re.IGNORECASE)
+            if match:
+                break
+        else:
+            continue
+
+        topic = set(company_key(" ".join(match.groups())).split()) - TOPIC_STOP_WORDS
+        brief = BriefItem(kind, match.expand(translation), item.source, item.url,
+                          published.astimezone(EASTERN).date().isoformat())
+        candidates.append((issuer, brief, topic))
+
+    mixed_sources = len({issuer for issuer, _, _ in candidates}) == 2
+    candidates.sort(key=lambda candidate: candidate[1].kind == "보도 관점")
+    for issuer, brief, topic in candidates:
+        # Retain space for both evidence types when both describe a recent event.
+        if mixed_sources and sum((item.kind == "회사 발표") == issuer for item in selected) == 2:
+            continue
+        # When headlines differ only by their source or framing, keep one line.
+        if any(matches_topic(topic, previous) for previous in topics):
+            continue
+        selected.append(brief)
+        topics.append(topic)
+        if len(selected) == 3:
+            break
+
+    if not selected and dated:
+        published, issuer, item = dated[0]
+        selected.append(BriefItem("회사 발표 제목" if issuer else "보도 제목", item.title, item.source, item.url,
+                                  published.astimezone(EASTERN).date().isoformat()))
+    return selected
