@@ -1,11 +1,15 @@
 """Search-first Streamlit UI for current US equity data."""
 
 from concurrent.futures import ThreadPoolExecutor
+import re
 from time import monotonic
+from urllib.parse import quote
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
+from equity_brief import situation_brief
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, find_listings
 from official_news import Coverage, SEC_SOURCE, deduplicate, lookup_filings
@@ -76,7 +80,7 @@ def render():
 
 
 def show_equity(listing, result):
-    checked, official, coverage, (closes, price_error), articles = result
+    checked, official, coverage, (bars, price_error), articles = result
     st.header(f"{listing.issuer} ({listing.symbol})")
     if listing.current_directory:
         st.caption(f"{listing.exchange} · Nasdaq Trader 상장 목록")
@@ -86,27 +90,24 @@ def show_equity(listing, result):
     st.subheader("최근 주가")
     if price_error:
         st.warning(f"Yahoo Finance 가격 조회 실패 ({price_error})")
-    elif closes.empty:
-        st.info("조회 범위에 표시 가능한 정규장 30분 종가가 없습니다.")
+    elif bars.empty:
+        st.info("조회 범위에 표시 가능한 정규장 일봉 종가가 없습니다.")
     else:
-        latest = closes.index[-1]
-        st.metric("최근 완료 30분봉 종가 (USD)", f"${closes.iloc[-1]:,.4f}".rstrip("0").rstrip("."))
-        st.caption(f"가격 기준 {latest:%Y-%m-%d %H:%M %Z (%z)} · 봉 종료 시각 · Yahoo Finance · 제공 지연 가능")
-        chart = closes.copy()
-        chart.index = chart.index.tz_localize(None).rename("봉 종료 (미 동부)")
-        st.line_chart(chart, x_label="봉 종료 (미 동부)", y_label="종가 (USD)")
+        latest = bars.index[-1]
+        st.metric("최근 완료 일봉 종가 (USD)", f"${bars['Close'].iloc[-1]:,.4f}".rstrip("0").rstrip("."))
+        st.caption(f"가격 기준 {latest:%Y-%m-%d %H:%M %Z (%z)} · 정규장 마감 · Yahoo Finance · 제공 지연 가능")
+        st.altair_chart(daily_chart(bars), width="stretch")
 
-    st.subheader("요약")
-    if official:
-        item = next((item for item in official if item.published is not None), official[0])
-        st.text(f"발행사 발표 · {item.source} — {item.title} ({display_time(item.published)})")
+    st.subheader("상황 요약")
+    brief = situation_brief(official, articles, checked)
+    if brief:
+        for item in brief:
+            source = re.sub(r"([\\\[\]_*<>`])", r"\\\1", item.source)
+            event = re.sub(r"([\\\[\]_*<>`])", r"\\\1", item.text)
+            url = quote(item.url, safe=":/?#@!$&'+,;=%-._~[]")
+            st.markdown(f"- **{item.kind}** · {event} · {item.day} (미 동부) · [{source}]({url})")
     else:
-        st.text("이번 조회에서 확인한 발행사 발표가 없습니다.")
-    if articles:
-        newest = articles[0]
-        st.text(f"관련 보도 · {newest.source} — {newest.title} ({display_time(newest.published)})")
-    st.caption("해석 범위 · 기사 제목에는 매체의 의견이나 전망이 포함될 수 있습니다. "
-               "자료와 주가를 함께 표시하며 가격 변동의 원인은 확인되지 않았습니다.")
+        st.info("최근 14일 내 공개일을 확인한 회사 발표나 관련 보도가 없습니다.")
 
     st.subheader("발행사 공식 뉴스")
     if official:
@@ -140,6 +141,26 @@ def show_equity(listing, result):
         show_comparison(listing.symbol, checked, evidence, recent_by_source(evidence), equity_search=True)
     else:
         poll_sec()
+
+
+def daily_chart(bars):
+    chart = bars.assign(Session=bars.index.strftime("%Y-%m-%d"))
+    base = alt.Chart(chart).encode(
+        x=alt.X("Session:O", title="거래일 (미 동부, 최근 1개월)",
+                axis=alt.Axis(labelAngle=-45, labelExpr="slice(datum.label, 5)")),
+        tooltip=[alt.Tooltip("Session:O", title="거래일"), *[
+            alt.Tooltip(f"{field}:Q", title=label, format=",.4~f")
+            for field, label in (("Open", "시가"), ("High", "고가"), ("Low", "저가"), ("Close", "종가"))
+        ]],
+    )
+    axis = alt.Scale(zero=False)
+    color = alt.when(alt.datum.Close >= alt.datum.Open).then(alt.value("#d04a56")).otherwise(alt.value("#3974c3"))
+    # Render close-only responses as points without inventing missing OHLC.
+    full = base.transform_filter("isValid(datum.Open) && isValid(datum.High) && isValid(datum.Low)").encode(color=color)
+    wick = full.mark_rule().encode(y=alt.Y("Low:Q", title="가격 (USD)", scale=axis), y2="High:Q")
+    body = full.mark_bar(size=8).encode(y=alt.Y("Open:Q", scale=axis), y2="Close:Q")
+    close = base.mark_tick(size=8).encode(y=alt.Y("Close:Q", scale=axis), color=color)
+    return (wick + body + close).properties(height=220)
 
 
 def show_source_status(source):

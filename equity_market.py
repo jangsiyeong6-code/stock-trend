@@ -20,8 +20,7 @@ from equity_search import LEGAL_SUFFIX, company_key
 from official_news import Coverage, EASTERN, SOURCE_ERRORS, error_detail, lookup_issuer, result_status
 
 
-PRICE_INTERVAL = "30m"
-BAR_LENGTH = pd.Timedelta(minutes=30)
+PRICE_COLUMNS = ["Open", "High", "Low", "Close"]
 PROVIDER_ERRORS = (*SOURCE_ERRORS, RequestException, YFException)
 FINNHUB = "Finnhub"
 FINNHUB_NEWS = "https://finnhub.io/api/v1/company-news"
@@ -37,41 +36,39 @@ class Article:
     provider: str = YAHOO
 
 
-def completed_closes(frame, checked):
+def completed_daily_bars(frame, checked):
     if not isinstance(frame, pd.DataFrame):
         raise ValueError("Unexpected price response")
     if frame.empty:
-        return pd.Series(dtype=float)
+        return pd.DataFrame(columns=PRICE_COLUMNS, dtype=float)
     index = frame.index
     if not isinstance(index, pd.DatetimeIndex) or index.tz is None:
         raise ValueError("Price bar timezone unavailable")
-    close = pd.to_numeric(frame["Close"], errors="coerce")
-    valid = np.isfinite(close) & (close > 0) & index.notna() & (index <= checked)
-    close = close[valid].sort_index(kind="stable")
-    close = close[~close.index.duplicated(keep="last")]
-    if close.empty:
-        return close
+    if "Close" not in frame:
+        raise ValueError("Price close unavailable")
+    bars = frame.reindex(columns=PRICE_COLUMNS).apply(pd.to_numeric, errors="coerce")
+    bars = bars.where(np.isfinite(bars) & bars.gt(0))
+    bars = bars.loc[index.notna() & bars["Close"].notna()].sort_index(kind="stable")
 
-    # US core sessions share the NYSE schedule, including early closes. Yahoo
-    # labels intraday rows by bar start. A bar's end bounds its last trade.
+    # Yahoo daily labels are exchange-local session dates. Use the shared US
+    # core session schedule to replace those labels with actual close times.
     calendar = xcals.get_calendar("XNYS")
-    closes = {}
-    for start, value in close.tz_convert(EASTERN).items():
-        day = pd.Timestamp(start.date())
-        if not calendar.is_session(day):
-            continue
-        opened, closed = calendar.session_open(day), calendar.session_close(day)
-        end = min(start + BAR_LENGTH, closed)
-        if opened <= start < closed and end <= checked:
-            closes[end.tz_convert(EASTERN)] = value
-    return pd.Series(closes, dtype=float, name="USD").sort_index()
+    bars.index = pd.DatetimeIndex([
+        calendar.session_close(day).tz_convert(EASTERN)
+        if calendar.first_session <= day <= calendar.last_session and calendar.is_session(day)
+        else pd.NaT
+        for day in bars.index.tz_convert(EASTERN).normalize().tz_localize(None)
+    ], tz=EASTERN)
+    bars = bars.loc[bars.index <= checked]
+    return bars.loc[~bars.index.duplicated(keep="last")]
 
 
 def prices(symbol):
     try:
-        frame = yf.Ticker(symbol).history(period="5d", interval=PRICE_INTERVAL, auto_adjust=False,
+        checked = datetime.now(timezone.utc)
+        frame = yf.Ticker(symbol).history(period="1mo", interval="1d", auto_adjust=False,
                                           prepost=False, timeout=8, raise_errors=True)
-        return completed_closes(frame, datetime.now(timezone.utc)), None
+        return completed_daily_bars(frame, checked), None
     except PROVIDER_ERRORS as exc:
         return None, type(exc).__name__
 

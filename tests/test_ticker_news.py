@@ -26,7 +26,8 @@ UNCONFIGURED_ENV = dict.fromkeys(FIXTURE_ENV, "")
 FINNHUB_ROW = {"headline": " O'Reilly   update ", "source": " Example Wire ",
                "url": "https://example.org/story?id=4&utm_source=wire", "datetime": int(CHECKED.timestamp())}
 YAHOO_ROW = Article("O'Reilly covered by another source", "Example News", "https://example.net/orly", None)
-CLOSES = pd.Series([142.0], index=pd.to_datetime(["2026-12-07T16:00-05:00"]))
+BARS = pd.DataFrame({"Open": [140.0], "High": [143.0], "Low": [139.0], "Close": [142.0]},
+                    index=pd.to_datetime(["2026-12-07T16:00-05:00"]))
 
 
 def search(app, symbol):
@@ -91,7 +92,7 @@ class TickerNewsAppTests(TestCase):
         with (
             patch("equity_search_view.find_listings", return_value=[AMD]),
             patch("equity_search_view.SEC_WORKERS.submit", return_value=pending),
-            patch("equity_market.prices", return_value=(CLOSES, None)),
+            patch("equity_market.prices", return_value=(BARS, None)),
             patch("equity_market.lookup_issuer", partial(lookup_issuer, request={feed: fixture}.__getitem__)),
             patch("equity_market.publisher_news", return_value=([mirrored], Coverage("Yahoo Finance", None, "확인", ""))),
             patch("equity_market.finnhub_news") as api,
@@ -100,10 +101,11 @@ class TickerNewsAppTests(TestCase):
             self.assertFalse(app.exception)
             self.assertTrue(app.metric)
             self.assertTrue(app.get("vega_lite_chart"))
-            self.assertIn("AMD Investor Relations — AMD update", app.text[0].value)
+            self.assertTrue(any("AMD update" in item.value and f"[AMD Investor Relations]({link})" in item.value
+                                for item in app.markdown))
             self.assertEqual(app.dataframe[0].value["발행사 링크"].tolist(), [link])
             self.assertTrue(any("SEC EDGAR · 조회 중" in item.value for item in app.caption))
-            self.assertFalse(any("관련 보도 · Example News" in item.value for item in app.text))
+            self.assertFalse(any("[Example News]" in item.value for item in app.markdown))
             api.assert_not_called()
             pending.set_result(lookup_filings("AMD", request=sec_denied))
             app.run()
@@ -120,7 +122,7 @@ class TickerNewsAppTests(TestCase):
             patch("equity_search_view.find_listings", return_value=[ORLY]),
             patch("equity_search_view.SEC_WORKERS.submit", return_value=pending),
             patch("equity_search_view.monotonic", side_effect=[0, 17]),
-            patch("equity_market.prices", return_value=(CLOSES, None)),
+            patch("equity_market.prices", return_value=(BARS, None)),
             patch.dict("os.environ", UNCONFIGURED_ENV),
             patch("equity_market.publisher_news", return_value=([YAHOO_ROW], Coverage("Yahoo Finance", None, "확인", ""))),
         ):
@@ -160,7 +162,7 @@ class TickerNewsAppTests(TestCase):
                     patch.dict("os.environ", env),
                     patch("equity_search_view.find_listings", return_value=[ORLY]),
                     patch("equity_search_view.SEC_WORKERS.submit", return_value=pending),
-                    patch("equity_market.prices", return_value=(CLOSES, None)),
+                    patch("equity_market.prices", return_value=(BARS, None)),
                     patch("equity_market.finnhub_news", partial(finnhub_news, request=api_request, checked=CHECKED)),
                     patch("equity_market.publisher_news", return_value=([YAHOO_ROW], Coverage("Yahoo Finance", None, "확인", ""))),
                 ):
@@ -172,4 +174,4 @@ class TickerNewsAppTests(TestCase):
                 self.assertEqual(app.dataframe[0].value["제공 경로"].tolist(), providers)
                 self.assertIn("SEC 공시", [item.value for item in app.subheader])
                 self.assertIn("SEC EDGAR", app.dataframe[1].value["출처"].tolist())
-                self.assertFalse(any("SEC EDGAR" in item.value for item in app.text))
+                self.assertFalse(any("SEC EDGAR" in item.value for item in app.markdown))
