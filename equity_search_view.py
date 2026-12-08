@@ -19,6 +19,24 @@ from official_news_view import display_time, news_table, recent_by_source, show_
 
 SEC_WORKERS = ThreadPoolExecutor(max_workers=2, thread_name_prefix="equity-sec")
 SEC_WAIT_SECONDS = 17
+CHART_RANGES = {"1개월": 1, "3개월": 3, "6개월": 6, "1년": 12}
+DEFAULT_CHART_RANGE = "3개월"
+
+
+def slice_range(bars, label=DEFAULT_CHART_RANGE):
+    """Bars from `label` calendar months before the last session through the last session."""
+    months = CHART_RANGES.get(label, CHART_RANGES[DEFAULT_CHART_RANGE])
+    if bars.empty:
+        return bars
+    return bars.loc[bars.index > bars.index[-1] - pd.DateOffset(months=months)]
+
+
+@st.fragment
+def show_chart(bars):
+    # A fragment reruns alone, so changing the range redraws only the chart.
+    label = st.segmented_control("차트 기간", list(CHART_RANGES), default=DEFAULT_CHART_RANGE,
+                                 key="equity_chart_range", label_visibility="collapsed")
+    st.altair_chart(daily_chart(slice_range(bars, label or DEFAULT_CHART_RANGE)), width="stretch")
 
 
 def render():
@@ -97,7 +115,7 @@ def show_equity(listing, result):
         latest = bars.index[-1]
         st.metric("최근 완료 일봉 종가 (USD)", f"${bars['Close'].iloc[-1]:,.4f}".rstrip("0").rstrip("."))
         st.caption(f"가격 기준 {latest:%Y-%m-%d %H:%M %Z (%z)} · 정규장 마감 · Yahoo Finance · 제공 지연 가능")
-        st.altair_chart(daily_chart(bars), width="stretch")
+        show_chart(bars)
 
     current, brief = search_briefs(official, articles, checked)
     st.subheader("현재 뉴스")
@@ -107,7 +125,7 @@ def show_equity(listing, result):
     if price_error or bars.empty:
         show_brief(brief, "최근 14일간 조회한 자료에 추가로 요약할 회사 발표나 관련 보도가 없습니다.")
     else:
-        for heading, text in situation_summary(bars, current, brief, history if "error" not in history else None):
+        for heading, text in situation_summary(slice_range(bars, "1개월"), current, brief, history if "error" not in history else None):
             st.markdown(f"**{heading}** · {escape_markdown(text)}")
         if brief:
             st.markdown("**뉴스 근거**")
