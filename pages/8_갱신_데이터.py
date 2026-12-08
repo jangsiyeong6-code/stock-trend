@@ -124,16 +124,32 @@ except Exception as exc:
     st.error(f"과거 종가를 확인하지 못했습니다. {exc}")
     st.stop()
 st.caption(f"수정 종가 조회 시각(UTC) {price_checked:%Y-%m-%d %H:%M}")
-n = results["excess"].count()
-hits = int(results["beat_spy"].sum())
+comparable = results.dropna(subset=["excess"])
+n = len(comparable)
+hits = int(comparable["beat_spy"].sum())
+mean_excess = f"{comparable['excess'].mean() * 100:.2f}%p" if n else "—"
+outperformance = f"{hits / n:.2%} ({hits}/{n})" if n else "—"
+
+mean_column, rate_column = st.columns(2)
+mean_column.metric("평균 초과수익률", mean_excess)
+rate_column.metric("SPY 상회 비율", outperformance)
 st.caption(f"{ticker} · 신규 급증 {len(results)}건 중 비교 가능 {n}건 · SPY 상회 {hits}건")
+if not n:
+    st.info("종목과 SPY 수익률을 모두 확인할 수 있는 사례가 없습니다.")
+
 table = results.rename_axis("급증 주 시작일").reset_index()
 for column in ["급증 주 시작일", "start_session", "end_session"]:
     table[column] = table[column].dt.date
-table["초과수익률(%p)"] = (table["excess"] * 100).round(2)
+return_columns = {"stock_ret": "종목 수익률(%)", "spy_ret": "SPY 수익률(%)", "excess": "초과수익률(%p)"}
+table[list(return_columns)] = (table[list(return_columns)] * 100).round(2)
 st.dataframe(
     table.sort_values("급증 주 시작일", ascending=False)[
-        ["급증 주 시작일", "start_session", "end_session", "초과수익률(%p)", "unavailable_reason"]
-    ].rename(columns={"start_session": "비교 시작일", "end_session": "비교 종료일", "unavailable_reason": "빈칸 사유"}),
+        ["급증 주 시작일", "start_session", "end_session", *return_columns, "unavailable_reason"]
+    ].rename(columns={
+        "start_session": "비교 시작일",
+        "end_session": "비교 종료일",
+        **return_columns,
+        "unavailable_reason": "빈칸 사유",
+    }),
     hide_index=True,
 )
