@@ -70,7 +70,7 @@ def completed_daily_bars(frame, checked):
 def prices(symbol):
     try:
         checked = datetime.now(timezone.utc)
-        frame = yf.Ticker(symbol).history(period="1mo", interval="1d", auto_adjust=False,
+        frame = yf.Ticker(symbol).history(period="1y", interval="1d", auto_adjust=False,
                                           prepost=False, timeout=8, raise_errors=True)
         return completed_daily_bars(frame, checked), None
     except PROVIDER_ERRORS as exc:

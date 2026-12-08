@@ -177,3 +177,24 @@ class EquitySearchTests(TestCase):
         self.assertFalse(app.exception)
         self.assertFalse(app.header)
         self.assertEqual(app.error[0].value, "종목 목록 조회에 실패했습니다.")
+
+
+class ChartRangeTests(TestCase):
+    def bars(self):
+        index = pd.bdate_range("2025-12-01", "2026-12-04")
+        return pd.DataFrame({"Close": range(len(index))}, index=index)
+
+    def test_default_is_three_months_and_options_nest(self):
+        import equity_search_view as view
+        bars = self.bars()
+        self.assertEqual(view.DEFAULT_CHART_RANGE, "3개월")
+        sizes = [len(view.slice_range(bars, label)) for label in view.CHART_RANGES]
+        self.assertEqual(sizes, sorted(sizes))
+        self.assertEqual(len(set(sizes)), 4)
+        default = view.slice_range(bars)
+        self.assertEqual(default.index[-1], bars.index[-1])
+        self.assertGreater(default.index[0], pd.Timestamp("2026-09-04"))
+        self.assertLessEqual(default.index[0], pd.Timestamp("2026-09-08"))
+        self.assertEqual(view.slice_range(bars, "1년").index[0], pd.Timestamp("2025-12-05"))
+        self.assertEqual(len(view.slice_range(bars, "bogus")), len(default))
+        self.assertTrue(view.slice_range(bars.iloc[0:0]).empty)
