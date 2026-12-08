@@ -1,0 +1,435 @@
+symbol,korean_name,english_name,aliases
+NVDA,엔비디아,NVIDIA Corporation,엔비|엔비디아주|nvidia|엔비다
+TSLA,테슬라,Tesla Inc.,테슬|일론머스크회사|전기차대장
+AAPL,애플,Apple Inc.,아이폰|사과
+MSFT,마이크로소프트,Microsoft Corporation,마소|엠에스|마이크로소프트사
+GOOGL,알파벳 A,Alphabet Inc. Class A,알파벳|구글|구글a|알파벳a|알파벳 클래스a|구글 주식|google|alphabet
+GOOG,알파벳 C,Alphabet Inc. Class C,알파벳|구글|구글c|알파벳c|알파벳 클래스c|google|alphabet
+AMZN,아마존,Amazon.com Inc.,아마존닷컴|아마죤|amazon
+META,메타 플랫폼스,Meta Platforms Inc.,메타|페이스북|페북|인스타그램|인스타|facebook
+AVGO,브로드컴,Broadcom Inc.,브로드콤
+NFLX,넷플릭스,Netflix Inc.,넷플
+AMD,에이엠디,Advanced Micro Devices Inc.,어드밴스드 마이크로 디바이시스|암드|AMD
+INTC,인텔,Intel Corporation,
+QCOM,퀄컴,Qualcomm Incorporated,
+MU,마이크론,Micron Technology Inc.,마이크론 테크놀로지|마이크론테크
+TSM,TSMC,Taiwan Semiconductor Manufacturing,티에스엠씨|대만반도체|타이완 반도체|TSMC ADR|대만 tsmc
+ASML,에이에스엠엘,ASML Holding N.V.,asml홀딩|네덜란드 반도체
+ARM,암홀딩스,Arm Holdings plc,암|ARM 홀딩스
+SMCI,슈퍼마이크로컴퓨터,Super Micro Computer Inc.,슈마컴|슈퍼마이크로|슈퍼 마이크로 컴퓨터
+PLTR,팔란티어,Palantir Technologies Inc.,팔란티어 테크놀로지스|팔란|팔란티르
+IONQ,아이온큐,IonQ Inc.,아이온|아이온큐주
+RGTI,리게티 컴퓨팅,Rigetti Computing Inc.,리게티|리게티컴퓨팅
+QBTS,디웨이브 퀀텀,D-Wave Quantum Inc.,디웨이브|디웨이브퀀텀|퀀텀컴퓨팅
+QUBT,퀀텀 컴퓨팅,Quantum Computing Inc.,퀀텀컴퓨팅
+MSTR,마이크로스트래티지,MicroStrategy Incorporated,마이크로스트레티지|마스트|스트래티지|strategy
+COIN,코인베이스,Coinbase Global Inc.,코인베이스글로벌
+HOOD,로빈후드,Robinhood Markets Inc.,로빈훗|로빈후드마켓
+SOFI,소파이,SoFi Technologies Inc.,소파이테크놀로지스
+RDDT,레딧,Reddit Inc.,
+SNOW,스노우플레이크,Snowflake Inc.,스노플레이크
+CRWD,크라우드스트라이크,CrowdStrike Holdings Inc.,크라우드 스트라이크
+PANW,팔로알토 네트웍스,Palo Alto Networks Inc.,팔로알토|팔로알토네트웍스|팔로알토네트웍
+NET,클라우드플레어,Cloudflare Inc.,클라우드 플레어
+SHOP,쇼피파이,Shopify Inc.,
+UBER,우버,Uber Technologies Inc.,우버테크놀로지스
+ABNB,에어비앤비,Airbnb Inc.,에어비엔비
+SPOT,스포티파이,Spotify Technology S.A.,
+RBLX,로블록스,Roblox Corporation,
+U,유니티,Unity Software Inc.,유니티소프트웨어
+DKNG,드래프트킹스,DraftKings Inc.,
+ORCL,오라클,Oracle Corporation,
+CRM,세일즈포스,Salesforce Inc.,
+ADBE,어도비,Adobe Inc.,
+NOW,서비스나우,ServiceNow Inc.,
+IBM,아이비엠,International Business Machines Corporation,IBM|인터내셔널 비즈니스 머신스
+CSCO,시스코,Cisco Systems Inc.,시스코시스템즈
+AMAT,어플라이드 머티어리얼즈,Applied Materials Inc.,어플라이드머티리얼즈|어플라이드 머티리얼즈|어플라이드|AMAT
+LRCX,램리서치,Lam Research Corporation,램 리서치
+KLAC,케이엘에이,KLA Corporation,KLA|케이엘에이코퍼레이션
+TXN,텍사스 인스트루먼트,Texas Instruments Incorporated,텍사스인스트루먼트|텍사스 인스트루먼츠|TI
+NXPI,엔엑스피,NXP Semiconductors N.V.,NXP|엔엑스피 반도체
+SWKS,스카이웍스,Skyworks Solutions Inc.,스카이웍스 솔루션스
+MRVL,마벨 테크놀로지,Marvell Technology Inc.,마벨
+ON,온세미,ON Semiconductor Corporation,온 세미컨덕터|온세미컨덕터
+WDC,웨스턴디지털,Western Digital Corporation,웨스턴 디지털|웨디
+STX,시게이트,Seagate Technology Holdings PLC,시게이트테크놀로지
+CDNS,케이던스,Cadence Design Systems Inc.,케이던스 디자인 시스템즈|케이던스디자인
+CDW,씨디더블유,CDW Corporation,CDW
+FFIV,에프파이브,F5 Inc.,F5|에프5
+OKTA,옥타,Okta Inc.,
+HUBS,허브스팟,HubSpot Inc.,
+QLYS,퀄리스,Qualys Inc.,
+NABL,엔에이블,N-able Inc.,엔에이블
+TRMB,트림블,Trimble Inc.,
+DXC,디엑스씨 테크놀로지,DXC Technology Company,DXC|디엑스씨
+FORM,폼팩터,FormFactor Inc.,
+CRSR,커세어 게이밍,Corsair Gaming Inc.,커세어
+PCTY,페이로시티,Paylocity Holding Corporation,
+PAYX,페이첵스,Paychex Inc.,
+JKHY,잭헨리,Jack Henry & Associates Inc.,잭 헨리 앤 어소시에이츠|잭헨리앤어소시에이츠
+FDS,팩트셋,FactSet Research Systems Inc.,팩트셋 리서치 시스템즈
+MSCI,엠에스씨아이,MSCI Inc.,MSCI|msci
+TRIP,트립어드바이저,TripAdvisor Inc.,
+RELY,레미틀리,Remitly Global Inc.,리미틀리|레미틀리 글로벌
+DASH,도어대시,DoorDash Inc.,
+HIMS,힘스앤허스,Hims & Hers Health Inc.,힘스 앤 허스|힘스|힘스앤허스헬스
+PYPL,페이팔,PayPal Holdings Inc.,
+SQ,블록,Block Inc.,스퀘어|블록 inc
+V,비자,Visa Inc.,비자카드
+MA,마스터카드,Mastercard Incorporated,마스터 카드
+JPM,제이피모건,JP Morgan Chase & Co.,JP모건|jp모건|제이피 모건|제이피모간|JP모간|모건체이스|제이피모건체이스
+BAC,뱅크오브아메리카,Bank of America Corporation,뱅크 오브 아메리카|뱅오아|뱅크오브어메리카
+GS,골드만삭스,Goldman Sachs Group Inc.,골드만 삭스
+MS,모건스탠리,Morgan Stanley,모건 스탠리
+WFC,웰스파고,Wells Fargo & Company,웰스 파고
+C,씨티그룹,Citigroup Inc.,씨티|시티그룹|씨티은행
+BRK.B,버크셔 해서웨이,Berkshire Hathaway Inc. Class B,버크셔|버크셔해서웨이|버크셔 해서웨이 B|워렌버핏회사|워런버핏|brk
+BLK,블랙록,BlackRock Inc.,블랙락
+AXP,아메리칸 익스프레스,American Express Company,아멕스|아메리칸익스프레스
+HBAN,헌팅턴 뱅크셰어스,Huntington Bancshares Incorporated,헌팅턴|헌팅턴뱅크
+ONB,올드 내셔널 뱅콥,Old National Bancorp,올드내셔널|올드내셔널뱅콥
+UBSI,유나이티드 뱅크셰어스,United Bankshares Inc.,유나이티드뱅크셰어스
+CBSH,커머스 뱅크셰어스,Commerce Bancshares Inc.,커머스뱅크셰어스
+HOMB,홈뱅크셰어스,Home BancShares Inc.,홈 뱅크셰어스
+WABC,웨스트아메리카 뱅콥,Westamerica Bancorporation,웨스트아메리카|웨스트아메리카뱅콥
+FLG,플래그스타 뱅크,Flagstar Bank N.A.,플래그스타|뉴욕커뮤니티뱅콥|NYCB
+RJF,레이몬드 제임스,Raymond James Financial Inc.,레이먼드 제임스|레이몬드제임스
+JEF,제프리스,Jefferies Financial Group Inc.,제프리스 파이낸셜
+ARES,아레스 매니지먼트,Ares Management Corporation,아레스
+AAMI,아카디안 에셋 매니지먼트,Acadian Asset Management Inc.,아카디안|아카디안에셋
+FHI,페더레이티드 허미스,Federated Hermes Inc.,페더레이티드
+PJT,피제이티 파트너스,PJT Partners Inc.,PJT|피제이티
+CBOE,씨보,Cboe Global Markets Inc.,시보|CBOE|씨보 글로벌 마켓
+CRBG,코어브리지 파이낸셜,Corebridge Financial Inc.,코어브리지
+ECPG,앙코르 캐피탈,Encore Capital Group Inc.,앙코르캐피탈|앙코르
+ESNT,에센트 그룹,Essent Group Ltd.,에센트
+KMPR,켐퍼,Kemper Corporation,켐퍼코퍼레이션
+AGNC,에이지엔씨 인베스트먼트,AGNC Investment Corp.,AGNC|에이지엔씨
+ARR,에이알모어,ARMOUR Residential REIT Inc.,아머 레지덴셜|ARMOUR|ARR
+BXMT,블랙스톤 모기지 트러스트,Blackstone Mortgage Trust Inc.,블랙스톤모기지
+ADAM,아다마스 트러스트,Adamas Trust Inc.,아다마스
+WMT,월마트,Walmart Inc.,월맛
+COST,코스트코,Costco Wholesale Corporation,코스트코홀세일|코스코
+HD,홈디포,Home Depot Inc.,홈 디포
+TGT,타겟,Target Corporation,타깃
+LOW,로우스,Lowe's Companies Inc.,로우즈
+NKE,나이키,Nike Inc.,
+SBUX,스타벅스,Starbucks Corporation,스벅
+MCD,맥도날드,McDonald's Corporation,맥날
+KO,코카콜라,Coca-Cola Company,코크|코카 콜라
+PEP,펩시코,PepsiCo Inc.,펩시
+PG,프록터앤갬블,Procter & Gamble Company,프록터 앤 갬블|P&G|피앤지|프록터갬블
+DIS,디즈니,Walt Disney Company,월트디즈니|월트 디즈니
+CMCSA,컴캐스트,Comcast Corporation,
+BJ,비제이스 홀세일,BJ's Wholesale Club Holdings Inc.,비제이스|BJ홀세일
+ANF,아베크롬비 앤 피치,Abercrombie & Fitch Company,아베크롬비|아버크롬비|아베크롬비앤피치
+LULU,룰루레몬,lululemon athletica inc.,룰루레몬 애슬레티카|룰루
+CAKE,치즈케이크 팩토리,The Cheesecake Factory Incorporated,치즈케이크팩토리|치즈케이크
+CHEF,셰프 웨어하우스,The Chefs' Warehouse Inc.,쉐프웨어하우스|셰프스 웨어하우스
+WEN,웬디스,Wendy's Company,웬디
+SJM,스머커,The J.M. Smucker Company,스머커스|J.M. 스머커|JM스머커
+MDLZ,몬델리즈,Mondelez International Inc.,몬델레즈|몬델리즈 인터내셔널
+COCO,비타 코코,The Vita Coco Company Inc.,비타코코|비타코코컴퍼니
+FRPT,프레시펫,Freshpet Inc.,프레쉬펫
+REYN,레이놀즈 컨슈머 프로덕츠,Reynolds Consumer Products Inc.,레이놀즈
+EYE,내셔널 비전,National Vision Holdings Inc.,내셔널비전
+WHR,월풀,Whirlpool Corporation,
+CALY,캘러웨이 골프,Callaway Golf Company,캘러웨이|캘러웨이골프
+PLNT,플래닛 피트니스,Planet Fitness Inc.,플래닛피트니스
+SIRI,시리우스XM,SiriusXM Holdings Inc.,시리우스엑스엠|시리우스 XM|시리우스
+PENN,펜 엔터테인먼트,PENN Entertainment Inc.,펜엔터테인먼트|펜내셔널
+CZR,시저스 엔터테인먼트,Caesars Entertainment Inc.,시저스
+RCL,로열 캐리비안,Royal Caribbean Cruises Ltd.,로얄캐리비안|로열캐리비안크루즈
+CCL,카니발,Carnival Corporation,카니발 크루즈
+VAC,메리어트 베케이션스,Marriott Vacations Worldwide Corporation,메리어트 베케이션|메리어트베케이션스 월드와이드
+RHP,라이먼 호스피탈리티,Ryman Hospitality Properties Inc.,라이먼|라이먼호스피탈리티
+CHH,초이스 호텔스,Choice Hotels International Inc.,초이스호텔|초이스호텔스인터내셔널
+APLE,애플 호스피탈리티,Apple Hospitality REIT Inc.,애플호스피탈리티
+MAR,메리어트,Marriott International Inc.,메리어트 인터내셔널
+HLT,힐튼,Hilton Worldwide Holdings Inc.,힐튼월드와이드
+BA,보잉,Boeing Company,
+LMT,록히드마틴,Lockheed Martin Corporation,록히드 마틴
+RTX,레이시온,RTX Corporation,RTX|레이시온 테크놀로지스
+CAT,캐터필러,Caterpillar Inc.,캐터필라
+DE,디어,Deere & Company,존디어|존 디어|디어앤컴퍼니
+GE,제너럴 일렉트릭,GE Aerospace,GE|지이|제너럴일렉트릭|GE 에어로스페이스
+HON,허니웰,Honeywell International Inc.,
+UPS,유피에스,United Parcel Service Inc.,UPS|유나이티드 파슬 서비스|유나이티드파슬서비스
+FDX,페덱스,FedEx Corporation,페드엑스
+AIR,에이에이알,AAR Corp.,AAR|에이에이알코퍼레이션
+SKYW,스카이웨스트,SkyWest Inc.,
+DAL,델타항공,Delta Air Lines Inc.,델타 항공|델타
+UAL,유나이티드항공,United Airlines Holdings Inc.,유나이티드 항공
+KNX,나이트 스위프트,Knight-Swift Transportation Holdings Inc.,나이트스위프트|나이트스위프트 트랜스포테이션
+SAIA,사이아,Saia Inc.,사이아 트럭킹
+GWW,그레인저,W.W. Grainger Inc.,W.W. 그레인저|WW그레인저
+IEX,아이덱스,IDEX Corporation,IDEX
+LECO,링컨 일렉트릭,Lincoln Electric Holdings Inc.,링컨일렉트릭
+RRX,리걸 렉스노드,Regal Rexnord Corporation,리갈렉스노드|리걸렉스노드
+MIDD,미들비,The Middleby Corporation,
+SXI,스탠덱스,Standex International Corporation,스탠덱스 인터내셔널
+NPK,내셔널 프레스토,National Presto Industries Inc.,내셔널프레스토
+ALSN,앨리슨 트랜스미션,Allison Transmission Holdings Inc.,앨리슨트랜스미션|앨리슨
+ALG,알라모 그룹,Alamo Group Inc.,알라모그룹
+FLR,플루어,Fluor Corporation,
+STRL,스털링 인프라스트럭처,Sterling Infrastructure Inc.,스털링인프라
+CACI,카시,CACI International Inc.,CACI|카씨아이
+LDOS,레이도스,Leidos Holdings Inc.,레이도스홀딩스
+KRMN,카르만 홀딩스,Karman Holdings Inc.,카르만|카만
+MSA,엠에스에이 세이프티,MSA Safety Incorporated,MSA|MSA세이프티
+TREX,트렉스,Trex Company Inc.,트렉스컴퍼니
+BCC,보이시 캐스케이드,Boise Cascade L.L.C.,보이시캐스케이드
+GRBK,그린 브릭 파트너스,Green Brick Partners Inc.,그린브릭|그린브릭파트너스
+CMC,커머셜 메탈스,Commercial Metals Company,커머셜메탈스
+ATI,에이티아이,ATI Inc.,ATI
+HCC,워리어 메트 콜,Warrior Met Coal Inc.,워리어메트콜|워리어 메트
+AXTA,액솔타,Axalta Coating Systems Ltd.,액솔타 코팅 시스템즈|악살타
+CBT,캐벗,Cabot Corporation,캐봇|캐벗코퍼레이션
+FUL,에이치비 풀러,H. B. Fuller Company,풀러|HB풀러|H.B. 풀러
+IOSP,이노스펙,Innospec Inc.,
+ESI,엘리먼트 솔루션스,Element Solutions Inc.,엘리먼트솔루션즈
+DOW,다우,Dow Inc.,다우케미칼|다우 케미칼
+LIN,린데,Linde plc,
+ALB,알베말,Albemarle Corporation,앨버말|알버말|알베말
+AMCR,암코,Amcor plc,암코어|암코 plc
+XOM,엑슨모빌,ExxonMobil Holdings Corporation,엑손모빌|엑슨 모빌|엑손 모빌
+CVX,쉐브론,Chevron Corporation,셰브론
+COP,코노코필립스,ConocoPhillips,코노코 필립스
+OXY,옥시덴탈,Occidental Petroleum Corporation,옥시덴탈 페트롤리엄
+DVN,데본 에너지,Devon Energy Corporation,데본에너지|데본
+BKR,베이커 휴즈,Baker Hughes Company,베이커휴즈
+LPG,도리안 엘피지,Dorian LPG Ltd.,도리안|도리안LPG
+DTM,디티 미드스트림,DT Midstream Inc.,DT미드스트림
+SEI,솔라리스 에너지 인프라스트럭처,Solaris Energy Infrastructure Inc.,솔라리스|솔라리스에너지
+NXT,넥스트파워,Nextpower Inc.,넥스트랙커|넥스트랙|넥스트레이커
+INVX,이노벡스 인터내셔널,Innovex International Inc.,이노벡스
+FSLR,퍼스트솔라,First Solar Inc.,퍼스트 솔라
+ENPH,엔페이즈 에너지,Enphase Energy Inc.,엔페이즈
+NEE,넥스트에라 에너지,NextEra Energy Inc.,넥스트에라|넥스트에라에너지
+AEE,아메렌,Ameren Corporation,
+CNP,센터포인트 에너지,CenterPoint Energy Inc.,센터포인트|센터포인트에너지
+WEC,더블유이씨 에너지,WEC Energy Group Inc.,WEC|WEC에너지|WEC에너지그룹
+NJR,뉴저지 리소시스,NewJersey Resources Corporation,뉴저지리소시스
+MDU,엠디유 리소시스,MDU Resources Group Inc.,MDU|엠디유
+CWEN,클리어웨이 에너지,Clearway Energy Inc.,클리어웨이
+GLPI,게이밍 앤 레저 프로퍼티스,Gaming and Leisure Properties Inc.,게이밍앤레저|GLPI
+EQIX,에퀴닉스,Equinix Inc.,에퀴닉스리츠
+ARE,알렉산드리아 부동산,Alexandria Real Estate Equities Inc.,알렉산드리아|알렉산드리아리얼에스테이트
+AMH,아메리칸 홈즈 포 렌트,American Homes 4 Rent,아메리칸홈즈|아메리칸 홈스 포 렌트
+IIPR,이노베이티브 인더스트리얼 프로퍼티스,Innovative Industrial Properties Inc.,이노베이티브인더스트리얼|IIPR
+CUBE,큐브스마트,CubeSmart,
+STAG,스태그 인더스트리얼,Stag Industrial Inc.,스태그
+TRNO,테레노 리얼티,Terreno Realty Corporation,테레노
+O,리얼티인컴,Realty Income Corporation,리얼티 인컴|리얼티인컴리츠
+JNJ,존슨앤존슨,Johnson & Johnson,존슨 앤 존슨|J&J|존슨앤드존슨
+LLY,일라이릴리,Eli Lilly and Company,일라이 릴리|릴리|엘리릴리
+NVO,노보 노디스크,Novo Nordisk A/S,노보노디스크|노보|위고비
+PFE,화이자,Pfizer Inc.,
+MRK,머크,Merck & Co. Inc.,머크앤컴퍼니|MSD
+ABBV,애브비,AbbVie Inc.,
+UNH,유나이티드헬스,UnitedHealth Group Incorporated,유나이티드헬스그룹|유나이티드 헬스|유헬
+MRNA,모더나,Moderna Inc.,
+CVS,씨브이에스 헬스,CVS Health Corporation,CVS|씨브이에스
+MOH,몰리나 헬스케어,Molina Healthcare Inc.,몰리나|몰리나헬스케어
+EHC,인컴패스 헬스,Encompass Health Corporation,인컴패스헬스|엔컴패스 헬스
+IQV,아이큐비아,IQVIA Holdings Inc.,IQVIA|아이큐비아홀딩스
+CRL,찰스 리버 래버러토리스,Charles River Laboratories International Inc.,찰스리버|찰스리버래버러토리
+MTD,메틀러 토레도,Mettler-Toledo International Inc.,메틀러토레도|메틀러
+BMRN,바이오마린,BioMarin Pharmaceutical Inc.,바이오마린 파마슈티컬
+ROIV,로이반트,Roivant Sciences Ltd.,로이반트 사이언시스
+OMCL,옴니셀,Omnicell Inc.,
+STAA,스타 서지컬,STAAR Surgical Company,스타서지컬|STAAR
+HTH,힐탑 홀딩스,Hilltop Holdings Inc.,힐탑
+PRLB,프로토 랩스,Proto Labs Inc.,프로토랩스
+MBGL,모빌리티 글로벌,Mobility Global Inc.,모빌리티글로벌
+MFP,미데라 푸드 프로세싱,Midera Food Processing Inc.,미데라|미데라푸드
+AGNT,에이지엔티,AGNT Inc.,AGNT
+VAL,발라리스,Valaris Limited,발라리스 리미티드
+VYX,엔씨알 복스,NCR Voyix Corporation,NCR 복스|엔씨알복스|NCR
+SPY,SPY,SPDR S&P 500 ETF Trust,스파이|에스피와이|S&P500 ETF|S&P 500 ETF|에스앤피500|SPDR S&P 500|스파이 ETF|미국 대표지수
+VOO,VOO,Vanguard S&P 500 ETF,보오|뱅가드 S&P500|뱅가드 S&P 500|뱅가드 에스앤피500|뱅가드500
+IVV,IVV,iShares Core S&P 500 ETF,아이셰어즈 S&P500|아이셰어즈 코어 S&P 500
+QQQ,QQQ,Invesco QQQ Trust,큐큐큐|나스닥100|나스닥 100 ETF|인베스코 QQQ|나스닥100 ETF|나스닥 ETF
+QQQM,QQQM,Invesco NASDAQ 100 ETF,큐큐큐엠|인베스코 나스닥100
+TQQQ,TQQQ,ProShares UltraPro QQQ,티큐큐큐|나스닥 3배|나스닥3배|나스닥 3배 레버리지|프로셰어즈 울트라프로 QQQ
+SQQQ,SQQQ,ProShares UltraPro Short QQQ,에스큐큐큐|나스닥 인버스 3배|나스닥 인버스
+SOXL,SOXL,Direxion Daily Semiconductor Bull 3X Shares,속슬|반도체 3배|반도체3배|반도체 레버리지
+SOXS,SOXS,Direxion Daily Semiconductor Bear 3X Shares,속스|반도체 인버스
+SOXX,SOXX,iShares Semiconductor ETF,아이셰어즈 반도체
+SMH,SMH,VanEck Semiconductor ETF,반에크 반도체|반도체 ETF
+SPXL,SPXL,Direxion Daily S&P 500 Bull 3X Shares,S&P500 3배|에스앤피 3배|S&P 3배
+UPRO,UPRO,ProShares UltraPro S&P500,S&P500 3배 프로셰어즈
+VTI,VTI,Vanguard Total Stock Market ETF,뱅가드 토탈|미국 전체시장|미국 전체 주식시장
+VT,VT,Vanguard Total World Stock ETF,뱅가드 전세계|전세계 ETF
+DIA,DIA,SPDR Dow Jones Industrial Average ETF Trust,다이아|다우존스 ETF|다우존스30|다우 ETF|다우지수 ETF
+IWM,IWM,iShares Russell 2000 ETF,러셀2000|러셀 2000|소형주 ETF|러셀2000 ETF
+SCHD,SCHD,Schwab U.S. Dividend Equity ETF,슈드|슈왑 배당|배당 ETF|미국 배당 ETF|배당성장 ETF|슈왑 미국 배당
+JEPI,JEPI,JPMorgan Equity Premium Income ETF,제피|제이피모건 커버드콜|커버드콜 ETF|JP모건 에쿼티 프리미엄
+JEPQ,JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,젭큐|나스닥 커버드콜|JP모건 나스닥 프리미엄
+QYLD,QYLD,Global X NASDAQ 100 Covered Call ETF,큐와이엘디|나스닥 커버드콜 글로벌엑스
+VIG,VIG,Vanguard Dividend Appreciation ETF,배당성장|뱅가드 배당성장
+VYM,VYM,Vanguard High Dividend Yield ETF,뱅가드 고배당|고배당 ETF
+DGRO,DGRO,iShares Core Dividend Growth ETF,아이셰어즈 배당성장
+XLK,XLK,Technology Select Sector SPDR Fund,기술주 ETF|테크 ETF|기술 섹터
+XLF,XLF,Financial Select Sector SPDR Fund,금융주 ETF|금융 섹터
+XLE,XLE,Energy Select Sector SPDR Fund,에너지 ETF|에너지 섹터
+XLV,XLV,Health Care Select Sector SPDR Fund,헬스케어 ETF|헬스케어 섹터
+XLY,XLY,Consumer Discretionary Select Sector SPDR Fund,경기소비재 ETF
+XLP,XLP,Consumer Staples Select Sector SPDR Fund,필수소비재 ETF
+XLI,XLI,Industrial Select Sector SPDR Fund,산업재 ETF
+XLU,XLU,Utilities Select Sector SPDR Fund,유틸리티 ETF
+XLC,XLC,Communication Services Select Sector SPDR Fund,커뮤니케이션 ETF
+ARKK,ARKK,ARK Innovation ETF,아크 이노베이션|캐시우드|캐시 우드|아크인베스트|아크 ETF
+VGT,VGT,Vanguard Information Technology ETF,뱅가드 정보기술
+TLT,TLT,iShares 20+ Year Treasury Bond ETF,미국 장기채|장기채 ETF|미국채 20년|국채 20년
+TMF,TMF,Direxion Daily 20+ Year Treasury Bull 3X Shares,장기채 3배|미국채 3배|국채 3배
+TLH,TLH,iShares 10-20 Year Treasury Bond ETF,
+IEF,IEF,iShares 7-10 Year Treasury Bond ETF,미국 중기채|국채 10년
+SHY,SHY,iShares 1-3 Year Treasury Bond ETF,미국 단기채|단기채 ETF
+BND,BND,Vanguard Total Bond Market ETF,뱅가드 채권|종합채권 ETF
+AGG,AGG,iShares Core U.S. Aggregate Bond ETF,미국 종합채권|채권 ETF
+HYG,HYG,iShares iBoxx High Yield Corporate Bond ETF,하이일드|하이일드 ETF|고수익채권
+LQD,LQD,iShares iBoxx Investment Grade Corporate Bond ETF,투자등급 회사채|회사채 ETF
+SGOV,SGOV,iShares 0-3 Month Treasury Bond ETF,초단기채|초단기 국채|단기국채 ETF
+BIL,BIL,SPDR Bloomberg 1-3 Month T-Bill ETF,초단기 국채 ETF|T-Bill
+GLD,GLD,SPDR Gold Shares,금 ETF|골드 ETF|금|금값|스파이더 골드
+IAU,IAU,iShares Gold Trust,아이셰어즈 금|아이셰어즈 골드
+SLV,SLV,iShares Silver Trust,은 ETF|은|실버 ETF|은값
+USO,USO,United States Oil Fund LP,원유 ETF|유가 ETF|WTI ETF|오일 ETF
+UNG,UNG,United States Natural Gas Fund LP,천연가스 ETF|가스 ETF
+BITO,BITO,ProShares Bitcoin Strategy ETF,비트코인 선물 ETF|비토
+IBIT,IBIT,iShares Bitcoin Trust ETF,아이비트|블랙록 비트코인|비트코인 ETF|비트코인 현물 ETF|아이셰어즈 비트코인
+FBTC,FBTC,Fidelity Wise Origin Bitcoin Fund,피델리티 비트코인
+ETHA,ETHA,iShares Ethereum Trust ETF,이더리움 ETF|이더 ETF|블랙록 이더리움
+GBTC,GBTC,Grayscale Bitcoin Trust ETF,그레이스케일 비트코인|그레이스케일
+VNQ,VNQ,Vanguard Real Estate ETF,뱅가드 리츠|리츠 ETF|부동산 ETF
+VXUS,VXUS,Vanguard Total International Stock ETF,뱅가드 해외|미국 제외 전세계
+VEA,VEA,Vanguard FTSE Developed Markets ETF,선진국 ETF|뱅가드 선진국
+VWO,VWO,Vanguard FTSE Emerging Markets ETF,신흥국 ETF|뱅가드 신흥국
+EEM,EEM,iShares MSCI Emerging Markets ETF,신흥국|이머징마켓|이머징 ETF
+EFA,EFA,iShares MSCI EAFE ETF,선진국 지수|이에프에이
+FXI,FXI,iShares China Large-Cap ETF,중국 ETF|차이나 라지캡|중국 대형주 ETF|중국 대형주
+KWEB,KWEB,KraneShares CSI China Internet ETF,중국 인터넷 ETF|크레인셰어즈 중국 인터넷
+EWY,EWY,iShares MSCI South Korea ETF,한국 ETF|미국상장 한국 ETF|한국 etf
+EWJ,EWJ,iShares MSCI Japan ETF,일본 ETF
+INDA,INDA,iShares MSCI India ETF,인도 ETF
+VIXY,VIXY,ProShares VIX Short-Term Futures ETF,변동성 ETF|VIX ETF|VIX 선물
+UVXY,UVXY,ProShares Ultra VIX Short-Term Futures ETF,우브식스|공포지수 ETF
+SPLG,SPLG,SPDR Portfolio S&P 500 ETF,SPDR 포트폴리오 S&P500|스플지
+SCHG,SCHG,Schwab U.S. Large-Cap Growth ETF,슈왑 성장주|슈왑 대형 성장
+VUG,VUG,Vanguard Growth ETF,뱅가드 성장주|성장주 ETF
+VTV,VTV,Vanguard Value ETF,뱅가드 가치주|가치주 ETF
+MGK,MGK,Vanguard Mega Cap Growth ETF,뱅가드 메가캡
+IWF,IWF,iShares Russell 1000 Growth ETF,러셀1000 성장
+RSP,RSP,Invesco S&P 500 Equal Weight ETF,S&P500 동일가중|동일가중 ETF
+BABA,알리바바,Alibaba Group Holding Limited,알리바바그룹|알리바바 ADR
+PDD,핀둬둬,PDD Holdings Inc.,PDD|테무|테무 모회사|핀둬둬홀딩스
+JD,징둥닷컴,JD.com Inc.,징둥|JD닷컴|제이디닷컴
+BIDU,바이두,Baidu Inc.,
+NIO,니오,NIO Inc.,
+XPEV,샤오펑,XPeng Inc.,샤오펭|엑스펑
+LI,리오토,Li Auto Inc.,리 오토|리샹
+BYDDY,비야디,BYD Company Limited ADR,BYD|비와이디
+TCEHY,텐센트,Tencent Holdings Limited ADR,텐센트홀딩스|위챗
+SONY,소니,Sony Group Corporation,소니그룹
+TM,도요타,Toyota Motor Corporation,토요타|도요타자동차|토요타자동차
+NVS,노바티스,Novartis AG,
+AZN,아스트라제네카,AstraZeneca PLC,
+SAP,에스에이피,SAP SE,SAP
+RIVN,리비안,Rivian Automotive Inc.,
+LCID,루시드,Lucid Group Inc.,루시드그룹|루시드모터스
+F,포드,Ford Motor Company,포드모터
+GM,제너럴 모터스,General Motors Company,GM|지엠|제너럴모터스
+LUV,사우스웨스트항공,Southwest Airlines Co.,사우스웨스트 항공|사우스웨스트
+ACHR,아처 에비에이션,Archer Aviation Inc.,아처|아처에비에이션|UAM 아처
+JOBY,조비 에비에이션,Joby Aviation Inc.,조비|조비에비에이션
+RKLB,로켓랩,Rocket Lab USA Inc.,로켓 랩|로켓랩 유에스에이
+ASTS,에이에스티 스페이스모바일,AST SpaceMobile Inc.,AST스페이스모바일|AST 스페이스모바일|에이에스티스페이스모바일
+LUNR,인튜이티브 머신스,Intuitive Machines Inc.,인튜이티브머신스
+OKLO,오클로,Oklo Inc.,
+SMR,뉴스케일 파워,NuScale Power Corporation,뉴스케일|뉴스케일파워|소형모듈원전
+CEG,콘스텔레이션 에너지,Constellation Energy Corporation,컨스텔레이션 에너지|콘스텔레이션
+VST,비스트라,Vistra Corp.,비스트라 에너지|비스트라코퍼레이션
+CCJ,카메코,Cameco Corporation,카메코 우라늄
+UEC,우라늄 에너지,Uranium Energy Corp.,유라늄에너지|UEC
+BE,블룸에너지,Bloom Energy Corporation,블룸 에너지
+PLUG,플러그파워,Plug Power Inc.,플러그 파워
+CRWV,코어위브,CoreWeave Inc.,코어 위브
+APP,앱러빈,AppLovin Corporation,앱플로빈
+DUOL,듀오링고,Duolingo Inc.,
+TTD,트레이드 데스크,The Trade Desk Inc.,트레이드데스크
+ZM,줌,Zoom Communications Inc.,줌비디오|줌 비디오|줌 커뮤니케이션즈
+DDOG,데이터독,Datadog Inc.,
+MDB,몽고디비,MongoDB Inc.,몽고DB|몽고 디비
+TEAM,아틀라시안,Atlassian Corporation,아틀라시안 코퍼레이션
+INTU,인튜이트,Intuit Inc.,
+WDAY,워크데이,Workday Inc.,
+ZS,지스케일러,Zscaler Inc.,제트스케일러
+FTNT,포티넷,Fortinet Inc.,
+PINS,핀터레스트,Pinterest Inc.,
+SNAP,스냅,Snap Inc.,스냅챗
+LYFT,리프트,Lyft Inc.,
+ETSY,엣시,Etsy Inc.,
+EBAY,이베이,eBay Inc.,
+W,웨이페어,Wayfair Inc.,
+CHWY,츄이,Chewy Inc.,
+GME,게임스탑,GameStop Corp.,게임스탑코퍼레이션|겜스탑
+AMC,AMC 엔터테인먼트,AMC Entertainment Holdings Inc.,AMC|에이엠씨|AMC엔터
+EA,일렉트로닉 아츠,Electronic Arts Inc.,EA|일렉트로닉아츠
+TTWO,테이크투,Take-Two Interactive Software Inc.,테이크투 인터랙티브|테이크투인터랙티브
+WBD,워너 브라더스 디스커버리,Warner Bros. Discovery Inc.,워너브라더스|워너 브러더스|워너브라더스디스커버리|디스커버리
+PARA,파라마운트,Paramount Global,파라마운트 글로벌
+T,에이티앤티,AT&T Inc.,AT&T|에이티엔티|애트앤티
+VZ,버라이즌,Verizon Communications Inc.,버라이존|버라이즌커뮤니케이션즈
+TMUS,티모바일,T-Mobile US Inc.,티모바일 US|티모바일US
+PM,필립모리스,Philip Morris International Inc.,필립 모리스
+MO,알트리아,Altria Group Inc.,알트리아그룹|말보로
+CL,콜게이트,Colgate-Palmolive Company,콜게이트 팜올리브|콜게이트팜올리브
+KMB,킴벌리클라크,Kimberly-Clark Corporation,킴벌리 클라크
+GIS,제너럴 밀스,General Mills Inc.,제너럴밀스
+KHC,크래프트 하인즈,The Kraft Heinz Company,크래프트하인즈
+HSY,허쉬,The Hershey Company,허시
+CELH,셀시우스,Celsius Holdings Inc.,셀시어스|셀시우스홀딩스
+MNST,몬스터 베버리지,Monster Beverage Corporation,몬스터|몬스터베버리지
+CMG,치폴레,Chipotle Mexican Grill Inc.,치폴레멕시칸그릴|치포틀레
+YUM,염 브랜즈,Yum! Brands Inc.,얌브랜즈|염브랜드|KFC모회사
+DPZ,도미노피자,Domino's Pizza Inc.,도미노 피자|도미노
+MELI,메르카도리브레,MercadoLibre Inc.,메르카도 리브레|메르카도리브르
+SE,씨 리미티드,Sea Limited,씨리미티드|씨리|쇼피
+GRAB,그랩,Grab Holdings Limited,그랩홀딩스
+CPNG,쿠팡,Coupang Inc.,쿠팡 inc|쿠팡주
+UMC,유나이티드 마이크로일렉트로닉스,United Microelectronics Corporation,UMC|유엠씨
+GFS,글로벌파운드리스,GlobalFoundries Inc.,글로벌 파운드리|글로벌파운드리
+ANET,아리스타 네트웍스,Arista Networks Inc.,아리스타|아리스타네트웍스
+DELL,델 테크놀로지스,Dell Technologies Inc.,델|델테크놀로지스
+HPQ,에이치피,HP Inc.,HP|휴렛팩커드|HP inc
+HPE,휴렛 팩커드 엔터프라이즈,Hewlett Packard Enterprise Company,HPE|휴렛팩커드엔터프라이즈
+VRT,버티브,Vertiv Holdings Co,버티브 홀딩스|버티브홀딩스
+ETN,이튼,Eaton Corporation plc,
+PWR,콴타 서비시스,Quanta Services Inc.,콴타|콴타서비스
+LITE,루멘텀,Lumentum Holdings Inc.,루멘텀홀딩스
+COHR,코히런트,Coherent Corp.,
+CLS,셀레스티카,Celestica Inc.,
+ALAB,아스테라 랩스,Astera Labs Inc.,아스테라랩스|아스테라
+NBIS,네비우스,Nebius Group N.V.,네비우스그룹
+SOUN,사운드하운드,SoundHound AI Inc.,사운드하운드 AI
+BBAI,빅베어AI,BigBear.ai Holdings Inc.,빅베어|빅베어 AI|빅베어에이아이
+AI,씨3 AI,C3.ai Inc.,C3.ai|씨쓰리에이아이|c3 ai
+TEM,템퍼스 AI,Tempus AI Inc.,템퍼스|템퍼스AI
+RXRX,리커전 파마슈티컬스,Recursion Pharmaceuticals Inc.,리커전
+CRSP,크리스퍼 테라퓨틱스,CRISPR Therapeutics AG,크리스퍼|크리스퍼테라퓨틱스
+NVAX,노바백스,Novavax Inc.,
+BNTX,바이오엔텍,BioNTech SE,바이온텍
+VRTX,버텍스,Vertex Pharmaceuticals Incorporated,버텍스 파마슈티컬스|버텍스파마
+REGN,리제네론,Regeneron Pharmaceuticals Inc.,리제네론 파마슈티컬스
+GILD,길리어드,Gilead Sciences Inc.,길리어드 사이언스
+AMGN,암젠,Amgen Inc.,
+ISRG,인튜이티브 서지컬,Intuitive Surgical Inc.,인튜이티브서지컬|인튜어티브서지컬|다빈치
+TMO,써모 피셔,Thermo Fisher Scientific Inc.,써모피셔|써모피셔사이언티픽|서모피셔
+ABT,애보트,Abbott Laboratories,애보트 래버러토리스
+MDT,메드트로닉,Medtronic plc,
+DXCM,덱스콤,DexCom Inc.,
+TDOC,텔라닥,Teladoc Health Inc.,텔레닥
+BFAM,브라이트 호라이즌스,Bright Horizons Family Solutions Inc.,브라이트호라이즌스|브라이트 호라이즌
+CXW,코어시빅,CoreCivic Inc.,코어 시빅
