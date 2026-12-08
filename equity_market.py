@@ -48,6 +48,9 @@ def completed_daily_bars(frame, checked):
         raise ValueError("Price close unavailable")
     bars = frame.reindex(columns=PRICE_COLUMNS).apply(pd.to_numeric, errors="coerce")
     bars = bars.where(np.isfinite(bars) & bars.gt(0))
+    if "Volume" in frame:
+        volume = pd.to_numeric(frame["Volume"], errors="coerce")
+        bars["Volume"] = volume.where(np.isfinite(volume) & volume.ge(0))
     bars = bars.loc[index.notna() & bars["Close"].notna()].sort_index(kind="stable")
 
     # Yahoo daily labels are exchange-local session dates. Use the shared US

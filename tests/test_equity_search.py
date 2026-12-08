@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from equity_brief import situation_brief
+from equity_brief import search_briefs, situation_brief
 from equity_market import Article, completed_daily_bars, parse_articles, unique_articles
 from equity_search import Listing, ListingUnavailable, NASDAQ, OTHER, find_listings
 from official_news import News
@@ -114,6 +114,56 @@ class EquitySearchTests(TestCase):
         self.assertEqual((second.kind, second.source, second.url), ("보도 관점", "Example News", viewpoint.url))
         self.assertIn("대비 성과를 비교", second.text)
         self.assertEqual(situation_brief([older], [unknown], CHECKED), [])
+
+    def test_current_news_takes_recent_events_without_repeating_them_in_summary(self):
+        recent = News("Acme launches Project Orion AI", "Acme newsroom", "https://example.org/orion", "",
+                      CHECKED - timedelta(days=1))
+        week_old = News("Acme reports 2026 financial results", "Acme newsroom", "https://example.org/results", "",
+                        CHECKED - timedelta(days=10))
+        reported = Article("Acme up 12% since last earnings report", "Example News",
+                           "https://example.org/report", CHECKED - timedelta(days=2))
+        viewpoint = Article("Is Acme stock underperforming the S&P 500?", "Example News",
+                            "https://example.org/analysis", CHECKED)
+        current, summary = search_briefs([recent, week_old], [reported, viewpoint], CHECKED)
+        self.assertEqual([item.url for item in current], [recent.url, reported.url])
+        self.assertEqual([item.kind for item in current], ["회사 발표", "보도"])
+        summary_urls = {item.url for item in summary}
+        self.assertFalse(summary_urls & {recent.url, reported.url})
+        self.assertIn(week_old.url, summary_urls)
+        self.assertIn(viewpoint.url, summary_urls)
+
+        current, summary = search_briefs([week_old], [viewpoint], CHECKED)
+        self.assertEqual(current, [])
+        self.assertEqual(search_briefs([], [], CHECKED), ([], []))
+
+    def test_daily_chart_uses_contiguous_sessions_and_tight_price_bounds(self):
+        from equity_search_view import daily_chart
+
+        index = pd.DatetimeIndex(["2026-12-03 16:00", "2026-12-04 16:00", "2026-12-07 16:00"],
+                                 tz="America/New_York")
+        bars = pd.DataFrame({"Open": [100, 102, float("nan")], "High": [104, 105, float("nan")],
+                             "Low": [99, 101, float("nan")], "Close": [103, 101, 102],
+                             "Volume": [1_000, 2_000, float("nan")]}, index=index)
+        spec = daily_chart(bars).to_dict()
+        # One layered view (not a stacked concat) so the chart fits narrow containers.
+        self.assertNotIn("vconcat", spec)
+        self.assertEqual(spec["resolve"]["scale"]["y"], "independent")
+        volume, wick = spec["layer"][:2]
+        x = wick["encoding"]["x"]
+        self.assertEqual(x["scale"]["domain"], ["2026-12-03", "2026-12-04", "2026-12-07"])
+        self.assertEqual(x["type"], "ordinal")
+        self.assertEqual(volume["encoding"]["y"]["field"], "Volume")
+        self.assertEqual(volume["encoding"]["y"]["scale"]["domain"], [0, 10_000])
+        low, high = wick["encoding"]["y"]["scale"]["domain"]
+        self.assertTrue(85 < low < 99 and 105 < high < 110)
+        titles = [tip["title"] for tip in spec["layer"][-1]["encoding"]["tooltip"]]
+        self.assertEqual(titles, ["거래일 (미 동부)", "시가", "고가", "저가", "종가", "거래량 (주)"])
+
+        close_only = bars[["Close"]].reindex(columns=["Open", "High", "Low", "Close"])
+        spec = daily_chart(close_only).to_dict()
+        self.assertNotIn("resolve", spec)
+        low, high = spec["layer"][0]["encoding"]["y"]["scale"]["domain"]
+        self.assertTrue(100 < low < 101 and 103 < high < 104)
 
     @patch("equity_search_view.find_listings", side_effect=ListingUnavailable("종목 목록 조회에 실패했습니다."))
     def test_outage_stays_distinct_in_ui(self, directory):

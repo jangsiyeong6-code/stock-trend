@@ -9,7 +9,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from equity_brief import situation_brief
+from equity_brief import search_briefs
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, find_listings
 from official_news import Coverage, SEC_SOURCE, deduplicate, lookup_filings
@@ -98,16 +98,12 @@ def show_equity(listing, result):
         st.caption(f"가격 기준 {latest:%Y-%m-%d %H:%M %Z (%z)} · 정규장 마감 · Yahoo Finance · 제공 지연 가능")
         st.altair_chart(daily_chart(bars), width="stretch")
 
+    current, brief = search_briefs(official, articles, checked)
+    st.subheader("현재 뉴스")
+    show_brief(current, "최근 7일간 조회한 자료에서 공개일과 사건 내용을 확인할 수 있는 뉴스가 없습니다.")
+
     st.subheader("상황 요약")
-    brief = situation_brief(official, articles, checked)
-    if brief:
-        for item in brief:
-            source = re.sub(r"([\\\[\]_*<>`])", r"\\\1", item.source)
-            event = re.sub(r"([\\\[\]_*<>`])", r"\\\1", item.text)
-            url = quote(item.url, safe=":/?#@!$&'+,;=%-._~[]")
-            st.markdown(f"- **{item.kind}** · {event} · {item.day} (미 동부) · [{source}]({url})")
-    else:
-        st.info("최근 14일 내 공개일을 확인한 회사 발표나 관련 보도가 없습니다.")
+    show_brief(brief, "최근 14일간 조회한 자료에 추가로 요약할 회사 발표나 관련 보도가 없습니다.")
 
     st.subheader("발행사 공식 뉴스")
     if official:
@@ -143,24 +139,75 @@ def show_equity(listing, result):
         poll_sec()
 
 
+def show_brief(items, empty_message):
+    if not items:
+        st.info(empty_message)
+    for item in items:
+        source = re.sub(r"([\\\[\]_*<>`])", r"\\\1", item.source)
+        event = re.sub(r"([\\\[\]_*<>`])", r"\\\1", item.text)
+        url = quote(item.url, safe=":/?#@!$&'+,;=%-._~[]")
+        st.markdown(f"- **{item.kind}** · {event} · {item.day} (미 동부) · [{source}]({url})")
+
+
 def daily_chart(bars):
     chart = bars.assign(Session=bars.index.strftime("%Y-%m-%d"))
+    sessions = chart["Session"].tolist()
+    tick_count = min(4, len(sessions))
+    ticks = [sessions[round(i * (len(sessions) - 1) / max(1, tick_count - 1))]
+             for i in range(tick_count)]
+    complete = chart[["Open", "High", "Low"]].notna().all(axis=1)
+    price_columns = ["Open", "High", "Low", "Close"]
+    visible = chart[price_columns].where(complete, axis=0).assign(Close=chart["Close"])
+    bottom, top = visible.min().min(), visible.max().max()
+    padding = max((top - bottom) * 0.08, top * 0.002)
+    has_volume = "Volume" in chart and chart["Volume"].notna().any()
+    # Leave room under the candles for the volume bars.
+    floor = bottom - padding - ((top - bottom) * 0.3 if has_volume else 0)
+    price_scale = alt.Scale(domain=[max(0, floor), top + padding], nice=False)
+    tooltips = [
+        alt.Tooltip("Session:O", title="거래일 (미 동부)"),
+        *[alt.Tooltip(f"{field}:Q", title=label, format=",.4~f")
+          for field, label in zip(price_columns, ("시가", "고가", "저가", "종가"))],
+    ]
+    if has_volume:
+        tooltips.append(alt.Tooltip("Volume:Q", title="거래량 (주)", format=",.0f"))
+    # Ordinal session positions keep trading days contiguous across nights,
+    # weekends and holidays.
     base = alt.Chart(chart).encode(
-        x=alt.X("Session:O", title="거래일 (미 동부, 최근 1개월)",
-                axis=alt.Axis(labelAngle=-45, labelExpr="slice(datum.label, 5)")),
-        tooltip=[alt.Tooltip("Session:O", title="거래일"), *[
-            alt.Tooltip(f"{field}:Q", title=label, format=",.4~f")
-            for field, label in (("Open", "시가"), ("High", "고가"), ("Low", "저가"), ("Close", "종가"))
-        ]],
+        x=alt.X("Session:O", sort=sessions, scale=alt.Scale(domain=sessions, padding=0.25),
+                axis=alt.Axis(values=ticks, labelAngle=0, labelExpr="slice(datum.label, 5)",
+                              labelFlush=True, title="거래일 (미 동부)", grid=False)),
+        tooltip=tooltips,
     )
-    axis = alt.Scale(zero=False)
-    color = alt.when(alt.datum.Close >= alt.datum.Open).then(alt.value("#d04a56")).otherwise(alt.value("#3974c3"))
-    # Render close-only responses as points without inventing missing OHLC.
-    full = base.transform_filter("isValid(datum.Open) && isValid(datum.High) && isValid(datum.Low)").encode(color=color)
-    wick = full.mark_rule().encode(y=alt.Y("Low:Q", title="가격 (USD)", scale=axis), y2="High:Q")
-    body = full.mark_bar(size=8).encode(y=alt.Y("Open:Q", scale=axis), y2="Close:Q")
-    close = base.mark_tick(size=8).encode(y=alt.Y("Close:Q", scale=axis), color=color)
-    return (wick + body + close).properties(height=220)
+    complete_bar = "isValid(datum.Open) && isValid(datum.High) && isValid(datum.Low)"
+    color = (alt.when(f"!({complete_bar})").then(alt.value("#8893a1"))
+             .when(alt.datum.Close >= alt.datum.Open).then(alt.value("#d04a56"))
+             .otherwise(alt.value("#3974c3")))
+    observed = base.encode(color=color)
+    full = observed.transform_filter(complete_bar)
+    wick = full.mark_rule(strokeWidth=1).encode(
+        y=alt.Y("Low:Q", title="USD", scale=price_scale, axis=alt.Axis(tickCount=5, format=",.4~f")),
+        y2="High:Q",
+    )
+    body = full.mark_bar(width=alt.RelativeBandSize(band=0.76), minBandSize=1).encode(
+        y=alt.Y("Open:Q", scale=price_scale, axis=None), y2="Close:Q",
+    )
+    close = observed.transform_filter(f"!({complete_bar}) || datum.Close === datum.Open").mark_tick(
+        thickness=2, size=6,
+    ).encode(y=alt.Y("Close:Q", scale=price_scale, axis=None))
+    hover = base.mark_rect(fill="transparent").encode(y=alt.value(0), y2=alt.value("height"))
+    layers = [wick, body, close]
+    if has_volume:
+        # Volume sits in the bottom fifth on its own unlabelled scale. A single
+        # layered view fits the container width, unlike a stacked concat chart.
+        volume = observed.mark_bar(width=alt.RelativeBandSize(band=0.76), opacity=0.32).encode(
+            y=alt.Y("Volume:Q", scale=alt.Scale(domain=[0, max(chart["Volume"].max(), 1) * 5], nice=False), axis=None),
+        )
+        layers.insert(0, volume)
+    chart = alt.layer(*layers, hover).properties(height=220)
+    if has_volume:
+        chart = chart.resolve_scale(y="independent")
+    return chart.configure_view(stroke=None).configure_axis(labelFontSize=11, gridOpacity=0.23)
 
 
 def show_source_status(source):
