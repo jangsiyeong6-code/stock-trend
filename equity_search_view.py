@@ -198,6 +198,15 @@ def show_history(history):
     st.write(f"표본 {odds['n']}건 (같은 종목 {odds['n_same']}건)")
     if odds["low_confidence"]:
         st.warning(f"표본이 {equity_history.LOW_CONFIDENCE_N}건 미만이라 신뢰도가 낮습니다.")
+    odds_e = history.get("probability_earnings")
+    event = (history.get("earnings") or {}).get("current_week_event")
+    if event and odds_e:
+        st.write(f"이번 주에 실적 발표({event['report_date']})가 있어, 실적 주 사례만 따로 보면: 상승 {odds_e['up'] * 100:.0f}% / "
+                 f"하락 {odds_e['down'] * 100:.0f}% (표본 {odds_e['n']}건)")
+        if odds_e["low_confidence"]:
+            st.caption("실적 주 사례는 표본이 적어 신뢰도가 낮습니다.")
+    elif event:
+        st.write(f"이번 주에 실적 발표({event['report_date']})가 있지만, 같은 조건의 실적 주 과거 사례가 없습니다.")
     weights = ", ".join(f"{label} ×{weight:g}" for label, weight in equity_history.TIERS.values())
     st.caption(f"산출 방식: 유사 사례 다음 주 수익률이 SPY보다 높았던 비율(가중 평균, {weights}). 사례 당시 이미 "
                "마감된 주간 데이터만 씁니다. 과거 통계적 기준율이며 예측이나 투자 권유가 아닙니다.")
@@ -209,7 +218,8 @@ def show_history(history):
                     + (f" · 거래량 {c['volume_ratio']:.1f}배" if c["volume_ratio"] == c["volume_ratio"] else ""),
          "이후 1주": f"{c['next_ret'] * 100:+.1f}% (SPY 대비 {c['next_excess'] * 100:+.1f}%p)",
          "이후 1개월": f"{c['month_ret'] * 100:+.1f}% (SPY 대비 {c['month_excess'] * 100:+.1f}%p)"
-                    if c["month_ret"] == c["month_ret"] else "아직 진행 중"}
+                    if c["month_ret"] == c["month_ret"] else "아직 진행 중",
+         "실적": ("실적: " + equity_history.earnings_label(c["earnings"])) if c.get("earnings") else ""}
         for c in cases[:15]
     ]), hide_index=True)
 

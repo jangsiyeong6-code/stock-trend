@@ -133,6 +133,33 @@ def pct(value):
     return f"{value * 100:+.1f}%"
 
 
+def earnings_text(earnings):
+    """Latest reported quarter, its price reaction and the next scheduled report date."""
+    parts = []
+    event = earnings.get("latest")
+    if event:
+        timing = {"장전": "장 시작 전", "장중": "장중", "장후": "장 마감 후"}.get(event.get("timing"), "")
+        line = f"가장 최근 실적은 {event['report_date']} {timing} 발표".replace("  ", " ")
+        if event.get("eps_actual") == event.get("eps_actual"):
+            line += f", EPS {event['eps_actual']:g}"
+            if event.get("eps_estimate") == event.get("eps_estimate"):
+                line += f"(예상 {event['eps_estimate']:g}"
+                if event.get("surprise_pct") == event.get("surprise_pct"):
+                    line += f", {event['surprise_pct']:+.1f}%"
+                line += ")"
+        if event.get("close_pct") == event.get("close_pct"):
+            when = "다음 거래일" if event.get("timing") == "장후" else "발표 당일"
+            line += f". {when}({event['reaction_date']}) 종가 {event['close_pct']:+.1f}%"
+            if event.get("gap_pct") == event.get("gap_pct"):
+                line += f", 시가 갭 {event['gap_pct']:+.1f}%"
+            if event.get("volume_ratio") == event.get("volume_ratio"):
+                line += f", 거래량 20일 평균의 {event['volume_ratio']:.1f}배"
+        parts.append(line + ".")
+    if earnings.get("next"):
+        parts.append(f"다음 발표 예정일은 {earnings['next']}입니다 (예정일은 바뀔 수 있습니다).")
+    return " ".join(parts)
+
+
 def situation_summary(bars, current, brief, history=None):
     """Rule-based multi-paragraph Korean summary from data the search already holds (no LLM).
 
@@ -176,10 +203,16 @@ def situation_summary(bars, current, brief, history=None):
                 week += f", 비교 동종 종목 중앙값 {pct(history['peer_move'])}"
             context.append(week + ".")
         sections.append(("업종·시장", " ".join(context)))
+    earnings = history.get("earnings") if history else None
+    if earnings and (earnings.get("latest") or earnings.get("next")):
+        sections.append(("실적", earnings_text(earnings)))
     watch = []
     if history and history.get("probability"):
         p = history["probability"]
         watch.append(f"비슷한 과거 {p['n']}건 기준 다음 주 SPY 대비 상승 {p['up'] * 100:.0f}% / 하락 {p['down'] * 100:.0f}% (과거 기준율, 예측 아님)")
+        pe = history.get("probability_earnings")
+        if pe:
+            watch.append(f"이번 주에 실적 발표가 있어 실적 주 사례만 보면 {pe['n']}건 중 상승 {pe['up'] * 100:.0f}% / 하락 {pe['down'] * 100:.0f}%")
     watch.append("관련 후속 공시·보도와 거래량이 유지되는지, 직전 고가·저가 부근에서 가격이 어떻게 반응하는지")
     sections.append(("다음에 볼 점", "; ".join(watch) + "."))
     return sections

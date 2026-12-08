@@ -123,3 +123,15 @@
 - v4는 실적 주 표시를 나중에 받아서, 실적 주도 같이 분류했다. 실적주여부는 분류가 끝난 뒤에 붙였다. v4 실적 주 165건 중 163건이 "실적·매출 전망", 2건이 "미확인"이다.
 - 실적주여부 붙이기: (차수, 종목, 급증한 주) 기준으로 `new_spikes_v3_earnings.csv` / `new_spikes_v4_earnings.csv`에서 붙였고, 977행 모두 붙었다 → `data/news_classification_v3_v4_with_earnings.csv` (`attach_earnings_v3_v4.py`). v4 TXN은 원래 없다.
 - MFP: 2026년 상장 종목이라, 그 이전 급증은 다른 뜻의 "MFP" 검색일 가능성이 크다 (NIGHT_SUMMARY 참고).
+
+## 분기 실적 결과와 발표 후 주가 반응 (`data/earnings_results.csv`)
+
+- 대상: `data/ticker_profiles.csv` 174종목 + 기존 30종목 합집합 175종목 (과거 유사 사례 화면이 쓰는 종목 전부). 실패 종목 0개 (`data/earnings_results_failed.csv`는 헤더만 있음).
+- 출처: yfinance `get_earnings_dates(limit=100)` (2026-12-09 받음) + yfinance 일봉(수정주가). 기간은 유사 사례 화면의 주가 기간(10년)과 같게 2016-12-09 이후 발표만 남겼다.
+- 행 수: 6,730행 (발표 완료 6,545 + 예정 185). 종목당 보통 41개 분기. 발표 완료 중 반응 계산을 못 한 것은 26건 (주가 기간 밖 또는 상장 직후), 발표 시각을 모르는 것(미상) 3건.
+- 열: symbol, report_date(미 동부 날짜), report_time(미 동부), timing(장전 <9:30 / 장중 / 장후 ≥16:00 / 미상=00:00), eps_estimate, eps_actual, surprise_pct(yfinance 값), reaction_date, gap_pct(반응일 시가/전일 종가-1, %), close_pct(반응일 종가/전일 종가-1, %), volume_ratio(반응일 거래량 / 직전 20거래일 평균).
+- 반응일: 장후 발표는 다음 거래일, 장전·장중 발표는 같은 날. 예정(미발표) 행은 EPS 예상치만 있고 반응 열은 비어 있다. 예정일은 바뀔 수 있다.
+- 검증: GOOG 2026-10-28 장후, EPS 2.67 vs 예상 2.98 (-10.53%), 2026-10-29 종가 -12.29%, 시가 갭 -11.82% (`tests/test_earnings_results.py`가 -12.3%를 확인).
+- 앱에서의 사용: 과거 유사 사례 표의 "실적" 열 (그 주에 실적 발표가 있던 사례), 상황 요약의 "실적" 항목(최근 실적 + 다음 예정일), 이번 주에 실적이 있으면 실적 주 사례만의 상승/하락 비율. 검색한 종목은 실적을 yfinance에서 바로 다시 받고(실패하면 이 파일을 사용), 비교 종목은 이 파일을 쓴다.
+- 한계: 발표 시각은 yfinance 값이라 틀릴 수 있다. 실적 시각이 장중이면 반응일의 시가 갭은 실적 반응이 아닐 수 있다. 현재 편입 종목만 있어 생존 편향이 있다.
+- 다시 만들기: `python earnings_results.py` (없는 종목만 받고 이어서 진행), `--refresh` (전체 다시 받기), `--tickers GOOG,AAPL`.

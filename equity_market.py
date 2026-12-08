@@ -16,6 +16,7 @@ import yfinance as yf
 from curl_cffi.requests.exceptions import RequestException
 from yfinance.exceptions import YFException
 
+import earnings_results
 import equity_history
 from equity_search import LEGAL_SUFFIX, company_key
 from official_news import Coverage, EASTERN, SOURCE_ERRORS, error_detail, lookup_issuer, result_status
@@ -202,7 +203,7 @@ def unique_articles(articles, official):
 
 def history(listing, checked):
     try:
-        return equity_history.similar_history(listing.yahoo_symbol, checked)
+        return equity_history.similar_history(listing.yahoo_symbol, checked, fetch_earnings=earnings_results.fetch_raw)
     except Exception as exc:  # the optional history block must never break the search result
         return {"error": type(exc).__name__}
 
