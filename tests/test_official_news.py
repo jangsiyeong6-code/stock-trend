@@ -30,6 +30,32 @@ RSS = b"""<rss><channel>
 
 
 class OfficialSourcesTests(unittest.TestCase):
+    def test_microsoft_press_release_survives_sec_failure_with_exact_publication(self):
+        feed = "https://news.microsoft.com/source/tag/press-releases/feed/"
+        release = "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+        submissions = SEC_SUBMISSIONS.format(cik=789019)
+        requests = []
+
+        def request(url):
+            requests.append(url)
+            if url == submissions:
+                raise HTTPError(url, 403, "Forbidden", None, None)
+            self.assertEqual(url, feed)
+            return f"""<rss><channel><item><title>Microsoft announces quarterly dividend</title>
+            <link>{release}</link><pubDate>Wed, 02 Dec 2026 22:42:36 +0000</pubDate>
+            </item></channel></rss>"""
+
+        _, items, coverage = lookup("MSFT", request=request,
+                                    clock=lambda: datetime(2026, 12, 8, tzinfo=timezone.utc))
+        self.assertEqual(requests, [feed, submissions])
+        item, = items
+        self.assertEqual(item.url, release)
+        self.assertEqual(item.evidence_url, feed)
+        self.assertEqual(item.published.isoformat(), "2026-12-02T22:42:36+00:00")
+        self.assertEqual(item.public_window, (item.published, item.published))
+        self.assertEqual([source.status for source in coverage], ["확인", "실패"])
+        self.assertEqual(coverage[1].detail, "HTTP 403")
+
     def test_independent_archive_retrieves_issuer_and_sec_public_evidence(self):
         day = date(2024, 7, 3)
         amd = f"{AMD_ARCHIVE}?year=2024&page=1"
@@ -133,6 +159,16 @@ class OfficialSourcesTests(unittest.TestCase):
         _, news, coverage = lookup("XYZ", request=lambda url: b"{}", clock=lambda: CHECKED)
         self.assertEqual(news, [])
         self.assertEqual([row.status for row in coverage], ["미지원", "종목 미확인"])
+
+    def test_tesla_submissions_failure_is_independent_of_unsupported_feed(self):
+        def request(url):
+            self.assertEqual(url, SEC_SUBMISSIONS.format(cik=1318605))
+            raise HTTPError(url, 403, "Forbidden", None, None)
+
+        _, news, coverage = lookup("TSLA", request=request, clock=lambda: CHECKED)
+        self.assertEqual(news, [])
+        self.assertEqual([row.status for row in coverage], ["미지원", "실패"])
+        self.assertEqual(coverage[1].detail, "HTTP 403")
 
 
 class HistoricalNewsTests(unittest.TestCase):

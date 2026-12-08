@@ -166,8 +166,11 @@ def show_result(ticker, checked, items, coverage):
     if displayed:
         news_table(displayed)
         st.caption("출처별 최대 10건 · 유형은 제목 또는 공시 항목에서 추정합니다. 유형과 검색 지수의 시간 순서는 인과관계를 확인해 주지 않습니다.")
-    else:
+    elif any(source.status in {"확인", "일부 확인", "종목 미확인"} for source in coverage):
         st.info("이번 조회에서 표시할 최신 공식 자료가 없습니다.")
+    failures = [f"{source.source} ({source.detail})" for source in coverage if source.status == "실패"]
+    if failures:
+        st.warning(f"공식 출처 조회 실패 · {' · '.join(failures)}")
     st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
     show_coverage(coverage)
     st.header("같은 이유의 과거 사례 비교")
