@@ -230,10 +230,18 @@ class HistoricalNewsTests(unittest.TestCase):
 
 
 class OfficialNewsAppTests(unittest.TestCase):
-    @patch("official_news_view.lookup")
+    @patch("equity_market.lookup")
+    @patch("equity_market.prices", return_value=(pd.Series(dtype=float), None))
+    @patch("equity_market.publisher_news", return_value=([], 0, None))
     @patch("analysis.load_prices")
-    @patch("ticker_search.fetch", return_value=b'{"0":{"ticker":"TSLA","title":"Tesla, Inc."}}')
-    def test_main_click_fetches_each_time_and_reruns_do_not(self, directory, prices, fetch):
+    @patch("equity_search_view.find_listings")
+    def test_main_click_fetches_each_time_and_reruns_do_not(self, directory, prices, news, recent_prices, fetch):
+        from equity_search import Listing, find_listings
+
+        directory.side_effect = lambda value: ([Listing("NVDA", "NVIDIA", "Common Stock", "Nasdaq")]
+                                               if value == "NVIDIA Corporation" else
+                                               [Listing("TSLA", "Tesla", "Common Stock", "Nasdaq")]
+                                               if value == "TSLA" else find_listings(value))
         fetch.side_effect = lambda ticker: lookup(ticker, request=lambda url: RSS if "nvidia" in url else b"{}",
                                                  clock=lambda: datetime(2026, 12, 8, tzinfo=timezone.utc))
         app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py", default_timeout=25).run()
@@ -250,7 +258,7 @@ class OfficialNewsAppTests(unittest.TestCase):
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertEqual(fetch.call_args.args, ("NVDA",))
-        self.assertTrue(any("SPY 초과 N/M" in message.value for message in app.info))
+        self.assertTrue(any("이 종목의 과거 사례 데이터가 아직 없습니다" in message.value for message in app.info))
         self.assertTrue(any("뉴스 조회 완료 시각" in line.value for line in app.caption))
         self.assertTrue(any("최신 NVDA 검색 자료" in line.value for line in app.caption))
         app.run()

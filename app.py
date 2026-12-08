@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-import official_news_view
+import equity_search_view
 
 
 def home():
@@ -23,7 +23,7 @@ def home():
         }
         </style>
         """)
-    official_news_view.render(home=True)
+    equity_search_view.render()
 
 
 st.set_page_config(page_title="종목 검색", layout="wide")
