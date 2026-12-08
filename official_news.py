@@ -3,6 +3,7 @@
 from dataclasses import dataclass, replace
 from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 import json
 import os
 import re
@@ -21,6 +22,7 @@ SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 AMD_ARCHIVE = "https://ir.amd.com/news-events/press-releases"
 MICROSOFT_PRESS_FEED = "https://news.microsoft.com/source/tag/press-releases/feed/"
+GOOGLE_NEWSROOM = ("Google · The Keyword", "https://blog.google/rss/")
 SEC_ACCESS = "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data"
 SEC_INDEX = "https://www.sec.gov/Archives/edgar/daily-index/{year}/QTR{quarter}/master.{day:%Y%m%d}.idx"
 # Verified EDGAR identities keep the separately requested index independent of the live map.
@@ -30,6 +32,8 @@ ISSUER_FEEDS = {
     "MSFT": ("Microsoft Source · Press releases", MICROSOFT_PRESS_FEED),
     "NVDA": ("NVIDIA Newsroom", "https://nvidianews.nvidia.com/cats/press_release.xml"),
     "AAPL": ("Apple Newsroom", "https://www.apple.com/newsroom/rss-feed.rss"),
+    "GOOG": GOOGLE_NEWSROOM,
+    "GOOGL": GOOGLE_NEWSROOM,
 }
 ISSUER_ARCHIVES = {
     "AAPL": "https://www.apple.com/newsroom/archive/{year}/?page={page}",
@@ -41,7 +45,7 @@ RESULTS = "실적·재무 상태"
 SEC_SOURCE = "SEC EDGAR"
 PERIODIC_FORMS = {"10-Q", "10-K", "20-F", "40-F"}
 NEWS_FORMS = PERIODIC_FORMS | {"8-K", "6-K", "NT 10-Q", "NT 10-K"}
-SOURCE_ERRORS = (OSError, ValueError, KeyError, TypeError, ET.ParseError, AttributeError)
+SOURCE_ERRORS = (OSError, HTTPException, ValueError, KeyError, TypeError, ET.ParseError, AttributeError)
 EASTERN = ZoneInfo("America/New_York")
 ATOM = "{http://www.w3.org/2005/Atom}"
 _sec_lock = Lock()
@@ -142,7 +146,7 @@ def issuer_reason(title):
     return UNCLASSIFIED
 
 
-def issuer_news(raw, source, endpoint, as_of):
+def issuer_news(raw, source, endpoint, as_of, *, preserve_links=False):
     root = ET.fromstring(raw)
     if root.tag == "rss" and root.find("channel") is not None:
         entries = [(item.findtext("title"), item.findtext("link"),
@@ -162,12 +166,16 @@ def issuer_news(raw, source, endpoint, as_of):
     for title, link, published, updated in entries:
         if not title or not link:
             continue
-        url = urlsplit(link)
-        if url.scheme != "https" or url.netloc != urlsplit(endpoint).netloc:
+        link = link.strip()
+        try:
+            url = urlsplit(link)
+        except ValueError:
+            continue
+        if url.scheme != "https" or url.netloc != urlsplit(endpoint).netloc or any(char.isspace() for char in link):
             continue
         title = " ".join(title.split())
         if title:
-            items.append(News(title, source, url._replace(query="", fragment="").geturl(),
+            items.append(News(title, source, link if preserve_links else url._replace(query="", fragment="").geturl(),
                               issuer_reason(title), published, updated, evidence_url=endpoint))
     return items, len(entries) - len(items)
 
@@ -188,7 +196,9 @@ def filing_url(cik, accession):
 
 def sec_news(raw, ticker, cik, as_of):
     payload = json.loads(raw)
-    if int(payload["cik"]) != cik or ticker not in payload["tickers"]:
+    if int(payload["cik"]) != cik or ticker.replace("-", ".") not in {
+        value.replace("-", ".") for value in payload["tickers"]
+    }:
         raise ValueError("SEC 응답의 종목 코드 또는 CIK가 일치하지 않습니다.")
     recent = payload["filings"]["recent"]
     columns = [recent[key] for key in ("form", "items", "accessionNumber", "acceptanceDateTime")]
@@ -196,9 +206,14 @@ def sec_news(raw, ticker, cik, as_of):
         raise ValueError("SEC 공시 열의 형식 또는 길이가 일치하지 않습니다.")
     items, skipped = [], 0
     for form, codes, accession, accepted in zip(*columns):
+        if not isinstance(form, str):
+            skipped += 1
+            continue
         if form not in NEWS_FORMS:
             continue
-        if not re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession):
+        if not isinstance(codes, str) or not isinstance(accession, str) or not re.fullmatch(
+            r"\d{10}-\d{2}-\d{6}", accession
+        ):
             skipped += 1
             continue
         url = filing_url(cik, accession)
@@ -233,7 +248,7 @@ def error_detail(exc):
     if isinstance(exc, HTTPError):
         exc.close()
         return f"HTTP {exc.code}"
-    if isinstance(exc, OSError):
+    if isinstance(exc, (OSError, HTTPException)):
         return f"연결 오류 ({type(exc).__name__})"
     return "응답 형식을 확인할 수 없습니다."
 
@@ -402,23 +417,25 @@ def archive_lookup(ticker, day, *, issuer_page=1, recent=(), request=fetch, inde
     return clock(), deduplicate(items), coverage
 
 
-def lookup(ticker, *, request=fetch, clock=lambda: datetime.now(timezone.utc)):
-    """Return only items observed in this lookup, with independent source coverage."""
-    ticker = normalize_ticker(ticker)
-    coverage, items = [], []
+def result_status(rows, skipped):
+    if skipped:
+        return "일부 확인" if rows else "실패"
+    return "확인" if rows else "결과 없음"
+
+
+def lookup_issuer(ticker, *, request=fetch, clock=lambda: datetime.now(timezone.utc), preserve_links=False):
     source, endpoint = ISSUER_FEEDS.get(ticker, ("발행사 뉴스룸", None))
     if endpoint is None:
-        coverage.append(Coverage(source, None, "미지원", f"등록 종목: {', '.join(sorted(ISSUER_FEEDS))}"))
-    else:
-        try:
-            raw = request(endpoint)
-            rows, skipped = issuer_news(raw, source, endpoint, clock())
-            items.extend(rows)
-            detail = f"피드 항목 {len(rows)}건 · 공개 시각 미확인 {sum(row.published is None for row in rows)}건"
-            coverage.append(Coverage(source, endpoint, "일부 확인" if skipped else "확인", f"{detail} · 제외 {skipped}건"))
-        except SOURCE_ERRORS as exc:
-            coverage.append(Coverage(source, endpoint, "실패", error_detail(exc)))
+        return [], Coverage(source, None, "미지원", f"등록 종목: {', '.join(sorted(ISSUER_FEEDS))}")
+    try:
+        rows, skipped = issuer_news(request(endpoint), source, endpoint, clock(), preserve_links=preserve_links)
+    except SOURCE_ERRORS as exc:
+        return [], Coverage(source, endpoint, "실패", error_detail(exc))
+    detail = f"피드 항목 {len(rows)}건 · 공개 시각 미확인 {sum(row.published is None for row in rows)}건 · 제외 {skipped}건"
+    return deduplicate(rows), Coverage(source, endpoint, result_status(rows, skipped), detail)
 
+
+def lookup_filings(ticker, *, request=fetch, clock=lambda: datetime.now(timezone.utc)):
     endpoint = SEC_TICKERS
     try:
         cik = ARCHIVE_CIKS.get(ticker)
@@ -427,14 +444,18 @@ def lookup(ticker, *, request=fetch, clock=lambda: datetime.now(timezone.utc)):
             cik = next((int(row["cik_str"]) for row in mapping.values()
                         if row["ticker"].replace("-", ".") == ticker.replace("-", ".")), None)
         if cik is None:
-            coverage.append(Coverage(SEC_SOURCE, endpoint, "종목 미확인", "SEC 종목 목록에서 일치 항목 없음"))
-        else:
-            endpoint = SEC_SUBMISSIONS.format(cik=cik)
-            raw = request(endpoint)
-            rows, skipped = sec_news(raw, ticker, cik, clock())
-            items.extend(rows)
-            detail = f"CIK {cik:010d} · 최근 주요 양식 {len(rows)}건 · 제외 {skipped}건 · 공개 시각 미확인"
-            coverage.append(Coverage(SEC_SOURCE, endpoint, "일부 확인" if skipped else "확인", detail))
+            return [], Coverage(SEC_SOURCE, endpoint, "종목 미확인", "SEC 종목 목록에서 일치 항목 없음")
+        endpoint = SEC_SUBMISSIONS.format(cik=cik)
+        rows, skipped = sec_news(request(endpoint), ticker, cik, clock())
     except SOURCE_ERRORS as exc:
-        coverage.append(Coverage(SEC_SOURCE, endpoint, "실패", error_detail(exc)))
-    return clock(), deduplicate(items), coverage
+        return [], Coverage(SEC_SOURCE, endpoint, "실패", error_detail(exc))
+    detail = f"CIK {cik:010d} · 최근 주요 양식 {len(rows)}건 · 제외 {skipped}건 · 공개 시각 미확인"
+    return deduplicate(rows), Coverage(SEC_SOURCE, endpoint, result_status(rows, skipped), detail)
+
+
+def lookup(ticker, *, request=fetch, clock=lambda: datetime.now(timezone.utc)):
+    """Return the latest official materials for the standalone comparison view."""
+    ticker = normalize_ticker(ticker)
+    issuer, issuer_status = lookup_issuer(ticker, request=request, clock=clock)
+    filings, sec_status = lookup_filings(ticker, request=request, clock=clock)
+    return clock(), deduplicate([*issuer, *filings]), [issuer_status, sec_status]

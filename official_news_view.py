@@ -149,24 +149,34 @@ def render():
         show_result(*st.session_state[result_key])
 
 
-def show_result(ticker, checked, items, coverage, *, equity_search=False):
-    st.header(f"{ticker} 최신 공식 뉴스")
+def recent_by_source(items):
     displayed = []
     counts = Counter()
     for item in items:
         if counts[item.source] < 10:
             displayed.append(item)
             counts[item.source] += 1
+    return displayed
+
+
+def show_result(ticker, checked, items, coverage):
+    st.header(f"{ticker} 최신 공식 뉴스")
+    displayed = recent_by_source(items)
     if displayed:
         news_table(displayed)
         st.caption("출처별 최대 10건 · 유형은 제목 또는 공시 항목에서 추정합니다. 유형과 검색 지수의 시간 순서는 인과관계를 확인해 주지 않습니다.")
-    elif any(source.status in {"확인", "일부 확인", "종목 미확인"} for source in coverage):
+    elif any(source.status in {"결과 없음", "종목 미확인"} for source in coverage):
         st.info("이번 조회에서 표시할 최신 공식 자료가 없습니다.")
     failures = [f"{source.source} ({source.detail})" for source in coverage if source.status == "실패"]
     if failures:
         st.warning(f"공식 출처 조회 실패 · {' · '.join(failures)}")
     st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
     show_coverage(coverage)
+
+    show_comparison(ticker, checked, items, displayed)
+
+
+def show_comparison(ticker, checked, items, displayed, *, equity_search=False):
     if not equity_search:
         st.header("같은 이유의 과거 사례 비교")
     archive, checked = render_archive(ticker, checked, items)

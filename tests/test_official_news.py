@@ -11,8 +11,9 @@ from streamlit.testing.v1 import AppTest
 
 import analysis
 from official_news import (
-    AMD_ARCHIVE, ISSUER_FEEDS, RESULTS, SEC_INDEX, SEC_SOURCE, SEC_SUBMISSIONS, SEC_TICKERS,
-    News, archive_lookup, dated_issuer_archive, deduplicate, filing_url, issuer_news, lookup, normalize_ticker,
+    AMD_ARCHIVE, ISSUER_FEEDS, RESULTS, SEC_INDEX, SEC_SOURCE, SEC_SUBMISSIONS, SEC_TICKERS, Coverage,
+    News, archive_lookup, dated_issuer_archive, deduplicate, filing_url, issuer_news, lookup, lookup_issuer,
+    normalize_ticker,
 )
 from official_news_comparison import (
     SearchObservation, compare_cases, historical_cases, post_news_search,
@@ -230,20 +231,22 @@ class HistoricalNewsTests(unittest.TestCase):
 
 
 class OfficialNewsAppTests(unittest.TestCase):
-    @patch("equity_market.lookup")
+    @patch("equity_search_view.lookup_filings", return_value=([], Coverage(SEC_SOURCE, None, "실패", "HTTP 403")))
+    @patch("equity_market.lookup_issuer")
     @patch("equity_market.prices", return_value=(pd.Series(dtype=float), None))
-    @patch("equity_market.publisher_news", return_value=([], 0, None))
+    @patch("equity_market.publisher_news", return_value=([], Coverage("Yahoo Finance", None, "결과 없음", "")))
     @patch("analysis.load_prices")
     @patch("equity_search_view.find_listings")
-    def test_main_click_fetches_each_time_and_reruns_do_not(self, directory, prices, news, recent_prices, fetch):
+    def test_main_click_fetches_each_time_and_reruns_do_not(self, directory, prices, news, recent_prices, fetch, sec):
         from equity_search import Listing, find_listings
 
         directory.side_effect = lambda value: ([Listing("NVDA", "NVIDIA", "Common Stock", "Nasdaq")]
                                                if value == "NVIDIA Corporation" else
                                                [Listing("TSLA", "Tesla", "Common Stock", "Nasdaq")]
                                                if value == "TSLA" else find_listings(value))
-        fetch.side_effect = lambda ticker: lookup(ticker, request=lambda url: RSS if "nvidia" in url else b"{}",
-                                                 clock=lambda: datetime(2026, 12, 8, tzinfo=timezone.utc))
+        fetch.side_effect = lambda ticker, **kwargs: lookup_issuer(
+            ticker, request=lambda url: RSS, clock=lambda: datetime(2026, 12, 8, tzinfo=timezone.utc), **kwargs
+        )
         app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py", default_timeout=25).run()
         self.assertFalse(app.exception)
         fetch.assert_not_called()
@@ -263,6 +266,7 @@ class OfficialNewsAppTests(unittest.TestCase):
         self.assertTrue(any("최신 NVDA 검색 자료" in line.value for line in app.caption))
         app.run()
         self.assertEqual(fetch.call_count, 1)
+        sec.assert_called_once_with("NVDA")
         app.text_input[0].set_value("TSLA")
         app.button[0].click().run()
         self.assertFalse(app.exception)
