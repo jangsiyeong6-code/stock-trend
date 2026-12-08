@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import date
+import json
 
 import exchange_calendars as xcals
 import numpy as np
@@ -15,6 +16,7 @@ from snapshot_analysis import imported_search, observed_search
 EASTERN = "America/New_York"
 WEEK = pd.Timedelta(days=7)
 DAY = pd.Timedelta(days=1)
+DATA_LOG = "https://github.com/Kst0302/stock-trend/blob/b5b1c2647ebfa3c58c6971e74b6665a6f6da8ba6/data/DATA_LOG.md"
 
 
 @dataclass
@@ -22,6 +24,8 @@ class SearchObservation:
     values: pd.Series
     source: str
     downloaded: date | None = None
+    provenance: str | None = None
+    recorded: pd.Timestamp | None = None
 
 
 def load_search_observations(root, ticker, as_of):
@@ -32,14 +36,21 @@ def load_search_observations(root, ticker, as_of):
         try:
             source, downloaded, values = imported_search(folder, ticker)
             if downloaded <= local_date:
-                observations.append(SearchObservation(values, source, downloaded))
+                metadata = folder / "provenance.json"
+                record = json.loads(metadata.read_text(encoding="utf-8")).get("recorded_at")
+                recorded = pd.Timestamp(record) if record else None
+                if recorded is not None and (recorded.tzinfo is None or recorded > as_of):
+                    raise ValueError("Invalid capture timestamp")
+                observations.append(SearchObservation(values, source, downloaded,
+                                                      str(metadata) if recorded is not None else None, recorded))
             else:
                 error = "가져온 검색 자료의 다운로드일이 평가일 이후입니다."
         except (OSError, ValueError, KeyError, TypeError) as exc:
             error = f"가져온 검색 자료 검증 실패 ({type(exc).__name__})"
     if ticker in analysis.TICKERS:
         verified = date(2026, 12, 6) if ticker in {"AAPL", "JPM", "XOM"} else None
-        observations.append(SearchObservation(analysis.load_trends(ticker), "Google Trends 보관 자료", verified))
+        observations.append(SearchObservation(analysis.load_trends(ticker), "Google Trends 보관 자료", verified,
+                                              DATA_LOG if verified else None))
     else:
         groups = analysis.load_extra_tickers()
         versions = groups.loc[groups["종목"].eq(ticker), "차수"]
@@ -47,7 +58,8 @@ def load_search_observations(root, ticker, as_of):
             downloaded = date(2026, 12, 7) if version == "v3" else None
             if downloaded is None or downloaded <= local_date:
                 observations.append(SearchObservation(analysis.load_extra_trends(ticker, version),
-                                                      f"Google Trends {version} 보관 자료", downloaded))
+                                                      f"Google Trends {version} 보관 자료", downloaded,
+                                                      DATA_LOG if downloaded else None))
     return observations, error
 
 
@@ -79,42 +91,53 @@ class HistoricalCase:
     week: pd.Timestamp
     signal: pd.Timestamp
     evidence_url: str
+    publication_evidence: str
+    public_window: tuple
+    search_source: str
+    search_provenance: str
 
 
 def comparison_cutoff(current, as_of):
-    return min(pd.Timestamp(as_of), pd.Timestamp(current.published or current.accepted or as_of))
+    return min(pd.Timestamp(as_of), pd.Timestamp(current.public_window[0])) if current.public_window else None
 
 
-def historical_cases(observations, news, current, as_of):
-    if current.reason == UNCLASSIFIED or (current.published is None and current.accepted is None):
-        return []
-    cutoff = comparison_cutoff(current, as_of)
-    evidence = sorted(
-        (item for item in news if item.reason == current.reason and item.published is not None and
-         item.url != current.url and item.published < cutoff),
-        key=lambda item: item.published,
-    )
-    cases = {}
+def historical_signals(observations, cutoff):
     for observation in observations:
-        if observation.downloaded is None:
+        if observation.downloaded is None or not observation.provenance:
             continue
         # The export gives a date only. Its end-of-day bound prevents an assumed
         # intraday entry. Older rows in today's export cannot support an old trade.
         available = (pd.Timestamp(observation.downloaded) + DAY).tz_localize(EASTERN)
+        if observation.recorded is not None:
+            available = max(available, observation.recorded)
         if available >= cutoff:
             continue
         spikes = observed_search(observation.values, cutoff.tz_convert(EASTERN).date(), observation.downloaded)
         for week in spikes.index[spikes["spike"]]:
-            start = week.tz_localize(EASTERN)
             completed = (week + WEEK).tz_localize(EASTERN)
             next_week_end = (week + 2 * WEEK).tz_localize(EASTERN)
             signal = max(completed, available)
-            if signal >= min(cutoff, next_week_end):
+            if signal < min(cutoff, next_week_end):
+                yield week, signal, observation
+
+
+def historical_cases(observations, news, current, as_of):
+    cutoff = comparison_cutoff(current, as_of)
+    if current.reason == UNCLASSIFIED or cutoff is None:
+        return []
+    evidence = [(item, item.public_window) for item in news
+                if item.reason == current.reason and item.url != current.url and item.public_window]
+    cases = {}
+    for week, signal, observation in historical_signals(observations, cutoff):
+        start = week.tz_localize(EASTERN)
+        completed = (week + WEEK).tz_localize(EASTERN)
+        for item, (first, last) in evidence:
+            if not (start <= first < completed and last <= min(completed, signal) and last < cutoff):
                 continue
-            match = next((item for item in evidence if start <= item.published < completed
-                          and item.published <= signal), None)
-            if match and (week not in cases or signal < cases[week].signal):
-                cases[week] = HistoricalCase(week, signal, match.url)
+            if week not in cases or signal < cases[week].signal:
+                cases[week] = HistoricalCase(week, signal, item.url, item.evidence_url or item.url,
+                                             (first, last), observation.source, observation.provenance)
+            break
     return sorted(cases.values(), key=lambda case: case.week)
 
 
@@ -140,5 +163,5 @@ def compare_cases(cases, prices, ticker, as_of):
             continue
         returns = paired.iloc[-1] / paired.iloc[0] - 1
         if np.isfinite(returns).all():
-            result.append((case, eligible.index[0], eligible.index[-1], returns[ticker] > returns[analysis.MARKET]))
+            result.append((case, eligible.iloc[0], eligible.iloc[-1], returns[ticker] > returns[analysis.MARKET]))
     return result

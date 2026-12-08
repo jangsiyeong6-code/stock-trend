@@ -2,25 +2,27 @@
 
 from collections import Counter
 from dataclasses import asdict
+from datetime import timedelta
 
 import pandas as pd
 import streamlit as st
 
 import analysis
 from import_trends import snapshot_path
-from official_news import UNCLASSIFIED, lookup, normalize_ticker
+from official_news import ISSUER_ARCHIVES, SEC_ACCESS, UNCLASSIFIED, archive_lookup, deduplicate, lookup, normalize_ticker
 from official_news_comparison import (
     compare_cases,
     comparison_cutoff,
     completed_search,
     historical_cases,
+    historical_signals,
     load_search_observations,
     post_news_search,
 )
 
 
 def display_time(value):
-    return f"{value:%Y-%m-%d %H:%M:%S} UTC" if value is not None else "미확인"
+    return pd.Timestamp(value).tz_convert("UTC").isoformat() if value is not None else "미확인"
 
 
 def compare(ticker, observations, items, current, checked):
@@ -28,27 +30,33 @@ def compare(ticker, observations, items, current, checked):
                "급증 주 바로 다음 주의 첫 신호 이후 종가부터 그 주의 마지막 예정 종가까지 비교합니다. "
                "신호 시점은 급증 주가 끝나고 검색 자료를 확인할 수 있었던 때입니다.")
     if current.reason == UNCLASSIFIED:
-        st.info("SPY 초과 N/M · 집계 불가 (유형 미확인)")
-        st.warning("비교 가능 표본 20건 미만")
-        return
-    if current.published is None and current.accepted is None:
-        st.info("SPY 초과 N/M · 집계 불가 (비교 기준 시각 미확인)")
-        st.warning("비교 가능 표본 20건 미만")
-        return
-    cases = historical_cases(observations, items, current, checked)
-    if not cases:
-        st.info("SPY 초과 N/M · 집계 불가 (시점과 유형을 확인한 과거 급증 사례 0건)")
+        st.info("SPY 초과 N/M · 0/0 (유형 미확인)")
         st.warning("비교 가능 표본 20건 미만")
         return
     cutoff = comparison_cutoff(current, checked)
+    if cutoff is None:
+        st.info("SPY 초과 N/M · 0/0 (공개 근거 미확인)")
+        st.warning("비교 가능 표본 20건 미만")
+        return
+    cases = historical_cases(observations, items, current, checked)
+    dated_signals = {week for week, *_ in historical_signals(observations, cutoff)}
+    matching = [item for item in items if item.url != current.url and item.reason == current.reason
+                and item.public_window and item.public_window[1] < cutoff]
+    st.caption(f"비교 기준 {display_time(cutoff)} · 조회 범위 내 이전 동일 유형 공개 자료 {len(matching)}건 · "
+               f"당시 확인 가능한 검색 급증 주 {len(dated_signals)}개 · 두 조건을 충족한 주 {len(cases)}개. "
+               "최근 다운로드로 확인한 이전 주 값은 당시 검색 자료를 확인할 수 있었다는 근거가 아닙니다.")
+    if not cases:
+        st.info("SPY 초과 N/M · 0/0 (시점과 유형을 확인한 과거 급증 사례 0건)")
+        st.warning("비교 가능 표본 20건 미만")
+        return
     try:
         prices = analysis.load_prices(
             (cases[0].week + pd.Timedelta(days=7)).date().isoformat(), [ticker],
             end=(cutoff.date() + pd.Timedelta(days=1)).isoformat(),
         )
         results = compare_cases(cases, prices, ticker, cutoff)
-    except (OSError, ValueError, KeyError) as exc:
-        st.info(f"SPY 초과 N/M · 집계 불가 (가격 데이터 오류 · {type(exc).__name__})")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        st.info(f"SPY 초과 N/M · 0/0 (가격 데이터 오류 · {type(exc).__name__})")
         st.warning("비교 가능 표본 20건 미만")
         return
     m = len(results)
@@ -56,15 +64,67 @@ def compare(ticker, observations, items, current, checked):
         n = sum(beat for _, _, _, beat in results)
         st.write(f"SPY 초과 {n}/{m} ({100 * n / m:.1f}%)")
         st.dataframe(pd.DataFrame([
-            {"급증 시작 주": case.week.date(), "신호 확인 상한 (UTC)": case.signal.tz_convert("UTC"),
-             "진입일": entry.date(), "종료일": end.date(), "SPY 초과": beat, "공식 근거": case.evidence_url}
+            {"급증 시작 주": case.week.date(), "신호 확인 상한 (UTC)": display_time(case.signal),
+             "진입 종가 (UTC)": display_time(entry), "종료 종가 (UTC)": display_time(end),
+             "SPY 초과": beat, "공식 자료": case.evidence_url, "공개 근거": case.publication_evidence,
+             "공개 구간 시작": display_time(case.public_window[0]), "공개 구간 상한": display_time(case.public_window[1]),
+             "검색 출처": case.search_source, "검색 시점 기록": case.search_provenance}
             for case, entry, end, beat in results
-        ]), hide_index=True, column_config={"공식 근거": st.column_config.LinkColumn()})
+        ]), hide_index=True, column_config={column: st.column_config.LinkColumn()
+                                            for column in ("공식 자료", "공개 근거")})
     else:
-        st.info("SPY 초과 N/M · 집계 불가 (공통 거래일 종가 또는 완료된 비교 구간 없음)")
+        st.info("SPY 초과 N/M · 0/0 (공통 거래일 종가 또는 완료된 비교 구간 없음)")
     st.caption(f"공식 근거가 있는 급증 {len(cases)}건 중 비교 가능 {m}건")
     if m < 20:
         st.warning("비교 가능 표본 20건 미만")
+
+
+def show_coverage(coverage):
+    st.dataframe(pd.DataFrame([asdict(row) for row in coverage]).rename(columns={
+        "source": "출처", "endpoint": "공식 요청 주소", "status": "조회 결과", "detail": "조회 범위"}),
+        hide_index=True, column_config={"공식 요청 주소": st.column_config.LinkColumn()})
+
+
+def news_table(items):
+    st.dataframe(pd.DataFrame([
+        {"제목": item.title, "출처": item.source, "공개 시각": display_time(item.published),
+         "발행사 공개 날짜 (시간대 미확인)": item.issuer_date,
+         "SEC 공개 색인 날짜 (미 동부)": item.public_index_date,
+         "SEC 공개 확인 상한 (색인)": display_time(item.public_by),
+         "업데이트 시각": display_time(item.updated), "SEC 접수 시각": display_time(item.accepted),
+         "유형 (추정)": item.reason, "공식 링크": item.url, "시각 출처": item.evidence_url}
+        for item in items
+    ]), hide_index=True, column_config={column: st.column_config.LinkColumn()
+                                        for column in ("공식 링크", "시각 출처")})
+
+
+def render_archive(ticker, checked, recent):
+    today = pd.Timestamp(checked).tz_convert("America/New_York").date()
+    with st.expander("과거 공식 자료 조회"):
+        st.caption("발행사 보관 자료는 선택 날짜의 연도와 페이지를, SEC는 그 날짜의 일별 공개 색인을 조회합니다. "
+                   "발행사 공개 날짜에 시간대가 없으면 가능한 공개 구간 전체를 사용합니다. "
+                   "SEC는 색인 날짜와 서버의 Last-Modified를 공개 구간 근거로 사용합니다. "
+                   f"[EDGAR 색인 안내]({SEC_ACCESS})")
+        with st.form(f"official_archive_{ticker}"):
+            day = st.date_input("SEC 공개 날짜 (미 동부)", today - timedelta(days=365),
+                                min_value=pd.Timestamp("1994-07-01").date(), max_value=today - timedelta(days=1))
+            page = st.number_input("발행사 보관 자료 페이지", min_value=1, max_value=20,
+                                   value=1) if ticker in ISSUER_ARCHIVES else 1
+            submitted = st.form_submit_button("과거 공식 자료 조회")
+        key = f"official_archives_{ticker}"
+        archives = st.session_state.get(key, {})
+        if submitted:
+            with st.spinner("과거 공식 자료 조회 중"):
+                archives[(day, page)] = archive_lookup(ticker, day, issuer_page=page, recent=recent)
+                st.session_state[key] = archives
+        items = []
+        for (day, page), (archived_at, rows, coverage) in reversed(archives.items()):
+            st.caption(f"{day} · {display_time(archived_at)}")
+            show_coverage(coverage)
+            items.extend(rows)
+        if items:
+            news_table(deduplicate(items))
+        return items, max([checked, *(row[0] for row in archives.values())])
 
 
 def render():
@@ -86,9 +146,9 @@ def render():
     ticker, checked, items, coverage = st.session_state["official_news_result"]
     st.subheader(ticker)
     st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
-    st.dataframe(pd.DataFrame([asdict(row) for row in coverage]).rename(columns={
-        "source": "출처", "endpoint": "공식 요청 주소", "status": "조회 결과", "detail": "조회 범위"}),
-        hide_index=True, column_config={"공식 요청 주소": st.column_config.LinkColumn()})
+    show_coverage(coverage)
+    archive, checked = render_archive(ticker, checked, items)
+    evidence = deduplicate([*archive, *items])
 
     observations, error = load_search_observations(snapshot_path(), ticker, checked)
     if error:
@@ -103,31 +163,30 @@ def render():
     else:
         st.caption(f"최신 {ticker} 검색 자료 시점 미확인")
 
-    if not items:
+    if not evidence:
         st.info("이번 조회에서 표시할 공식 자료가 없습니다.")
         st.info("검색 반응 확인 불가")
-        st.info("SPY 초과 N/M · 집계 불가 (공식 자료 없음)")
+        st.info("SPY 초과 N/M · 0/0 (공식 자료 없음)")
         return
 
     displayed = []
     counts = Counter()
-    for item in items:
+    by_url = {item.url: item for item in evidence}
+    for recent in items:
+        item = by_url.get(recent.url, recent)
         if counts[item.source] < 10:
             displayed.append(item)
             counts[item.source] += 1
     st.caption("출처별 최대 10건 · 유형은 제목 또는 공시 항목에서 추정합니다. 유형과 검색 지수의 시간 순서는 인과관계를 확인해 주지 않습니다.")
-    st.dataframe(pd.DataFrame([
-        {"제목": item.title, "출처": item.source, "공개 시각": display_time(item.published),
-         "업데이트 시각": display_time(item.updated), "SEC 접수 시각": display_time(item.accepted),
-         "유형 (추정)": item.reason, "공식 링크": item.url}
-        for item in displayed
-    ]), hide_index=True, column_config={"공식 링크": st.column_config.LinkColumn()})
-    current = st.selectbox("과거 사례를 비교할 자료", displayed, format_func=lambda item: f"{item.source} · {item.title}",
+    if displayed:
+        news_table(displayed)
+    selectable = deduplicate([*displayed, *(by_url.get(item.url, item) for item in archive)])
+    current = st.selectbox("과거 사례를 비교할 자료", selectable, format_func=lambda item: f"{item.source} · {item.title}",
                            key=f"official_news_selected_{ticker}")
-    later = post_news_search(observations, current.published, checked)
+    later = post_news_search(observations, current.public_window[1] if current.public_window else None, checked)
     if later is None:
         st.info("검색 반응 확인 불가 · 공개 시각과 그 이후 시작한 완료 검색 주간이 모두 필요합니다.")
     else:
         week, value, source = later
         st.write(f"공개 이후 완료 검색 주간 {week:%Y-%m-%d} 시작 · 검색 지수 {value:g} · {source}")
-    compare(ticker, observations, items, current, checked)
+    compare(ticker, observations, evidence, current, checked)

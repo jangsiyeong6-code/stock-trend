@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date, datetime, timezone
 import json
 from pathlib import Path
@@ -10,7 +11,8 @@ from streamlit.testing.v1 import AppTest
 
 import analysis
 from official_news import (
-    ISSUER_FEEDS, RESULTS, SEC_SUBMISSIONS, SEC_TICKERS, News, issuer_news, lookup, normalize_ticker,
+    AMD_ARCHIVE, ISSUER_FEEDS, RESULTS, SEC_INDEX, SEC_SOURCE, SEC_SUBMISSIONS, SEC_TICKERS,
+    News, archive_lookup, dated_issuer_archive, deduplicate, filing_url, issuer_news, lookup, normalize_ticker,
 )
 from official_news_comparison import (
     SearchObservation, compare_cases, historical_cases, post_news_search,
@@ -28,12 +30,60 @@ RSS = b"""<rss><channel>
 
 
 class OfficialSourcesTests(unittest.TestCase):
+    def test_independent_archive_retrieves_issuer_and_sec_public_evidence(self):
+        day = date(2024, 7, 3)
+        amd = f"{AMD_ARCHIVE}?year=2024&page=1"
+        index = SEC_INDEX.format(year=2024, quarter=3, day=day)
+        filing = filing_url(2488, "0000002488-24-000012")
+        responses = {
+            amd: f'''<article class="media"><div class="media-heading">
+              <a href="{AMD_ARCHIVE}/detail/1/results">AMD reports financial results</a></div>
+              <time datetime="2024-07-03T16:15:00">Jul 3, 2024 4:15 pm EDT</time></article>''',
+            index: b"""CIK|Company Name|Form Type|Date Filed|Filename
+--------------------------------------------------------------
+2488|AMD|8-K|2024-07-03|edgar/data/2488/0000002488-24-000012.txt
+99|Another issuer|10-K|2024-07-03|edgar/data/99/0000000099-24-000014.txt""",
+            filing: '''<div>SEC Accession No. 0000002488-24-000012</div>
+              <div class="infoHead">Accepted</div><div>2024-07-02 19:30:00</div>
+              <div class="infoHead">Items</div><div>Item 2.02: Results of Operations</div>''',
+        }
+        _, rows, coverage = archive_lookup(
+            "AMD", day, request=responses.__getitem__,
+            index_request=lambda url: (responses[url], "Thu, 04 Jul 2024 02:05:00 GMT"),
+            clock=lambda: CHECKED,
+        )
+        self.assertEqual([row.status for row in coverage], ["확인", "확인"])
+        self.assertEqual(len(rows), 2)
+        release, sec = rows
+        self.assertEqual(release.published.isoformat(), "2024-07-03T20:15:00+00:00")
+        self.assertEqual(sec.evidence_url, index)
+        self.assertIsNone(sec.published)
+        self.assertEqual(sec.public_index_date, day)
+        self.assertEqual(sec.public_window[1].isoformat(), "2024-07-04T02:05:00+00:00")
+        self.assertEqual(sec.accepted.isoformat(), "2024-07-02T23:30:00+00:00")
+        self.assertEqual(sec.reason, RESULTS)
+        submission = News(sec.title, SEC_SOURCE, filing, RESULTS, None, accepted=sec.accepted)
+        self.assertEqual(deduplicate([submission, sec]), [sec])
+        self.assertIsNone(replace(sec, public_by=None).public_window)
+
+    def test_issuer_archive_keeps_date_precision_without_using_update_time(self):
+        url = "https://www.apple.com/newsroom/archive/2024/?page=1"
+        raw = b'''<a class="result__item" href="/newsroom/2024/07/results/"
+          aria-label="July 3, 2024 - PRESS RELEASE - Apple reports third quarter results">Results</a>'''
+        rows, skipped = dated_issuer_archive(raw, "AAPL", url, 2024, CHECKED)
+        self.assertEqual(skipped, 0)
+        self.assertEqual(rows[0].reason, RESULTS)
+        self.assertIsNone(rows[0].published)
+        self.assertEqual(rows[0].public_window, (pd.Timestamp("2024-07-02T10:00Z"),
+                                                 pd.Timestamp("2024-07-04T12:00Z")))
+
     def test_issuer_dedup_and_independent_sec_failure(self):
         requests = []
+        submissions = SEC_SUBMISSIONS.format(cik=1045810)
 
         def request(url):
             requests.append(url)
-            if url == SEC_TICKERS:
+            if url == submissions:
                 raise HTTPError(url, 403, "Forbidden", None, None)
             return RSS
 
@@ -44,7 +94,7 @@ class OfficialSourcesTests(unittest.TestCase):
             self.assertEqual(items[0].reason, RESULTS)
             self.assertEqual(coverage[0].status, "일부 확인")
             self.assertEqual(coverage[1].detail, "HTTP 403")
-        self.assertEqual(requests, [ISSUER_FEEDS["NVDA"][1], SEC_TICKERS] * 2)
+        self.assertEqual(requests, [ISSUER_FEEDS["NVDA"][1], submissions] * 2)
 
     def test_sec_identity_acceptance_and_scope(self):
         endpoint = SEC_SUBMISSIONS.format(cik=1045810)
@@ -97,14 +147,14 @@ class HistoricalNewsTests(unittest.TestCase):
         for downloaded in [None, date(2024, 7, 15), date(2024, 7, 21)]:
             observations = [SearchObservation(self.search, "archive", downloaded)]
             self.assertFalse(historical_cases(observations, [self.prior], self.current, CHECKED))
-        observations = [SearchObservation(self.search, "snapshot", date(2024, 7, 8))]
+        observations = [SearchObservation(self.search, "snapshot", date(2024, 7, 8), "capture record")]
         filings = News("filing", "SEC", "https://example.com/filing", RESULTS, None, accepted=self.prior.published)
         late = News("late", "NVIDIA", "https://example.com/late", RESULTS,
                     datetime(2024, 7, 8, 16, tzinfo=timezone.utc))
         self.assertFalse(historical_cases(observations, [filings, late], self.current, CHECKED))
 
     def test_strict_entry_next_week_and_complete_common_closes(self):
-        observations = [SearchObservation(self.search, "snapshot", date(2024, 7, 8))]
+        observations = [SearchObservation(self.search, "snapshot", date(2024, 7, 8), "capture record")]
         cases = historical_cases(observations, [self.prior, self.prior], self.current, CHECKED)
         self.assertEqual(len(cases), 1)
         self.assertEqual(cases[0].signal.tz_convert("UTC").isoformat(), "2024-07-09T04:00:00+00:00")
@@ -112,12 +162,27 @@ class HistoricalNewsTests(unittest.TestCase):
         prices = pd.DataFrame([[500, 100], [100, 100], [101, 100], [102, 100], [110, 101]],
                               index=pd.date_range("2024-07-08", periods=5), columns=columns)
         result = compare_cases(cases, prices, "NVDA", CHECKED)
-        self.assertEqual(result[0][1:3], (pd.Timestamp("2024-07-09"), pd.Timestamp("2024-07-12")))
+        self.assertEqual(result[0][1:3], (pd.Timestamp("2024-07-09T20:00Z"), pd.Timestamp("2024-07-12T20:00Z")))
         self.assertTrue(result[0][3])
         self.assertFalse(compare_cases(cases, prices, "NVDA", pd.Timestamp("2024-07-12T19:59:59Z")))
         self.assertFalse(compare_cases(cases, prices.drop(pd.Timestamp("2024-07-10")), "NVDA", CHECKED))
         prices.loc["2024-07-12", ("Close", "SPY")] = 0
         self.assertFalse(compare_cases(cases, prices, "NVDA", CHECKED))
+
+    def test_requires_contemporaneous_search_capture_and_matches_sec_public_day(self):
+        sec = News("earnings 8-K", SEC_SOURCE, "https://www.sec.gov/filing", RESULTS, None,
+                   accepted=datetime(2024, 6, 29, 20, tzinfo=timezone.utc),
+                   evidence_url="https://www.sec.gov/index", public_index_date=date(2024, 7, 3),
+                   public_by=datetime(2024, 7, 4, 2, 5, tzinfo=timezone.utc))
+        recorded = SearchObservation(self.search, "snapshot", date(2024, 7, 8), "capture record")
+        self.assertEqual(historical_cases([recorded], [sec], self.current, CHECKED)[0].publication_evidence,
+                         sec.evidence_url)
+        self.assertEqual(historical_cases([recorded], [self.prior], sec, CHECKED), [])
+        late = SearchObservation(self.search, "snapshot", date(2024, 7, 8), "capture record",
+                                 pd.Timestamp("2024-07-15T00:00Z"))
+        unverified = SearchObservation(self.search, "snapshot", date(2024, 7, 8))
+        self.assertEqual(historical_cases([late, unverified], [sec], self.current, CHECKED), [])
+        self.assertEqual(historical_cases([recorded], [replace(sec, public_by=None)], self.current, CHECKED), [])
 
     def test_search_requires_full_post_publication_week_available_as_of(self):
         observation = SearchObservation(self.search, "snapshot", date(2024, 7, 15))
