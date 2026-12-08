@@ -8,8 +8,11 @@ from official_news import SEC_TICKERS, SOURCE_ERRORS, fetch
 ISSUER_NAMES = {
     "AAPL": ("Apple", "Apple Inc.", "Apple Inc", "애플"),
     "AMD": ("Advanced Micro Devices", "Advanced Micro Devices, Inc.",
-            "Advanced Micro Devices Inc", "어드밴스드 마이크로 디바이시스"),
+            "Advanced Micro Devices Inc", "어드밴스드 마이크로 디바이시스", "에이엠디"),
+    "MSFT": ("Microsoft", "Microsoft Corporation", "Microsoft Corp.", "Microsoft Corp",
+             "마이크로소프트"),
     "NVDA": ("NVIDIA", "NVIDIA Corporation", "NVIDIA Corp", "엔비디아"),
+    "TSLA": ("Tesla", "Tesla, Inc.", "Tesla Inc.", "Tesla Inc", "테슬라"),
 }
 
 

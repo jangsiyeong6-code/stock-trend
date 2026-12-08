@@ -20,12 +20,14 @@ from bs4 import BeautifulSoup
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 AMD_ARCHIVE = "https://ir.amd.com/news-events/press-releases"
+MICROSOFT_PRESS_FEED = "https://news.microsoft.com/source/tag/press-releases/feed/"
 SEC_ACCESS = "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data"
 SEC_INDEX = "https://www.sec.gov/Archives/edgar/daily-index/{year}/QTR{quarter}/master.{day:%Y%m%d}.idx"
 # Verified EDGAR identities keep the separately requested index independent of the live map.
-ARCHIVE_CIKS = {"AAPL": 320193, "AMD": 2488, "NVDA": 1045810}
+ARCHIVE_CIKS = {"AAPL": 320193, "AMD": 2488, "MSFT": 789019, "NVDA": 1045810, "TSLA": 1318605}
 ISSUER_FEEDS = {
     "AMD": ("AMD Investor Relations", f"{AMD_ARCHIVE}/rss"),
+    "MSFT": ("Microsoft Source · Press releases", MICROSOFT_PRESS_FEED),
     "NVDA": ("NVIDIA Newsroom", "https://nvidianews.nvidia.com/cats/press_release.xml"),
     "AAPL": ("Apple Newsroom", "https://www.apple.com/newsroom/rss-feed.rss"),
 }
@@ -44,6 +46,8 @@ EASTERN = ZoneInfo("America/New_York")
 ATOM = "{http://www.w3.org/2005/Atom}"
 _sec_lock = Lock()
 _last_sec_request = 0.0
+_microsoft_lock = Lock()
+_last_microsoft_request = 0.0
 
 
 @dataclass(frozen=True)
@@ -91,7 +95,7 @@ def normalize_ticker(value):
 
 
 def fetch(url, *, with_last_modified=False):
-    global _last_sec_request
+    global _last_sec_request, _last_microsoft_request
     sec = urlsplit(url).hostname in {"www.sec.gov", "data.sec.gov"}
     agent = os.getenv("STOCK_TREND_SEC_USER_AGENT") or "stock-trend https://github.com/Kst0302/stock-trend"
     request = Request(url, headers={"User-Agent": agent, "Cache-Control": "no-cache"})
@@ -104,6 +108,13 @@ def fetch(url, *, with_last_modified=False):
                 if with_last_modified:
                     return raw, response.headers.get("Last-Modified")
                 return raw
+    if url == MICROSOFT_PRESS_FEED:
+        # The Microsoft newsroom publishes a 10-second crawl delay in robots.txt.
+        with _microsoft_lock:
+            sleep(max(0, 10 - (monotonic() - _last_microsoft_request)))
+            _last_microsoft_request = monotonic()
+            with urlopen(request, timeout=8) as response:
+                return response.read()
     with urlopen(request, timeout=8) as response:
         return response.read()
 
