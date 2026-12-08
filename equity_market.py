@@ -16,6 +16,7 @@ import yfinance as yf
 from curl_cffi.requests.exceptions import RequestException
 from yfinance.exceptions import YFException
 
+import equity_history
 from equity_search import LEGAL_SUFFIX, company_key
 from official_news import Coverage, EASTERN, SOURCE_ERRORS, error_detail, lookup_issuer, result_status
 
@@ -199,8 +200,16 @@ def unique_articles(articles, official):
             titles.add(title)
 
 
+def history(listing, checked):
+    try:
+        return equity_history.similar_history(listing.yahoo_symbol, checked)
+    except Exception as exc:  # the optional history block must never break the search result
+        return {"error": type(exc).__name__}
+
+
 def lookup_equity(listing):
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        history_task = pool.submit(history, listing, datetime.now(timezone.utc))
         price_task = pool.submit(prices, listing.yahoo_symbol)
         publisher_task = pool.submit(publisher_news, listing)
         official_task = pool.submit(lookup_issuer, listing.symbol, preserve_links=True)
@@ -215,4 +224,4 @@ def lookup_equity(listing):
                         key=lambda item: item.published or datetime.min.replace(tzinfo=timezone.utc),
                         reverse=True)
         return (datetime.now(timezone.utc), official, coverage, price_task.result(),
-                list(unique_articles(merged, official)))
+                list(unique_articles(merged, official)), history_task.result())

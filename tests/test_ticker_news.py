@@ -93,6 +93,7 @@ class TickerNewsAppTests(TestCase):
             patch("equity_search_view.find_listings", return_value=[AMD]),
             patch("equity_search_view.SEC_WORKERS.submit", return_value=pending),
             patch("equity_market.prices", return_value=(BARS, None)),
+            patch("equity_market.history", return_value={"error": "fixture"}),
             patch("equity_market.lookup_issuer", partial(lookup_issuer, request={feed: fixture}.__getitem__)),
             patch("equity_market.publisher_news", return_value=([mirrored], Coverage("Yahoo Finance", None, "확인", ""))),
             patch("equity_market.finnhub_news") as api,
@@ -123,6 +124,7 @@ class TickerNewsAppTests(TestCase):
             patch("equity_search_view.SEC_WORKERS.submit", return_value=pending),
             patch("equity_search_view.monotonic", side_effect=[0, 17]),
             patch("equity_market.prices", return_value=(BARS, None)),
+            patch("equity_market.history", return_value={"error": "fixture"}),
             patch.dict("os.environ", UNCONFIGURED_ENV),
             patch("equity_market.publisher_news", return_value=([YAHOO_ROW], Coverage("Yahoo Finance", None, "확인", ""))),
         ):
@@ -163,6 +165,7 @@ class TickerNewsAppTests(TestCase):
                     patch("equity_search_view.find_listings", return_value=[ORLY]),
                     patch("equity_search_view.SEC_WORKERS.submit", return_value=pending),
                     patch("equity_market.prices", return_value=(BARS, None)),
+                    patch("equity_market.history", return_value={"error": "fixture"}),
                     patch("equity_market.finnhub_news", partial(finnhub_news, request=api_request, checked=CHECKED)),
                     patch("equity_market.publisher_news", return_value=([YAHOO_ROW], Coverage("Yahoo Finance", None, "확인", ""))),
                 ):

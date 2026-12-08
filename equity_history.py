@@ -1,0 +1,220 @@
+"""Size/sector classification, similar past weekly moves and their historical base rate.
+
+Situation = the latest completed week's close-to-close move (Sunday-start NYSE weeks,
+as in analysis.next_week_performance). A past case is a week of the same direction and
+similar size. Matching only reads that week's own data; outcomes are read from later
+weeks only to describe what followed, and only for weeks that had finished by `as_of`.
+"""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yfinance as yf
+
+import analysis
+
+PROFILES = Path(__file__).parent / "data" / "ticker_profiles.csv"
+SMALL_MAX, MID_MAX = 2e9, 10e9          # USD: <2B 소형, 2-10B 중형, >=10B 대형
+MIN_MOVE = 0.03                         # a week must move at least 3% to count as a situation
+SIZE_RATIO = (0.7, 1.4)                 # past move must be 0.7x-1.4x the current move (or within +-1%p)
+SIZE_ABS = 0.01
+TIERS = {1: ("같은 종목", 3.0), 2: ("같은 업종·같은 규모", 2.0), 3: ("같은 업종·다른 규모", 1.0),
+         4: ("같은 규모·다른 업종", 0.5)}
+FALLBACK_BELOW = 10                     # tier 4 is fetched only if tiers 1-3 give fewer cases than this
+FALLBACK_PEERS = 12
+LOW_CONFIDENCE_N = 20
+MAX_PEERS = 24
+HISTORY_YEARS = 10
+MONTH_WEEKS = 4
+
+
+@dataclass(frozen=True)
+class Profile:
+    symbol: str
+    sector: str
+    industry: str
+    market_cap: float | None
+
+    @property
+    def size(self):
+        return classify_size(self.market_cap)
+
+
+def classify_size(market_cap):
+    if market_cap is None or not np.isfinite(market_cap) or market_cap <= 0:
+        return None
+    return "소형" if market_cap < SMALL_MAX else "중형" if market_cap < MID_MAX else "대형"
+
+
+def load_profiles(path=PROFILES):
+    if not Path(path).exists():
+        return {}
+    frame = pd.read_csv(path, encoding="utf-8-sig").fillna("")
+    return {row.symbol: Profile(row.symbol, row.sector, row.industry,
+                                float(row.market_cap) if row.market_cap != "" else None)
+            for row in frame.itertuples()}
+
+
+def fetch_profile(symbol):
+    info = yf.Ticker(symbol).info
+    cap = info.get("marketCap")
+    return Profile(symbol, info.get("sector") or "", info.get("industry") or "",
+                   float(cap) if isinstance(cap, (int, float)) and cap > 0 else None)
+
+
+def utc(value):
+    stamp = pd.Timestamp(value)
+    return stamp.tz_localize("UTC") if stamp.tzinfo is None else stamp.tz_convert("UTC")
+
+
+def weekly_moves(prices, ticker):
+    """Weekly close, close-to-close return and volume ratio vs the prior 4 weeks (all past data only)."""
+    weekly = analysis.weekly_stats(prices, ticker)
+    out = pd.DataFrame({"close": weekly["close"], "volume": weekly["volume"]})
+    out["ret"] = out["close"].pct_change()
+    out["volume_ratio"] = out["volume"] / out["volume"].shift(1).rolling(4).mean()
+    return out
+
+
+def is_similar(past, current):
+    if not (np.isfinite(past) and np.isfinite(current)) or past * current <= 0:
+        return False
+    if abs(past) < MIN_MOVE:
+        return False
+    lo, hi = abs(current) * SIZE_RATIO[0], abs(current) * SIZE_RATIO[1]
+    return lo <= abs(past) <= hi or abs(past - current) <= SIZE_ABS
+
+
+def case_weeks(moves, current, exclude_from=None):
+    """Matching weeks, one per run of consecutive matches (the first one), earlier than `exclude_from`."""
+    weeks, previous = [], None
+    for week, ret in moves["ret"].items():
+        if exclude_from is not None and week >= exclude_from:
+            break
+        if is_similar(ret, current):
+            if previous is None or week - previous > pd.Timedelta(weeks=1):
+                weeks.append(week)
+            previous = week
+        else:
+            previous = None
+    return weeks
+
+
+def outcomes(prices, ticker, weeks, as_of):
+    """Next-week (analysis.next_week_performance) and next-4-week returns vs SPY, only for finished periods."""
+    if not weeks:
+        return pd.DataFrame()
+    week_index = pd.DatetimeIndex(weeks)
+    nxt = analysis.next_week_performance(week_index, prices, ticker, as_of=utc(as_of))
+    # 1-month window = case-week close -> close 4 weeks later (same sessions for stock and SPY)
+    sessions = analysis.final_sessions(week_index.min(), (week_index.max() + pd.Timedelta(weeks=MONTH_WEEKS + 1)))
+    by_week = sessions.set_axis(sessions.index.to_period("W-SAT").start_time).index
+    dates = pd.Series(sessions.index, index=by_week)
+    closes = prices["Close"].reindex(columns=[ticker, analysis.MARKET])
+    closes = closes.set_axis(pd.DatetimeIndex(closes.index).tz_localize(None))
+    start = dates.reindex(week_index)
+    end = dates.reindex(week_index + pd.Timedelta(weeks=MONTH_WEEKS))
+    done = sessions.set_axis(by_week).reindex(
+        week_index + pd.Timedelta(weeks=MONTH_WEEKS)).le(utc(as_of)).to_numpy()
+    r = closes.reindex(end.values).to_numpy() / closes.reindex(start.values).to_numpy() - 1
+    month_ret = pd.Series(np.where(done, r[:, 0], np.nan), index=week_index)
+    month_spy = pd.Series(np.where(done, r[:, 1], np.nan), index=week_index)
+    return pd.DataFrame({
+        "next_ret": nxt["stock_ret"], "next_spy": nxt["spy_ret"], "next_excess": nxt["excess"],
+        "month_ret": month_ret, "month_excess": month_ret - month_spy,
+    }, index=week_index)
+
+
+def build_cases(symbol, prices, tier, current, as_of, current_week):
+    if symbol not in prices["Close"].columns or prices["Close"][symbol].dropna().empty:
+        return []
+    moves = weekly_moves(prices, symbol)
+    weeks = case_weeks(moves, current, exclude_from=current_week)
+    result = outcomes(prices, symbol, weeks, as_of)
+    spy = analysis.weekly_stats(prices, analysis.MARKET)["close"].pct_change()
+    cases = []
+    for week in weeks:
+        row = result.loc[week]
+        if pd.isna(row["next_excess"]):
+            continue  # next week not finished at as_of
+        cases.append({
+            "tier": tier, "symbol": symbol, "week": week, "move": moves.at[week, "ret"],
+            "spy_move": spy.get(week, np.nan), "volume_ratio": moves.at[week, "volume_ratio"], **row.to_dict(),
+        })
+    return cases
+
+
+def probability(cases):
+    """Weighted share of cases whose next week beat SPY. Returns None when there are no cases."""
+    if not cases:
+        return None
+    weights = np.array([TIERS[c["tier"]][1] for c in cases])
+    up = np.array([c["next_excess"] > 0 for c in cases])
+    n = len(cases)
+    return {"up": float(weights[up].sum() / weights.sum()), "down": float(weights[~up].sum() / weights.sum()),
+            "n": n, "n_same": sum(c["tier"] == 1 for c in cases), "low_confidence": n < LOW_CONFIDENCE_N}
+
+
+def order_cases(cases):
+    return sorted(cases, key=lambda c: (c["tier"], -pd.Timestamp(c["week"]).value))
+
+
+def pick_peers(profile, profiles, limit=MAX_PEERS):
+    """Peer tickers by tier: same sector+size first (closest market cap), then same sector other size."""
+    def gap(peer):
+        return abs(np.log(peer.market_cap / profile.market_cap)) if profile.market_cap and peer.market_cap else 99
+    pool = [p for p in profiles.values() if p.symbol != profile.symbol and p.sector and p.sector == profile.sector]
+    same = sorted((p for p in pool if p.size == profile.size), key=gap)
+    other = sorted((p for p in pool if p.size != profile.size), key=gap)
+    tier4 = sorted((p for p in profiles.values() if p.symbol != profile.symbol and p.sector != profile.sector
+                    and p.size == profile.size and profile.size), key=gap)
+    return {2: [p.symbol for p in same][:limit], 3: [p.symbol for p in other][:max(0, limit - len(same))],
+            4: [p.symbol for p in tier4][:FALLBACK_PEERS]}
+
+
+def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch_profile, profiles=None):
+    """Full lookup used by the search screen. Returns a dict, or {'error': ...} if prices are unavailable."""
+    as_of = utc(as_of)
+    profiles = load_profiles() if profiles is None else profiles
+    profile = profiles.get(symbol)
+    try:
+        profile = fetch(symbol) if profile is None or profile.market_cap is None else profile
+    except Exception:
+        profile = profile or Profile(symbol, "", "", None)
+    peers = pick_peers(profile, profiles) if profile.sector else {2: [], 3: [], 4: []}
+    if not profile.sector:
+        peers[4] = pick_peers(profile, profiles)[4] if profile.size else []
+    tickers = [symbol, *peers[2], *peers[3]]
+    start = (as_of - pd.DateOffset(years=HISTORY_YEARS)).strftime("%Y-%m-%d")
+    # `end` is exclusive: today's (possibly unfinished) bar is never downloaded
+    prices = download(start, tickers=tickers, end=as_of.strftime("%Y-%m-%d"))
+    if symbol not in prices["Close"].columns or prices["Close"][symbol].dropna().empty:
+        return {"error": "과거 주가 없음", "profile": profile}
+    moves = weekly_moves(prices, symbol).dropna(subset=["ret"])
+    if moves.empty:
+        return {"error": "완료된 주간 데이터 없음", "profile": profile}
+    sessions = analysis.final_sessions(moves.index.min(), as_of.tz_localize(None).normalize())
+    sessions = sessions.set_axis(sessions.index.to_period("W-SAT").start_time)
+    moves = moves[moves.index.isin(sessions[sessions <= as_of].index)]  # completed weeks only
+    if moves.empty:
+        return {"error": "완료된 주간 데이터 없음", "profile": profile}
+    current_week = moves.index[-1]
+    current = float(moves["ret"].iloc[-1])
+    cases = []
+    for tier, group in ((1, [symbol]), (2, peers[2]), (3, peers[3])):
+        for peer in group:
+            cases += build_cases(peer, prices, tier, current, as_of, current_week if peer == symbol else None)
+    if len(cases) < FALLBACK_BELOW and peers[4]:
+        extra = download(start, tickers=peers[4], end=as_of.strftime("%Y-%m-%d"))
+        for peer in peers[4]:
+            cases += build_cases(peer, extra, 4, current, as_of, None)
+    spy_week = analysis.weekly_stats(prices, analysis.MARKET)["close"].pct_change().get(current_week, np.nan)
+    peer_moves = [weekly_moves(prices, p)["ret"].get(current_week, np.nan)
+                  for p in [*peers[2], *peers[3]] if p in prices["Close"].columns]
+    peer_moves = [m for m in peer_moves if np.isfinite(m)]
+    return {"profile": profile, "current_week": current_week, "current_move": current,
+            "spy_move": float(spy_week), "peer_move": float(np.median(peer_moves)) if peer_moves else None,
+            "volume_ratio": float(moves["volume_ratio"].iloc[-1]), "cases": order_cases(cases),
+            "probability": probability(cases), "peers": peers}
