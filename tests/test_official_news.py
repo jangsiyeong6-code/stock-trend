@@ -196,18 +196,24 @@ class HistoricalNewsTests(unittest.TestCase):
 class OfficialNewsAppTests(unittest.TestCase):
     @patch("official_news_view.lookup")
     @patch("analysis.load_prices")
-    def test_main_click_fetches_each_time_and_reruns_do_not(self, prices, fetch):
-        columns = pd.MultiIndex.from_product([["Open", "Close", "Volume"],
-                                              [*analysis.TICKERS, "SPY"]])
-        prices.return_value = pd.DataFrame(100, index=pd.bdate_range("2021-09-01", "2026-12-07"),
-                                           columns=columns)
+    @patch("ticker_search.fetch", return_value=b'{"0":{"ticker":"TSLA","title":"Tesla, Inc."}}')
+    def test_main_click_fetches_each_time_and_reruns_do_not(self, directory, prices, fetch):
         fetch.side_effect = lambda ticker: lookup(ticker, request=lambda url: RSS if "nvidia" in url else b"{}",
                                                  clock=lambda: datetime(2026, 12, 8, tzinfo=timezone.utc))
         app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py", default_timeout=25).run()
         self.assertFalse(app.exception)
         fetch.assert_not_called()
+        prices.assert_not_called()
+        directory.assert_not_called()
+        self.assertFalse(app.header)
+        self.assertFalse(app.dataframe)
+        app.button[0].click().run()
+        fetch.assert_not_called()
+        self.assertTrue(app.error)
+        app.text_input[0].set_value("NVIDIA Corporation")
         app.button[0].click().run()
         self.assertFalse(app.exception)
+        self.assertEqual(fetch.call_args.args, ("NVDA",))
         self.assertTrue(any("SPY 초과 N/M" in message.value for message in app.info))
         self.assertTrue(any("뉴스 조회 완료 시각" in line.value for line in app.caption))
         self.assertTrue(any("최신 NVDA 검색 자료" in line.value for line in app.caption))

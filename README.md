@@ -1,6 +1,6 @@
 # 검색량 급증과 다음 주 성과
 
-미국 Google Trends에서 종목 검색 관심이 급증한 주를 찾고, 다음 주까지의 종목 성과를 SPY와 비교하는 Streamlit 앱입니다. 기본 화면은 저장소에 보관된 검색량과 뉴스 분류를 사용합니다. **갱신 데이터 한눈에 보기**에서는 가져온 CSV, 연결된 보도자료, 과거 성과를 같은 종목과 미국 동부 기준일로 확인할 수 있습니다.
+미국 Google Trends에서 종목 검색 관심이 급증한 주를 찾고, 다음 주까지의 종목 성과를 SPY와 비교하는 Streamlit 앱입니다. **자료 보기**에서 전체 대시보드와 보관된 검색량, 그래프, 과거 사례, 추가 표본을 열 수 있습니다. **갱신 데이터**에서는 가져온 CSV, 연결된 보도자료, 과거 성과를 같은 종목과 미국 동부 기준일로 확인할 수 있습니다.
 
 ## 처음 실행하기
 
@@ -17,7 +17,7 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 ## 최신 공식 뉴스
 
-홈 화면에서 미국 종목 코드를 입력하고 **최신 뉴스 분석**을 누르면 AMD, NVDA, AAPL의 발행사 피드를 조회할 수 있습니다. SEC 조회는 검증된 CIK가 있으면 제출 API를 직접 요청하고, 다른 종목은 공식 종목 목록에서 CIK를 확인합니다. 출처별 최근 자료를 최대 10건 표시하며, 접속 실패도 출처별로 표시합니다. SEC 요청에는 `STOCK_TREND_SEC_USER_AGENT` 환경 변수로 운영 주체와 연락처를 설정할 수 있습니다. 앱은 프로세스 안에서 SEC 요청 간격을 제한합니다. [SEC EDGAR API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC 접근 정책](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+홈 화면에서 미국 종목 코드 또는 회사명을 입력하고 **검색**을 누르면 최신 공식 뉴스, 조회 완료 시각, 같은 이유의 과거 사례 비교가 표시됩니다. AMD, NVDA, AAPL은 일반 회사명으로도 찾을 수 있고 발행사 피드를 조회합니다. 다른 종목은 SEC 공식 종목 목록의 코드 또는 회사명이 정확히 일치해야 합니다. 회사명이 여러 종목에 해당하면 원하는 코드를 입력하세요. SEC 조회는 검증된 CIK가 있으면 제출 API를 직접 요청하고, 다른 종목은 공식 종목 목록에서 CIK를 확인합니다. 출처별 최근 자료를 최대 10건 표시하며, 접속 실패도 출처별로 표시합니다. SEC 요청에는 `STOCK_TREND_SEC_USER_AGENT` 환경 변수로 운영 주체와 연락처를 설정할 수 있습니다. 앱은 프로세스 안에서 SEC 요청 간격을 제한합니다. [SEC EDGAR API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC 접근 정책](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
 
 **과거 공식 자료 조회**에서 날짜와 페이지를 선택하면 현재 피드와 별도로, 선택한 연도의 발행사 보관 페이지와 해당 날짜의 SEC 일별 공개 색인을 요청합니다. AMD 보관 페이지는 시간대를 포함한 공개 시각을 제공합니다. Apple·NVIDIA 보관 페이지의 날짜만 있는 항목은 가능한 시간대 전체를 공개 구간으로 사용합니다. SEC 날짜는 해당 공시가 포함된 공개 색인의 날짜이며, 색인 응답의 `Last-Modified`로 공개 확인 상한을 잡습니다. 이 헤더가 없으면 공시는 목록에 남고 비교에 필요한 공개 구간은 미확인으로 표시됩니다. SEC 접수 시각과 Apple Atom 업데이트 시각은 별도 열에서 확인할 수 있습니다. [AMD IR](https://ir.amd.com/news-events/press-releases) · [Apple Newsroom](https://www.apple.com/newsroom/archive/) · [NVIDIA Newsroom](https://nvidianews.nvidia.com/news?c=21926) · [SEC 일별 색인](https://www.sec.gov/Archives/edgar/daily-index/)
 

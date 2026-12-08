@@ -19,6 +19,7 @@ from official_news_comparison import (
     load_search_observations,
     post_news_search,
 )
+from ticker_search import resolve_ticker
 
 
 def display_time(value):
@@ -127,26 +128,49 @@ def render_archive(ticker, checked, recent):
         return items, max([checked, *(row[0] for row in archives.values())])
 
 
-def render():
-    st.header("최신 공식 뉴스")
-    with st.form("official_news_lookup"):
-        entered = st.text_input("미국 종목 코드", value="NVDA")
-        submitted = st.form_submit_button("최신 뉴스 분석")
-    if submitted:
-        st.session_state.pop("official_news_result", None)
-        try:
-            ticker = normalize_ticker(entered)
-        except ValueError as exc:
-            st.error(str(exc))
-            return
-        with st.spinner("발행사·SEC 공식 자료 조회 중…"):
-            st.session_state["official_news_result"] = (ticker, *lookup(ticker))
-    if "official_news_result" not in st.session_state:
-        return
-    ticker, checked, items, coverage = st.session_state["official_news_result"]
-    st.subheader(ticker)
+def render(*, home=False):
+    if not home:
+        st.header("최신 공식 뉴스")
+    result_key = "home_news_result" if home else "official_news_result"
+    with st.container(key="stock_search" if home else None):
+        with st.form(f"{result_key}_form", border=not home):
+            if home:
+                entered = st.text_input("종목 코드 또는 회사명", placeholder="종목 코드 또는 회사명",
+                                        label_visibility="collapsed", max_chars=150)
+                submitted = st.form_submit_button("검색", type="primary", width="stretch")
+            else:
+                entered = st.text_input("미국 종목 코드", value="NVDA")
+                submitted = st.form_submit_button("최신 뉴스 분석")
+        if submitted:
+            st.session_state.pop(result_key, None)
+            with st.spinner("발행사·SEC 공식 자료 조회 중…"):
+                try:
+                    ticker = resolve_ticker(entered) if home else normalize_ticker(entered)
+                except ValueError as exc:
+                    st.error(str(exc))
+                    return
+                st.session_state[result_key] = (ticker, *lookup(ticker))
+    if result_key in st.session_state:
+        with st.container(key="stock_search_results" if home else None):
+            show_result(*st.session_state[result_key])
+
+
+def show_result(ticker, checked, items, coverage):
+    st.header(f"{ticker} 최신 공식 뉴스")
+    displayed = []
+    counts = Counter()
+    for item in items:
+        if counts[item.source] < 10:
+            displayed.append(item)
+            counts[item.source] += 1
+    if displayed:
+        news_table(displayed)
+        st.caption("출처별 최대 10건 · 유형은 제목 또는 공시 항목에서 추정합니다. 유형과 검색 지수의 시간 순서는 인과관계를 확인해 주지 않습니다.")
+    else:
+        st.info("이번 조회에서 표시할 최신 공식 자료가 없습니다.")
     st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
     show_coverage(coverage)
+    st.header("같은 이유의 과거 사례 비교")
     archive, checked = render_archive(ticker, checked, items)
     evidence = deduplicate([*archive, *items])
 
@@ -169,18 +193,8 @@ def render():
         st.info("SPY 초과 N/M · 0/0 (공식 자료 없음)")
         return
 
-    displayed = []
-    counts = Counter()
     by_url = {item.url: item for item in evidence}
-    for recent in items:
-        item = by_url.get(recent.url, recent)
-        if counts[item.source] < 10:
-            displayed.append(item)
-            counts[item.source] += 1
-    st.caption("출처별 최대 10건 · 유형은 제목 또는 공시 항목에서 추정합니다. 유형과 검색 지수의 시간 순서는 인과관계를 확인해 주지 않습니다.")
-    if displayed:
-        news_table(displayed)
-    selectable = deduplicate([*displayed, *(by_url.get(item.url, item) for item in archive)])
+    selectable = deduplicate([by_url.get(item.url, item) for item in (*displayed, *archive)])
     current = st.selectbox("과거 사례를 비교할 자료", selectable, format_func=lambda item: f"{item.source} · {item.title}",
                            key=f"official_news_selected_{ticker}")
     later = post_news_search(observations, current.public_window[1] if current.public_window else None, checked)
