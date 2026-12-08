@@ -68,6 +68,10 @@ def matches_topic(left, right):
 
 
 def situation_brief(official, articles, checked):
+    return search_briefs(official, articles, checked, current_limit=0)[1]
+
+
+def search_briefs(official, articles, checked, *, current_limit=2):
     dated = []
     for issuer, items in ((True, official), (False, articles)):
         for item in items:
@@ -75,7 +79,7 @@ def situation_brief(official, articles, checked):
                 dated.append((item.published, issuer, item))
     dated.sort(key=lambda row: row[:2], reverse=True)
 
-    selected, topics = [], []
+    current, selected, topics = [], [], []
     candidates = []
     for published, issuer, item in dated:
         title = item.title.rstrip(".")
@@ -90,11 +94,23 @@ def situation_brief(official, articles, checked):
         topic = set(company_key(" ".join(match.groups())).split()) - TOPIC_STOP_WORDS
         brief = BriefItem(kind, match.expand(translation), item.source, item.url,
                           published.astimezone(EASTERN).date().isoformat())
-        candidates.append((issuer, brief, topic))
+        candidates.append((issuer, brief, topic, published))
 
-    mixed_sources = len({issuer for issuer, _, _ in candidates}) == 2
+    for _, brief, topic, published in candidates:
+        if len(current) == current_limit:
+            break
+        if brief.kind == "보도 관점" or published < checked - timedelta(days=7):
+            continue
+        if any(matches_topic(topic, previous) for previous in topics):
+            continue
+        current.append(brief)
+        topics.append(topic)
+
+    shown_urls = {brief.url for brief in current}
+    candidates = [row for row in candidates if row[1].url not in shown_urls]
+    mixed_sources = len({issuer for issuer, _, _, _ in candidates}) == 2
     candidates.sort(key=lambda candidate: candidate[1].kind == "보도 관점")
-    for issuer, brief, topic in candidates:
+    for issuer, brief, topic, _ in candidates:
         # Retain space for both evidence types when both describe a recent event.
         if mixed_sources and sum((item.kind == "회사 발표") == issuer for item in selected) == 2:
             continue
@@ -106,8 +122,8 @@ def situation_brief(official, articles, checked):
         if len(selected) == 3:
             break
 
-    if not selected and dated:
+    if not selected and not current and dated:
         published, issuer, item = dated[0]
         selected.append(BriefItem("회사 발표 제목" if issuer else "보도 제목", item.title, item.source, item.url,
                                   published.astimezone(EASTERN).date().isoformat()))
-    return selected
+    return current, selected
