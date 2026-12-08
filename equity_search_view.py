@@ -179,6 +179,7 @@ def show_history(history):
     profile = history["profile"]
     cap = f"시가총액 ${profile.market_cap / 1e9:,.1f}B" if profile.market_cap else "시가총액 확인 불가"
     st.markdown(f"**{profile.size or '규모 미분류'}주** · {profile.sector or '업종 미확인'} · "
+                f"{profile.index + ' · ' if profile.index else ''}"
                 f"{profile.industry or '세부 업종 미확인'} · {cap}")
     st.caption("규모 기준(미국 시가총액): 소형 $2B 미만, 중형 $2B~$10B, 대형 $10B 이상. "
                "비교 종목의 규모·업종은 현재 시점 값이라 과거 사례 당시와 다를 수 있습니다.")
