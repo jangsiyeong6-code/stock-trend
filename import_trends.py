@@ -6,7 +6,7 @@ import io
 import json
 import os
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlparse
@@ -78,6 +78,7 @@ def import_export(path, ticker, downloaded_on, source, root):
         (stage / "original.csv").write_bytes(raw)
         (stage / "provenance.json").write_text(json.dumps({
             "ticker": ticker, "source": source, "downloaded_on": downloaded_on.isoformat(),
+            "recorded_at": datetime.now(timezone.utc).isoformat(),
             "filename": path.name, "sha256": hashlib.sha256(raw).hexdigest(),
             "first_week": min(values).isoformat(), "last_week": max(values).isoformat(),
             "rows": len(values),

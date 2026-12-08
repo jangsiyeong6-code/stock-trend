@@ -3,3 +3,4 @@ pandas
 streamlit
 yfinance
 exchange-calendars>=4.13
+beautifulsoup4

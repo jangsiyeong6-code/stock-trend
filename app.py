@@ -6,10 +6,12 @@ import pandas as pd
 import streamlit as st
 
 import analysis
+import official_news_view
 
 st.set_page_config(page_title="검색량 급증 vs SPY", layout="wide")
 st.title("검색량이 급증한 다음 주, 시장(SPY)보다 더 올랐을까?")
 st.page_link("pages/8_갱신_데이터.py", label="갱신 데이터 보기")
+official_news_view.render()
 
 
 @st.cache_data(ttl=60 * 60 * 12)  # 주가는 12시간 동안 다시 받지 않는다

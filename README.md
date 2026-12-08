@@ -15,6 +15,14 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 브라우저에서 `http://localhost:8501`을 엽니다. 종료하려면 PowerShell에서 Ctrl+C를 누르세요. 과거 주가 조회에는 인터넷 연결이 필요합니다.
 
+## 최신 공식 뉴스
+
+홈 화면에서 미국 종목 코드를 입력하고 **최신 뉴스 분석**을 누르면 AMD, NVDA, AAPL의 발행사 피드를 조회할 수 있습니다. SEC 조회는 검증된 CIK가 있으면 제출 API를 직접 요청하고, 다른 종목은 공식 종목 목록에서 CIK를 확인합니다. 출처별 최근 자료를 최대 10건 표시하며, 접속 실패도 출처별로 표시합니다. SEC 요청에는 `STOCK_TREND_SEC_USER_AGENT` 환경 변수로 운영 주체와 연락처를 설정할 수 있습니다. 앱은 프로세스 안에서 SEC 요청 간격을 제한합니다. [SEC EDGAR API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) · [SEC 접근 정책](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+
+**과거 공식 자료 조회**에서 날짜와 페이지를 선택하면 현재 피드와 별도로, 선택한 연도의 발행사 보관 페이지와 해당 날짜의 SEC 일별 공개 색인을 요청합니다. AMD 보관 페이지는 시간대를 포함한 공개 시각을 제공합니다. Apple·NVIDIA 보관 페이지의 날짜만 있는 항목은 가능한 시간대 전체를 공개 구간으로 사용합니다. SEC 날짜는 해당 공시가 포함된 공개 색인의 날짜이며, 색인 응답의 `Last-Modified`로 공개 확인 상한을 잡습니다. 이 헤더가 없으면 공시는 목록에 남고 비교에 필요한 공개 구간은 미확인으로 표시됩니다. SEC 접수 시각과 Apple Atom 업데이트 시각은 별도 열에서 확인할 수 있습니다. [AMD IR](https://ir.amd.com/news-events/press-releases) · [Apple Newsroom](https://www.apple.com/newsroom/archive/) · [NVIDIA Newsroom](https://nvidianews.nvidia.com/news?c=21926) · [SEC 일별 색인](https://www.sec.gov/Archives/edgar/daily-index/)
+
+과거 비교는 같은 종목과 유형에서 공식 자료의 공개 구간이 급증 주 안에 있고, 다음 주에 실제로 검색 지수를 확인할 수 있었던 사례를 집계합니다. 급증 판정은 기본 8주·2배·최소 5 기준을 적용합니다. 다운로드 날짜만 있으면 미국 동부 기준 다음 날 0시를 사용합니다. 가져온 파일은 원본 해시와 함께 기록한 가져오기 시각도 확인합니다. 최근 CSV로 본 오래된 지수에는 과거에 확보했다는 근거가 필요합니다. 진입은 급증 주 바로 다음 주에서 신호 이후의 첫 NYSE 종가이고, 종료는 그 주의 마지막 예정 종가입니다. 구간의 종목과 SPY 수정 종가가 모두 필요합니다. 선택한 자료의 공개 구간 시작 전에 완료된 비교를 집계합니다. 결과는 SPY 초과 건수/비교 가능 건수와 검증에 사용한 출처를 표시합니다. 20건 미만이면 표본 경고를 표시합니다. [검색 자료 출처 기록](data/DATA_LOG.md)
+
 ## 데이터를 갱신하는 순서
 
 ### 1. Google Trends에서 CSV를 내려받기
