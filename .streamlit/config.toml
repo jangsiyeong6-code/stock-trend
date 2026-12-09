@@ -29,3 +29,7 @@ blueColor = "#6fa3ec"
 linkColor = "#a5a6fa"
 borderColor = "#2a2e36"
 dataframeBorderColor = "#262a31"
+
+# Hide the Deploy button and developer menu from visitors.
+[client]
+toolbarMode = "viewer"
