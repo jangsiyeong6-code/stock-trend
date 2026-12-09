@@ -123,3 +123,13 @@
 - v4는 실적 주 표시를 나중에 받아서, 실적 주도 같이 분류했다. 실적주여부는 분류가 끝난 뒤에 붙였다. v4 실적 주 165건 중 163건이 "실적·매출 전망", 2건이 "미확인"이다.
 - 실적주여부 붙이기: (차수, 종목, 급증한 주) 기준으로 `new_spikes_v3_earnings.csv` / `new_spikes_v4_earnings.csv`에서 붙였고, 977행 모두 붙었다 → `data/news_classification_v3_v4_with_earnings.csv` (`attach_earnings_v3_v4.py`). v4 TXN은 원래 없다.
 - MFP: 2026년 상장 종목이라, 그 이전 급증은 다른 뜻의 "MFP" 검색일 가능성이 크다 (NIGHT_SUMMARY 참고).
+
+## 한글 종목명 검색 (`data/korean_names.csv`)
+
+- 홈 검색창에 한글을 넣으면 `korean_names.py`가 이 표에서 종목을 찾고, 미국 거래소 목록(Nasdaq Trader)과 맞춰 조회한다. 열: `symbol, korean_name, english_name, aliases`.
+- 별칭(`aliases`)은 `|`로 구분한다 (예: `메타 플랫폼스` 행의 별칭 `메타|페이스북|페북`). 공백·대소문자·특수문자는 무시하고 비교하므로 `마이크로 소프트`와 `마이크로소프트`를 따로 적을 필요가 없다.
+- 순위: 이름/별칭이 정확히 같으면 그것만, 없으면 앞부분이 같은 것, 없으면 포함하는 것 순서다 (2글자 이상일 때만 부분 일치). 같은 단계에서는 표의 위쪽 행이 먼저이므로 인기 종목을 위에 둔다. 여러 개가 나오면 화면에서 고르게 한다 (최대 10개).
+- 종목을 추가하려면 한 줄만 덧붙이면 된다. `ticker_profiles.csv`나 다른 유니버스 파일에 없는 종목도 상관없다 (S&P 1500 확장 때 새로 들어온 종목도 같은 방식으로 추가). `symbol`은 중복하지 않는다 (먼저 나온 행만 쓴다).
+- `english_name`은 ETF처럼 주식 상장 목록에 없는 종목을 표시할 때와 거래소 목록 조회가 실패했을 때 쓴다. ETF는 이름에 `ETF`/`Trust`/`Fund`/`Shares` 같은 단어가 있어야 ETF로 취급한다.
+- 현재 행 수는 `python -c "import korean_names as k; print(len(k.load_names()))"`로 확인한다. 테스트 `tests/test_korean_names.py`가 `ticker_profiles.csv`의 모든 종목이 표에 있는지 확인하므로, 유니버스를 늘린 뒤 이 테스트가 실패하면 빠진 종목의 한글명을 추가한다.
+- `data/korean_listed.csv`: 한국 거래소 상장 종목(삼성전자, 카카오 등)과 별칭·종목코드 목록이다. 미국 종목에 없는 한글 입력이 여기에 걸리면 "미국 주식만 지원" 안내를 보여준다. 같은 형식(`korean_name, aliases`)으로 추가한다.
