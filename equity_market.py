@@ -203,7 +203,8 @@ def unique_articles(articles, official):
 
 def history(listing, checked):
     try:
-        return equity_history.similar_history(listing.yahoo_symbol, checked, fetch_earnings=earnings_results.fetch_raw)
+        return equity_history.similar_history(listing.yahoo_symbol, checked, fetch_earnings=earnings_results.fetch_raw,
+                                              etf=listing.etf)
     except Exception as exc:  # the optional history block must never break the search result
         return {"error": type(exc).__name__}
 

@@ -8,19 +8,27 @@ import pandas as pd
 from equity_brief import search_briefs, situation_brief
 from equity_market import Article, completed_daily_bars, parse_articles, unique_articles
 from equity_search import Listing, ListingUnavailable, NASDAQ, OTHER, find_listings
-from official_news import News
+from official_news import Coverage, News
 
 
 NASDAQ_ROWS = b"""Symbol|Security Name|ETF|Test Issue|NextShares
 GOOG|Alphabet Inc. - Class C Capital Stock|N|N|N
 GOOGL|Alphabet Inc. - Class A Common Stock|N|N|N
 EXET|Example Trust - Common Stock|Y|N|N
+QQQ|Invesco QQQ Trust, Series 1|Y|N|N
+TQQQ|ProShares UltraPro QQQ|Y|N|N
+NXS|Example NextShares Fund|Y|N|Y
+TSTE|Example Test ETF|Y|Y|N
+QQQX|Example Qqq Income ETF|Y|N|N
+QQQC|Qqq Holdings Corp - Common Stock|N|N|N
 TEST|Example Test - Common Stock|N|Y|N
 EXW|Example Stock - Warrants to purchase Common Stock|N|N|N
 File Creation Time: 1208202610||||
 """
 OTHER_ROWS = b"""ACT Symbol|Security Name|Exchange|ETF|Test Issue
 BRK.B|Berkshire Hathaway Inc. New Common Stock|N|N|N
+SPY|SPDR S&P 500 ETF Trust|P|Y|N
+XLK|Technology Select Sector SPDR Fund|P|Y|N
 File Creation Time: 1208202610||||
 """
 CHECKED = pd.Timestamp("2026-12-08T18:00Z")
@@ -34,8 +42,25 @@ class EquitySearchTests(TestCase):
         self.assertEqual([row.symbol for row in find_listings("Alphabet", request=request)], ["GOOG", "GOOGL"])
         self.assertEqual(find_listings("googl", request=request)[0].issuer, "Alphabet Inc.")
         self.assertEqual(find_listings("BRK-B", request=request)[0].yahoo_symbol, "BRK-B")
-        for query in ("MISSING", "EXET", "TEST", "EXW"):
+        for query in ("MISSING", "TEST", "EXW", "NXS", "TSTE"):
             self.assertEqual(find_listings(query, request=request), [])
+
+    def test_etfs_are_found_and_ranked_after_stocks(self):
+        def request(url):
+            return {NASDAQ: NASDAQ_ROWS, OTHER: OTHER_ROWS}[url]
+
+        for ticker in ("SPY", "QQQ", "XLK", "TQQQ"):
+            listing, = find_listings(ticker.lower(), request=request)
+            self.assertTrue(listing.etf)
+            self.assertEqual(listing.symbol, ticker)
+        self.assertEqual(find_listings("SPDR S&P 500 ETF Trust", request=request)[0].symbol, "SPY")
+        self.assertEqual(find_listings("sector spdr", request=request)[0].symbol, "XLK")
+        mixed = find_listings("qqq", request=request)  # exact ticker wins outright
+        self.assertEqual([row.symbol for row in mixed], ["QQQ"])
+        mixed = find_listings("Qqq", request=lambda url: {NASDAQ: NASDAQ_ROWS.replace(b"QQQ|Invesco", b"QQQZ|Invesco"),
+                                                          OTHER: OTHER_ROWS}[url])
+        self.assertEqual([row.etf for row in mixed], [False, True, True, True])
+        self.assertEqual(mixed[0].symbol, "QQQC")
 
     def test_partial_failure_and_known_alias(self):
         def request(url):
@@ -198,3 +223,83 @@ class ChartRangeTests(TestCase):
         self.assertEqual(view.slice_range(bars, "1년").index[0], pd.Timestamp("2025-12-05"))
         self.assertEqual(len(view.slice_range(bars, "bogus")), len(default))
         self.assertTrue(view.slice_range(bars.iloc[0:0]).empty)
+
+
+class EtfHistoryTests(TestCase):
+    @staticmethod
+    def prices(symbols):
+        index = pd.bdate_range("2025-01-01", "2026-12-04")
+        cols = pd.MultiIndex.from_product([["Open", "Close", "Volume"], symbols])
+        frame = pd.DataFrame(index=index, columns=cols, dtype=float)
+        for i, symbol in enumerate(symbols):
+            week = pd.Series(index.to_period("W-SAT").start_time.factorize()[0], index=index)
+            wave = (100 + i) * (1.05 ** (week % 2)).to_numpy()
+            frame[("Close", symbol)] = wave
+            frame[("Open", symbol)] = wave
+            frame[("Volume", symbol)] = 1e6
+        return frame
+
+    def run_history(self, symbol):
+        import equity_history
+
+        def download(start, tickers=None, end=None):
+            return self.prices(list(dict.fromkeys([*tickers, "SPY"])))
+
+        def no_profile(_):
+            raise AssertionError("ETFs must not fetch a stock profile")
+
+        return equity_history.similar_history(symbol, pd.Timestamp("2026-12-06T00:00Z"), download=download,
+                                              fetch=no_profile, profiles={}, earnings={}, weekly={}, etf=True)
+
+    def test_etf_page_path_uses_same_ticker_cases_only(self):
+        for symbol in ("SPY", "QQQ", "XLK", "TQQQ"):
+            result = self.run_history(symbol)
+            self.assertNotIn("error", result, symbol)
+            self.assertTrue(result["etf"])
+            self.assertEqual(result["vs_spy"], symbol != "SPY")
+            self.assertTrue(result["cases"], symbol)
+            self.assertTrue(all(c["tier"] == 1 and c["symbol"] == symbol for c in result["cases"]))
+            self.assertIsNone(result["profile"].size)
+
+    def test_spy_uses_plain_direction(self):
+        cases = self.run_history("SPY")["cases"]
+        self.assertTrue(cases)
+        for case in cases:
+            self.assertEqual(case["next_excess"], case["next_ret"])
+
+    def test_etf_without_data_degrades_to_error_dict(self):
+        import equity_history
+
+        def empty(start, tickers=None, end=None):
+            return self.prices(["SPY"]).reindex(columns=pd.MultiIndex.from_product(
+                [["Open", "Close", "Volume"], ["SPY", "ZZZZ"]]))
+
+        result = equity_history.similar_history("ZZZZ", pd.Timestamp("2026-12-06T00:00Z"), download=empty,
+                                                profiles={}, earnings={}, weekly={}, etf=True)
+        self.assertIn("error", result)
+
+    def test_etf_ui_has_no_size_class_and_notes_spy_basis(self):
+        from streamlit.testing.v1 import AppTest
+        import equity_search_view
+
+        for symbol in ("QQQ", "SPY"):
+            history = self.run_history(symbol)
+            listing = Listing(symbol, symbol + " Fund", symbol + " Fund", "NYSE Arca", etf=True)
+            bars = pd.DataFrame({"Open": [1.0] * 6, "High": [1.0] * 6, "Low": [1.0] * 6, "Close": [1.0] * 6,
+                                 "Volume": [1.0] * 6}, index=pd.date_range("2026-11-30", periods=6, tz="America/New_York"))
+            result = (CHECKED, [], [], (bars, None), [], history)
+
+            def script():
+                import equity_search_view as view
+                import streamlit as st
+                view.show_equity(*st.session_state.args)
+
+            app = AppTest.from_function(script)
+            app.session_state["args"] = (listing, result)
+            app.session_state["equity_sec_result"] = ([], Coverage("SEC EDGAR", None, "종목 미확인", "일치 항목 없음"))
+            app.run()
+            self.assertFalse(app.exception, app.exception)
+            text = " ".join(str(el.value) for el in [*app.markdown, *app.caption])
+            self.assertIn("ETF", text)
+            self.assertNotIn("소형", text.replace("소형 $2B", ""))
+            self.assertIn("SPY 자체" if symbol == "SPY" else "SPY보다 높았", text)
