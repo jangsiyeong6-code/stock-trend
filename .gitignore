@@ -25,3 +25,6 @@ Thumbs.db
 desktop.ini
 
 /refresh-data/
+
+# 뉴스 채우기 응답 캐시
+/data/_cache_fill_news/

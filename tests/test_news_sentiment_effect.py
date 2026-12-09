@@ -13,7 +13,7 @@ class LabelFileTest(unittest.TestCase):
         cls.cls = pd.read_csv(nse.CLASS_FILE, encoding="utf-8-sig")
 
     def test_labels_cover_exactly_the_classified_weeks(self):
-        known = self.cls[self.cls["분류"] != "미확인"]
+        known = self.cls[~self.cls["분류"].isin(["미확인", nse.NO_NEWS_CLASS])]
         a = set(zip(known["종목"], known[nse.WEEK_COL]))
         b = set(zip(self.sent["종목"], self.sent["주"]))
         self.assertEqual(a, b)
@@ -24,9 +24,10 @@ class LabelFileTest(unittest.TestCase):
         self.assertTrue(set(self.sent["확신도"]) <= {"높음", "중간", "낮음"})
         self.assertTrue(self.sent["근거 한 줄"].astype(str).str.len().gt(3).all())
 
-    def test_load_groups_adds_unconfirmed_as_own_group(self):
+    def test_load_groups_adds_unconfirmed_and_no_news_as_own_groups(self):
         g = nse.load_groups()
         self.assertEqual(int((g["grp"] == "미확인").sum()), int((self.cls["분류"] == "미확인").sum()))
+        self.assertEqual(int((g["grp"] == "뉴스 없음").sum()), int((self.cls["분류"] == nse.NO_NEWS_CLASS).sum()))
         self.assertFalse(g.duplicated(["ticker", "week"]).any())
 
 
