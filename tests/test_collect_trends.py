@@ -66,3 +66,14 @@ class CollectTrendsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BatchedTest(unittest.TestCase):
+    def test_rescale_and_chunk(self):
+        self.assertEqual(ct.rescale([("a", 5), ("b", 20), ("c", 0)]), [("a", 25), ("b", 100), ("c", 0)])
+        self.assertEqual(ct.chunk_by_volume({"A": 3, "B": 1, "C": 2}, size=2), [["B", "C"], ["A"]])
+
+    def test_parse_multi(self):
+        pts = [{"time": ts("2026-11-29"), "value": [1, 2]}]
+        body = ")]}'," + json.dumps({"default": {"timelineData": pts}})
+        self.assertEqual(ct.parse_multi(body, 2), [[("2026-11-29", 1)], [("2026-11-29", 2)]])
