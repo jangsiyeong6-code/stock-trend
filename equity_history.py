@@ -7,6 +7,7 @@ weeks only to describe what followed, and only for weeks that had finished by `a
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,7 @@ import analysis
 import earnings_results
 
 PROFILES = Path(__file__).parent / "data" / "ticker_profiles.csv"
+WEEKLY = Path(__file__).parent / "data" / "weekly_prices.csv.gz"
 SMALL_MAX, MID_MAX = 2e9, 10e9          # USD: <2B 소형, 2-10B 중형, >=10B 대형
 MIN_MOVE = 0.03                         # a week must move at least 3% to count as a situation
 SIZE_RATIO = (0.7, 1.4)                 # past move must be 0.7x-1.4x the current move (or within +-1%p)
@@ -24,9 +26,9 @@ SIZE_ABS = 0.01
 TIERS = {1: ("같은 종목", 3.0), 2: ("같은 업종·같은 규모", 2.0), 3: ("같은 업종·다른 규모", 1.0),
          4: ("같은 규모·다른 업종", 0.5)}
 FALLBACK_BELOW = 10                     # tier 4 is fetched only if tiers 1-3 give fewer cases than this
-FALLBACK_PEERS = 12
+FALLBACK_PEERS = 20
 LOW_CONFIDENCE_N = 20
-MAX_PEERS = 24
+MAX_PEERS = 40
 HISTORY_YEARS = 10
 MONTH_WEEKS = 4
 
@@ -37,6 +39,7 @@ class Profile:
     sector: str
     industry: str
     market_cap: float | None
+    index: str = ""
 
     @property
     def size(self):
@@ -54,8 +57,40 @@ def load_profiles(path=PROFILES):
         return {}
     frame = pd.read_csv(path, encoding="utf-8-sig").fillna("")
     return {row.symbol: Profile(row.symbol, row.sector, row.industry,
-                                float(row.market_cap) if row.market_cap != "" else None)
+                                float(row.market_cap) if row.market_cap != "" else None,
+                                str(getattr(row, "index", "")))
             for row in frame.itertuples()}
+
+
+@lru_cache(maxsize=1)
+def _stored_weekly(path):
+    if not Path(path).exists():
+        return {}
+    frame = pd.read_csv(path, dtype={"symbol": str}, parse_dates=["session"])
+    return {symbol: group.set_index("session") for symbol, group in frame.groupby("symbol")}
+
+
+def load_weekly(path=WEEKLY):
+    """Stored weekly bars (build_weekly_prices.py) as {symbol: frame indexed by last session of the week}."""
+    return _stored_weekly(str(path))
+
+
+def weekly_as_prices(symbols, weekly, until=None):
+    """Weekly bars as a daily-shaped frame (one row per week, dated at the week's last session).
+
+    analysis.weekly_stats / next_week_performance only read each week's first open, last close and volume sum,
+    so these bars give the same weekly numbers as the daily history. Weeks ending after `until` are dropped.
+    """
+    cols = pd.MultiIndex.from_product([["Open", "Close", "Volume"], list(symbols)])
+    index = pd.DatetimeIndex(sorted(set().union(*[weekly[s].index for s in symbols]))) if symbols else pd.DatetimeIndex([])
+    frame = pd.DataFrame(index=index, columns=cols, dtype=float)
+    for symbol in symbols:
+        bars = weekly[symbol]
+        for field, column in (("Open", "open"), ("Close", "close"), ("Volume", "volume")):
+            frame[(field, symbol)] = bars[column].astype(float)
+    if until is not None:
+        frame = frame[frame.index <= utc(until).tz_localize(None)]
+    return frame
 
 
 def fetch_profile(symbol):
@@ -223,11 +258,12 @@ def live_events(symbol, prices, fetch=earnings_results.fetch_raw):
 
 
 def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch_profile, profiles=None,
-                    earnings=None, fetch_earnings=None):
+                    earnings=None, fetch_earnings=None, weekly=None):
     """Full lookup used by the search screen. Returns a dict, or {'error': ...} if prices are unavailable."""
     as_of = utc(as_of)
     profiles = load_profiles() if profiles is None else profiles
     earnings = dict(load_earnings() if earnings is None else earnings)
+    weekly = load_weekly() if weekly is None else weekly
     profile = profiles.get(symbol)
     try:
         profile = fetch(symbol) if profile is None or profile.market_cap is None else profile
@@ -236,10 +272,23 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
     peers = pick_peers(profile, profiles) if profile.sector else {2: [], 3: [], 4: []}
     if not profile.sector:
         peers[4] = pick_peers(profile, profiles)[4] if profile.size else []
-    tickers = [symbol, *peers[2], *peers[3]]
     start = (as_of - pd.DateOffset(years=HISTORY_YEARS)).strftime("%Y-%m-%d")
+    end = as_of.strftime("%Y-%m-%d")
+
+    def get_prices(own, group, base=None):
+        """Live daily prices for the searched symbol and for peers without stored weekly bars; stored bars otherwise.
+        With `base` (an earlier download) and no live ticker needed, SPY is reused instead of downloading again."""
+        group = [p for p in dict.fromkeys(group) if p != symbol]
+        stored = [p for p in group if p in weekly]
+        missing = [p for p in group if p not in weekly]
+        if base is not None and not own and not missing:
+            live = base[[c for c in base.columns if c[1] == analysis.MARKET]]
+        else:
+            live = download(start, tickers=[*own, *missing], end=end)
+        return live if not stored else pd.concat([live, weekly_as_prices(stored, weekly, as_of)], axis=1)
+
     # `end` is exclusive: today's (possibly unfinished) bar is never downloaded
-    prices = download(start, tickers=tickers, end=as_of.strftime("%Y-%m-%d"))
+    prices = get_prices([symbol], [*peers[2], *peers[3]])
     if symbol not in prices["Close"].columns or prices["Close"][symbol].dropna().empty:
         return {"error": "과거 주가 없음", "profile": profile}
     moves = weekly_moves(prices, symbol).dropna(subset=["ret"])
@@ -262,7 +311,7 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
         for peer in group:
             cases += build_cases(peer, prices, tier, current, as_of, current_week if peer == symbol else None, earnings)
     if len(cases) < FALLBACK_BELOW and peers[4]:
-        extra = download(start, tickers=peers[4], end=as_of.strftime("%Y-%m-%d"))
+        extra = get_prices([], peers[4], base=prices)
         for peer in peers[4]:
             cases += build_cases(peer, extra, 4, current, as_of, None, earnings)
     spy_week = analysis.weekly_stats(prices, analysis.MARKET)["close"].pct_change().get(current_week, np.nan)

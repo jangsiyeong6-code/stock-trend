@@ -1,4 +1,6 @@
 import csv
+
+import analysis
 from pathlib import Path
 from unittest import TestCase
 
@@ -57,8 +59,10 @@ class KoreanNameTests(TestCase):
         self.assertNotIn("NVDA", symbols("엔"))
 
     def test_table_covers_profiles_and_has_unique_symbols(self):
-        with open(Path("data/ticker_profiles.csv"), encoding="utf-8-sig") as handle:
-            profile_symbols = {row["symbol"] for row in csv.DictReader(handle)}
+        # The S&P 1500 expansion added ~1,300 peer tickers that have no Korean name yet (English search only);
+        # the original universe (repo tickers + downloaded tickers) must stay fully covered.
+        with open(Path("data/downloaded_tickers.csv"), encoding="utf-8-sig") as handle:
+            profile_symbols = {row["종목"] for row in csv.DictReader(handle)} | set(analysis.TICKERS)
         names = {item.symbol for item in load_names()}
         self.assertEqual(profile_symbols - names, set())
         self.assertEqual(len(names), len(load_names()))
