@@ -101,7 +101,9 @@ def render():
 def show_equity(listing, result):
     checked, official, coverage, (bars, price_error), articles, history = result
     st.header(f"{listing.issuer} ({listing.symbol})")
-    if listing.current_directory:
+    if listing.etf:
+        st.caption("미국 상장 ETF · 한글 이름 목록 기준")
+    elif listing.current_directory:
         st.caption(f"{listing.exchange} · Nasdaq Trader 상장 목록")
     else:
         st.warning(f"{listing.exchange} · 기존 등록 종목 · 현재 거래소 목록 확인 실패")
