@@ -157,4 +157,5 @@
 - `english_name`은 ETF처럼 주식 상장 목록에 없는 종목을 표시할 때와 거래소 목록 조회가 실패했을 때 쓴다. ETF는 이름에 `ETF`/`Trust`/`Fund`/`Shares` 같은 단어가 있어야 ETF로 취급한다.
 - 현재 행 수는 `python -c "import korean_names as k; print(len(k.load_names()))"`로 확인한다. 테스트 `tests/test_korean_names.py`가 `ticker_profiles.csv`의 모든 종목이 표에 있는지 확인하므로, 유니버스를 늘린 뒤 이 테스트가 실패하면 빠진 종목의 한글명을 추가한다.
 - 2026-12-09 S&P 1500 확장분(PR #41) 1,217개 종목의 한글명을 추가했다. 외부 사이트에서 가져오지 않고, `sp1500_members.csv`의 영문 회사명을 기준으로 표준 외래어 표기(Inc./Corp./Holdings 등은 생략)로 직접 작성했다. 증권사·포털에서 흔히 쓰는 줄임말은 별칭에 넣었다. 기존 행은 바꾸지 않았고, 구글(GOOG/GOOGL)·퀀텀컴퓨팅(QBTS/QUBT)처럼 실제 같은 회사 쌍이 아닌 한 이름이 겹치지 않게 했다. 증권사 표기와 다른 이름은 별칭을 덧붙여 보완한다.
+- 2026-12-09 S&P 1500 밖의 미국 상장 보통주 1,620개와 ETF/ETN 62개의 한글명을 추가했다(PR #42와 같은 규칙). 대상은 Nasdaq Trader 목록(`equity_search` 기준)에서 `sp1500_members.csv`에 없고 시가총액이 약 3억 달러 이상인 보통주(시가총액은 Nasdaq 스크리너 한 번 호출로 받음)와, 한국 투자자가 많이 보유하는 종목(`trends_targets.csv`의 extra 중 빠진 것)이다. 폐쇄형 펀드·우선주는 제외했다. 기존 행은 바꾸지 않았고, 이름이 겹치는 별칭은 뺐다(BBD/BBDO 같은 실제 같은 회사 쌍만 이름이 같다).
 - `data/korean_listed.csv`: 한국 거래소 상장 종목(삼성전자, 카카오 등)과 별칭·종목코드 목록이다. 미국 종목에 없는 한글 입력이 여기에 걸리면 "미국 주식만 지원" 안내를 보여준다. 같은 형식(`korean_name, aliases`)으로 추가한다.
