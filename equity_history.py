@@ -14,6 +14,7 @@ import pandas as pd
 import yfinance as yf
 
 import analysis
+import earnings_results
 
 PROFILES = Path(__file__).parent / "data" / "ticker_profiles.csv"
 SMALL_MAX, MID_MAX = 2e9, 10e9          # USD: <2B 소형, 2-10B 중형, >=10B 대형
@@ -127,7 +128,46 @@ def outcomes(prices, ticker, weeks, as_of):
     }, index=week_index)
 
 
-def build_cases(symbol, prices, tier, current, as_of, current_week):
+def load_earnings(path=earnings_results.OUT):
+    """Stored earnings results as {symbol: frame}; empty when the file is missing."""
+    frame = earnings_results.load(path)
+    return {symbol: group.reset_index(drop=True) for symbol, group in frame.groupby("symbol")}
+
+
+def week_events(events):
+    """{Sunday week start: event row dict} for reports that already have a reported EPS (one per week)."""
+    if events is None or events.empty:
+        return {}
+    done = events[events["eps_actual"].notna()]
+    starts = pd.to_datetime(done["report_date"]).dt.to_period("W-SAT").dt.start_time
+    return {week: row for week, row in zip(starts, done.to_dict("records"))}
+
+
+def earnings_label(event):
+    """e.g. '예상 대비 -10.5%, 다음 거래일 -12.3%' (발표일 당일 반응이면 '발표 당일')."""
+    if not event:
+        return ""
+    surprise = event.get("surprise_pct")
+    parts = [f"예상 대비 {surprise:+.1f}%" if pd.notna(surprise) else "예상치 없음"]
+    close = event.get("close_pct")
+    if pd.notna(close):
+        parts.append(f"{'다음 거래일' if event.get('timing') == earnings_results.AFTER else '발표 당일'} {close:+.1f}%")
+    return ", ".join(parts)
+
+
+def earnings_summary(events, as_of):
+    """Latest reported event and next scheduled report date relative to `as_of` (UTC)."""
+    if events is None or events.empty:
+        return {"latest": None, "next": None}
+    today = utc(as_of).tz_localize(None).normalize()
+    dates = pd.to_datetime(events["report_date"])
+    past = events[(dates <= today) & events["eps_actual"].notna()]
+    future = events[dates > today]
+    return {"latest": past.iloc[-1].to_dict() if len(past) else None,
+            "next": future.iloc[0]["report_date"] if len(future) else None}
+
+
+def build_cases(symbol, prices, tier, current, as_of, current_week, earnings=None):
     if symbol not in prices["Close"].columns or prices["Close"][symbol].dropna().empty:
         return []
     moves = weekly_moves(prices, symbol)
@@ -135,6 +175,7 @@ def build_cases(symbol, prices, tier, current, as_of, current_week):
     result = outcomes(prices, symbol, weeks, as_of)
     spy = analysis.weekly_stats(prices, analysis.MARKET)["close"].pct_change()
     cases = []
+    by_week = week_events((earnings or {}).get(symbol))
     for week in weeks:
         row = result.loc[week]
         if pd.isna(row["next_excess"]):
@@ -142,6 +183,7 @@ def build_cases(symbol, prices, tier, current, as_of, current_week):
         cases.append({
             "tier": tier, "symbol": symbol, "week": week, "move": moves.at[week, "ret"],
             "spy_move": spy.get(week, np.nan), "volume_ratio": moves.at[week, "volume_ratio"], **row.to_dict(),
+            "earnings": by_week.get(week),
         })
     return cases
 
@@ -174,10 +216,18 @@ def pick_peers(profile, profiles, limit=MAX_PEERS):
             4: [p.symbol for p in tier4][:FALLBACK_PEERS]}
 
 
-def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch_profile, profiles=None):
+def live_events(symbol, prices, fetch=earnings_results.fetch_raw):
+    """Fresh earnings events for the searched symbol (with reactions from `prices`)."""
+    events = earnings_results.parse_events(fetch(symbol), symbol)
+    return earnings_results.add_reactions(events, prices, symbol)
+
+
+def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch_profile, profiles=None,
+                    earnings=None, fetch_earnings=None):
     """Full lookup used by the search screen. Returns a dict, or {'error': ...} if prices are unavailable."""
     as_of = utc(as_of)
     profiles = load_profiles() if profiles is None else profiles
+    earnings = dict(load_earnings() if earnings is None else earnings)
     profile = profiles.get(symbol)
     try:
         profile = fetch(symbol) if profile is None or profile.market_cap is None else profile
@@ -202,19 +252,28 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
         return {"error": "완료된 주간 데이터 없음", "profile": profile}
     current_week = moves.index[-1]
     current = float(moves["ret"].iloc[-1])
+    if fetch_earnings is not None:   # fresh data for the searched symbol; stored data is the fallback
+        try:
+            earnings[symbol] = live_events(symbol, prices, fetch_earnings)
+        except Exception:
+            pass
     cases = []
     for tier, group in ((1, [symbol]), (2, peers[2]), (3, peers[3])):
         for peer in group:
-            cases += build_cases(peer, prices, tier, current, as_of, current_week if peer == symbol else None)
+            cases += build_cases(peer, prices, tier, current, as_of, current_week if peer == symbol else None, earnings)
     if len(cases) < FALLBACK_BELOW and peers[4]:
         extra = download(start, tickers=peers[4], end=as_of.strftime("%Y-%m-%d"))
         for peer in peers[4]:
-            cases += build_cases(peer, extra, 4, current, as_of, None)
+            cases += build_cases(peer, extra, 4, current, as_of, None, earnings)
     spy_week = analysis.weekly_stats(prices, analysis.MARKET)["close"].pct_change().get(current_week, np.nan)
     peer_moves = [weekly_moves(prices, p)["ret"].get(current_week, np.nan)
                   for p in [*peers[2], *peers[3]] if p in prices["Close"].columns]
     peer_moves = [m for m in peer_moves if np.isfinite(m)]
+    current_event = week_events(earnings.get(symbol)).get(current_week)
+    earnings_cases = [c for c in cases if c.get("earnings")]
     return {"profile": profile, "current_week": current_week, "current_move": current,
             "spy_move": float(spy_week), "peer_move": float(np.median(peer_moves)) if peer_moves else None,
             "volume_ratio": float(moves["volume_ratio"].iloc[-1]), "cases": order_cases(cases),
-            "probability": probability(cases), "peers": peers}
+            "probability": probability(cases), "peers": peers,
+            "earnings": {**earnings_summary(earnings.get(symbol), as_of), "current_week_event": current_event},
+            "probability_earnings": probability(earnings_cases) if current_event else None}
