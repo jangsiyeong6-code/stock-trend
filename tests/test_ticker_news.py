@@ -35,6 +35,15 @@ def search(app, symbol):
     return app.button[0].click().run()
 
 
+def shows_latest_close(app, close="142.00"):
+    # The header renders the latest close as HTML (`$` escaped so it is never read as math).
+    return any('class="eq-price"' in item.value and close in item.value for item in app.markdown)
+
+
+def sec_sections(app):
+    return [item.label for item in app.expander if item.label.startswith("SEC 공시")]
+
+
 def sec_denied(url):
     raise HTTPError(url, 403, "Forbidden", None, None)
 
@@ -100,22 +109,26 @@ class TickerNewsAppTests(TestCase):
         ):
             app = search(AppTest.from_file(APP).run(), "AMD")
             self.assertFalse(app.exception)
-            self.assertTrue(app.metric)
+            self.assertTrue(shows_latest_close(app))
             self.assertTrue(app.get("vega_lite_chart"))
             self.assertTrue(any("AMD update" in item.value and f"[AMD Investor Relations]({link})" in item.value
                                 for item in app.markdown))
             self.assertEqual(app.dataframe[0].value["발행사 링크"].tolist(), [link])
             self.assertTrue(any("SEC EDGAR · 조회 중" in item.value for item in app.caption))
             self.assertFalse(any("[Example News]" in item.value for item in app.markdown))
+            # The headline is listed once in the main view; full tables sit in closed expanders.
+            self.assertEqual(sum("AMD update" in item.value for item in app.markdown), 1)
+            self.assertIn("자세한 자료", [item.value for item in app.subheader])
+            self.assertIn("발행사 공식 뉴스 (1건)", [item.label for item in app.expander])
             api.assert_not_called()
             pending.set_result(lookup_filings("AMD", request=sec_denied))
             app.run()
             self.assertFalse(app.exception)
-            self.assertTrue(app.metric)
+            self.assertTrue(shows_latest_close(app))
             self.assertTrue(app.get("vega_lite_chart"))
             self.assertEqual(app.dataframe[0].value["발행사 링크"].tolist(), [link])
             self.assertTrue(any("SEC EDGAR · 실패 · HTTP 403" in item.value for item in app.warning))
-            self.assertNotIn("SEC 공시", [item.value for item in app.subheader])
+            self.assertEqual(sec_sections(app), [])
 
     def test_sec_wait_expires_without_removing_available_news(self):
         pending = Future()
@@ -171,10 +184,10 @@ class TickerNewsAppTests(TestCase):
                 ):
                     app = search(AppTest.from_file(APP).run(), "ORLY")
                 self.assertFalse(app.exception)
-                self.assertTrue(app.metric)
+                self.assertTrue(shows_latest_close(app))
                 self.assertTrue(any("발행사 뉴스룸 · 미지원" in item.value for item in app.caption))
                 self.assertTrue(any(f"Finnhub · {expected}" in item.value for item in [*app.caption, *app.warning]))
                 self.assertEqual(app.dataframe[0].value["제공 경로"].tolist(), providers)
-                self.assertIn("SEC 공시", [item.value for item in app.subheader])
+                self.assertEqual(sec_sections(app), ["SEC 공시 (1건)"])
                 self.assertIn("SEC EDGAR", app.dataframe[1].value["출처"].tolist())
                 self.assertFalse(any("SEC EDGAR" in item.value for item in app.markdown))

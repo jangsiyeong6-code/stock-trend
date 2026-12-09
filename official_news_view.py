@@ -1,6 +1,7 @@
 """Streamlit view for an explicitly requested official-source lookup."""
 
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import asdict
 from datetime import timedelta
 
@@ -101,9 +102,9 @@ def news_table(items):
                                         for column in ("공식 링크", "시각 출처")})
 
 
-def render_archive(ticker, checked, recent):
+def render_archive(ticker, checked, recent, box=None):
     today = pd.Timestamp(checked).tz_convert("America/New_York").date()
-    with st.expander("과거 공식 자료 조회"):
+    with box if box is not None else st.expander("과거 공식 자료 조회"):
         st.caption("발행사 보관 자료는 선택 날짜의 연도와 페이지를, SEC는 그 날짜의 일별 공개 색인을 조회합니다. "
                    "발행사 공개 날짜에 시간대가 없으면 가능한 공개 구간 전체를 사용합니다. "
                    "SEC는 색인 날짜와 서버의 Last-Modified를 공개 구간 근거로 사용합니다. "
@@ -176,10 +177,16 @@ def show_result(ticker, checked, items, coverage):
     show_comparison(ticker, checked, items, displayed)
 
 
-def show_comparison(ticker, checked, items, displayed, *, equity_search=False):
+def show_comparison(ticker, checked, items, displayed, *, equity_search=False, archive_box=None, compare_box=None):
+    """`archive_box`/`compare_box` let the search page place both parts in its own expanders."""
     if not equity_search:
         st.header("같은 이유의 과거 사례 비교")
-    archive, checked = render_archive(ticker, checked, items)
+    archive, checked = render_archive(ticker, checked, items, archive_box)
+    with compare_box if compare_box is not None else nullcontext():
+        compare_evidence(ticker, checked, items, displayed, archive, equity_search)
+
+
+def compare_evidence(ticker, checked, items, displayed, archive, equity_search):
     evidence = deduplicate([*archive, *items])
 
     observations, error = load_search_observations(snapshot_path(), ticker, checked)
@@ -187,11 +194,9 @@ def show_comparison(ticker, checked, items, displayed, *, equity_search=False):
         st.warning(error)
     available = [(values.index[-1], observation) for observation in observations
                  if not (values := completed_search(observation, checked)).empty]
-    if equity_search:
-        st.header("같은 이유의 과거 사례 비교")
-        if not available:
-            st.info(NO_HISTORICAL_CASES)
-            return
+    if equity_search and not available:
+        st.info(NO_HISTORICAL_CASES)
+        return
     if available:
         week, observation = max(available, key=lambda row: row[0])
         downloaded = observation.downloaded or "미확인"

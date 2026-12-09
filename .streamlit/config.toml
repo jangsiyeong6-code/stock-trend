@@ -1,3 +1,35 @@
+# Neutral palette with one accent. Red/blue stay reserved for price up/down
+# (Korean convention), so the accent is a muted indigo-violet.
 [theme]
-base = "dark"
-backgroundColor = "#000000"
+# Pretendard is loaded by ui_style.BASE_CSS (@import); system Korean fonts are the fallback.
+font = "Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+headingFontSizes = ["1.9rem", "1.45rem", "1.12rem", "1rem"]
+headingFontWeights = [700, 650, 650, 600]
+
+[theme.light]
+primaryColor = "#5b5bd6"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f5f7"
+textColor = "#1c1f24"
+redColor = "#d04a56"
+blueColor = "#3974c3"
+linkColor = "#4b4bc4"
+borderColor = "#e3e5ea"
+dataframeBorderColor = "#eceef2"
+
+[theme.dark]
+primaryColor = "#8b8cf5"
+backgroundColor = "#0f1115"
+secondaryBackgroundColor = "#1a1d23"
+textColor = "#e8eaee"
+redColor = "#f0727c"
+blueColor = "#6fa3ec"
+linkColor = "#a5a6fa"
+borderColor = "#2a2e36"
+dataframeBorderColor = "#262a31"
+
+# Hide the Deploy button and developer menu from visitors.
+[client]
+toolbarMode = "viewer"
