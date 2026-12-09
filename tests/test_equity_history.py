@@ -160,8 +160,8 @@ class SummaryTests(TestCase):
                    "current_move": 0.05, "spy_move": 0.01, "peer_move": 0.02,
                    "probability": {"n": 12, "up": 0.6, "down": 0.4, "n_same": 3, "low_confidence": True}}
         sections = dict(situation_summary(bars, news, [], history))
-        self.assertEqual(list(sections), ["가격 흐름", "거래량", "뉴스 재료", "업종·시장", "다음에 볼 점"])
+        self.assertEqual(list(sections), ["가격 흐름", "거래량", "뉴스", "업종·시장", "다음에 볼 점"])
         self.assertIn("3.0배", sections["거래량"])
         self.assertIn("중형주", sections["업종·시장"])
-        self.assertIn("A 측이 B 인수", sections["뉴스 재료"])
+        self.assertIn("A 측이 B 인수", sections["뉴스"])
         self.assertIn("60%", sections["다음에 볼 점"])

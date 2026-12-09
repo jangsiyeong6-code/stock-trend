@@ -188,9 +188,9 @@ def situation_summary(bars, current, brief, history=None):
     news = [*current, *[item for item in brief if item not in current]]
     if news:
         lines = " ".join(f"({i}) {item.text} ({item.day}, {item.kind})" for i, item in enumerate(news[:4], 1))
-        sections.append(("뉴스 재료", lines))
+        sections.append(("뉴스", lines))
     else:
-        sections.append(("뉴스 재료", "최근 14일간 조회한 자료에서 사건 내용을 확인할 수 있는 뉴스가 없어 가격 변동의 원인을 뉴스로 설명하지 않습니다."))
+        sections.append(("뉴스", "최근 14일간 조회한 자료에서 사건 내용을 확인할 수 있는 뉴스가 없어 가격 변동의 원인을 뉴스로 설명하지 않습니다."))
     if history and history.get("profile") is not None:
         profile = history["profile"]
         label = "ETF" if history.get("etf") else " · ".join(

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import io
 import re
 import unicodedata
+from urllib.parse import quote_plus
 
 from korean_names import (has_hangul, korean_listed_match, korean_listed_message,
                           search_names)
@@ -28,6 +29,18 @@ EQUITY = re.compile(
 )
 CLASS_SUFFIX = re.compile(r"\s+(?:new|class [\w-]+|series [\w-]+)$", re.I)
 LEGAL_SUFFIX = re.compile(r" (?:incorporated|inc|corporation|corp|company|co|limited|ltd|plc|llc|lp)$")
+
+
+GOOGLE_FINANCE_EXCHANGES = {"Nasdaq": "NASDAQ", "NYSE": "NYSE", "NYSE Arca": "NYSEARCA", "NYSE American": "NYSEAMERICAN"}
+
+
+def google_links(listing):
+    """(Google News search URL, Google Finance URL) for a listing; plain links, no scraping."""
+    news = f"https://www.google.com/search?q={quote_plus(listing.symbol + ' stock')}&tbm=nws"
+    exchange = GOOGLE_FINANCE_EXCHANGES.get(listing.exchange)
+    finance = (f"https://www.google.com/finance/quote/{quote_plus(listing.symbol)}:{exchange}" if exchange
+               else f"https://www.google.com/finance?q={quote_plus(listing.symbol)}")
+    return news, finance
 
 
 MAX_RESULTS = 50

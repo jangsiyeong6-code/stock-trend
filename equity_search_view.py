@@ -12,7 +12,7 @@ import streamlit as st
 from equity_brief import search_briefs, situation_summary
 import equity_history
 from equity_market import lookup_equity
-from equity_search import ListingUnavailable, find_listings
+from equity_search import ListingUnavailable, find_listings, google_links
 from official_news import Coverage, SEC_SOURCE, deduplicate, lookup_filings
 from official_news_view import display_time, news_table, recent_by_source, show_comparison
 
@@ -125,6 +125,10 @@ def show_equity(listing, result):
     show_brief(current, "최근 7일간 조회한 자료에서 공개일과 사건 내용을 확인할 수 있는 뉴스가 없습니다.")
 
     st.subheader("상황 요약")
+    news_url, finance_url = google_links(listing)
+    news_col, finance_col, _ = st.columns([2, 2, 5])
+    news_col.link_button("구글에서 이 종목 뉴스 보기", news_url)
+    finance_col.link_button("구글 파이낸스 시세 보기", finance_url)
     if price_error or bars.empty:
         show_brief(brief, "최근 14일간 조회한 자료에 추가로 요약할 회사 발표나 관련 보도가 없습니다.")
     else:
