@@ -40,7 +40,7 @@ SEARCH_CSS = """
 /* Break Korean text between words, not inside them. */
 .st-key-stock_search_results :is(p, li, .eq-sum) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Markdown containers pull the next element up by 1rem; custom HTML blocks need that space back. */
-[data-testid="stMarkdownContainer"]:has(> :is(.eq-head, .eq-sum, .eq-odds)) { margin-bottom: 0; }
+[data-testid="stMarkdownContainer"]:has(> :is(.eq-head, .eq-sum, .eq-odds, .eq-sig)) { margin-bottom: 0; }
 
 /* Header: name and badges on the left, latest close on the right; stacks on phones. */
 .eq-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -68,6 +68,12 @@ SEARCH_CSS = """
 .eq-odd.up .num { color: var(--up); }
 .eq-odd.down .num { color: var(--down); }
 .eq-note { font-size: 0.85rem; margin: 0.2rem 0 0; }
+/* 검색량·뉴스로 나눈 사례: compact lines under the odds; the line matching this week is highlighted. */
+.eq-sig { margin-top: 0.6rem; font-size: 0.88rem; line-height: 1.5; }
+.eq-sig-title { font-weight: 600; opacity: 0.7; font-size: 0.82rem; margin-bottom: 0.15rem; }
+.eq-sig-row { padding: 0.1rem 0 0.1rem 0.6rem; border-left: 2px solid transparent; font-variant-numeric: tabular-nums; }
+.eq-sig-row.on { border-left-color: var(--up); font-weight: 600; background: color-mix(in srgb, currentColor 6%, transparent); }
+.eq-sig-now { margin-top: 0.3rem; font-size: 0.8rem; opacity: 0.7; }
 
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding-top: 2.5rem; padding-inline: 1rem; }

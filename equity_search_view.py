@@ -13,6 +13,7 @@ import streamlit as st
 
 from equity_brief import BriefItem, search_briefs, situation_summary
 import equity_history
+import signal_split
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, company_key, find_listings, google_links
 from official_news import EASTERN, Coverage, SEC_SOURCE, deduplicate, lookup_filings
@@ -257,6 +258,7 @@ def show_history(history):
             basis = ("유사 사례 다음 주 수익률이 0보다 컸던 비율" if not vs_spy
                      else "유사 사례 다음 주 수익률이 SPY보다 높았던 비율")
             st.caption(f"산출: {basis}(가중 평균) · 과거 통계, 투자 권유 아님")
+            show_signals(history)
 
     if cases and odds is not None:
         with st.container(border=True, key="eq_cases"):
@@ -271,6 +273,67 @@ def show_history(history):
                 with st.expander(f"더 보기 ({len(shown) - MAIN_CASES}건)"):
                     st.dataframe(cases_table(shown[MAIN_CASES:], vs_spy), hide_index=True, placeholder="진행 중",
                                  column_config=CASE_COLUMNS)
+
+
+SIGNAL_MAIN = (("search", "급증"), ("news", "긍정"), ("news", "부정"))
+SIGNAL_NOTE = ("과거 검증에서 이 신호들은 약했고, 위 확률에는 포함되지 않았습니다. "
+               "참고용 보조 정보입니다.")
+
+
+def signal_line(kind, group, stat):
+    label = (signal_split.SEARCH_LABELS if kind == "search" else signal_split.NEWS_LABELS)[group]
+    if stat is None:
+        return f"{label}: 해당 사례 없음"
+    note = " · 참고용" if stat["low_confidence"] else ""
+    return f"{label}: 상승 {stat['up'] * 100:.0f}% ({stat['n']}건{note})"
+
+
+def current_signal_text(state):
+    week = f"{state['week']:%m-%d}"
+    if state["search"] == "자료 없음":
+        search = "이번 주 검색량 자료 없음" if state["has_trends"] else "검색량 자료 없는 종목"
+    else:
+        search = {"급증": "이번 주 검색량 급증", "급증 이어짐": "검색량 급증 이어지는 중",
+                  "급증 아님": "이번 주 검색량 급증 없음"}[state["search"]]
+    news = ("이번 주 뉴스 분류 자료 없음" if state["news"] == "분류 안 됨"
+            else {"긍정": "이번 주 뉴스 긍정", "부정": "이번 주 뉴스 부정", "중립": "이번 주 뉴스 중립",
+                  "뉴스 없음": "이번 주 원인 뉴스 못 찾음"}[state["news"]])
+    return f"{search} · {news} (기준 주 {week} 시작)"
+
+
+def show_signals(history):
+    try:
+        signals = signal_split.analyze(history)
+    except Exception:
+        return  # stored files are optional extras; never break the search result
+    if signals is None:
+        return
+    now = signals["current"]
+    lines = [(k, g) for k, g in SIGNAL_MAIN]
+    for kind, group in (("search", now["search"]), ("news", now["news"])):
+        if (kind, group) not in lines and signals[kind].get(group) is not None:
+            lines.append((kind, group))
+    rows = "".join(
+        f'<div class="eq-sig-row{" on" if now[k] == g else ""}">{html.escape(signal_line(k, g, signals[k][g]))}</div>'
+        for k, g in lines)
+    st.markdown(f'<div class="eq-sig"><div class="eq-sig-title">검색량·뉴스로 나눠 본 과거 사례</div>{rows}'
+                f'<div class="eq-sig-now">{html.escape(current_signal_text(now))}</div></div>',
+                unsafe_allow_html=True)
+    st.caption(SIGNAL_NOTE)
+    with st.expander("검색량·뉴스 구분별 전체 보기"):
+        table = []
+        for kind, title, groups in (("search", "검색량", signal_split.SEARCH_GROUPS),
+                                    ("news", "뉴스 성격", signal_split.NEWS_GROUPS)):
+            for group in groups:
+                stat = signals[kind][group]
+                table.append({"구분": title, "그룹": group, "상승 비율": f"{stat['up'] * 100:.0f}%" if stat else "-",
+                              "사례 수": stat["n"] if stat else 0,
+                              "비고": " · ".join(x for x in ("참고용" if stat and stat["low_confidence"] else "",
+                                                         "이번 주 해당" if now[kind] == group else "") if x)})
+        st.dataframe(pd.DataFrame(table), hide_index=True)
+        st.caption("같은 사례를 검색량과 뉴스로 각각 나눈 것이라 두 구분 모두 사례 수 합이 전체 표본과 같습니다. "
+                   f"사례 {equity_history.LOW_CONFIDENCE_N}건 미만은 참고용입니다. 뉴스 성격은 검색량 급증 주에만 "
+                   "분류돼 있어, 나머지는 '분류 안 됨'입니다.")
 
 
 CASE_COLUMNS = {"종목": st.column_config.TextColumn(width="small"), "구분": st.column_config.TextColumn(width="small")}
