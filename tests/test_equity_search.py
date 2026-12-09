@@ -305,6 +305,40 @@ class EtfHistoryTests(TestCase):
             self.assertIn("SPY 자체" if symbol == "SPY" else "SPY보다 높았", text)
 
 
+class SearchResultLayoutTests(TestCase):
+    def test_main_news_lists_each_story_once_and_caps_at_five(self):
+        from equity_search_view import main_news
+
+        official = [News(f"Acme update {i}", "Acme IR", f"https://acme.example/{i}", "기타",
+                         CHECKED - timedelta(hours=i)) for i in range(4)]
+        mirrored = Article("Acme update 0", "Example News", "https://example.net/acme-0", CHECKED)
+        other = [Article(f"Acme coverage {i}", "Example News", f"https://example.net/{i}", CHECKED - timedelta(days=i))
+                 for i in range(4)]
+        old = Article("Old story", "Example News", "https://example.net/old", CHECKED - timedelta(days=30))
+        current, brief = search_briefs(official, [mirrored, *other, old], CHECKED)
+        items = main_news(current, brief, official, [mirrored, *other, old], CHECKED)
+        urls = [item.url for item in items]
+        self.assertEqual(len(items), 5)
+        self.assertEqual(len(set(urls)), 5)
+        self.assertNotIn(mirrored.url, urls)
+        self.assertNotIn(old.url, urls)
+
+    def test_case_table_keeps_numbers_numeric_and_colours_signs(self):
+        from equity_search_view import cases_table
+        import ui_style
+
+        case = {"tier": 1, "symbol": "ACME", "week": pd.Timestamp("2026-11-01"), "move": 0.05,
+                "next_ret": -0.02, "next_excess": -0.01, "month_ret": float("nan"), "month_excess": float("nan")}
+        styled = cases_table([case], vs_spy=True)
+        frame = styled.data
+        self.assertEqual(list(frame.columns), ["주 시작일", "종목", "그 주 (%)", "이후 1주 (%p)", "이후 1개월 (%p)", "구분"])
+        self.assertAlmostEqual(frame["이후 1주 (%p)"].iloc[0], -1.0)
+        rendered = styled.to_html()
+        self.assertIn(ui_style.UP, rendered)
+        self.assertIn(ui_style.DOWN, rendered)
+        self.assertIn("진행 중", rendered)
+
+
 class GoogleLinksTests(TestCase):
     def test_known_exchange(self):
         self.assertEqual(google_links(Listing("GOOG", "Alphabet Inc.", "x", "Nasdaq")),
