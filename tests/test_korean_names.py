@@ -59,10 +59,12 @@ class KoreanNameTests(TestCase):
         self.assertNotIn("NVDA", symbols("엔"))
 
     def test_table_covers_profiles_and_has_unique_symbols(self):
-        # The S&P 1500 expansion added ~1,300 peer tickers that have no Korean name yet (English search only);
-        # the original universe (repo tickers + downloaded tickers) must stay fully covered.
+        # Every ticker in the profile universe (including the S&P 1500 additions) needs a Korean name.
+        with open(Path("data/ticker_profiles.csv"), encoding="utf-8-sig") as handle:
+            profile_symbols = {row["symbol"] for row in csv.DictReader(handle)}
         with open(Path("data/downloaded_tickers.csv"), encoding="utf-8-sig") as handle:
-            profile_symbols = {row["종목"] for row in csv.DictReader(handle)} | set(analysis.TICKERS)
+            profile_symbols |= {row["종목"] for row in csv.DictReader(handle)}
+        profile_symbols |= set(analysis.TICKERS)
         names = {item.symbol for item in load_names()}
         self.assertEqual(profile_symbols - names, set())
         self.assertEqual(len(names), len(load_names()))
