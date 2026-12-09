@@ -193,11 +193,13 @@ def situation_summary(bars, current, brief, history=None):
         sections.append(("뉴스 재료", "최근 14일간 조회한 자료에서 사건 내용을 확인할 수 있는 뉴스가 없어 가격 변동의 원인을 뉴스로 설명하지 않습니다."))
     if history and history.get("profile") is not None:
         profile = history["profile"]
-        label = " · ".join(x for x in (profile.size and f"{profile.size}주", profile.sector, profile.industry) if x)
+        label = "ETF" if history.get("etf") else " · ".join(
+            x for x in (profile.size and f"{profile.size}주", profile.sector, profile.industry) if x)
         context = [f"분류: {label or '정보 없음'}."]
         if history.get("current_move") is not None:
             week = f"최근 완료 주({history['current_week']:%Y-%m-%d} 시작) 이 종목 {pct(history['current_move'])}"
-            if history.get("spy_move") is not None and history["spy_move"] == history["spy_move"]:
+            if (history.get("vs_spy", True) and history.get("spy_move") is not None
+                    and history["spy_move"] == history["spy_move"]):
                 week += f", SPY {pct(history['spy_move'])}"
             if history.get("peer_move") is not None:
                 week += f", 비교 동종 종목 중앙값 {pct(history['peer_move'])}"
@@ -209,7 +211,7 @@ def situation_summary(bars, current, brief, history=None):
     watch = []
     if history and history.get("probability"):
         p = history["probability"]
-        watch.append(f"비슷한 과거 {p['n']}건 기준 다음 주 SPY 대비 상승 {p['up'] * 100:.0f}% / 하락 {p['down'] * 100:.0f}% (과거 기준율, 예측 아님)")
+        watch.append(f"비슷한 과거 {p['n']}건 기준 다음 주 {'SPY 대비 ' if history.get('vs_spy', True) else ''}상승 {p['up'] * 100:.0f}% / 하락 {p['down'] * 100:.0f}% (과거 기준율, 예측 아님)")
         pe = history.get("probability_earnings")
         if pe:
             watch.append(f"이번 주에 실적 발표가 있어 실적 주 사례만 보면 {pe['n']}건 중 상승 {pe['up'] * 100:.0f}% / 하락 {pe['down'] * 100:.0f}%")

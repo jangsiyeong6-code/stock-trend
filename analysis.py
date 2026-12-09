@@ -121,7 +121,7 @@ def next_week_performance(weeks, prices, ticker, *, as_of=None):
     as_of = pd.Timestamp.now(tz="UTC") if as_of is None else pd.Timestamp(as_of)
     finished = session_by_week.reindex(next_weeks).set_axis(weeks).le(as_of)
 
-    closes = prices["Close"].reindex(columns=[ticker, MARKET])
+    closes = prices["Close"].reindex(columns=list(dict.fromkeys([ticker, MARKET])))
     closes = closes.set_axis(pd.DatetimeIndex(closes.index).tz_localize(None))
     closes = closes.where(np.isfinite(closes) & closes.gt(0))
     start = closes.reindex(start_dates).set_axis(weeks)

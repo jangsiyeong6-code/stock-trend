@@ -148,7 +148,7 @@ def outcomes(prices, ticker, weeks, as_of):
     sessions = analysis.final_sessions(week_index.min(), (week_index.max() + pd.Timedelta(weeks=MONTH_WEEKS + 1)))
     by_week = sessions.set_axis(sessions.index.to_period("W-SAT").start_time).index
     dates = pd.Series(sessions.index, index=by_week)
-    closes = prices["Close"].reindex(columns=[ticker, analysis.MARKET])
+    closes = prices["Close"].reindex(columns=list(dict.fromkeys([ticker, analysis.MARKET])))
     closes = closes.set_axis(pd.DatetimeIndex(closes.index).tz_localize(None))
     start = dates.reindex(week_index)
     end = dates.reindex(week_index + pd.Timedelta(weeks=MONTH_WEEKS))
@@ -156,7 +156,7 @@ def outcomes(prices, ticker, weeks, as_of):
         week_index + pd.Timedelta(weeks=MONTH_WEEKS)).le(utc(as_of)).to_numpy()
     r = closes.reindex(end.values).to_numpy() / closes.reindex(start.values).to_numpy() - 1
     month_ret = pd.Series(np.where(done, r[:, 0], np.nan), index=week_index)
-    month_spy = pd.Series(np.where(done, r[:, 1], np.nan), index=week_index)
+    month_spy = pd.Series(np.where(done, r[:, -1], np.nan), index=week_index)
     return pd.DataFrame({
         "next_ret": nxt["stock_ret"], "next_spy": nxt["spy_ret"], "next_excess": nxt["excess"],
         "month_ret": month_ret, "month_excess": month_ret - month_spy,
@@ -258,19 +258,25 @@ def live_events(symbol, prices, fetch=earnings_results.fetch_raw):
 
 
 def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch_profile, profiles=None,
-                    earnings=None, fetch_earnings=None, weekly=None):
+                    earnings=None, fetch_earnings=None, weekly=None, etf=False):
     """Full lookup used by the search screen. Returns a dict, or {'error': ...} if prices are unavailable."""
     as_of = utc(as_of)
     profiles = load_profiles() if profiles is None else profiles
     earnings = dict(load_earnings() if earnings is None else earnings)
     weekly = load_weekly() if weekly is None else weekly
     profile = profiles.get(symbol)
-    try:
-        profile = fetch(symbol) if profile is None or profile.market_cap is None else profile
-    except Exception:
-        profile = profile or Profile(symbol, "", "", None)
+    if etf:
+        # Market-cap size and sector do not apply to funds; only the ETF's own past weeks are compared.
+        profile = Profile(symbol, "", "", None)
+    else:
+        try:
+            profile = fetch(symbol) if profile is None or profile.market_cap is None else profile
+        except Exception:
+            profile = profile or Profile(symbol, "", "", None)
     peers = pick_peers(profile, profiles) if profile.sector else {2: [], 3: [], 4: []}
-    if not profile.sector:
+    if etf:
+        peers = {2: [], 3: [], 4: []}
+    elif not profile.sector:
         peers[4] = pick_peers(profile, profiles)[4] if profile.size else []
     start = (as_of - pd.DateOffset(years=HISTORY_YEARS)).strftime("%Y-%m-%d")
     end = as_of.strftime("%Y-%m-%d")
@@ -310,6 +316,10 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
     for tier, group in ((1, [symbol]), (2, peers[2]), (3, peers[3])):
         for peer in group:
             cases += build_cases(peer, prices, tier, current, as_of, current_week if peer == symbol else None, earnings)
+    if etf and symbol == analysis.MARKET:
+        # Excess return versus itself is always zero; use the plain next-week direction instead.
+        for case in cases:
+            case["next_excess"], case["month_excess"] = case["next_ret"], case["month_ret"]
     if len(cases) < FALLBACK_BELOW and peers[4]:
         extra = get_prices([], peers[4], base=prices)
         for peer in peers[4]:
@@ -320,7 +330,8 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
     peer_moves = [m for m in peer_moves if np.isfinite(m)]
     current_event = week_events(earnings.get(symbol)).get(current_week)
     earnings_cases = [c for c in cases if c.get("earnings")]
-    return {"profile": profile, "current_week": current_week, "current_move": current,
+    return {"etf": etf, "vs_spy": symbol != analysis.MARKET,
+            "profile": profile, "current_week": current_week, "current_move": current,
             "spy_move": float(spy_week), "peer_move": float(np.median(peer_moves)) if peer_moves else None,
             "volume_ratio": float(moves["volume_ratio"].iloc[-1]), "cases": order_cases(cases),
             "probability": probability(cases), "peers": peers,

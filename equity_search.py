@@ -30,6 +30,7 @@ CLASS_SUFFIX = re.compile(r"\s+(?:new|class [\w-]+|series [\w-]+)$", re.I)
 LEGAL_SUFFIX = re.compile(r" (?:incorporated|inc|corporation|corp|company|co|limited|ltd|plc|llc|lp)$")
 
 
+MAX_RESULTS = 50
 ETF_NAME = re.compile(r"\b(?:ETF|Trust|Fund|Shares|Notes)\b", re.I)
 
 
@@ -71,8 +72,20 @@ def parse_directory(raw, endpoint):
             raise ValueError("Incomplete listing row")
         security = row["Security Name"].strip()
         kind = security.rsplit(" - ", 1)[-1]
+        is_etf = row["ETF"] == "Y"
+        if row["ETF"] not in {"Y", "N"} or row["Test Issue"] != "N" or row.get("NextShares") == "Y":
+            continue
+        if is_etf:
+            if not re.fullmatch(r"[A-Z][A-Z0-9.]{0,9}", symbol):
+                continue
+            exchange = "Nasdaq" if endpoint == NASDAQ else EXCHANGES.get(row["Exchange"])
+            # Trailing " - Common Shares"-style descriptions are not part of the fund's name.
+            issuer = security.rsplit(" - ", 1)[0] if " - " in security and EQUITY.search(kind) else security
+            if issuer and exchange:
+                listings.append(Listing(symbol, issuer, security, exchange, etf=True))
+            continue
         equity = EQUITY.search(kind)
-        if row["ETF"] != "N" or row["Test Issue"] != "N" or row.get("NextShares") == "Y" or not equity:
+        if not equity:
             continue
         # Some preferred/depositary issues mention common shares in their description.
         if re.search(r"\b(?:preferred|preference|warrants?|rights)\b", kind[:equity.end()], re.I):
@@ -163,4 +176,6 @@ def find_listings(value, *, request=fetch):
             exact.append(listing)
         elif len(query) >= 3 and f" {query} " in f" {name} ":
             partial.append(listing)
-    return sorted(exact or partial, key=lambda listing: (listing.issuer.casefold(), listing.symbol))
+    # Stocks before ETFs so a plain company search is not flooded by funds.
+    found = sorted(exact or partial, key=lambda listing: (listing.etf, listing.issuer.casefold(), listing.symbol))
+    return found[:MAX_RESULTS]
