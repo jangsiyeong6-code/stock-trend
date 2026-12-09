@@ -7,7 +7,7 @@ import pandas as pd
 
 from equity_brief import search_briefs, situation_brief
 from equity_market import Article, completed_daily_bars, parse_articles, unique_articles
-from equity_search import Listing, ListingUnavailable, NASDAQ, OTHER, find_listings
+from equity_search import Listing, ListingUnavailable, NASDAQ, OTHER, find_listings, google_links
 from official_news import Coverage, News
 
 
@@ -303,3 +303,16 @@ class EtfHistoryTests(TestCase):
             self.assertIn("ETF", text)
             self.assertNotIn("소형", text.replace("소형 $2B", ""))
             self.assertIn("SPY 자체" if symbol == "SPY" else "SPY보다 높았", text)
+
+
+class GoogleLinksTests(TestCase):
+    def test_known_exchange(self):
+        self.assertEqual(google_links(Listing("GOOG", "Alphabet Inc.", "x", "Nasdaq")),
+                         ("https://www.google.com/search?q=GOOG+stock&tbm=nws",
+                          "https://www.google.com/finance/quote/GOOG:NASDAQ"))
+        self.assertTrue(google_links(Listing("SPY", "SPDR", "x", "NYSE Arca", etf=True))[1].endswith("SPY:NYSEARCA"))
+
+    def test_unknown_exchange_falls_back_and_symbol_is_encoded(self):
+        news, finance = google_links(Listing("A&B", "X", "x", "Cboe BZX"))
+        self.assertEqual(news, "https://www.google.com/search?q=A%26B+stock&tbm=nws")
+        self.assertEqual(finance, "https://www.google.com/finance?q=A%26B")
