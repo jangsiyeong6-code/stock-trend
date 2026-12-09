@@ -86,11 +86,22 @@ def load_prices(start, tickers=None, end=None):
     return prices.reindex(columns=columns)
 
 
-@lru_cache(maxsize=16)
+CALENDAR_SPAN = (pd.Timestamp("2005-01-03"), pd.Timestamp("2035-12-31"))
+
+
+@lru_cache(maxsize=1)
+def _closes():
+    """Scheduled NYSE closes over a wide span, built once (building an exchange calendar costs ~0.3s)."""
+    return xcals.get_calendar("XNYS", start=CALENDAR_SPAN[0], end=CALENDAR_SPAN[1]).schedule["close"]
+
+
+@lru_cache(maxsize=256)
 def final_sessions(start, end):
     """Return the final scheduled NYSE close for each Sunday-start week."""
-    calendar = xcals.get_calendar("XNYS", start=start, end=end)
-    closes = calendar.schedule.loc[start:end, "close"]
+    if CALENDAR_SPAN[0] <= pd.Timestamp(start) and pd.Timestamp(end) <= CALENDAR_SPAN[1]:
+        closes = _closes().loc[start:end]
+    else:
+        closes = xcals.get_calendar("XNYS", start=start, end=end).schedule.loc[start:end, "close"]
     return closes.groupby(closes.index.to_period("W-SAT").start_time).tail(1)
 
 

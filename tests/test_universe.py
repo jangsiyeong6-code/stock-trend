@@ -125,3 +125,16 @@ class StoredPeersTests(TestCase):
         bars = {"P": pd.DataFrame({"open": [1.0, 2.0], "close": [1.5, 2.5], "volume": [10, 20]}, index=index)}
         frame = eh.weekly_as_prices(["P"], bars, pd.Timestamp("2022-03-07", tz="UTC"))
         self.assertEqual(list(frame.index), [pd.Timestamp("2022-03-04")])
+
+
+class FinalSessionsTests(TestCase):
+    def test_wide_cached_calendar_matches_a_calendar_built_for_the_range(self):
+        import exchange_calendars as xcals
+        for start, end in (("2022-03-06", "2022-03-20"), ("2016-12-04", "2026-12-12"), ("2023-01-01", "2024-01-19")):
+            direct = xcals.get_calendar("XNYS", start=start, end=end).schedule.loc[start:end, "close"]
+            direct = direct.groupby(direct.index.to_period("W-SAT").start_time).tail(1)
+            pd.testing.assert_series_equal(analysis.final_sessions(pd.Timestamp(start), pd.Timestamp(end)), direct)
+
+    def test_range_outside_the_wide_span_still_works(self):
+        out = analysis.final_sessions(pd.Timestamp("2036-01-05"), pd.Timestamp("2036-01-20"))
+        self.assertFalse(out.empty)
