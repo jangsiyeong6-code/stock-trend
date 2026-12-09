@@ -6,6 +6,8 @@ import io
 import re
 import unicodedata
 
+from korean_names import (has_hangul, korean_listed_match, korean_listed_message,
+                          search_names)
 from official_news import SOURCE_ERRORS, fetch
 from ticker_search import ISSUER_NAMES, name_key
 
@@ -28,6 +30,9 @@ CLASS_SUFFIX = re.compile(r"\s+(?:new|class [\w-]+|series [\w-]+)$", re.I)
 LEGAL_SUFFIX = re.compile(r" (?:incorporated|inc|corporation|corp|company|co|limited|ltd|plc|llc|lp)$")
 
 
+ETF_NAME = re.compile(r"\b(?:ETF|Trust|Fund|Shares|Notes)\b", re.I)
+
+
 class ListingUnavailable(ValueError):
     pass
 
@@ -39,6 +44,7 @@ class Listing:
     security: str
     exchange: str
     current_directory: bool = True
+    etf: bool = False
 
     @property
     def yahoo_symbol(self):
@@ -87,19 +93,55 @@ def company_key(value):
     return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold()))
 
 
-def find_listings(value, *, request=fetch):
-    entered = value.strip()
-    query = company_key(entered)
-    if not query or len(entered) > 150:
-        raise ValueError("유효한 미국 종목 코드 또는 회사명을 입력하세요.")
-    known = next((symbol for symbol, names in ISSUER_NAMES.items()
-                  if entered.upper() == symbol or name_key(entered) in map(name_key, names)), None)
+def load_directory(request):
     listings, failures = [], set()
     for endpoint in (NASDAQ, OTHER):
         try:
             listings.extend(parse_directory(request(endpoint), endpoint))
         except SOURCE_ERRORS:
             failures.add(endpoint)
+    return listings, failures
+
+
+def korean_listings(entered, request):
+    """Resolve a Korean company name through data/korean_names.csv."""
+    matches = search_names(entered)
+    if not matches:
+        listed = korean_listed_match(entered)
+        if listed:
+            raise ValueError(korean_listed_message(listed))
+        raise ValueError("일치하는 종목이 없습니다. 한글 회사명을 다시 확인하거나 미국 종목 코드를 입력하세요. "
+                         "(한국 거래소 상장 종목은 지원하지 않습니다.)")
+    listings, failures = load_directory(request)
+    by_symbol = {}
+    for listing in listings:
+        by_symbol.setdefault(listing.symbol, listing)
+    found = []
+    for item in matches:
+        symbol = item.symbol.replace("-", ".")
+        listing = by_symbol.get(symbol)
+        if listing is None and failures and item.english_name:
+            listing = Listing(symbol, item.english_name, item.english_name, "미국 거래소", current_directory=False)
+        elif listing is None and ETF_NAME.search(item.english_name):
+            # The directory parser skips ETFs, so list them from the name table.
+            listing = Listing(symbol, item.english_name, item.english_name, "미국 상장 ETF", etf=True)
+        if listing is not None:
+            found.append(listing)
+    if not found:
+        raise ListingUnavailable("미국 거래소 종목 목록 조회에 실패했습니다. 잠시 후 다시 시도하세요.")
+    return found
+
+
+def find_listings(value, *, request=fetch):
+    entered = value.strip()
+    query = company_key(entered)
+    if not query or len(entered) > 150:
+        raise ValueError("유효한 미국 종목 코드 또는 회사명을 입력하세요.")
+    if has_hangul(entered) or re.fullmatch(r"\d{6}", entered):
+        return korean_listings(entered, request)
+    known = next((symbol for symbol, names in ISSUER_NAMES.items()
+                  if entered.upper() == symbol or name_key(entered) in map(name_key, names)), None)
+    listings, failures = load_directory(request)
 
     symbol = known or entered.upper().replace("-", ".")
     exact = [listing for listing in listings if listing.symbol == symbol]
