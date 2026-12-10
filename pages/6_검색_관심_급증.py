@@ -24,13 +24,6 @@ def spike_snapshot(as_of):
 
 
 st.title("검색 관심 급증 종목")
-st.caption(
-    "출처는 저장소에 보관된 미국 Google Trends 주간 검색 지수입니다. "
-    "직전 8주 평균이 5 이상이고 이번 주 지수가 그 평균의 2배 이상이면 급증으로 표시하며, "
-    "연속 급증은 첫 주만 표시합니다. 주간 지수는 종목별로 정규화됩니다."
-)
-st.caption(analysis.ARCHIVED_TRENDS_NOTE)
-st.caption(analysis.ARCHIVED_EXTRA_NOTE)
 data = spike_snapshot(pd.Timestamp.today().date())
 samples = st.multiselect("표본", ["기존", "v3", "v4"], default=["기존", "v3", "v4"])
 pool = data[data["표본"].isin(samples)]
@@ -42,7 +35,6 @@ week = st.selectbox("완료된 주 시작일", weeks.dt.date.tolist())
 current = pool[pool["주 시작일"].eq(pd.Timestamp(week))]
 eligible = current.dropna(subset=["search", "baseline"])
 spikes = eligible[eligible["spike"]].copy()
-st.caption(f"{week:%Y-%m-%d} 시작 주 · 선택 표본 {pool['종목'].nunique()}종목 중 {len(eligible)}종목 비교 가능")
 st.subheader(f"검색 관심 급증 {len(spikes)}종목")
 if spikes.empty:
     st.info("선택한 주에는 기준을 충족한 신규 급증 종목이 없습니다.")

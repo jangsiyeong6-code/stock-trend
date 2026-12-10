@@ -10,13 +10,12 @@ import streamlit as st
 
 import analysis
 from import_trends import snapshot_path
-from official_news import ISSUER_ARCHIVES, SEC_ACCESS, UNCLASSIFIED, archive_lookup, deduplicate, lookup, normalize_ticker
+from official_news import ISSUER_ARCHIVES, UNCLASSIFIED, archive_lookup, deduplicate, lookup, normalize_ticker
 from official_news_comparison import (
     compare_cases,
     comparison_cutoff,
     completed_search,
     historical_cases,
-    historical_signals,
     load_search_observations,
     post_news_search,
 )
@@ -30,9 +29,6 @@ def display_time(value):
 
 
 def compare(ticker, observations, items, current, checked):
-    st.caption("같은 종목·공식 자료 유형의 과거 급증 사례에서 종목과 SPY의 수정 종가 수익률을 비교합니다. "
-               "급증 주 바로 다음 주의 첫 신호 이후 종가부터 그 주의 마지막 예정 종가까지 비교합니다. "
-               "신호 시점은 급증 주가 끝나고 검색 자료를 확인할 수 있었던 때입니다.")
     if current.reason == UNCLASSIFIED:
         st.info("SPY 초과 N/M · 0/0 (유형 미확인)")
         st.warning("비교 가능 표본 20건 미만")
@@ -43,12 +39,6 @@ def compare(ticker, observations, items, current, checked):
         st.warning("비교 가능 표본 20건 미만")
         return
     cases = historical_cases(observations, items, current, checked)
-    dated_signals = {week for week, *_ in historical_signals(observations, cutoff)}
-    matching = [item for item in items if item.url != current.url and item.reason == current.reason
-                and item.public_window and item.public_window[1] < cutoff]
-    st.caption(f"비교 기준 {display_time(cutoff)} · 조회 범위 내 이전 동일 유형 공개 자료 {len(matching)}건 · "
-               f"당시 확인 가능한 검색 급증 주 {len(dated_signals)}개 · 두 조건을 충족한 주 {len(cases)}개. "
-               "최근 다운로드로 확인한 이전 주 값은 당시 검색 자료를 확인할 수 있었다는 근거가 아닙니다.")
     if not cases:
         st.info("SPY 초과 N/M · 0/0 (시점과 유형을 확인한 과거 급증 사례 0건)")
         st.warning("비교 가능 표본 20건 미만")
@@ -78,7 +68,6 @@ def compare(ticker, observations, items, current, checked):
                                             for column in ("공식 자료", "공개 근거")})
     else:
         st.info("SPY 초과 N/M · 0/0 (공통 거래일 종가 또는 완료된 비교 구간 없음)")
-    st.caption(f"공식 근거가 있는 급증 {len(cases)}건 중 비교 가능 {m}건")
     if m < 20:
         st.warning("비교 가능 표본 20건 미만")
 
@@ -105,10 +94,6 @@ def news_table(items):
 def render_archive(ticker, checked, recent, box=None):
     today = pd.Timestamp(checked).tz_convert("America/New_York").date()
     with box if box is not None else st.expander("과거 공식 자료 조회"):
-        st.caption("발행사 보관 자료는 선택 날짜의 연도와 페이지를, SEC는 그 날짜의 일별 공개 색인을 조회합니다. "
-                   "발행사 공개 날짜에 시간대가 없으면 가능한 공개 구간 전체를 사용합니다. "
-                   "SEC는 색인 날짜와 서버의 Last-Modified를 공개 구간 근거로 사용합니다. "
-                   f"[EDGAR 색인 안내]({SEC_ACCESS})")
         with st.form(f"official_archive_{ticker}"):
             day = st.date_input("SEC 공개 날짜 (미 동부)", today - timedelta(days=365),
                                 min_value=pd.Timestamp("1994-07-01").date(), max_value=today - timedelta(days=1))
@@ -123,7 +108,6 @@ def render_archive(ticker, checked, recent, box=None):
                 st.session_state[key] = archives
         items = []
         for (day, page), (archived_at, rows, coverage) in reversed(archives.items()):
-            st.caption(f"{day} · {display_time(archived_at)}")
             show_coverage(coverage)
             items.extend(rows)
         if items:
@@ -165,13 +149,11 @@ def show_result(ticker, checked, items, coverage):
     displayed = recent_by_source(items)
     if displayed:
         news_table(displayed)
-        st.caption("출처별 최대 10건 · 유형은 제목 또는 공시 항목에서 추정합니다. 유형과 검색 지수의 시간 순서는 인과관계를 확인해 주지 않습니다.")
     elif any(source.status in {"결과 없음", "종목 미확인"} for source in coverage):
         st.info("이번 조회에서 표시할 최신 공식 자료가 없습니다.")
     failures = [f"{source.source} ({source.detail})" for source in coverage if source.status == "실패"]
     if failures:
         st.warning(f"공식 출처 조회 실패 · {' · '.join(failures)}")
-    st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
     show_coverage(coverage)
 
     show_comparison(ticker, checked, items, displayed)
@@ -197,14 +179,6 @@ def compare_evidence(ticker, checked, items, displayed, archive, equity_search):
     if equity_search and not available:
         st.info(NO_HISTORICAL_CASES)
         return
-    if available:
-        week, observation = max(available, key=lambda row: row[0])
-        downloaded = observation.downloaded or "미확인"
-        st.caption(f"최신 {ticker} 검색 자료 주간 (미국) {week:%Y-%m-%d} ~ "
-                   f"{week + pd.Timedelta(days=6):%Y-%m-%d} · 다운로드일 {downloaded} · {observation.source}")
-    else:
-        st.caption(f"최신 {ticker} 검색 자료 시점 미확인")
-
     if not evidence:
         st.info("이번 조회에서 표시할 공식 자료가 없습니다.")
         st.info("검색 반응 확인 불가")

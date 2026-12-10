@@ -25,9 +25,9 @@ data_pages = [
 ]
 ui_style.apply_base()
 page = st.navigation([search, *data_pages], position="hidden")
-with st.popover("자료 보기", key=f"data_menu_{page.url_path}"):
-    if page != search:
+if page != search:
+    with st.popover("자료 보기", key=f"data_menu_{page.url_path}"):
         st.page_link(search)
-    for entry in data_pages:
-        st.page_link(entry)
+        for entry in data_pages:
+            st.page_link(entry)
 page.run()

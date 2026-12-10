@@ -114,7 +114,7 @@ class TickerNewsAppTests(TestCase):
             self.assertTrue(any("AMD update" in item.value and f"[AMD Investor Relations]({link})" in item.value
                                 for item in app.markdown))
             self.assertEqual(app.dataframe[0].value["발행사 링크"].tolist(), [link])
-            self.assertTrue(any("SEC EDGAR · 조회 중" in item.value for item in app.caption))
+            self.assertFalse(app.caption)
             self.assertFalse(any("[Example News]" in item.value for item in app.markdown))
             # The headline is listed once in the main view; full tables sit in closed expanders.
             self.assertEqual(sum("AMD update" in item.value for item in app.markdown), 1)
@@ -185,8 +185,9 @@ class TickerNewsAppTests(TestCase):
                     app = search(AppTest.from_file(APP).run(), "ORLY")
                 self.assertFalse(app.exception)
                 self.assertTrue(shows_latest_close(app))
-                self.assertTrue(any("발행사 뉴스룸 · 미지원" in item.value for item in app.caption))
-                self.assertTrue(any(f"Finnhub · {expected}" in item.value for item in [*app.caption, *app.warning]))
+                self.assertFalse(app.caption)
+                self.assertEqual(any(f"Finnhub · {expected}" in item.value for item in app.warning),
+                                 expected in {"실패", "일부 확인"})
                 self.assertEqual(app.dataframe[0].value["제공 경로"].tolist(), providers)
                 self.assertEqual(sec_sections(app), ["SEC 공시 (1건)"])
                 self.assertIn("SEC EDGAR", app.dataframe[1].value["출처"].tolist())

@@ -299,10 +299,10 @@ class EtfHistoryTests(TestCase):
             app.session_state["equity_sec_result"] = ([], Coverage("SEC EDGAR", None, "종목 미확인", "일치 항목 없음"))
             app.run()
             self.assertFalse(app.exception, app.exception)
-            text = " ".join(str(el.value) for el in [*app.markdown, *app.caption])
+            text = " ".join(str(el.value) for el in app.markdown)
             self.assertIn("ETF", text)
             self.assertNotIn("소형", text.replace("소형 $2B", ""))
-            self.assertIn("SPY 자체" if symbol == "SPY" else "SPY보다 높았", text)
+            self.assertFalse(app.caption)
 
 
 class SearchResultLayoutTests(TestCase):
