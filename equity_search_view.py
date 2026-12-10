@@ -1,7 +1,7 @@
 """Search-first Streamlit UI for current US equity data."""
 
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 import html
 import re
 from time import monotonic
@@ -13,10 +13,11 @@ import streamlit as st
 
 from equity_brief import BriefItem, search_briefs, situation_summary
 import equity_history
+import news_explain
 import signal_split
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, company_key, find_listings, google_links
-from official_news import EASTERN, Coverage, SEC_SOURCE, deduplicate, lookup_filings
+from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, deduplicate, lookup_filings
 from official_news_view import display_time, news_table, recent_by_source, show_comparison
 import ui_style
 
@@ -135,7 +136,7 @@ def show_equity(listing, result):
             st.markdown(summary_html(sections, len(news)), unsafe_allow_html=True)
             st.caption("규칙 기반 요약 · 조회한 가격·거래량·뉴스 제목과 과거 통계로만 만들며 AI 모델을 쓰지 않습니다.")
 
-    show_history(history)
+    show_history(history, explanation_for(listing, checked, official, articles, history))
 
     with st.container(border=True, key="eq_news"):
         st.subheader("뉴스")
@@ -218,7 +219,80 @@ def main_news(current, brief, official, articles, checked, limit=MAIN_NEWS):
     return items[:limit]
 
 
-def show_history(history):
+@st.cache_data(ttl=1800, show_spinner=False)
+def google_news(issuer, symbol):
+    return news_explain.google_headlines(issuer, symbol, datetime.now(timezone.utc), news_fetch)
+
+
+def explanation_for(listing, checked, official, articles, history):
+    """Rule-based news explanation, memoised per search; it is built again once the SEC filings arrive."""
+    if listing.etf or "error" in history:
+        return None
+    state = st.session_state
+    if "equity_sec_pending" in state or "equity_sec_result" in state:
+        resolve_sec()   # pick up a finished SEC lookup now instead of one rerun later
+    filings = state.equity_sec_result[0] if "equity_sec_result" in state else None
+    key = (listing.symbol, checked, filings is not None)
+    cached = state.get("equity_explain")
+    if cached and cached[0] == key:
+        return cached[1]
+    try:
+        keep = news_explain.mentions(listing.issuer, listing.symbol)
+        events = news_explain.current_events(history, official, articles, filings or [], checked, keep=keep)
+        # One cached Google News RSS request, only when nothing else gave a classified headline and SEC has answered.
+        extra = google_news(listing.issuer, listing.symbol) if not events and filings is not None else ()
+        result = news_explain.explain(listing.symbol, history, official, articles, filings or [], checked, extra=extra,
+                                         issuer=listing.issuer)
+        if result is not None and filings is None:
+            result.notes.append("SEC 공시는 조회가 끝나면 반영됩니다.")
+    except Exception:
+        result = None   # optional extra; never break the search result
+    state.equity_explain = (key, result)
+    return result
+
+
+def explanation_html(ex):
+    def cell(lines):
+        return "<br>".join(html_text(x) for x in lines)
+    tag = '<span class="tag">표본 적음 · 참고용</span>' if ex.small else ""
+    relation = cell(ex.relation[:2]) + ("<br>" if ex.relation else "") + "과거 패턴일 뿐 예측이 아닙니다." + tag
+    rows = [("이번 주 뉴스", cell(ex.news_lines)), ("과거 비슷한 일", cell(ex.past_lines[:1])), ("지금과의 관계", relation)]
+    return ('<div class="eq-why">' + "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in rows)
+            + "</div>")
+
+
+def show_explanation(ex):
+    st.markdown(explanation_html(ex), unsafe_allow_html=True)
+    with st.expander("뉴스·과거 사례 자세히"):
+        if ex.events:
+            st.markdown("**이번 주 뉴스**")
+            for event in ex.events:
+                link = f" · [원문]({quote(event.url, safe=':/?#@!$&' + chr(39) + '+,;=%-._~[]')})" if event.url else ""
+                st.markdown(escape_markdown(f"- [{event.kind}] {event.text}") + link)
+        if len(ex.past_lines) > 1 or ex.examples:
+            st.markdown("**과거 비슷한 일**")
+            for line in ex.past_lines:
+                st.markdown(escape_markdown(f"- {line}"))
+            if ex.examples:
+                st.caption("같은 종목 우선, 그다음 같은 업종, 최신순 (최대 3건)")
+                for line in ex.examples:
+                    st.markdown(escape_markdown(f"- {line}"))
+        if ex.cause_lines:
+            st.markdown("**확률에 쓰인 비슷한 움직임 중 원인이 분류된 사례**")
+            for line in ex.cause_lines:
+                st.markdown(escape_markdown(f"- {line}"))
+        if ex.relation:
+            st.markdown("**지금 상황과의 관계**")
+            for line in ex.relation:
+                st.markdown(escape_markdown(f"- {line}"))
+        for note in ex.notes:
+            if note:
+                st.caption(note)
+        st.caption("규칙 기반 설명(AI 모델 미사용) · 뉴스는 최근 7일 실적·SEC 8-K·헤드라인 키워드 분류, 과거 사례는 저장된 "
+                   "급증 주 뉴스 분류와 같은 분류·같은 어조로 찾았습니다. 주가는 최근 완료 주 기준이며 과거 패턴일 뿐 예측·투자 권유가 아닙니다.")
+
+
+def show_history(history, explanation=None):
     if "error" in history:
         with st.container(border=True, key="eq_odds"):
             st.subheader("상승 확률 / 하락 확률")
@@ -233,6 +307,8 @@ def show_history(history):
         if not cases or odds is None:
             st.info(f"같은 방향으로 비슷한 크기(±{equity_history.MIN_MOVE * 100:.0f}% 이상, 현재 변동의 "
                     f"{equity_history.SIZE_RATIO[0]}~{equity_history.SIZE_RATIO[1]}배)의 과거 사례가 없어 확률을 계산하지 않습니다.")
+            if explanation is not None:
+                show_explanation(explanation)
         else:
             st.markdown(
                 '<div class="eq-odds">'
@@ -258,6 +334,8 @@ def show_history(history):
             basis = ("유사 사례 다음 주 수익률이 0보다 컸던 비율" if not vs_spy
                      else "유사 사례 다음 주 수익률이 SPY보다 높았던 비율")
             st.caption(f"산출: {basis}(가중 평균) · 과거 통계, 투자 권유 아님")
+            if explanation is not None:
+                show_explanation(explanation)
             show_signals(history)
 
     if cases and odds is not None:

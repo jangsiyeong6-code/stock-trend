@@ -40,7 +40,7 @@ SEARCH_CSS = """
 /* Break Korean text between words, not inside them. */
 .st-key-stock_search_results :is(p, li, .eq-sum) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Markdown containers pull the next element up by 1rem; custom HTML blocks need that space back. */
-[data-testid="stMarkdownContainer"]:has(> :is(.eq-head, .eq-sum, .eq-odds, .eq-sig)) { margin-bottom: 0; }
+[data-testid="stMarkdownContainer"]:has(> :is(.eq-head, .eq-sum, .eq-odds, .eq-sig, .eq-why)) { margin-bottom: 0; }
 
 /* Header: name and badges on the left, latest close on the right; stacks on phones. */
 .eq-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -75,7 +75,16 @@ SEARCH_CSS = """
 .eq-sig-row.on { border-left-color: var(--up); font-weight: 600; background: color-mix(in srgb, currentColor 6%, transparent); }
 .eq-sig-now { margin-top: 0.3rem; font-size: 0.8rem; opacity: 0.7; }
 
+/* 뉴스·과거 비슷한 일·지금과의 관계: label column + text under the odds. */
+.eq-why { margin-top: 0.7rem; display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.35rem 0.8rem; font-size: 0.88rem;
+          line-height: 1.5; border-top: 1px solid var(--muted-border); padding-top: 0.6rem; }
+.eq-why .k { font-weight: 600; opacity: 0.7; font-size: 0.82rem; }
+.eq-why .tag { font-size: 0.72rem; padding: 0.05rem 0.4rem; border-radius: 999px; border: 1px solid #d9a13a; color: #d9a13a;
+               margin-left: 0.35rem; white-space: nowrap; }
+
 @media (max-width: 640px) {
+    .eq-why { grid-template-columns: 1fr; gap: 0.05rem; }
+    .eq-why .v { margin-bottom: 0.4rem; }
     [data-testid="stMainBlockContainer"] { padding-top: 2.5rem; padding-inline: 1rem; }
     .eq-head { align-items: flex-start; }
     .eq-price { text-align: left; }

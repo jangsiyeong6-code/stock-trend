@@ -331,7 +331,7 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
     current_event = week_events(earnings.get(symbol)).get(current_week)
     earnings_cases = [c for c in cases if c.get("earnings")]
     return {"etf": etf, "vs_spy": symbol != analysis.MARKET,
-            "profile": profile, "current_week": current_week, "current_move": current,
+            "profile": profile, "prices": prices, "current_week": current_week, "current_move": current,
             "spy_move": float(spy_week), "peer_move": float(np.median(peer_moves)) if peer_moves else None,
             "volume_ratio": float(moves["volume_ratio"].iloc[-1]), "cases": order_cases(cases),
             "probability": probability(cases), "peers": peers,
