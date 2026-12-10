@@ -25,7 +25,7 @@ class LabelFileTest(unittest.TestCase):
         self.assertTrue(self.sent["근거 한 줄"].astype(str).str.len().gt(3).all())
 
     def test_load_groups_adds_unconfirmed_and_no_news_as_own_groups(self):
-        g = nse.load_groups()
+        g = nse.load_groups(versions=None)
         self.assertEqual(int((g["grp"] == "미확인").sum()), int((self.cls["분류"] == "미확인").sum()))
         self.assertEqual(int((g["grp"] == "뉴스 없음").sum()), int((self.cls["분류"] == nse.NO_NEWS_CLASS).sum()))
         self.assertFalse(g.duplicated(["ticker", "week"]).any())

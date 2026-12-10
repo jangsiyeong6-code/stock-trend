@@ -32,7 +32,24 @@ EVIDENCE = DATA / "news_fill_evidence.jsonl"
 GDELT_FILE = DATA / "news_fill_gdelt.jsonl"
 GNEWS_FILE = DATA / "news_fill_gnews.jsonl"
 WEEK_COL = "급증한 주(일요일 시작)"
-UA = "StockTrendResearch/1.0 (academic research script; contact: research-bot@example.com)"
+
+
+def _user_agent():
+    """SEC 요청 헤더. 환경 변수 STOCK_TREND_SEC_USER_AGENT 가 있으면 그것을 쓰고(값은 출력·저장하지 않는다), 없으면 일반 값."""
+    import os
+    import subprocess
+    ua = os.environ.get("STOCK_TREND_SEC_USER_AGENT", "").strip()
+    if not ua and os.name == "nt":      # Windows 사용자 환경 변수는 이미 떠 있던 프로세스에는 안 들어온다
+        try:
+            ua = subprocess.run(["powershell", "-NoProfile", "-Command",
+                                 "[Environment]::GetEnvironmentVariable('STOCK_TREND_SEC_USER_AGENT','User')"],
+                                capture_output=True, text=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            ua = ""
+    return ua or "StockTrendResearch/1.0 (academic research script; contact: research-bot@example.com)"
+
+
+UA = _user_agent()
 GNEWS_GAP = 3.0
 SEC_GAP = 0.2     # 초당 5건 (SEC 한도 10건의 절반)
 GDELT_GAP = 12.0
@@ -70,7 +87,14 @@ def fetch(url, kind="sec", binary=False, retries=4):
             if code in (404, 403):
                 miss.write_text(str(code))
                 return None
-            time.sleep(30 * (i + 1) if kind == "gdelt" else 2 * (i + 1))
+            if code == 429:         # 요청 제한: Retry-After 가 있으면 그만큼, 없으면 1분부터 두 배씩 쉰다
+                try:
+                    wait = int(e.headers.get("Retry-After", ""))
+                except (AttributeError, TypeError, ValueError):
+                    wait = 60 * 2 ** i
+                time.sleep(min(max(wait, 30), 900))
+            else:
+                time.sleep(30 * (i + 1) if kind == "gdelt" else 2 * (i + 1))
     return None
 
 

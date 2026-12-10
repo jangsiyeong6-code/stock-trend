@@ -34,10 +34,23 @@ WEEK_COL = "급증한 주(일요일 시작)"
 
 
 # ---------------------------------------------------------------- 그룹 붙이기
-def load_groups():
-    """(종목, 주) -> 그룹(긍정/부정/중립/뉴스 없음/미확인), 중립 유형."""
+OLD_VERSIONS = ("v3", "v4")      # 이 문서(PR #43·#47)의 표본. v5 상위 1,000건은 news_effect_v5.py 가 따로 합쳐 본다
+
+
+def read_labels(versions=OLD_VERSIONS):
+    """(분류 CSV, 감성 CSV) 중 지정한 차수의 행만. versions=None 이면 전부."""
     cls = pd.read_csv(CLASS_FILE, encoding="utf-8-sig")
     sent = pd.read_csv(SENT_FILE, encoding="utf-8-sig")
+    if versions is not None:
+        cls = cls[cls["차수"].isin(versions)]
+        keep = set(zip(cls["종목"], cls[WEEK_COL]))
+        sent = sent[[k in keep for k in zip(sent["종목"], sent["주"])]]
+    return cls.reset_index(drop=True), sent.reset_index(drop=True)
+
+
+def load_groups(versions=OLD_VERSIONS):
+    """(종목, 주) -> 그룹(긍정/부정/중립/뉴스 없음/미확인), 중립 유형."""
+    cls, sent = read_labels(versions)
     unk = cls.loc[cls["분류"].isin(["미확인", NO_NEWS_CLASS]), ["종목", WEEK_COL, "분류"]].rename(columns={WEEK_COL: "주"})
     unk["감성"] = unk.pop("분류").map({"미확인": "미확인", NO_NEWS_CLASS: "뉴스 없음"})
     unk["중립유형"] = ""
@@ -253,7 +266,7 @@ def ci_excludes_zero(s):
 
 def label_summary():
     """보고서에 넣을 라벨 현황: 분류 x 감성, 라벨 확신도."""
-    sent = pd.read_csv(SENT_FILE, encoding="utf-8-sig")
+    sent = read_labels()[1]
     by_cls = pd.crosstab(sent["분류"], sent["감성"]).reindex(columns=["긍정", "부정", "중립"]).fillna(0).astype(int)
     by_cls["합계"] = by_cls.sum(axis=1)
     by_cls = by_cls.reset_index()
@@ -331,7 +344,7 @@ def write_report(res):
     worst_txt = ", ".join(f"{r.ticker} {r.week.date()} {r.excess_1w * 100:+.0f}%p" for r in worst.itertuples())
     ex_wo = matched_pair(as_spike(p_all.drop(worst.index), "부정"), "excess_1w")[1]
     er = earnings_relabel_stats(sent)
-    cls_all = pd.read_csv(CLASS_FILE, encoding="utf-8-sig")
+    cls_all = read_labels()[0]
     NF_NONE = int((cls_all["분류"] == NO_NEWS_CLASS).sum())
     NF_LEFT = int((cls_all["분류"] == "미확인").sum())
     NF_FOUND = 515 - NF_NONE - NF_LEFT
