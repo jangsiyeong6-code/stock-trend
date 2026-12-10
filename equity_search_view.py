@@ -237,8 +237,12 @@ def explanation_for(listing, checked, official, articles, history):
         events = news_explain.current_events(history, official, articles, filings or [], checked, keep=keep)
         # One cached Google News RSS request, only when nothing else gave a classified headline and SEC has answered.
         extra = google_news(listing.issuer, listing.symbol) if not events and filings is not None else ()
+        try:
+            signals = signal_split.analyze(history)       # stored files only; already used by the signal block below
+        except Exception:
+            signals = None
         result = news_explain.explain(listing.symbol, history, official, articles, filings or [], checked, extra=extra,
-                                         issuer=listing.issuer)
+                                      issuer=listing.issuer, signals=signals)
     except Exception:
         result = None   # optional extra; never break the search result
     state.equity_explain = (key, result)
@@ -248,11 +252,15 @@ def explanation_for(listing, checked, official, articles, history):
 def explanation_html(ex):
     def cell(lines):
         return "<br>".join(html_text(x) for x in lines)
-    tag = '<span class="tag">표본 적음 · 참고용</span>' if ex.small else ""
-    relation = cell(ex.relation[:2]) + tag
-    rows = [("이번 주 뉴스", cell(ex.news_lines)), ("과거 비슷한 일", cell(ex.past_lines[:1])), ("지금과의 관계", relation)]
+    rows = [("이번 주 뉴스", cell(ex.news_lines)), ("과거 비슷한 일", cell(ex.past_lines[:1])), ("지금과의 관계", cell(ex.relation))]
     return ('<div class="eq-why">' + "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in rows)
             + "</div>")
+
+
+def case_table(rows):
+    st.dataframe(pd.DataFrame(rows, columns=news_explain.TABLE_COLUMNS), hide_index=True,
+                 column_config={"종목": st.column_config.TextColumn(width="small"),
+                                "무슨 일": st.column_config.TextColumn(width="large")})
 
 
 def show_explanation(ex):
@@ -261,23 +269,18 @@ def show_explanation(ex):
         if ex.events:
             st.markdown("**이번 주 뉴스**")
             for event in ex.events:
-                link = f" · [원문]({quote(event.url, safe=':/?#@!$&' + chr(39) + '+,;=%-._~[]')})" if event.url else ""
-                st.markdown(escape_markdown(f"- [{event.kind}] {event.text}") + link)
-        if len(ex.past_lines) > 1 or ex.examples:
+                link = f" · [링크]({quote(event.url, safe=':/?#@!$&' + chr(39) + '+,;=%-._~[]')})" if event.url else ""
+                original = f" · 영어 원제목: {event.title}" + (f" ({event.source})" if event.source else "") if event.title else ""
+                st.markdown(escape_markdown(f"- {event.text}{original}") + link)
+        if len(ex.past_lines) > 1 or ex.table:
             st.markdown("**과거 비슷한 일**")
             for line in ex.past_lines:
                 st.markdown(escape_markdown(f"- {line}"))
-            if ex.examples:
-                for line in ex.examples:
-                    st.markdown(escape_markdown(f"- {line}"))
-        if ex.cause_lines:
+            if ex.table:
+                case_table(ex.table)
+        if ex.cause_table:
             st.markdown("**확률에 쓰인 비슷한 움직임 중 원인이 분류된 사례**")
-            for line in ex.cause_lines:
-                st.markdown(escape_markdown(f"- {line}"))
-        if ex.relation:
-            st.markdown("**지금 상황과의 관계**")
-            for line in ex.relation:
-                st.markdown(escape_markdown(f"- {line}"))
+            case_table(ex.cause_table)
 
 
 def show_history(history, explanation=None):

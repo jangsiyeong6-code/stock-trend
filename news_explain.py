@@ -49,7 +49,7 @@ SEC_ITEMS = {
     "5.01": ("지배구조 변경", "계약·투자 확대", None),
     "1.02": ("중요 계약 종료", "계약·투자 확대", None),
     "5.02": ("경영진·이사 변경", "기타", "중립"),
-    "3.02": ("비등록 주식 발행(증자)", "기타", None),
+    "3.02": ("주식 추가 발행(증자)", "기타", None),
     "2.05": ("구조조정·감원", "기타", None),
     "2.06": ("자산 손상", "기타", "부정"),
     "4.01": ("감사인 변경", "기타", None),
@@ -72,6 +72,8 @@ class Event:
     url: str = ""
     name: str = ""           # plain Korean name of an SEC item, e.g. 경영진·이사 변경
     topic: str = ""          # regex on the stored summary that narrows a broad category (e.g. 기타) to this kind of news
+    title: str = ""          # original (English) headline, shown only in the expander
+    source: str = ""
 
     @property
     def label(self):
@@ -103,19 +105,20 @@ def earnings_event(earnings, today):
     est, act, close = event.get("eps_estimate"), event.get("eps_actual"), event.get("close_pct")
     tone, why = fnb.earnings_label(est, act, close)
     if pd.isna(est) or pd.isna(act):
-        return Event("실적", EARNINGS_CATEGORY, None, f"{day:%m-%d} 실적 발표 (EPS 예상·실제 값 없음)", f"{day:%Y-%m-%d}")
+        return Event("실적", EARNINGS_CATEGORY, None, f"{day:%m-%d} 실적 발표 (EPS 예상·실제 값을 찾지 못함)", f"{day:%Y-%m-%d}")
     diff = float(act) - float(est)
     surprise = event.get("surprise_pct")
     if surprise is None or pd.isna(surprise):
         surprise = diff / abs(float(est)) * 100 if float(est) else float(np.sign(diff)) * 100
-    side = "상회" if diff > 0 else "하회" if diff < 0 else "부합"
+    better = diff > 0
+    good_bad = "좋음" if better else "나쁨"
     if tone == "중립" and "혼재" in why:
-        verdict = f"예상 {side}({surprise:+.1f}%)했지만 주가는 반대로 움직여 호재·악재가 섞임"
+        verdict = (f"예상보다 {good_bad}(EPS 예상 대비 {surprise:+.1f}%)이지만 주가는 반대로 움직여 평가가 엇갈림")
     elif tone == "중립":
-        verdict = f"예상과 비슷({surprise:+.1f}%)"
+        verdict = f"예상과 비슷함, EPS 예상 대비 {surprise:+.1f}%"
     else:
-        verdict = f"예상 {side} ({surprise:+.1f}%)"
-    text = f"{day:%m-%d} 실적 발표: EPS {float(act):g} vs 예상 {float(est):g}, {verdict}"
+        verdict = f"예상보다 {good_bad}, EPS 예상 대비 {surprise:+.1f}%"
+    text = f"{day:%m-%d} 실적 발표: {verdict}"
     return Event("실적", EARNINGS_CATEGORY, tone, text, f"{day:%Y-%m-%d}")
 
 
@@ -132,41 +135,168 @@ def filing_events(filings, now):
             continue
         name, category, tone = SEC_ITEMS[known[0]]
         day = item.accepted.date().isoformat()
-        found.append(Event("공시", category, tone, f"{day[5:]} SEC 8-K 공시: {name}", day, item.url, name, TOPICS.get(known[0], "")))
+        found.append(Event("공시", category, tone, f"{day[5:]} {name} 공시", day, item.url, name, TOPICS.get(known[0], "")))
     return found
 
 
-def classify_headline(title):
-    """(category, tone) from keyword rules shared with the stored data; None when it is junk or nothing matches."""
-    if fnb.JUNK_TITLE.search(title):
-        return None
-    for name, pattern in fnb.CAT:
-        if re.search(pattern, title, re.I):
-            pos, neg = bool(fnb.POS.search(title)), bool(fnb.NEG.search(title))
-            return name, ("긍정" if pos and not neg else "부정" if neg and not pos else None)
-    return None
+# Headline rules, most specific first: (pattern, category, tone | "auto", Korean one-line summary, stored-summary topic).
+# "auto" = tone from the shared POS/NEG words. The summary is what the user reads instead of the English title.
+OTHER = "기타"
+RULES = [
+    (r"\bfda\b.{0,60}(reject|complete response|clinical hold|delay)|clinical hold|complete response letter",
+     "신제품·기술 발표", "부정", "FDA 승인 보류·거절 소식", ""),
+    (r"\bfda\b.{0,60}approv|approv\w*.{0,40}\bfda\b|fda (clears?|grants?|nod)", "신제품·기술 발표", "긍정", "FDA 승인 소식", ""),
+    (r"\bfda\b|clinical|phase (1|2|3|i{1,3})\b|\btrials?\b", "신제품·기술 발표", None, "임상시험·FDA 관련 뉴스", ""),
+    (r"(raise[sd]?|boost\w*|lift\w*|hike[sd]?|increase[sd]?)\b.{0,25}(guidance|outlook|forecast)", EARNINGS_CATEGORY, "긍정",
+     "회사가 실적 전망을 높임", ""),
+    (r"(cut[s]?|lower\w*|slash\w*|trim\w*|reduce[sd]?)\b.{0,25}(guidance|outlook|forecast)|profit warning|"
+     r"warns?\b.{0,25}(revenue|profit|earnings|sales|demand)", EARNINGS_CATEGORY, "부정", "회사가 실적 전망을 낮춤", ""),
+    (r"\bupgrad(e|es|ed)\b", EARNINGS_CATEGORY, "긍정", "애널리스트 투자의견 상향", ""),
+    (r"\bdowngrad(e|es|ed)\b", EARNINGS_CATEGORY, "부정", "애널리스트 투자의견 하향", ""),
+    (r"(raise[sd]?|boost\w*|lift\w*|hike[sd]?|increase[sd]?)\b.{0,40}\btargets?\b|price target (raised|increased|boosted|hiked)",
+     EARNINGS_CATEGORY, "긍정", "애널리스트 목표가 상향", ""),
+    (r"(cut[s]?|lower\w*|slash\w*|trim\w*|reduce[sd]?)\b.{0,40}\btargets?\b|price target (cut|lowered|slashed|reduced)",
+     EARNINGS_CATEGORY, "부정", "애널리스트 목표가 하향", ""),
+    (r"(beat[s]?|top[s]?|topped|surpass\w*|exceed\w*)\b.{0,40}(estimate|expectation|forecast|consensus|view)s?|"
+     r"(earnings|eps|revenue|sales|profit)\b.{0,20}\b(beat[s]?|top[s]?|topped|surpass\w*|exceed\w*)",
+     EARNINGS_CATEGORY, "긍정", "실적 발표: 예상보다 좋음", ""),
+    (r"(miss(es|ed)?|falls? short of|short of|below|lags?|trails?)\b.{0,40}(estimate|expectation|forecast|consensus|view)s?|"
+     r"(earnings|eps|revenue|sales|profit)\b.{0,20}\b(miss\w*|fall\w* short)",
+     EARNINGS_CATEGORY, "부정", "실적 발표: 예상보다 나쁨", ""),
+    (r"public offering|stock offering|share offering|secondary offering|prices? .{0,40}offering|at-the-market|convertible (senior )?notes|dilut",
+     OTHER, "부정", "주식·채권 추가 발행 소식(기존 주주 지분이 줄 수 있음)", r"공모|증자|주식 발행|ATM|offering"),
+    (r"buybacks?|repurchase", OTHER, "긍정", "자사주 매입 발표", r"자사주|매입|buyback|repurchase"),
+    (r"dividend.{0,30}(cut|suspend|eliminat|slash)|(cut|suspend|eliminat|slash)\w*.{0,20}dividend", OTHER, "부정", "배당 축소·중단 소식",
+     r"배당|dividend"),
+    (r"(rais\w+|hik\w+|increas\w+|boost\w*|initiat\w+).{0,25}dividend|dividend.{0,20}(increase|hike|raise)", OTHER, "긍정",
+     "배당 인상 소식", r"배당|dividend"),
+    (r"dividend", OTHER, None, "배당 관련 발표", r"배당|dividend"),
+    (r"layoffs?|lays? off|job cuts|cuts? \d[\d,]* (jobs|positions|roles)|restructuring|workforce reduction", OTHER, "부정",
+     "구조조정·감원 소식", r"구조조정|감원|layoff|restructur"),
+    (r"\b(ceo|cfo|coo|cto|chief \w+ officer|president|chair(man|woman|person)?)\b.{0,50}"
+     r"(resign|step\w* down|retire|appoint|named|names|succe|depart|hire|promot|replace)|"
+     r"(appoint\w*|names?|named|hires?|taps?)\b.{0,40}\b(ceo|cfo|coo|cto|chief \w+ officer)|steps? down|resigns?",
+     OTHER, None, "경영진 변경 소식", TOPICS["5.02"]),
+    (r"lawsuits?|sued|\bsues?\b|class[- ]action|litigation|\bcourt\b|verdict|settle\w*|\bjury\b|patent (case|suit|infring\w+)",
+     "소송·규제·사고", "auto", "소송·재판 관련 뉴스", ""),
+    (r"probe|investigat\w+|antitrust|subpoena|sanction\w*|\bfined?\b|regulat\w+|\bbans?\b|\bbanned\b|"
+     r"export (curb|control|restriction)s?|tariffs?|\bftc\b|\bdoj\b", "소송·규제·사고", "auto", "규제·조사 관련 뉴스", ""),
+    (r"bankrupt\w*|delist\w*|going concern", "소송·규제·사고", "부정", "파산·상장폐지 위험 뉴스", ""),
+    (r"recall|explosion|\bfire\b|crash|outage|hack\w*|breach|cyber\w*", "소송·규제·사고", "부정", "사고·보안 문제 뉴스", ""),
+    (r"acqui\w+|merger|\bmerges?\b|merging|takeover|buyout|spin-?off|divest\w*|sells? (its )?\w+ (unit|business|division)",
+     "계약·투자 확대", "auto", "인수합병 관련 뉴스", r"인수|합병|분사|매각|M&A"),
+    (r"partner\w*|collaborat\w*|alliance|agreements?|contracts?|\bdeals?\b|awarded?|\bwins?\b|supply|selected by|teams? up",
+     "계약·투자 확대", "auto", "제휴·계약 관련 뉴스", ""),
+    (r"invests? (\$|in )|investments? (in|of)|\bexpan(d|ds|ded|sion)\b|stake in|new (plant|factory|facility)", "계약·투자 확대", "auto", "투자·사업 확대 뉴스", ""),
+    (r"launch\w*|unveil\w*|introduc\w+|debut\w*|rolls? out|new product|announces new|releases?|patent\w*", "신제품·기술 발표", "auto",
+     "신제품·신기술 발표", ""),
+    (r"earnings|results|quarterly|\bq[1-4]\b|fiscal (first|second|third|fourth)|revenue|profit", EARNINGS_CATEGORY, "auto", "실적 관련 뉴스", ""),
+    (r"analyst|ratings?\b|initiat\w+ coverage", EARNINGS_CATEGORY, "auto", "애널리스트 평가 뉴스", ""),
+]
+RULES = [(re.compile(p, re.I), *rest) for p, *rest in RULES]
+# Price-move chatter and roundups say nothing about a cause, so they are not news for this explanation.
+NOISE_TITLE = re.compile(r"stock (trades?|moves?|slides?|climbs?|rises?|falls?|drops?|jumps?|surges?)|trades? (lower|higher)|\bsellers?\b|"
+                         r"\bbuyers?\b|why .{0,40}(stock|shares)|here'?s why|what to know|should you|price prediction|"
+                         r"stocks? to (buy|watch|sell)|best stocks|top stocks|\bvs\.? ", re.I)
+# Market-wide stories that only mention the company in passing.
+MARKET_WIDE = re.compile(r"stock market|dow jones|\bdow\b|s&p ?500|nasdaq (composite|100)|wall street|\bfutures\b|magnificent (7|seven)|"
+                         r"market (rally|selloff|sell-off)|\bcpi\b|\binflation\b|fed (rate|meeting|cut|hike)|rate (cut|hike)s?|"
+                         r"jobs report|treasury yields?|\bsector\b", re.I)
+EPS_PCT = re.compile(r"\b(?:eps|earnings per share)\b[^.,;%]{0,30}?(\d+(?:\.\d+)?)\s?%", re.I)
+EPS_USD = re.compile(r"\b(?:eps|earnings per share)\b[^.,;%$]{0,20}?\$\s?(-?\d+(?:\.\d+)?)", re.I)
+DOWN_WORDS = re.compile(r"\b(down|fall|falls|fell|drop|drops|dropped|declin\w*|slump\w*|lower|decrease\w*)\b", re.I)
+GENERIC_FIRST = {"american", "united", "first", "general", "global", "national", "advanced", "super", "north", "south", "western", "eastern",
+                 "international", "southern", "great", "pacific", "atlantic", "capital", "digital", "energy", "health", "bank", "trust",
+                 "power", "community", "premier", "applied", "standard", "allied", "core", "texas", "new", "real", "blue", "green",
+                 "star", "life", "home", "water", "gold", "silver", "universal", "federal", "regional", "public", "central"}
+ALIASES = {"GOOGL": ("google", "youtube"), "GOOG": ("google", "youtube"), "META": ("facebook", "instagram"),
+           "AMZN": ("amazon",), "BRK-B": ("berkshire hathaway",), "BRK-A": ("berkshire hathaway",), "V": ("visa",), "MA": ("mastercard",)}
+LEAD_CHARS = 30
+
+
+class Mentions:
+    """Does a headline clearly name this company (full or short name, or a 3+ letter ticker)? Market-wide stories do not count."""
+
+    def __init__(self, issuer, symbol):
+        full = LEGAL_SUFFIX.sub("", company_key(issuer or ""))
+        names = [full] if full else []
+        first = full.split()[0] if full else ""
+        if len(full.split()) > 1 and len(first) >= 4 and first not in GENERIC_FIRST:
+            names.append(first)                     # "Nvidia", "Palantir", "Alphabet" ...
+        names += ALIASES.get((symbol or "").upper(), ())
+        self.names = [re.compile(r"(?<!\w)" + r"\W+".join(map(re.escape, n.split())) + r"(?!\w)", re.I) for n in dict.fromkeys(names)]
+        self.ticker = re.compile(rf"(?<!\w){re.escape(symbol)}(?!\w)") if symbol and len(symbol) >= 3 else None
+
+    def position(self, title):
+        spots = [m.start() for r in (*self.names, *([self.ticker] if self.ticker else [])) if (m := r.search(title))]
+        return min(spots) if spots else None
+
+    def __call__(self, title):
+        return self.position(title) is not None and not MARKET_WIDE.search(title)
+
+    def lead(self, title):
+        """Company named near the start of the headline = the story is about it, not just a passing mention."""
+        at = self.position(title)
+        return at is not None and at <= LEAD_CHARS
 
 
 def mentions(issuer, symbol):
-    """Predicate: does a headline name the company (legal suffix dropped) or, for 3+ letter tickers, the ticker."""
-    name = LEGAL_SUFFIX.sub("", company_key(issuer or ""))
-    ticker = re.compile(rf"(?<!\w){re.escape(symbol)}(?!\w)") if symbol and len(symbol) >= 3 else None
-    return lambda title: bool((name and f" {name} " in f" {company_key(title)} ") or (ticker and ticker.search(title)))
+    return Mentions(issuer, symbol)
 
 
-def headline_events(items, now, keep=None):
-    """Dated headlines of the last week that match a category rule (and `keep`, if given); newest first, one per category."""
+def eps_note(title):
+    m = EPS_PCT.search(title)
+    if m:
+        sign = "-" if DOWN_WORDS.search(title[:m.end()]) else "+"
+        return f", EPS {sign}{float(m.group(1)):g}%"
+    m = EPS_USD.search(title)
+    return f", EPS {float(m.group(1)):g}달러" if m else ""
+
+
+def describe_headline(title):
+    """(category, tone, Korean one-line summary, topic) for a headline, or None when it is noise or matches no rule."""
+    if fnb.JUNK_TITLE.search(title) or NOISE_TITLE.search(title):
+        return None
+    for pattern, category, tone, summary, topic in RULES:
+        if pattern.search(title):
+            if tone == "auto":
+                pos, neg = bool(fnb.POS.search(title)), bool(fnb.NEG.search(title))
+                tone = "긍정" if pos and not neg else "부정" if neg and not pos else None
+            if category == EARNINGS_CATEGORY and summary.startswith("실적"):
+                summary += eps_note(title)
+            return category, tone, summary, topic
+    return None
+
+
+def classify_headline(title):
+    """(category, tone) from the keyword rules; None when it is junk or nothing matches."""
+    found = describe_headline(title)
+    return None if found is None else found[:2]
+
+
+def headline_summary(title, summary):
+    """Korean headlines are shown as they are; English ones as the rule-built Korean summary."""
+    return clip(title, 90) if re.search(r"[가-힣]", title) else summary
+
+
+def headline_events(items, now, keep=None, rank=None):
+    """Dated headlines of the last week that match a category rule (and `keep`, if given); company-specific first, then
+    newest; one per category."""
     dated = sorted((i for i in items or [] if i.published and now - timedelta(days=RECENT_DAYS) <= i.published <= now
                     and (keep is None or keep(i.title))),
                    key=lambda i: i.published, reverse=True)
+    if rank is not None:
+        dated.sort(key=lambda i: rank(i))        # stable: newest stays first inside each rank
     out, seen = [], set()
     for item in dated:
-        found = classify_headline(item.title)
+        found = describe_headline(item.title)
         if found is None or found[0] in seen:
             continue
-        seen.add(found[0])
+        category, tone, summary, topic = found
+        seen.add(category)
         day = item.published.date().isoformat()
-        out.append(Event("보도", found[0], found[1], f"{day[5:]} {clip(item.title, 90)} ({item.source})", day, item.url))
+        out.append(Event("보도", category, tone, f"{day[5:]} {headline_summary(item.title, summary)}", day, item.url,
+                         topic=topic, title=" ".join(item.title.split()), source=item.source))
     return out
 
 
@@ -178,9 +308,12 @@ def current_events(history, official, articles, filings, now, extra=(), keep=Non
         events.append(earn)
     events += [e for e in filing_events(filings, now) if not (earn and e.category == EARNINGS_CATEGORY)]
     if len(events) < MAX_EVENTS:
-        # The issuer's own feed is about the company by definition; other headlines must name it.
-        events += headline_events(sorted([*official, *[i for i in (*articles, *extra) if keep is None or keep(i.title)]],
-                                         key=lambda i: i.published or pd.Timestamp.min.tz_localize("UTC"), reverse=True), now)
+        # The issuer's own feed is about the company by definition; other headlines must clearly name it.
+        own = {id(i) for i in official}
+        lead = getattr(keep, "lead", None)
+        pool = [*official, *[i for i in (*articles, *extra) if keep is None or keep(i.title)]]
+        rank = lambda i: 0 if id(i) in own or lead is None or lead(i.title) else 1
+        events += headline_events(pool, now, rank=rank)
     return events[:MAX_EVENTS]
 
 
@@ -300,41 +433,106 @@ def cause_cases(history, labeled):
 
 
 # ---------------------------------------------------------------- 3. wording
-def stats_line(label, scope, rows):
+SCOPES = {1: "이 종목", 2: "같은 업종·비슷한 규모 종목", 3: "같은 업종·다른 규모 종목"}
+MARKET_FIRST = "시장(SPY)"       # spelled out once; every later sentence says just "시장"
+MAX_ROWS = 5
+TABLE_COLUMNS = ["날짜", "종목", "무슨 일", "그 주 움직임", "다음 주 (시장 대비)"]
+LEAN_MARGIN = 0.4                # weak share <= 0.4 leaned up, >= 0.6 leaned down, otherwise mixed
+
+
+def stats_line(label, scope, rows, market=MARKET_FIRST):
     n = len(rows)
     weak = int((rows["next_excess"] < 0).sum())
-    mean = rows["next_excess"].mean() * 100
-    small = " · 표본 적음(참고용)" if n < SMALL_SAMPLE else ""
-    return f"{scope} {label} {n}번 중 {weak}번 다음 주 SPY(시장)보다 약함 (평균 {mean:+.1f}%p){small}"
+    line = f"{scope}에서 '{label}' 같은 일이 있던 주 {n}번 중 {weak}번은 다음 주에 {market}보다 약했습니다."
+    return line + (" 사례가 적어 참고만 하세요." if n < SMALL_SAMPLE else "")
 
 
-def example_line(row):
-    tone = f"·{row.tone}" if isinstance(row.tone, str) else ""
-    return (f"{row.week:%Y-%m-%d} 주 · {row.symbol} · {row.category}{tone}: {clip(row.summary)} → "
-            f"그 주 {row.move * 100:+.1f}%, 다음 주 SPY 대비 {row.next_excess * 100:+.1f}%p")
+def lean_of(rows):
+    """'up' | 'down' | 'mixed' from how often the next week beat the market in the past cases."""
+    weak = float((rows["next_excess"] < 0).mean())
+    return "up" if weak <= LEAN_MARGIN else "down" if weak >= 1 - LEAN_MARGIN else "mixed"
 
 
-def relation_lines(event, current_move, rows, scope):
-    """Template sentences comparing now with `rows` (past cases of the same type). Past patterns, not predictions."""
+LEAN_TEXT = {"up": "시장보다 강한 쪽(오름)으로 기울었습니다", "down": "시장보다 약한 쪽(내림)으로 기울었습니다",
+             "mixed": "오름과 내림이 비슷하게 섞였습니다"}
+
+
+def odds_lean(odds):
+    if not odds or abs(odds["up"] - odds["down"]) < 0.04:
+        return None
+    return "up" if odds["up"] > odds["down"] else "down"
+
+
+def agreement_line(past, odds):
+    main = odds_lean(odds)
+    if not odds:
+        return None
+    if main is None:
+        return "위의 상승·하락 확률은 거의 반반이라, 과거 사례는 참고 정도로만 보세요."
+    word = {"up": "상승", "down": "하락"}
+    if past == "mixed":
+        return "과거 사례가 한쪽으로 기울지 않아 위의 확률을 뒷받침하지도 반박하지도 않습니다."
+    if past == main:
+        return f"이 방향은 위의 확률이 가리키는 쪽({word[main]})과 같습니다."
+    return f"위의 확률은 {word[main]} 쪽인데 과거 사례는 반대 방향이라 서로 엇갈립니다."
+
+
+def context_lines(signals, earnings, today):
+    """Plain sentences from data the app already shows: this week's search spike and an earnings date within 2 weeks."""
+    lines = []
+    search = ((signals or {}).get("current") or {}).get("search")
+    if search == "급증":
+        lines.append("이번 주에는 검색량도 평소보다 크게 늘었습니다.")
+    elif search == "급증 이어짐":
+        lines.append("검색량이 크게 늘었던 상태가 지난주부터 이어지고 있습니다.")
+    upcoming = (earnings or {}).get("next")
+    if upcoming:
+        try:
+            days = (pd.Timestamp(upcoming).normalize() - pd.Timestamp(today).tz_localize(None).normalize()).days
+        except (ValueError, TypeError):
+            days = None
+        if days is not None and 0 <= days <= 14:
+            when = "오늘" if days == 0 else f"{days}일 뒤({pd.Timestamp(upcoming):%m-%d})"
+            lines.append(f"{when} 실적 발표가 예정돼 있어, 그 전후로 주가가 크게 움직일 수 있습니다.")
+    return lines
+
+
+def relation_lines(rows, scope, odds=None, signals=None, earnings=None, today=None):
+    """Plain sentences comparing now with `rows` (past cases of the same type). Past patterns, never predictions."""
     n = len(rows)
     if n == 0:
-        return ["비교할 같은 종류의 과거 사례가 없어 지금과 견주지 않았습니다."]
-    now_dir = "상승" if current_move > 0 else "하락"
-    same_dir = int((np.sign(rows["move"]) == np.sign(current_move)).sum())
-    lo, hi = abs(current_move) * equity_history.SIZE_RATIO[0], abs(current_move) * equity_history.SIZE_RATIO[1]
-    sim = int((rows["move"].abs().between(lo, hi) | ((rows["move"].abs() - abs(current_move)).abs() <= equity_history.SIZE_ABS)).sum())
+        return ["같은 종류의 과거 사례가 저장돼 있지 않아 과거와 견주지 못했습니다.", *context_lines(signals, earnings, today)]
     weak = int((rows["next_excess"] < 0).sum())
-    mean = rows["next_excess"].mean() * 100
-    lines = [f"같은 종류('{event.label}')의 과거 사례 {n}건({scope}) 중 {same_dir}건은 그 주 주가가 지금처럼 {now_dir}했고, "
-             f"{sim}건은 변동 폭이 이번(최근 완료 주 {current_move * 100:+.1f}%)과 비슷했습니다."]
-    majority = "SPY보다 약한 경우가 더 많았습니다" if weak * 2 > n else "SPY보다 강한 경우가 더 많았습니다" if weak * 2 < n \
-        else "SPY보다 강한 경우와 약한 경우가 비슷했습니다"
-    lines.append(f"그 다음 주에는 {n}건 중 {weak}건이 SPY보다 약했고(평균 {mean:+.1f}%p) {majority}.")
-    note = "과거에 그랬던 기록일 뿐 이번 주 이후를 예측하는 것은 아닙니다."
+    past = lean_of(rows)
+    first = f"{scope}의 비슷한 과거 {n}번 중 {weak}번은 다음 주에 시장보다 약했습니다. 과거 흐름은 {LEAN_TEXT[past]}."
     if n < SMALL_SAMPLE:
-        note = f"사례가 {n}건뿐이라 표본이 적습니다(참고용). " + note
-    lines.append(note)
-    return lines
+        first += f" 다만 사례가 {n}번뿐이라 우연일 수 있으니 참고만 하세요."
+    return [first, *[x for x in (agreement_line(past, odds),) if x], *context_lines(signals, earnings, today)]
+
+
+def korean_text(summary, category="", n=60):
+    """Stored summaries are Korean, but some end in a copied English sentence and some are only an English headline."""
+    text = re.sub(r"\s*\(Item [\d.]+\)|\s*\([\d.]+(,[\d.]+)*\)", "", " ".join(str(summary).split())).replace("8-K", "공시")
+    head, _, tail = text.partition(": ")
+    if tail and re.search(r"[가-힣]", head) and not re.search(r"[가-힣]", tail):
+        text = head
+    if len(re.findall(r"[가-힣]", text)) < 0.25 * len(re.findall(r"[A-Za-z가-힣]", text)):
+        found = describe_headline(text)
+        return found[2].split(",")[0] if found else f"{category} 관련 보도"
+    return clip(text, n)
+
+
+def table_rows(rows):
+    """Past cases as table rows: date, ticker, what happened, that week's move, next week against the market."""
+    out = []
+    for r in rows.itertuples():
+        tone = f"·{r.tone}" if isinstance(r.tone, str) else ""
+        side = "강함" if r.next_excess >= 0 else "약함"
+        out.append({"날짜": f"{r.week:%Y-%m-%d} 주", "종목": r.symbol,
+                    "무슨 일": f"{r.category}{tone}: {korean_text(r.summary, r.category)}",
+                    "그 주 움직임": f"{r.move * 100:+.1f}%",
+                    "다음 주 (시장 대비)": f"시장보다 {abs(r.next_excess) * 100:.1f}% {side}"})
+    return out
 
 
 @dataclass
@@ -342,19 +540,16 @@ class Explanation:
     events: list
     news_lines: list
     past_lines: list = field(default_factory=list)       # summary per scope
-    examples: list = field(default_factory=list)         # at most 3 example lines
-    cause_lines: list = field(default_factory=list)      # similar-move cases that have a classified cause
+    table: list = field(default_factory=list)            # past cases of the same type (table_rows)
+    cause_table: list = field(default_factory=list)      # similar-move cases that have a classified cause
     relation: list = field(default_factory=list)
     n_cases: int = 0
     small: bool = False
     notes: list = field(default_factory=list)
 
 
-SCOPES = {1: "같은 종목", 2: "같은 업종·같은 규모", 3: "같은 업종·다른 규모"}
-
-
 def explain(symbol, history, official, articles, filings, now, *, extra=(), issuer=None, labeled=None, profiles=None,
-            weekly=None):
+            weekly=None, signals=None):
     """Full explanation for one search result; None when there is nothing to attach it to (ETF or no history)."""
     if history is None or "error" in history or history.get("etf"):
         return None
@@ -362,36 +557,35 @@ def explain(symbol, history, official, articles, filings, now, *, extra=(), issu
     profiles = equity_history.load_profiles() if profiles is None else profiles
     weekly = equity_history.load_weekly() if weekly is None else weekly
     events = current_events(history, official, articles, filings, now, extra, mentions(issuer, symbol) if issuer else None)
-    current = history["current_move"]
-    out = Explanation(events, [e.text + (f" · {e.tone} 뉴스" if e.tone in ("긍정", "부정") and e.kind != "실적" else "") for e in events]
-                      or [NO_NEWS_TEXT])
+    odds, earnings = history.get("probability"), history.get("earnings")
+    out = Explanation(events, [e.text for e in events] or [NO_NEWS_TEXT])
     similar = cause_cases(history, labeled)
     primary = events[0] if events else None
     rows = match_past(primary, symbol, history, labeled, profiles, weekly, now)
     if primary is not None:
-        out.relation = relation_lines(primary, current, rows, "")
         if rows.empty:
             out.past_lines = [f"저장된 과거 사례 중 같은 종류({primary.label})로 다음 주 결과까지 확인되는 것이 없습니다."]
+            out.relation = relation_lines(rows, "", odds, signals, earnings, now)
         else:
-            for tier, group in rows.groupby("tier"):
-                out.past_lines.append(stats_line(primary.label, SCOPES[tier], group))
+            for k, (tier, group) in enumerate(rows.groupby("tier")):
+                out.past_lines.append(stats_line(primary.label, SCOPES[tier], group, MARKET_FIRST if k == 0 else "시장"))
             rows = rows.sort_values(["tier", "week"], ascending=[True, False])
-            out.examples = [example_line(r) for r in rows.head(MAX_EXAMPLES).itertuples()]
+            out.table = table_rows(rows.head(MAX_ROWS))
             focus = rows[rows["tier"] == 1] if (rows["tier"] == 1).sum() >= SMALL_SAMPLE else rows
-            scope = "같은 종목" if focus is not rows else "같은 종목·같은 업종 포함"
-            out.relation = relation_lines(primary, current, focus, scope)
+            scope = "이 종목" if focus is not rows else "이 종목과 같은 업종"
+            out.relation = relation_lines(focus, scope, odds, signals, earnings, now)
             out.n_cases, out.small = len(focus), len(focus) < SMALL_SAMPLE
     else:
         out.past_lines = ["이번 주 뚜렷한 뉴스가 없어 같은 종류의 과거 사례를 찾지 않았습니다."]
-        out.relation = [f"이번 주는 {NO_NEWS_TEXT}으로 최근 완료 주 {current * 100:+.1f}% 움직였습니다. "
-                        "뉴스 종류별 과거 비교는 하지 않았고, 아래 비슷한 움직임 사례만 참고하세요."]
+        out.relation = ["뚜렷한 뉴스가 없어 뉴스 종류별 과거 비교는 하지 않았습니다.", *context_lines(signals, earnings, now)]
     if not similar.empty:
-        shown = {(r.symbol, r.week) for r in rows.head(MAX_EXAMPLES).itertuples()} if not rows.empty else set()
+        shown = {(r.symbol, r.week) for r in rows.head(MAX_ROWS).itertuples()} if not rows.empty else set()
         extra_rows = similar[[(s, w) not in shown for s, w in zip(similar["symbol"], similar["week"])]]
         if primary is not None:
             extra_rows = pd.concat([extra_rows[extra_rows["category"] == primary.category],
                                     extra_rows[extra_rows["category"] != primary.category]])
-        out.cause_lines = [example_line(r) for r in extra_rows.head(MAX_EXAMPLES).itertuples()]
+        extra_rows = extra_rows.assign(_t=extra_rows["tier"]).sort_values("_t", kind="stable")
+        out.cause_table = table_rows(extra_rows.head(MAX_ROWS))
         out.notes.append(f"확률에 쓰인 비슷한 움직임 사례 {len(history['cases'])}건 중 원인이 분류된 것 {len(similar)}건")
     return out
 
