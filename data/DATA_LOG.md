@@ -188,3 +188,7 @@
 ### v5 급증 주 상위 1,000건 뉴스 조사 (2026-12-10)
 
 - `data/new_spikes_v5.csv` 중 검색량/기준선이 큰 1,000주(`data/news_v5_targets.csv`)를 조사해 `news_classification_v3_v4.csv`(차수=v5), `news_sentiment_v3_v4.csv`에 더했다. 앱은 코드 변경 없이 `signal_split`이 읽는다. 방법·결과·걸린 시간: `docs/NEWS_V5.md`, 효과 분석: `docs/NEWS_SENTIMENT_EFFECT_V5.md`. 증거 파일 `news_v5_evidence.jsonl`, `news_v5_gnews.jsonl`.
+
+### v5 나머지 급증 주 뉴스 조사 (2026-12-10)
+
+- v5 급증 주 10,491건 전부를 조사했다 (처음 1,000건은 #51). 원인 4,941건 / 뉴스 없음 5,550건. 상세: `docs/NEWS_V5.md`, 효과 분석: `docs/NEWS_SENTIMENT_EFFECT_V5_FULL.md`. 헤드라인 채택 목록 `data/news_v5_keep_headlines.txt`.

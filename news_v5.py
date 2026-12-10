@@ -220,21 +220,23 @@ def write_doc():
     kind = s5["중립유형"].fillna("-").value_counts().rename_axis("중립 유형").reset_index(name="건수")
     cat = found["분류"].value_counts().rename_axis("분류").reset_index(name="건수")
     conf = found["확신도"].value_counts().rename_axis("확신도").reset_index(name="건수")
-    tg = pd.read_csv(TARGETS, encoding="utf-8-sig")
+    tg_all = pd.read_csv(TARGETS, encoding="utf-8-sig")
+    done_keys = {(r['종목'], r['주']) for r in ev}
+    tg = tg_all[[k in done_keys for k in zip(tg_all['종목'], tg_all['급증한 주'])]]
     timing = json.loads(TIMING.read_text(encoding="utf-8")) if TIMING.exists() else {}
     cov = pd.DataFrame({"단계": ["1. 실적 이력 (earnings_results.csv)", "2. SEC EDGAR (실적 없는 주만)", "3. Google News RSS (1·2에서 원인이 안 나온 주만)"],
                         "본 주 수": [len(ev), sum(1 for r in ev if not r.get("sec_건너뜀") and r["회사"]), len(read_jsonl(GNEWS))]})
-    text = f"""# v5 급증 주 상위 1,000건 뉴스 조사 (NEWS_V5)
+    text = f"""# v5 급증 주 뉴스 조사 (NEWS_V5): 조사한 {len(t)}건 / 전체 {len(tg_all)}건
 
 > 대상 선정 `python select_news_v5.py 1000`, 수집·분류 `python news_v5.py collect|gnews|build`. 방법·규칙은 `docs/NEWS_FILL.md`와 같다. 효과 분석은 `docs/NEWS_SENTIMENT_EFFECT_V5.md`.
 
 ## 대상
 
-`data/new_spikes_v5.csv`(급증 10,491주, 985종목) 중 **급증 강도 = 검색량 ÷ 기준선**(기준선 = 직전 8주 평균, `analysis.detect_spikes`의 급증 정의에 쓰는 값)이 큰 순서로 1,000개. 강도 {tg['강도'].min():.2f}~{tg['강도'].max():.2f}, {tg['종목'].nunique()}종목, 기간 {tg['급증한 주'].min()} ~ {tg['급증한 주'].max()}. 같은 강도면 검색량이 큰 것, 그래도 같으면 종목·주 순이라 순서가 고정이다. 목록은 `data/news_v5_targets.csv`(순위 포함). 더 조사하려면 `python select_news_v5.py <N>`으로 늘려 쓰고 `collect`·`gnews`·`build`를 다시 돌린다 (이미 한 (종목, 주)는 건너뛴다).
+`data/new_spikes_v5.csv`(급증 10,491주, 985종목) 중 **급증 강도 = 검색량 ÷ 기준선**(기준선 = 직전 8주 평균, `analysis.detect_spikes`의 급증 정의에 쓰는 값)이 큰 순서로 조사했다 (지금까지 {len(t)}건, 처음 1,000건은 PR #51, 나머지는 같은 파이프라인). 조사한 범위의 강도 {tg['강도'].min():.2f}~{tg['강도'].max():.2f}, {tg['종목'].nunique()}종목, 기간 {tg['급증한 주'].min()} ~ {tg['급증한 주'].max()}. 같은 강도면 검색량이 큰 것, 그래도 같으면 종목·주 순이라 순서가 고정이다. 목록은 `data/news_v5_targets.csv`(순위 포함). 더 조사하려면 `python select_news_v5.py <N>`으로 늘려 쓰고 `collect`·`gnews`·`build`를 다시 돌린다 (이미 한 (종목, 주)는 건너뛴다).
 
 ## 결과
 
-- **원인 뉴스를 찾은 것: {len(found)}건 / 1,000건** (분류 `data/news_classification_v3_v4.csv`, 차수=`v5`)
+- **원인 뉴스를 찾은 것: {len(found)}건 / {len(t)}건** (분류 `data/news_classification_v3_v4.csv`, 차수=`v5`)
 - **조사했지만 뉴스 없음: {none}건**
 - 감성 (`data/news_sentiment_v3_v4.csv`): 긍정 {tone['긍정']}, 부정 {tone['부정']}, 중립 {tone['중립']}
 
@@ -270,7 +272,7 @@ def write_doc():
 
 {table(pd.DataFrame([{"단계": k, "걸린 시간(분, 실제 처리 구간 합)": round(v['초'] / 60, 1), "건수": v['건']} for k, v in timing.items()]))}
 
-(Google News가 3초에 1건 + 응답 시간으로 건당 약 3.9초라 지배적이다. 실적이 창에 있으면 SEC·뉴스를 건너뛰어 1,000건 중 547건만 뉴스를 조회했다. 남은 약 9,500건을 같은 비율로 치면 collect 약 40분 + gnews 약 5~6시간이고, 강도가 낮은 주는 실적과 겹칠 확률이 달라 조회 수가 바뀔 수 있다.)
+(Google News가 3초에 1건 + 응답 시간으로 건당 약 3.9초라 지배적이다. 실적이 창에 있으면 SEC·뉴스를 건너뛰어 실적이 겹치지 않은 주만 뉴스를 조회했다 (조회한 주 수 {len(read_jsonl(GNEWS))}건). 처음 1,000건은 collect 약 4분 + gnews 약 35분이었다. 이후 조각은 건당 시간이 거의 같았다.)
 
 ## 한계
 
