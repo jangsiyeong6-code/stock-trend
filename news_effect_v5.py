@@ -41,12 +41,12 @@ def frame_from_weekly(bars, symbols):
     return pd.concat(cols, axis=1)
 
 
-def build_v5_panel():
+def build_v5_panel(labelled=None):
     wide = pd.read_csv(SEARCH_V5, index_col=0, encoding="utf-8-sig")
     wide.index = pd.to_datetime(wide.index)
     today = pd.Timestamp.today().normalize()
     wide = wide[wide.index + pd.Timedelta(days=6) < today]
-    labelled = nse.load_groups(("v5",))
+    labelled = nse.load_groups(("v5",)) if labelled is None else labelled
     tickers = sorted(set(labelled["ticker"]) & set(wide.columns))
     # 대조군이 되는 같은 종목의 급증 아닌 주도 필요하므로 라벨이 있는 종목의 전 기간을 쓴다
     bars = pd.read_csv(PRICES)
@@ -75,18 +75,43 @@ def build_v5_panel():
     return panel
 
 
+TOP_N = 1000        # PR #51 에서 조사한 상위 1,000건
+
+
+def v5_groups(part):
+    """v5 라벨 그룹. part: 'top' = 상위 1,000건(#51), 'rest' = 그 뒤 나머지, 'full' = 전부."""
+    g = nse.load_groups(("v5",))
+    if part == "full":
+        return g
+    top = pd.read_csv(DATA / "news_v5_targets.csv", encoding="utf-8-sig").head(TOP_N)
+    keys = set(zip(top["종목"], pd.to_datetime(top["급증한 주"])))
+    in_top = [k in keys for k in zip(g["ticker"], g["week"])]
+    return g[in_top] if part == "top" else g[[not x for x in in_top]]
+
+
 def run(which):
+    """which: old | v5 (= 상위 1,000건, #51 결과) | all (= old + 상위 1,000건, #51 결과) |
+    rest | full | fullall (= old + v5 전부)"""
     old_panel = pd.read_csv(OLD_PANEL, encoding="utf-8-sig")
-    if which == "old":
+    if which in ("rest", "full", "fullall"):
+        v5_panel = build_v5_panel(v5_groups("full"))
+        v5_panel["week"] = pd.to_datetime(v5_panel["week"])
+        if which == "fullall":
+            old_panel["week"] = pd.to_datetime(old_panel["week"])
+            res = nse.run_analysis(pd.concat([old_panel, v5_panel], ignore_index=True),
+                                   pd.concat([nse.load_groups(("v3", "v4")), v5_groups("full")], ignore_index=True))
+        else:
+            res = nse.run_analysis(v5_panel, v5_groups(which))
+    elif which == "old":
         res = nse.run_analysis(old_panel, nse.load_groups(("v3", "v4")))
     else:
         v5_panel = build_v5_panel()
         v5_panel["week"] = pd.to_datetime(v5_panel["week"])
         if which == "v5":
-            res = nse.run_analysis(v5_panel, nse.load_groups(("v5",)))
+            res = nse.run_analysis(v5_panel, v5_groups("top"))
         else:
             old_panel["week"] = pd.to_datetime(old_panel["week"])
-            res = nse.run_analysis(pd.concat([old_panel, v5_panel], ignore_index=True), nse.load_groups(("v3", "v4", "v5")))
+            res = nse.run_analysis(pd.concat([old_panel, v5_panel], ignore_index=True), pd.concat([nse.load_groups(("v3", "v4")), v5_groups("top")], ignore_index=True))
     res["p"] = res["p"][["ticker", "week", "grp"]]       # 저장 크기 줄이기
     with open(DATA / f"_effect_v5_{which}.pkl", "wb") as f:
         pickle.dump(res, f)
@@ -198,6 +223,97 @@ def report():
     print("report ->", REPORT)
 
 
+REPORT_FULL = ROOT / "docs" / "NEWS_SENTIMENT_EFFECT_V5_FULL.md"
+
+
+def report_full():
+    """docs/NEWS_SENTIMENT_EFFECT_V5_FULL.md: v5 전체(10,491주)를 더한 결과를 이전 결과들과 나란히."""
+    names = {"old": "v3·v4", "v5": "v5 상위 1,000건 (#51)", "rest": "v5 나머지", "full": "v5 전체", "fullall": "v3·v4 + v5 전체"}
+    order = list(names)
+    res = {w: load(w) for w in order}
+    groups = ["긍정", "부정", "중립", "뉴스 없음"]
+
+    def tab(key, kind):
+        rows = []
+        for g in groups:
+            row = {"그룹": g}
+            for w in order:
+                n = res[w]["n_by_group"].get(g, 0)
+                row[names[w]] = f"N={n}: " + (cell(res[w][key], g, kind) if n else "-")
+            rows.append(row)
+        return nse.md(pd.DataFrame(rows))
+
+    pair = {w: res[w]["pair"].set_index("구분") for w in order}
+    prow = []
+    for lab in ["다음 주 · 전체", "4주 · 전체", "다음 주 · 하락 주만"]:
+        row = {"비교": f"긍정 − 부정, {lab}"}
+        for w in order:
+            r = pair[w].loc[lab]
+            row[names[w]] = (f"N={int(r['N(긍정)'])}/{int(r['N(부정)'])}: 이긴비율 {r['이긴비율 차이(%p)']:+.1f}%p {r['이긴비율 95% 구간']}, "
+                           f"초과수익률 {r['평균초과 차이(%p)']:+.2f}%p {r['평균초과 95% 구간']}")
+        prow.append(row)
+    nrow = [{"그룹": g, **{names[w]: res[w]["n_by_group"].get(g, 0) for w in order}} for g in groups]
+    pair["all"] = load("all")["pair"].set_index("구분")      # #51 의 합친 결과
+    a = res["fullall"]
+    pa = pair["fullall"].loc["다음 주 · 전체"]
+    pf = pair["full"].loc["다음 주 · 전체"]
+    p1 = pair["v5"].loc["다음 주 · 전체"]
+    sig = nse.significant_cells(a)
+    sig_txt = "; ".join(f"{nse.TABLE_NAMES[t]} · {lab} · {tag} {v:+.1f}%p {ci}" for t, lab, tag, v, ci in sig) or "없음"
+    zero = not (nse.ci_excludes_zero(pa["이긴비율 95% 구간"]) or nse.ci_excludes_zero(pa["평균초과 95% 구간"]))
+    m1 = {w: res[w]["matched_1w"].set_index("구분") for w in order}
+    text = f"""# 뉴스 호재·악재 효과: v5 전체 {res['full']['n_by_group'].get('긍정', 0) + res['full']['n_by_group'].get('부정', 0) + res['full']['n_by_group'].get('중립', 0) + res['full']['n_by_group'].get('뉴스 없음', 0):,}건 (NEWS_SENTIMENT_EFFECT_V5_FULL)
+
+> `python news_effect_v5.py rest|full|fullall` 후 `python news_effect_v5.py report_full`. #51의 결과(`docs/NEWS_SENTIMENT_EFFECT_V5.md`, 상위 1,000건)와 기존 문서(`docs/NEWS_SENTIMENT_EFFECT.md`, v3·v4)는 그대로 둔다. 분석 전용, 앱 확률은 바꾸지 않았다.
+
+## 한 줄 답
+
+**{'전체 표본으로 넓혀도 결론은 같다: 호재/악재 라벨이 다음 주 SPY 대비 성과를 믿을 만하게 가르지 못한다.' if zero else '전체 표본에서는 긍정 − 부정 비교의 구간이 0을 벗어난다: 아래 표를 보라.'}**
+v3·v4 + v5 전체의 긍정 − 부정: 이긴 비율 {pa['이긴비율 차이(%p)']:+.1f}%p {pa['이긴비율 95% 구간']}, 평균 초과수익률 {pa['평균초과 차이(%p)']:+.2f}%p {pa['평균초과 95% 구간']} (긍정 {int(pa['N(긍정)'])}건 · 부정 {int(pa['N(부정)'])}건). 비교: #51(상위 1,000건 + v3·v4) {pair['all'].loc['다음 주 · 전체', '이긴비율 차이(%p)']:+.1f}%p {pair['all'].loc['다음 주 · 전체', '이긴비율 95% 구간']}, v5 전체만 {pf['이긴비율 차이(%p)']:+.1f}%p {pf['이긴비율 95% 구간']}.
+
+## 표본 (다음 주 수익률이 있는 급증 주)
+
+{nse.md(pd.DataFrame(nrow), 0)}
+
+- 합친 표본에서 95% 구간이 0을 벗어난 칸: {sig_txt}.
+- 주가 자료가 없는 종목(저장된 주간 가격에 없음)의 급증 주는 분석에서 빠진다.
+
+## 같은 방향·크기·실적 주 칸의 평범한 주 대비 — 다음 주 이긴 비율 차이
+
+{tab('matched_1w', 'beat')}
+
+## 같은 칸 대비 — 다음 주 평균 초과수익률 차이
+
+{tab('matched_1w', 'ex')}
+
+## 같은 칸 대비 — 4주 이긴 비율 차이
+
+{tab('matched_4w', 'beat')}
+
+## 긍정 − 부정 직접 비교
+
+{nse.md(pd.DataFrame(prow))}
+
+## 합친 표본(v3·v4 + v5 전체) 상세
+
+실적 주 제외, 다음 주:
+
+{nse.md(a['noearn_1w'].drop(columns=['순열 p']), 2)}
+
+같은 방향 안:
+
+{nse.md(a['by_dir_1w'].drop(columns=['순열 p']), 2)}
+
+## 읽는 법과 한계
+
+- 방법은 `news_sentiment_effect.py`와 같다 (같은 칸 평범한 주와 비교, 종목 단위 부트스트랩 {nse.N_BOOT}회, 순열검정). v5 전체는 검색 강도가 2.0~20배로 넓어서 앞의 1,000건(6.4배 이상)보다 약한 급증이 대부분이다.
+- v5 라벨은 실적(EPS 서프라이즈 규칙)·SEC 공시(규칙)·사람이 고른 Google News 헤드라인이 섞여 있고 v3·v4는 요약을 읽고 붙인 라벨이라 방식이 다르다. 헤드라인 기반은 검토했지만 놓친 것이 많고(대략 사람이 읽은 후보 중 일부만 채택), `조사했지만 뉴스 없음` 중에는 실제 뉴스가 있었으나 못 찾은 주가 섞여 있을 수 있다.
+- 같은 종목이 여러 번 급증하므로 종목 단위 구간으로 보정했다. 다중비교, 라벨 사후성, 비용 미반영 등 기존 문서의 한계가 그대로 적용된다.
+"""
+    REPORT_FULL.write_text(text, encoding="utf-8")
+    print("report ->", REPORT_FULL)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
-    report() if cmd == "report" else run(cmd)
+    {"report": report, "report_full": report_full}.get(cmd, lambda: run(cmd))()
