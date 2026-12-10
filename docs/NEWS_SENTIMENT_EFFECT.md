@@ -2,6 +2,7 @@
 
 > 이 문서는 `python news_sentiment_effect.py` 가 자동으로 만든다. 직접 고치지 말고 스크립트를 고친 뒤 다시 실행한다.
 > 분석 전용이다. 앱(equity_history.probability)은 바꾸지 않았다.
+> v5 상위 1,000건을 더한 새 결과는 `docs/NEWS_SENTIMENT_EFFECT_V5.md`. 이 문서는 v3·v4 표본의 기록으로 둔다.
 
 ## 한 줄 답
 

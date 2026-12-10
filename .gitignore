@@ -28,3 +28,6 @@ desktop.ini
 
 # 뉴스 채우기 응답 캐시
 /data/_cache_fill_news/
+
+# v5 뉴스 효과 분석 중간 결과
+/data/_effect_v5_*.pkl

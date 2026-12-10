@@ -184,3 +184,7 @@
 - 앱: `signal_split.py`가 `weekly_us_stock_search*.csv`를 읽으므로 코드 변경 없이 새 종목의 검색량·"검색량 급증했던 사례만"이 반영된다.
 - 뉴스 조사는 하지 않았다 (v5 급증 주는 뉴스 분류·실적 표시가 없다).
 - 값은 묶음 방식(최대 5종목 함께 요청 후 종목별 0~100 재조정)으로 받은 것이 대부분이며, 단일 수집과 상관 0.99 이상으로 검증했다.
+
+### v5 급증 주 상위 1,000건 뉴스 조사 (2026-12-10)
+
+- `data/new_spikes_v5.csv` 중 검색량/기준선이 큰 1,000주(`data/news_v5_targets.csv`)를 조사해 `news_classification_v3_v4.csv`(차수=v5), `news_sentiment_v3_v4.csv`에 더했다. 앱은 코드 변경 없이 `signal_split`이 읽는다. 방법·결과·걸린 시간: `docs/NEWS_V5.md`, 효과 분석: `docs/NEWS_SENTIMENT_EFFECT_V5.md`. 증거 파일 `news_v5_evidence.jsonl`, `news_v5_gnews.jsonl`.
