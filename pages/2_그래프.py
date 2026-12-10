@@ -12,12 +12,6 @@ SETTINGS = analysis.DEFAULT_SPIKE_SETTINGS
 ALL = "3종목 합산"
 
 st.title("그래프: 종가와 급증한 주, 다음 주 초과수익률 분포")
-st.caption(
-    f"이 페이지는 항상 기본 급증 기준(직전 {SETTINGS['window']}주 평균의 "
-    f"{SETTINGS['multiplier']:.0f}배 이상, 직전 평균 최소 {SETTINGS['min_baseline']})으로 "
-    "계산합니다. 메인 화면의 슬라이더와는 상관없어요. "
-    "초과수익률 = 다음 주 종목 수익률 − SPY 수익률 (급증한 주 마지막 거래일 종가 → 다음 주 마지막 거래일 종가)."
-)
 
 
 @st.cache_data(ttl=60 * 60 * 12, show_spinner=False)
@@ -29,8 +23,6 @@ def get_prices(start):
 first_week = min(analysis.load_trends(t).index.min() for t in analysis.TICKERS)
 with st.spinner("주가 데이터를 받는 중..."):
     prices, price_checked = get_prices((first_week - pd.Timedelta(weeks=6)).strftime("%Y-%m-%d"))
-st.caption(analysis.ARCHIVED_TRENDS_NOTE)
-st.caption(f"Yahoo Finance 수정 종가 조회 시각(UTC) {price_checked:%Y-%m-%d %H:%M}")
 
 results = {t: analysis.analyze(t, prices, **SETTINGS) for t in analysis.TICKERS}
 spikes = {t: df[df["spike"]] for t, df in results.items()}
@@ -76,7 +68,6 @@ chart = (line + catcher + rule + dots).properties(
     height=380, title=f"{ticker} 주간 종가 (선) · 급증한 주 (주황 점, {len(dots_df)}개)"
 )
 st.altair_chart(chart, width="stretch")
-st.caption("점은 급증한 주의 마지막 종가 위치예요. 점에 마우스를 올리면 다음 주 초과수익률이 보여요.")
 
 # ---- 2. 다음 주 초과수익률 분포 ----
 st.header("2. 다음 주 초과수익률 분포")
@@ -125,8 +116,6 @@ if len(hist_df):
     st.altair_chart((bars + zero).properties(
         height=300, title=f"{choice} 급증 다음 주 초과수익률 분포"
     ), width="stretch")
-    st.caption("회색 점선 = 0% (SPY와 같음). 오른쪽은 SPY보다 더 오른 경우, 왼쪽은 덜 오른 경우예요.")
 
 st.subheader("종목별 요약")
 st.dataframe(stats.round(2), hide_index=True, width="stretch")
-st.caption("표준편차는 초과수익률이 평균에서 얼마나 흩어져 있는지를 보여줘요. 클수록 결과가 들쭉날쭉하다는 뜻이에요.")

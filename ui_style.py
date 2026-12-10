@@ -1,6 +1,6 @@
 """Shared CSS for the app. Theme colours and the font live in .streamlit/config.toml.
 
-The rules here only add what the theme cannot: card spacing, muted captions and the
+The rules here only add what the theme cannot: card spacing and the
 price/odds blocks of the search result. Colours derive from `currentColor` so the same
 rules read in the light and dark themes.
 """
@@ -17,12 +17,10 @@ BASE_CSS = f"""
 <style>
 @import url("{FONT_CSS}");
 :root {{ --up: {UP}; --down: {DOWN}; --muted-border: color-mix(in srgb, currentColor 14%, transparent); }}
-[data-testid="stCaptionContainer"] {{ font-size: 0.8rem; line-height: 1.45; }}
 [data-testid="stExpander"] details {{ border-color: var(--muted-border); }}
 [data-testid="stExpander"] summary p {{ font-size: 0.92rem; }}
 .up {{ color: var(--up); }}
 .down {{ color: var(--down); }}
-.muted {{ opacity: 0.62; }}
 </style>
 """
 
@@ -54,7 +52,6 @@ SEARCH_CSS = """
 .eq-price { text-align: right; }
 .eq-price .close { font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .eq-price .chg { font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.eq-price .when { font-size: 0.75rem; opacity: 0.6; margin-top: 0.2rem; }
 
 /* 상황 요약: label column + text, one line per topic. */
 .eq-sum { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.45rem 0.9rem; font-size: 0.93rem; line-height: 1.55; }
@@ -67,13 +64,11 @@ SEARCH_CSS = """
 .eq-odd .num { font-size: 2.2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .eq-odd.up .num { color: var(--up); }
 .eq-odd.down .num { color: var(--down); }
-.eq-note { font-size: 0.85rem; margin: 0.2rem 0 0; }
 /* 검색량·뉴스로 나눈 사례: compact lines under the odds; the line matching this week is highlighted. */
 .eq-sig { margin-top: 0.6rem; font-size: 0.88rem; line-height: 1.5; }
 .eq-sig-title { font-weight: 600; opacity: 0.7; font-size: 0.82rem; margin-bottom: 0.15rem; }
 .eq-sig-row { padding: 0.1rem 0 0.1rem 0.6rem; border-left: 2px solid transparent; font-variant-numeric: tabular-nums; }
 .eq-sig-row.on { border-left-color: var(--up); font-weight: 600; background: color-mix(in srgb, currentColor 6%, transparent); }
-.eq-sig-now { margin-top: 0.3rem; font-size: 0.8rem; opacity: 0.7; }
 
 /* 뉴스·과거 비슷한 일·지금과의 관계: label column + text under the odds. */
 .eq-why { margin-top: 0.7rem; display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.35rem 0.8rem; font-size: 0.88rem;

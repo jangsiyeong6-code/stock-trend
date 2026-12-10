@@ -18,7 +18,7 @@ import signal_split
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, company_key, find_listings, google_links
 from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, deduplicate, lookup_filings
-from official_news_view import display_time, news_table, recent_by_source, show_comparison
+from official_news_view import news_table, recent_by_source, show_comparison
 import ui_style
 
 
@@ -129,12 +129,9 @@ def show_equity(listing, result):
         with st.container(horizontal=True, gap="small"):
             st.link_button("구글에서 이 종목 뉴스 보기", news_url, icon=":material/newspaper:")
             st.link_button("구글 파이낸스 시세 보기", finance_url, icon=":material/show_chart:")
-        if price_error or bars.empty:
-            st.caption("가격 자료가 없어 요약을 만들지 않았습니다. 최근 뉴스는 아래 목록을 확인하세요.")
-        else:
+        if not (price_error or bars.empty):
             sections = situation_summary(slice_range(bars, "1개월"), current, brief, stats)
             st.markdown(summary_html(sections, len(news)), unsafe_allow_html=True)
-            st.caption("규칙 기반 요약 · 조회한 가격·거래량·뉴스 제목과 과거 통계로만 만들며 AI 모델을 쓰지 않습니다.")
 
     show_history(history, explanation_for(listing, checked, official, articles, history))
 
@@ -167,8 +164,7 @@ def show_header(listing, bars, price_error, stats):
             tone, arrow = ("up", "▲") if diff > 0 else ("down", "▼") if diff < 0 else ("", "")
             change = (f'<div class="chg {tone}">{arrow} {html_text(price_text(abs(diff)))} '
                       f'({rate * 100:+.2f}%)</div>')
-        price = (f'<div class="eq-price"><div class="close">{html_text(price_text(close))}</div>{change}'
-                 f'<div class="when">{bars.index[-1]:%Y-%m-%d} 종가 · 미 동부 · 지연 가능</div></div>')
+        price = (f'<div class="eq-price"><div class="close">{html_text(price_text(close))}</div>{change}</div>')
     st.markdown(
         f'<div class="eq-head"><div><p class="name">{html_text(listing.issuer)}'
         f'<span class="sym">{html_text(listing.symbol)}</span></p>'
@@ -243,8 +239,6 @@ def explanation_for(listing, checked, official, articles, history):
         extra = google_news(listing.issuer, listing.symbol) if not events and filings is not None else ()
         result = news_explain.explain(listing.symbol, history, official, articles, filings or [], checked, extra=extra,
                                          issuer=listing.issuer)
-        if result is not None and filings is None:
-            result.notes.append("SEC 공시는 조회가 끝나면 반영됩니다.")
     except Exception:
         result = None   # optional extra; never break the search result
     state.equity_explain = (key, result)
@@ -255,7 +249,7 @@ def explanation_html(ex):
     def cell(lines):
         return "<br>".join(html_text(x) for x in lines)
     tag = '<span class="tag">표본 적음 · 참고용</span>' if ex.small else ""
-    relation = cell(ex.relation[:2]) + ("<br>" if ex.relation else "") + "과거 패턴일 뿐 예측이 아닙니다." + tag
+    relation = cell(ex.relation[:2]) + tag
     rows = [("이번 주 뉴스", cell(ex.news_lines)), ("과거 비슷한 일", cell(ex.past_lines[:1])), ("지금과의 관계", relation)]
     return ('<div class="eq-why">' + "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in rows)
             + "</div>")
@@ -274,7 +268,6 @@ def show_explanation(ex):
             for line in ex.past_lines:
                 st.markdown(escape_markdown(f"- {line}"))
             if ex.examples:
-                st.caption("같은 종목 우선, 그다음 같은 업종, 최신순 (최대 3건)")
                 for line in ex.examples:
                     st.markdown(escape_markdown(f"- {line}"))
         if ex.cause_lines:
@@ -285,23 +278,17 @@ def show_explanation(ex):
             st.markdown("**지금 상황과의 관계**")
             for line in ex.relation:
                 st.markdown(escape_markdown(f"- {line}"))
-        for note in ex.notes:
-            if note:
-                st.caption(note)
-        st.caption("규칙 기반 설명(AI 모델 미사용) · 뉴스는 최근 7일 실적·SEC 8-K·헤드라인 키워드 분류, 과거 사례는 저장된 "
-                   "급증 주 뉴스 분류와 같은 분류·같은 어조로 찾았습니다. 주가는 최근 완료 주 기준이며 과거 패턴일 뿐 예측·투자 권유가 아닙니다.")
 
 
 def show_history(history, explanation=None):
     if "error" in history:
         with st.container(border=True, key="eq_odds"):
             st.subheader("상승 확률 / 하락 확률")
-            st.caption(f"과거 유사 사례를 계산하지 못했습니다 ({history['error']}).")
+            st.warning(f"과거 유사 사례를 계산하지 못했습니다 ({history['error']}).")
         return
     etf = history.get("etf", False)
     vs_spy = history.get("vs_spy", True)
     cases, odds = history["cases"], history["probability"]
-    move = history["current_move"]
     with st.container(border=True, key="eq_odds"):
         st.subheader("상승 확률 / 하락 확률")
         if not cases or odds is None:
@@ -319,21 +306,13 @@ def show_history(history, explanation=None):
                       else f"표본 {odds['n']:,}건 (같은 종목 {odds['n_same']:,}건)")
             if odds["low_confidence"]:
                 sample += f" · :orange[표본 {equity_history.LOW_CONFIDENCE_N}건 미만, 신뢰도 낮음]"
-            st.markdown(f"{sample}  \n:gray[최근 완료 주 {move * 100:+.1f}% · 거래량 {history['volume_ratio']:.1f}배와 "
-                        "비슷했던 과거 주 기준]")
+            st.markdown(sample)
             odds_e = history.get("probability_earnings")
             event = (history.get("earnings") or {}).get("current_week_event")
             if event and odds_e:
                 note = " · 표본 적음" if odds_e["low_confidence"] else ""
                 st.markdown(f"실적 주 사례만 ({event['report_date']} 실적 발표): 상승 {odds_e['up'] * 100:.0f}% / "
-                            f"하락 {odds_e['down'] * 100:.0f}% :gray[(표본 {odds_e['n']}건{note})]")
-            elif event:
-                st.caption(f"이번 주 실적 발표({event['report_date']})가 있지만 같은 조건의 실적 주 과거 사례가 없습니다.")
-            if not vs_spy:
-                st.caption("SPY 자체이므로 SPY 대비 초과수익은 의미가 없어, 사례 다음 주의 단순 상승/하락 비율로 계산했습니다.")
-            basis = ("유사 사례 다음 주 수익률이 0보다 컸던 비율" if not vs_spy
-                     else "유사 사례 다음 주 수익률이 SPY보다 높았던 비율")
-            st.caption(f"산출: {basis}(가중 평균) · 과거 통계, 투자 권유 아님")
+                            f"하락 {odds_e['down'] * 100:.0f}% (표본 {odds_e['n']}건{note})")
             if explanation is not None:
                 show_explanation(explanation)
             show_signals(history)
@@ -341,8 +320,6 @@ def show_history(history, explanation=None):
     if cases and odds is not None:
         with st.container(border=True, key="eq_cases"):
             st.subheader("과거 유사 사례")
-            st.caption("같은 종목 우선, 그다음 최신순"
-                       + (" · 이후 수익률은 SPY 대비 초과분(%p)" if vs_spy else " · 이후 수익률은 단순 수익률"))
             shown = cases[:MAX_CASES]
             # A month that has not finished yet is the only empty cell.
             st.dataframe(cases_table(shown[:MAIN_CASES], vs_spy), hide_index=True, placeholder="진행 중",
@@ -354,8 +331,6 @@ def show_history(history, explanation=None):
 
 
 SIGNAL_MAIN = (("search", "급증"), ("news", "긍정"), ("news", "부정"))
-SIGNAL_NOTE = ("과거 검증에서 이 신호들은 약했고, 위 확률에는 포함되지 않았습니다. "
-               "참고용 보조 정보입니다.")
 
 
 def signal_line(kind, group, stat):
@@ -364,19 +339,6 @@ def signal_line(kind, group, stat):
         return f"{label}: 해당 사례 없음"
     note = " · 참고용" if stat["low_confidence"] else ""
     return f"{label}: 상승 {stat['up'] * 100:.0f}% ({stat['n']}건{note})"
-
-
-def current_signal_text(state):
-    week = f"{state['week']:%m-%d}"
-    if state["search"] == "자료 없음":
-        search = "이번 주 검색량 자료 없음" if state["has_trends"] else "검색량 자료 없는 종목"
-    else:
-        search = {"급증": "이번 주 검색량 급증", "급증 이어짐": "검색량 급증 이어지는 중",
-                  "급증 아님": "이번 주 검색량 급증 없음"}[state["search"]]
-    news = ("이번 주 뉴스 분류 자료 없음" if state["news"] == "분류 안 됨"
-            else {"긍정": "이번 주 뉴스 긍정", "부정": "이번 주 뉴스 부정", "중립": "이번 주 뉴스 중립",
-                  "뉴스 없음": "이번 주 원인 뉴스 못 찾음"}[state["news"]])
-    return f"{search} · {news} (기준 주 {week} 시작)"
 
 
 def show_signals(history):
@@ -394,10 +356,8 @@ def show_signals(history):
     rows = "".join(
         f'<div class="eq-sig-row{" on" if now[k] == g else ""}">{html.escape(signal_line(k, g, signals[k][g]))}</div>'
         for k, g in lines)
-    st.markdown(f'<div class="eq-sig"><div class="eq-sig-title">검색량·뉴스로 나눠 본 과거 사례</div>{rows}'
-                f'<div class="eq-sig-now">{html.escape(current_signal_text(now))}</div></div>',
+    st.markdown(f'<div class="eq-sig"><div class="eq-sig-title">검색량·뉴스로 나눠 본 과거 사례</div>{rows}</div>',
                 unsafe_allow_html=True)
-    st.caption(SIGNAL_NOTE)
     with st.expander("검색량·뉴스 구분별 전체 보기"):
         table = []
         for kind, title, groups in (("search", "검색량", signal_split.SEARCH_GROUPS),
@@ -409,9 +369,6 @@ def show_signals(history):
                               "비고": " · ".join(x for x in ("참고용" if stat and stat["low_confidence"] else "",
                                                          "이번 주 해당" if now[kind] == group else "") if x)})
         st.dataframe(pd.DataFrame(table), hide_index=True)
-        st.caption("같은 사례를 검색량과 뉴스로 각각 나눈 것이라 두 구분 모두 사례 수 합이 전체 표본과 같습니다. "
-                   f"사례 {equity_history.LOW_CONFIDENCE_N}건 미만은 참고용입니다. 뉴스 성격은 검색량 급증 주에만 "
-                   "분류돼 있어, 나머지는 '분류 안 됨'입니다.")
 
 
 CASE_COLUMNS = {"종목": st.column_config.TextColumn(width="small"), "구분": st.column_config.TextColumn(width="small")}
@@ -461,7 +418,6 @@ def show_details(listing, checked, official, coverage, articles, bars, price_err
             ]), hide_index=True, column_config={"제공된 기사 링크": st.column_config.LinkColumn(display_text="열기")})
         else:
             st.info("이번 조회에서 표시할 관련 보도가 없습니다.")
-        st.caption("최근 14일 및 공개 시각 미확인 보도 · 최대 12건")
 
     sec_ready = resolve_sec()
     evidence = official
@@ -482,42 +438,23 @@ def show_details(listing, checked, official, coverage, articles, bars, price_err
 
     statuses = [*coverage, *([sec_status] if sec_ready else [])]
     failed = sum(source.status in {"실패", "일부 확인"} for source in statuses)
-    with st.expander("데이터 출처·조회 상태" + (f" · 확인 필요 {failed}건" if failed else "")):
-        if listing.etf:
-            st.caption(f"ETF · {listing.exchange} · Nasdaq Trader 상장 목록" if listing.current_directory
-                       else "미국 상장 ETF")
-        elif listing.current_directory:
-            st.caption(f"{listing.exchange} · Nasdaq Trader 상장 목록")
-        else:
-            st.caption(f"{listing.exchange} · 기존 등록 종목 · 현재 거래소 목록 확인 실패")
-        if not price_error and not bars.empty:
-            st.caption(f"가격 기준 {bars.index[-1]:%Y-%m-%d %H:%M %Z (%z)} · 정규장 마감 · Yahoo Finance · 제공 지연 가능")
-        st.caption(f"뉴스 조회 완료 시각 {display_time(checked)}")
-        for source in statuses:
-            show_source_status(source)
-        if not sec_ready:
-            poll_sec()
+    if failed:
+        with st.expander(f"데이터 출처·조회 상태 · 확인 필요 {failed}건"):
+            for source in statuses:
+                show_source_status(source)
+    if not sec_ready:
+        poll_sec()
 
 
 def show_method(history):
     profile = history["profile"]
     if history.get("etf", False):
         st.markdown("**ETF** · 시가총액 규모·업종 분류는 ETF에 적용하지 않습니다.")
-        st.caption("과거 유사 사례는 이 ETF 자신의 과거 주간만 사용합니다(다른 ETF·개별 종목은 섞지 않음).")
-        weights = [equity_history.TIERS[1]]
     else:
         cap = f"시가총액 ${profile.market_cap / 1e9:,.1f}B" if profile.market_cap else "시가총액 확인 불가"
         st.markdown(escape_markdown(
             f"{profile.size or '규모 미분류'}주 · {profile.sector or '업종 미확인'} · "
             f"{profile.index + ' · ' if profile.index else ''}{profile.industry or '세부 업종 미확인'} · {cap}"))
-        st.caption("규모 기준(미국 시가총액): 소형 $2B 미만, 중형 $2B~$10B, 대형 $10B 이상. "
-                   "비교 종목의 규모·업종은 현재 시점 값이라 과거 사례 당시와 다를 수 있습니다.")
-        weights = equity_history.TIERS.values()
-    st.caption(f"현재 상황: 최근 완료 주({history['current_week']:%Y-%m-%d} 시작 · 일~토 기준) 종가 "
-               f"{history['current_move'] * 100:+.1f}% · 거래량은 직전 4주 평균의 {history['volume_ratio']:.1f}배")
-    weight_text = ", ".join(f"{label} ×{weight:g}" for label, weight in weights)
-    st.caption(f"가중치: {weight_text}. 사례 당시 이미 마감된 주간 데이터만 씁니다. "
-               "과거 통계적 기준율이며 예측이나 투자 권유가 아닙니다.")
 
 
 def short_time(value):
@@ -530,7 +467,7 @@ def escape_markdown(text):
 
 def show_news(items, empty_message):
     if not items:
-        st.caption(empty_message)
+        st.info(empty_message)
         return
     lines = []
     for item in items:
@@ -606,8 +543,6 @@ def show_source_status(source):
     message = f"{source.source} · {source.status} · {source.detail}"
     if source.status in {"실패", "일부 확인"}:
         st.warning(message)
-    else:
-        st.caption(message)
 
 
 def resolve_sec():
@@ -630,4 +565,3 @@ def resolve_sec():
 def poll_sec():
     if resolve_sec():
         st.rerun()
-    st.caption("SEC EDGAR · 조회 중")
