@@ -192,3 +192,10 @@
 ### v5 나머지 급증 주 뉴스 조사 (2026-12-10)
 
 - v5 급증 주 10,491건 전부를 조사했다 (처음 1,000건은 #51). 원인 4,941건 / 뉴스 없음 5,550건. 상세: `docs/NEWS_V5.md`, 효과 분석: `docs/NEWS_SENTIMENT_EFFECT_V5_FULL.md`. 헤드라인 채택 목록 `data/news_v5_keep_headlines.txt`.
+
+### 미국 시총 3억 달러 이상 종목 추가 수집 시작 (2026-12-12, 진행 중)
+
+- 대상: `data/trends_targets.csv`를 새 목록(1,608종목)으로 교체했다. Nasdaq Trader 목록의 보통주(ETF·우선주·워런트·유닛 제외) 중 Nasdaq 스크리너 시가총액 3억 달러 이상이고 `weekly_us_stock_search*.csv`·이전 수집 대상에 없는 종목. 폐쇄형 펀드는 뺐다. 만드는 법: `python build_trends_targets_extra.py`.
+- 프로필: 위 종목과 검색 데이터는 있으나 프로필이 없던 종목의 업종·산업·시가총액을 `ticker_profiles.csv`에 추가했다 (`build_ticker_profiles.py`가 이제 이 둘도 유니버스에 포함한다). 새 종목의 `index`는 비어 있다.
+- 수집: 같은 방식(`python -u collect_trends.py --batched`, 45~90초 간격, 429 시 5분~1시간 백오프)을 윈도우 작업 스케줄러 `stock-trend-trends-collector`로 실행한다 (지금 + 로그온 시, 재개 가능). 진행: `refresh-data/trends_staging/status.json`, 로그 `collector.log`. 사전 선별의 기준 종목 ARW는 v5 열로 `ARW.csv`를 만들어 두었다.
+- 수집이 끝난 뒤 합치기·급증 계산·뉴스 조사는 별도 단계다.
