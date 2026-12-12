@@ -32,6 +32,19 @@ MAX_PEERS = 40
 HISTORY_YEARS = 10
 MONTH_WEEKS = 4
 
+# One switch for the probability formula (validated in docs/WEIGHT_UPDATE.md, evaluation in prediction_eval.py):
+#   "old": raw % moves, fixed tier weights 3/2/1/0.5.
+#   "new": moves divided by the stock's recent weekly volatility, same-ticker rate shrunk towards the peer rate,
+#          cases down-weighted by age. The later-period validation did not favour it, so the app stays on "old".
+FORMULA = "old"
+SHRINK_K = 100.0                        # same-ticker cases count as n, the peer rate as k extra cases
+HALF_LIFE_YEARS = float("inf")          # case weight 0.5 ** (age_years / half-life); inf = no decay
+VOL_WINDOW = 52                         # weeks of past returns for the volatility
+VOL_MIN_PERIODS = 26
+VOL_FLOOR = 0.01
+MIN_Z, ABS_Z = 0.75, 0.25               # volatility-scaled versions of MIN_MOVE (3%) and SIZE_ABS (1%p)
+PEER_WEIGHTS = {2: 2.0, 3: 1.0, 4: 0.5}
+
 
 @dataclass(frozen=True)
 class Profile:
@@ -111,22 +124,33 @@ def weekly_moves(prices, ticker):
     out = pd.DataFrame({"close": weekly["close"], "volume": weekly["volume"]})
     out["ret"] = out["close"].pct_change()
     out["volume_ratio"] = out["volume"] / out["volume"].shift(1).rolling(4).mean()
+    # std of the 52 returns BEFORE each week (point-in-time), so z = move / usual weekly swing
+    out["vol"] = out["ret"].shift(1).rolling(VOL_WINDOW, min_periods=VOL_MIN_PERIODS).std().clip(lower=VOL_FLOOR)
+    out["z"] = out["ret"] / out["vol"]
     return out
 
 
-def is_similar(past, current):
+def match_value(moves):
+    """The series cases are matched on: raw return (old formula) or volatility-scaled return (new)."""
+    return moves["z"] if FORMULA == "new" else moves["ret"]
+
+
+def is_similar(past, current, minimum=None, absolute=None):
+    new = FORMULA == "new"
+    minimum = (MIN_Z if new else MIN_MOVE) if minimum is None else minimum
+    absolute = (ABS_Z if new else SIZE_ABS) if absolute is None else absolute
     if not (np.isfinite(past) and np.isfinite(current)) or past * current <= 0:
         return False
-    if abs(past) < MIN_MOVE:
+    if abs(past) < minimum:
         return False
     lo, hi = abs(current) * SIZE_RATIO[0], abs(current) * SIZE_RATIO[1]
-    return lo <= abs(past) <= hi or abs(past - current) <= SIZE_ABS
+    return lo <= abs(past) <= hi or abs(past - current) <= absolute
 
 
 def case_weeks(moves, current, exclude_from=None):
     """Matching weeks, one per run of consecutive matches (the first one), earlier than `exclude_from`."""
     weeks, previous = [], None
-    for week, ret in moves["ret"].items():
+    for week, ret in match_value(moves).items():
         if exclude_from is not None and week >= exclude_from:
             break
         if is_similar(ret, current):
@@ -223,13 +247,35 @@ def build_cases(symbol, prices, tier, current, as_of, current_week, earnings=Non
     return cases
 
 
-def probability(cases):
-    """Weighted share of cases whose next week beat SPY. Returns None when there are no cases."""
+def _new_share(cases, current_week):
+    """Same-ticker rate shrunk towards the peer rate: (n*p_same + k*p_peer) / (n + k); n = age-weighted count."""
+    newest = pd.Timestamp(current_week) if current_week is not None else max(pd.Timestamp(c["week"]) for c in cases) + pd.Timedelta(weeks=1)
+    age = np.array([(newest - pd.Timestamp(c["week"])).days / 365.25 for c in cases])
+    decay = np.ones(len(cases)) if not np.isfinite(HALF_LIFE_YEARS) else 0.5 ** (age / HALF_LIFE_YEARS)
+    up = np.array([c["next_excess"] > 0 for c in cases])
+    same = np.array([c["tier"] == 1 for c in cases])
+    peer_w = decay * np.array([PEER_WEIGHTS.get(c["tier"], 0.0) for c in cases]) * ~same
+    n_same = float(decay[same].sum())
+    p_peer = float(peer_w[up].sum() / peer_w.sum()) if peer_w.sum() > 0 else None
+    p_same = float(decay[same & up].sum() / n_same) if n_same > 0 else None
+    if p_same is None:
+        return p_peer
+    if p_peer is None:
+        return p_same
+    return (n_same * p_same + SHRINK_K * p_peer) / (n_same + SHRINK_K)
+
+
+def probability(cases, current_week=None):
+    """Share of cases whose next week beat SPY (old: tier-weighted; new: see _new_share). None when no cases."""
     if not cases:
         return None
-    weights = np.array([TIERS[c["tier"]][1] for c in cases])
     up = np.array([c["next_excess"] > 0 for c in cases])
     n = len(cases)
+    if FORMULA == "new":
+        share = _new_share(cases, current_week)
+        return {"up": share, "down": 1 - share, "n": n, "n_same": sum(c["tier"] == 1 for c in cases),
+                "low_confidence": n < LOW_CONFIDENCE_N}
+    weights = np.array([TIERS[c["tier"]][1] for c in cases])
     return {"up": float(weights[up].sum() / weights.sum()), "down": float(weights[~up].sum() / weights.sum()),
             "n": n, "n_same": sum(c["tier"] == 1 for c in cases), "low_confidence": n < LOW_CONFIDENCE_N}
 
@@ -306,7 +352,8 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
     if moves.empty:
         return {"error": "완료된 주간 데이터 없음", "profile": profile}
     current_week = moves.index[-1]
-    current = float(moves["ret"].iloc[-1])
+    current = float(match_value(moves).iloc[-1])      # matching scale; the raw move is shown below
+    raw_current = float(moves["ret"].iloc[-1])
     if fetch_earnings is not None:   # fresh data for the searched symbol; stored data is the fallback
         try:
             earnings[symbol] = live_events(symbol, prices, fetch_earnings)
@@ -331,9 +378,9 @@ def similar_history(symbol, as_of, *, download=analysis.load_prices, fetch=fetch
     current_event = week_events(earnings.get(symbol)).get(current_week)
     earnings_cases = [c for c in cases if c.get("earnings")]
     return {"etf": etf, "vs_spy": symbol != analysis.MARKET,
-            "profile": profile, "prices": prices, "current_week": current_week, "current_move": current,
+            "profile": profile, "prices": prices, "current_week": current_week, "current_move": raw_current,
             "spy_move": float(spy_week), "peer_move": float(np.median(peer_moves)) if peer_moves else None,
             "volume_ratio": float(moves["volume_ratio"].iloc[-1]), "cases": order_cases(cases),
-            "probability": probability(cases), "peers": peers,
+            "probability": probability(cases, current_week), "peers": peers,
             "earnings": {**earnings_summary(earnings.get(symbol), as_of), "current_week_event": current_event},
-            "probability_earnings": probability(earnings_cases) if current_event else None}
+            "probability_earnings": probability(earnings_cases, current_week) if current_event else None}
