@@ -282,7 +282,21 @@ def build_daily_long(chunk=60):
         pickle.dump({"Close": close, "failed": failed}, f)
 
 
+SECTOR_ETFS = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"]
+
+
+def build_etf():
+    """업종 ETF 11개 + IWM(소형주) + SPY 일별 종가(yfinance 수정주가, 1999~). 8차 연구용. cache/etf_long.pkl."""
+    import pickle
+    import yfinance as yf
+    CACHE.mkdir(exist_ok=True)
+    d = yf.download(SECTOR_ETFS + ["IWM", "SPY"], start="1999-01-01", auto_adjust=True, progress=False, group_by="column")["Close"]
+    with open(CACHE / "etf_long.pkl", "wb") as f:
+        pickle.dump(d.sort_index().astype("float64"), f)
+    print(d.notna().idxmax().to_dict())
+
+
 if __name__ == "__main__":
     steps = sys.argv[1:] or ["tickers", "macro", "fs", "insider", "short"]
     for s in steps:
-        {"fs": build_fs, "insider": build_insider, "short": build_short, "macro": build_macro, "tickers": build_tickers, "daily": build_daily, "analyst": build_analyst, "daily_long": build_daily_long}[s]()
+        {"fs": build_fs, "insider": build_insider, "short": build_short, "macro": build_macro, "tickers": build_tickers, "daily": build_daily, "analyst": build_analyst, "daily_long": build_daily_long, "etf": build_etf}[s]()
