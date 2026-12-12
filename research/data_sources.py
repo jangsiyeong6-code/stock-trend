@@ -253,7 +253,36 @@ def build_analyst(workers=6):
     print("analyst tickers with history:", len(parts), "of", len(syms))
 
 
+def build_daily_long(chunk=60):
+    """1999년부터의 일별 종가(수정주가, yfinance) + SPY + 변동성지수(^VIX, ^VIX9D, ^VIX3M). 7차 연구용. cache/daily_long.pkl.
+    주의: 종목은 '지금' S&P 1500 에 있는 것들이라 생존 편향이 있다(그동안 망하거나 빠진 종목이 없음)."""
+    import pickle
+    import yfinance as yf
+    CACHE.mkdir(exist_ok=True)
+    w = pd.read_csv(CACHE.parent.parent / "data" / "weekly_prices.csv.gz", usecols=["symbol"], dtype={"symbol": str})
+    syms = sorted(set(w["symbol"])) + ["SPY", "^VIX", "^VIX9D", "^VIX3M"]
+    parts, failed = [], []
+    for i in range(0, len(syms), chunk):
+        part = syms[i:i + chunk]
+        d = None
+        for _ in range(3):
+            try:
+                d = yf.download(part, start="1999-01-01", auto_adjust=True, progress=False, group_by="column", threads=True)
+                break
+            except Exception as exc:  # noqa: BLE001
+                print("retry", i, exc)
+        if d is None or d.empty:
+            failed += part
+            continue
+        x = d["Close"] if isinstance(d.columns, pd.MultiIndex) else d[["Close"]].rename(columns={"Close": part[0]})
+        parts.append(x.astype("float32"))
+        print("daily_long", min(i + chunk, len(syms)), "/", len(syms), flush=True)
+    close = pd.concat(parts, axis=1).sort_index()
+    with open(CACHE / "daily_long.pkl", "wb") as f:
+        pickle.dump({"Close": close, "failed": failed}, f)
+
+
 if __name__ == "__main__":
     steps = sys.argv[1:] or ["tickers", "macro", "fs", "insider", "short"]
     for s in steps:
-        {"fs": build_fs, "insider": build_insider, "short": build_short, "macro": build_macro, "tickers": build_tickers, "daily": build_daily, "analyst": build_analyst}[s]()
+        {"fs": build_fs, "insider": build_insider, "short": build_short, "macro": build_macro, "tickers": build_tickers, "daily": build_daily, "analyst": build_analyst, "daily_long": build_daily_long}[s]()
