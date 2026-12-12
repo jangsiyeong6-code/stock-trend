@@ -38,7 +38,7 @@ SEARCH_CSS = """
 /* Break Korean text between words, not inside them. */
 .st-key-stock_search_results :is(p, li, .eq-sum) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Markdown containers pull the next element up by 1rem; custom HTML blocks need that space back. */
-[data-testid="stMarkdownContainer"]:has(> :is(.eq-head, .eq-sum, .eq-odds, .eq-sig, .eq-why)) { margin-bottom: 0; }
+[data-testid="stMarkdownContainer"]:has(> :is(.eq-head, .eq-sum, .eq-odds, .eq-drops, .eq-sig, .eq-why)) { margin-bottom: 0; }
 
 /* Header: name and badges on the left, latest close on the right; stacks on phones. */
 .eq-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -64,6 +64,12 @@ SEARCH_CSS = """
 .eq-odd .num { font-size: 2.2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .eq-odd.up .num { color: var(--up); }
 .eq-odd.down .num { color: var(--down); }
+/* 크게 떨어질 확률: 2x2 카드. 설명 글은 흐리게 하지 않는다. */
+.eq-drops { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.eq-drop { border: 1px solid var(--muted-border); border-radius: 0.6rem; padding: 0.7rem 1rem; }
+.eq-drop .lbl { font-size: 0.9rem; font-weight: 600; }
+.eq-drop .num { font-size: 2.2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--down); }
+.eq-drop .sub { font-size: 0.9rem; }
 /* 검색량·뉴스로 나눈 사례: compact lines under the odds; the line matching this week is highlighted. */
 .eq-sig { margin-top: 0.6rem; font-size: 0.88rem; line-height: 1.5; }
 .eq-sig-title { font-weight: 600; opacity: 0.7; font-size: 0.82rem; margin-bottom: 0.15rem; }
@@ -86,6 +92,8 @@ SEARCH_CSS = """
     .eq-sum { grid-template-columns: 1fr; gap: 0.1rem; }
     .eq-sum .v { margin-bottom: 0.45rem; }
     .eq-odd .num { font-size: 1.8rem; }
+    .eq-drops { grid-template-columns: 1fr; }
+    .eq-drop .num { font-size: 1.8rem; }
 }
 </style>
 """

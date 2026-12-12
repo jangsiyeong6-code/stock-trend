@@ -13,10 +13,7 @@ import streamlit as st
 
 from equity_brief import BriefItem, search_briefs, situation_summary
 import equity_history
-import news_explain
-import prediction_eval
-import prediction_scorecard as scorecard
-import signal_split
+import drop_model
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, company_key, find_listings, google_links
 from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, deduplicate, lookup_filings
@@ -135,7 +132,7 @@ def show_equity(listing, result):
             sections = situation_summary(slice_range(bars, "1개월"), current, brief, stats)
             st.markdown(summary_html(sections, len(news)), unsafe_allow_html=True)
 
-    show_history(history, explanation_for(listing, checked, official, articles, history), symbol=listing.symbol)
+    show_history(history, symbol=listing.symbol, etf=listing.etf)
 
     with st.container(border=True, key="eq_news"):
         st.subheader("뉴스")
@@ -218,113 +215,104 @@ def main_news(current, brief, official, articles, checked, limit=MAIN_NEWS):
 
 
 @st.cache_data(ttl=1800, show_spinner=False)
-def google_news(issuer, symbol):
-    return news_explain.google_headlines(issuer, symbol, datetime.now(timezone.utc), news_fetch)
+def live_prices(symbol):
+    prices = drop_model.fetch_prices([symbol, "SPY", "^VIX"])
+    if not prices:
+        raise drop_model.Unavailable("가격 자료를 받지 못했습니다")   # 예외는 캐시되지 않는다
+    return prices
 
 
-def explanation_for(listing, checked, official, articles, history):
-    """Rule-based news explanation, memoised per search; it is built again once the SEC filings arrive."""
-    if listing.etf or "error" in history:
-        return None
-    state = st.session_state
-    if "equity_sec_pending" in state or "equity_sec_result" in state:
-        resolve_sec()   # pick up a finished SEC lookup now instead of one rerun later
-    filings = state.equity_sec_result[0] if "equity_sec_result" in state else None
-    key = (listing.symbol, checked, filings is not None)
-    cached = state.get("equity_explain")
-    if cached and cached[0] == key:
-        return cached[1]
+@st.cache_data(ttl=21600, show_spinner=False)
+def live_credit():
+    credit = drop_model.fetch_credit()
+    if credit is None:
+        raise drop_model.Unavailable("신용 스프레드를 받지 못했습니다")
+    return credit
+
+
+@st.cache_data(show_spinner=False)
+def stored_model():
+    return drop_model.load_model()
+
+
+@st.cache_data(show_spinner=False)
+def stored_scorecard():
+    return drop_model.load_scorecard()
+
+
+def drop_result(symbol):
+    """(결과 dict, None) 또는 (None, 이유). 신용 스프레드만 못 받으면 그 입력 없이 계산한다."""
     try:
-        keep = news_explain.mentions(listing.issuer, listing.symbol)
-        events = news_explain.current_events(history, official, articles, filings or [], checked, keep=keep)
-        # One cached Google News RSS request, only when nothing else gave a classified headline and SEC has answered.
-        extra = google_news(listing.issuer, listing.symbol) if not events and filings is not None else ()
-        try:
-            signals = signal_split.analyze(history)       # stored files only; already used by the signal block below
-        except Exception:
-            signals = None
-        result = news_explain.explain(listing.symbol, history, official, articles, filings or [], checked, extra=extra,
-                                      issuer=listing.issuer, signals=signals)
-    except Exception:
-        result = None   # optional extra; never break the search result
-    state.equity_explain = (key, result)
-    return result
+        model = stored_model()
+    except (OSError, ValueError):
+        return None, "모델 파일을 읽지 못했습니다"
+    try:
+        prices = live_prices(symbol)
+    except Exception:  # noqa: BLE001
+        return None, "가격 자료를 받지 못했습니다"
+    try:
+        credit = live_credit()
+    except Exception:  # noqa: BLE001
+        credit = None
+    try:
+        return drop_model.compute_live(symbol, model, prices, credit), None
+    except drop_model.Unavailable as exc:
+        return None, str(exc)
 
 
-def explanation_html(ex):
-    def cell(lines):
-        return "<br>".join(html_text(x) for x in lines)
-    rows = [("이번 주 뉴스", cell(ex.news_lines)), ("과거 비슷한 일", cell(ex.past_lines[:1])), ("지금과의 관계", cell(ex.relation))]
-    return ('<div class="eq-why">' + "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in rows)
-            + "</div>")
+def drop_cards_html(result):
+    """목표별 카드: 하락 확률(6개월은 구간) + 전체 평균."""
+    cards = []
+    for h in drop_model.HORIZONS:
+        info = result["probabilities"][h]
+        number = (drop_model.range_text(info["p"], info["range_half"]) if h in drop_model.RANGE_ONLY
+                  else drop_model.percent(info["p"]))
+        sub = f"전체 평균 {drop_model.percent(info['average'])} · {drop_model.comparison_text(info['p'], info['average'])}"
+        cards.append(f'<div class="eq-drop"><div class="lbl">{drop_model.LABELS[h]} 떨어질 확률</div>'
+                     f'<div class="num">{number}</div><div class="sub">{html_text(sub)}</div></div>')
+    return '<div class="eq-drops">' + "".join(cards) + "</div>"
 
 
-def case_table(rows):
-    st.dataframe(pd.DataFrame(rows, columns=news_explain.TABLE_COLUMNS), hide_index=True,
-                 column_config={"종목": st.column_config.TextColumn(width="small"),
-                                "무슨 일": st.column_config.TextColumn(width="large")})
-
-
-def show_explanation(ex):
-    st.markdown(explanation_html(ex), unsafe_allow_html=True)
-    with st.expander("뉴스·과거 사례 자세히"):
-        if ex.events:
-            st.markdown("**이번 주 뉴스**")
-            for event in ex.events:
-                link = f" · [링크]({quote(event.url, safe=':/?#@!$&' + chr(39) + '+,;=%-._~[]')})" if event.url else ""
-                original = f" · 영어 원제목: {event.title}" + (f" ({event.source})" if event.source else "") if event.title else ""
-                st.markdown(escape_markdown(f"- {event.text}{original}") + link)
-        if len(ex.past_lines) > 1 or ex.table:
-            st.markdown("**과거 비슷한 일**")
-            for line in ex.past_lines:
-                st.markdown(escape_markdown(f"- {line}"))
-            if ex.table:
-                case_table(ex.table)
-        if ex.cause_table:
-            st.markdown("**확률에 쓰인 비슷한 움직임 중 원인이 분류된 사례**")
-            case_table(ex.cause_table)
-
-
-def show_history(history, explanation=None, symbol=None):
-    if "error" in history:
-        with st.container(border=True, key="eq_odds"):
-            st.subheader("상승 확률 / 하락 확률")
-            st.warning(f"과거 유사 사례를 계산하지 못했습니다 ({history['error']}).")
-        return
-    etf = history.get("etf", False)
-    vs_spy = history.get("vs_spy", True)
-    cases, odds = history["cases"], history["probability"]
+def show_drop_probability(symbol):
     with st.container(border=True, key="eq_odds"):
-        st.subheader("상승 확률 / 하락 확률")
-        if not cases or odds is None:
-            st.info(f"같은 방향으로 비슷한 크기(±{equity_history.MIN_MOVE * 100:.0f}% 이상, 현재 변동의 "
-                    f"{equity_history.SIZE_RATIO[0]}~{equity_history.SIZE_RATIO[1]}배)의 과거 사례가 없어 확률을 계산하지 않습니다.")
-            if explanation is not None:
-                show_explanation(explanation)
-        else:
-            st.markdown(
-                '<div class="eq-odds">'
-                f'<div class="eq-odd up"><div class="lbl">다음 주 상승 확률</div><div class="num">{odds["up"] * 100:.0f}%</div></div>'
-                f'<div class="eq-odd down"><div class="lbl">다음 주 하락 확률</div><div class="num">{odds["down"] * 100:.0f}%</div></div>'
-                '</div>', unsafe_allow_html=True)
-            sample = (f"표본 {odds['n']:,}건 (이 ETF 자신의 과거 사례)" if etf
-                      else f"표본 {odds['n']:,}건 (같은 종목 {odds['n_same']:,}건)")
-            if odds["low_confidence"]:
-                sample += f" · :orange[표본 {equity_history.LOW_CONFIDENCE_N}건 미만, 신뢰도 낮음]"
-            st.markdown(sample)
-            odds_e = history.get("probability_earnings")
-            event = (history.get("earnings") or {}).get("current_week_event")
-            if event and odds_e:
-                note = " · 표본 적음" if odds_e["low_confidence"] else ""
-                st.markdown(f"실적 주 사례만 ({event['report_date']} 실적 발표): 상승 {odds_e['up'] * 100:.0f}% / "
-                            f"하락 {odds_e['down'] * 100:.0f}% (표본 {odds_e['n']}건{note})")
-            if explanation is not None:
-                show_explanation(explanation)
-            show_signals(history)
+        st.subheader("크게 떨어질 확률")
+        result, reason = drop_result(symbol)
+        if result is None:
+            st.info(f"지금 계산할 수 없어요 ({reason}). 잠시 뒤 다시 검색해 주세요.")
+            return
+        st.markdown(drop_cards_html(result), unsafe_allow_html=True)
+        st.markdown(drop_model.move_line(result["usual_move"], result["week_move"]))
+        st.markdown(drop_model.ACCURACY_LINE + " " + drop_model.RANGE_NOTE)
+        if not result["credit_used"]:
+            st.markdown("신용 스프레드 자료를 받지 못해 그 입력을 뺀 모델로 계산했습니다.")
+        show_drop_record()
 
-    if symbol and cases and odds is not None:
-        show_scorecard(symbol)
 
+def show_drop_record():
+    try:
+        card = stored_scorecard()
+    except (OSError, ValueError):
+        return
+    with st.expander("과거 기록: 앱이 20%라고 했을 때 실제로 몇 %가 떨어졌나"):
+        st.markdown(f"{card['start']}부터 {card['targets']['1']['끝']}까지 전체 종목의 예측과 실제 결과입니다. "
+                    "예측 평균과 실제 비율이 비슷할수록 믿을 만합니다.")
+        for h in drop_model.HORIZONS:
+            t = card["targets"][str(h)]
+            st.markdown(f"**{drop_model.LABELS[h]} 떨어질 확률** (예측 {t['건수']:,}건)")
+            st.dataframe(drop_model.record_table(t), hide_index=True)
+
+
+def show_history(history, symbol=None, etf=False):
+    if etf:
+        with st.container(border=True, key="eq_odds"):
+            st.subheader("크게 떨어질 확률")
+            st.info("이 확률은 개별 종목으로 맞춘 모델이라 ETF에는 계산하지 않습니다.")
+    elif symbol:
+        show_drop_probability(symbol)
+    if "error" in history:
+        return
+    cases, odds = history["cases"], history["probability"]
+    vs_spy = history.get("vs_spy", True)
     if cases and odds is not None:
         with st.container(border=True, key="eq_cases"):
             st.subheader("과거 유사 사례")
@@ -338,71 +326,6 @@ def show_history(history, explanation=None, symbol=None):
                                  column_config=CASE_COLUMNS)
 
 
-@st.cache_data(show_spinner=False)
-def ticker_predictions(symbol):
-    # Local price files only (no network); cached per ticker so reruns stay fast.
-    return prediction_eval.predictions(symbol)
-
-
-def show_scorecard(symbol):
-    with st.container(border=True, key="eq_scorecard"):
-        st.subheader("과거 예측 성적")
-        try:
-            preds = ticker_predictions(symbol)
-        except Exception:
-            preds = None
-        sc = scorecard.ticker_scorecard(preds) if preds is not None and len(preds) else {"n": 0, "enough": False}
-        if not sc["enough"]:
-            st.markdown(scorecard.too_few_text(sc["n"]))
-            return
-        left, right = st.columns(2)
-        left.metric("공식 적중률", f"{sc['formula_rate'] * 100:.0f}%", f"{sc['formula_hits']}/{sc['n']}주", delta_color="off")
-        right.metric(f"기준(항상 '{sc['base_pick']}') 적중률", f"{sc['base_rate'] * 100:.0f}%",
-                     f"{sc['base_hits']}/{sc['n']}주", delta_color="off")
-        st.markdown("최근 2년, 다음 주에 SPY보다 오를지 내릴지 방향을 맞힌 비율입니다. " + scorecard.summary_text(sc))
-        with st.expander("최근 예측과 실제 결과"):
-            st.dataframe(scorecard.recent_table(preds), hide_index=True)
-
-
-SIGNAL_MAIN = (("search", "급증"), ("news", "긍정"), ("news", "부정"))
-
-
-def signal_line(kind, group, stat):
-    label = (signal_split.SEARCH_LABELS if kind == "search" else signal_split.NEWS_LABELS)[group]
-    if stat is None:
-        return f"{label}: 해당 사례 없음"
-    note = " · 참고용" if stat["low_confidence"] else ""
-    return f"{label}: 상승 {stat['up'] * 100:.0f}% ({stat['n']}건{note})"
-
-
-def show_signals(history):
-    try:
-        signals = signal_split.analyze(history)
-    except Exception:
-        return  # stored files are optional extras; never break the search result
-    if signals is None:
-        return
-    now = signals["current"]
-    lines = [(k, g) for k, g in SIGNAL_MAIN]
-    for kind, group in (("search", now["search"]), ("news", now["news"])):
-        if (kind, group) not in lines and signals[kind].get(group) is not None:
-            lines.append((kind, group))
-    rows = "".join(
-        f'<div class="eq-sig-row{" on" if now[k] == g else ""}">{html.escape(signal_line(k, g, signals[k][g]))}</div>'
-        for k, g in lines)
-    st.markdown(f'<div class="eq-sig"><div class="eq-sig-title">검색량·뉴스로 나눠 본 과거 사례</div>{rows}</div>',
-                unsafe_allow_html=True)
-    with st.expander("검색량·뉴스 구분별 전체 보기"):
-        table = []
-        for kind, title, groups in (("search", "검색량", signal_split.SEARCH_GROUPS),
-                                    ("news", "뉴스 성격", signal_split.NEWS_GROUPS)):
-            for group in groups:
-                stat = signals[kind][group]
-                table.append({"구분": title, "그룹": group, "상승 비율": f"{stat['up'] * 100:.0f}%" if stat else "-",
-                              "사례 수": stat["n"] if stat else 0,
-                              "비고": " · ".join(x for x in ("참고용" if stat and stat["low_confidence"] else "",
-                                                         "이번 주 해당" if now[kind] == group else "") if x)})
-        st.dataframe(pd.DataFrame(table), hide_index=True)
 
 
 CASE_COLUMNS = {"종목": st.column_config.TextColumn(width="small"), "구분": st.column_config.TextColumn(width="small")}
@@ -467,7 +390,7 @@ def show_details(listing, checked, official, coverage, articles, bars, price_err
                             compare_box=st.expander("같은 이유의 과거 사례 비교 · 검색량 자료"))
 
     if "error" not in history:
-        with st.expander("분류·확률 산출 방식"):
+        with st.expander("분류 방식"):
             show_method(history)
 
     statuses = [*coverage, *([sec_status] if sec_ready else [])]
