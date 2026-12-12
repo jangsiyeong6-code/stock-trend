@@ -14,6 +14,8 @@ import streamlit as st
 from equity_brief import BriefItem, search_briefs, situation_summary
 import equity_history
 import news_explain
+import prediction_eval
+import prediction_scorecard as scorecard
 import signal_split
 from equity_market import lookup_equity
 from equity_search import ListingUnavailable, company_key, find_listings, google_links
@@ -133,7 +135,7 @@ def show_equity(listing, result):
             sections = situation_summary(slice_range(bars, "1개월"), current, brief, stats)
             st.markdown(summary_html(sections, len(news)), unsafe_allow_html=True)
 
-    show_history(history, explanation_for(listing, checked, official, articles, history))
+    show_history(history, explanation_for(listing, checked, official, articles, history), symbol=listing.symbol)
 
     with st.container(border=True, key="eq_news"):
         st.subheader("뉴스")
@@ -283,7 +285,7 @@ def show_explanation(ex):
             case_table(ex.cause_table)
 
 
-def show_history(history, explanation=None):
+def show_history(history, explanation=None, symbol=None):
     if "error" in history:
         with st.container(border=True, key="eq_odds"):
             st.subheader("상승 확률 / 하락 확률")
@@ -320,6 +322,9 @@ def show_history(history, explanation=None):
                 show_explanation(explanation)
             show_signals(history)
 
+    if symbol and cases and odds is not None:
+        show_scorecard(symbol)
+
     if cases and odds is not None:
         with st.container(border=True, key="eq_cases"):
             st.subheader("과거 유사 사례")
@@ -331,6 +336,32 @@ def show_history(history, explanation=None):
                 with st.expander(f"더 보기 ({len(shown) - MAIN_CASES}건)"):
                     st.dataframe(cases_table(shown[MAIN_CASES:], vs_spy), hide_index=True, placeholder="진행 중",
                                  column_config=CASE_COLUMNS)
+
+
+@st.cache_data(show_spinner=False)
+def ticker_predictions(symbol):
+    # Local price files only (no network); cached per ticker so reruns stay fast.
+    return prediction_eval.predictions(symbol)
+
+
+def show_scorecard(symbol):
+    with st.container(border=True, key="eq_scorecard"):
+        st.subheader("과거 예측 성적")
+        try:
+            preds = ticker_predictions(symbol)
+        except Exception:
+            preds = None
+        sc = scorecard.ticker_scorecard(preds) if preds is not None and len(preds) else {"n": 0, "enough": False}
+        if not sc["enough"]:
+            st.markdown(scorecard.too_few_text(sc["n"]))
+            return
+        left, right = st.columns(2)
+        left.metric("공식 적중률", f"{sc['formula_rate'] * 100:.0f}%", f"{sc['formula_hits']}/{sc['n']}주", delta_color="off")
+        right.metric(f"기준(항상 '{sc['base_pick']}') 적중률", f"{sc['base_rate'] * 100:.0f}%",
+                     f"{sc['base_hits']}/{sc['n']}주", delta_color="off")
+        st.markdown("최근 2년, 다음 주에 SPY보다 오를지 내릴지 방향을 맞힌 비율입니다. " + scorecard.summary_text(sc))
+        with st.expander("최근 예측과 실제 결과"):
+            st.dataframe(scorecard.recent_table(preds), hide_index=True)
 
 
 SIGNAL_MAIN = (("search", "급증"), ("news", "긍정"), ("news", "부정"))

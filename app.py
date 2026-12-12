@@ -22,6 +22,7 @@ data_pages = [
     st.Page("pages/6_검색_관심_급증.py", title="검색 관심 급증"),
     st.Page("pages/7_뉴스_글_투자심리.py", title="뉴스·글 투자심리"),
     st.Page("pages/8_갱신_데이터.py", title="갱신 데이터"),
+    st.Page("pages/9_예측_성적.py", title="예측 성적"),
 ]
 ui_style.apply_base()
 page = st.navigation([search, *data_pages], position="hidden")
