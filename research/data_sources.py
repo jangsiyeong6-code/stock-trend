@@ -194,7 +194,66 @@ def build_macro():
     px.to_csv(CACHE / "macro_daily.csv")
 
 
+def build_daily(chunk=60):
+    """일별 시가·고가·저가·종가·거래량(yfinance, 수정주가) + SPY + VIX. 6차 연구용. cache/daily.pkl (필드 -> 날짜 x 종목)."""
+    import pickle
+    import yfinance as yf
+    CACHE.mkdir(exist_ok=True)
+    w = pd.read_csv(CACHE.parent.parent / "data" / "weekly_prices.csv.gz", usecols=["symbol"], dtype={"symbol": str})
+    syms = sorted(set(w["symbol"])) + ["SPY", "^VIX"]
+    parts = {k: [] for k in ("Open", "High", "Low", "Close", "Volume")}
+    failed = []
+    for i in range(0, len(syms), chunk):
+        part = syms[i:i + chunk]
+        for attempt in range(3):
+            try:
+                d = yf.download(part, start="2016-10-01", auto_adjust=True, progress=False, group_by="column", threads=True)
+                break
+            except Exception as exc:  # noqa: BLE001
+                print("retry", i, exc)
+                d = None
+        if d is None or d.empty:
+            failed += part
+            continue
+        for k in parts:
+            x = d[k] if isinstance(d.columns, pd.MultiIndex) else d[[k]].rename(columns={k: part[0]})
+            parts[k].append(x.astype("float32"))
+        print("daily", min(i + chunk, len(syms)), "/", len(syms), flush=True)
+    out = {k: pd.concat(v, axis=1) for k, v in parts.items()}
+    out["failed"] = failed
+    with open(CACHE / "daily.pkl", "wb") as f:
+        pickle.dump(out, f)
+
+
+def build_analyst(workers=6):
+    """애널리스트 등급 변경 이력(yfinance Ticker.upgrades_downgrades, 날짜 있음). cache/analyst.csv.gz. 6차 연구용."""
+    import yfinance as yf
+    from concurrent.futures import ThreadPoolExecutor
+    CACHE.mkdir(exist_ok=True)
+    w = pd.read_csv(CACHE.parent.parent / "data" / "weekly_prices.csv.gz", usecols=["symbol"], dtype={"symbol": str})
+    syms = sorted(set(w["symbol"]))
+
+    def one(sym):
+        for _ in range(3):
+            try:
+                d = yf.Ticker(sym).upgrades_downgrades
+                if d is None or d.empty:
+                    return None
+                d = d.reset_index().rename(columns={"GradeDate": "date"})
+                d.insert(0, "ticker", sym)
+                return d
+            except Exception:  # noqa: BLE001
+                import time
+                time.sleep(2)
+        return None
+
+    with ThreadPoolExecutor(workers) as ex:
+        parts = [d for d in ex.map(one, syms) if d is not None]
+    pd.concat(parts, ignore_index=True).to_csv(CACHE / "analyst.csv.gz", index=False)
+    print("analyst tickers with history:", len(parts), "of", len(syms))
+
+
 if __name__ == "__main__":
     steps = sys.argv[1:] or ["tickers", "macro", "fs", "insider", "short"]
     for s in steps:
-        {"fs": build_fs, "insider": build_insider, "short": build_short, "macro": build_macro, "tickers": build_tickers}[s]()
+        {"fs": build_fs, "insider": build_insider, "short": build_short, "macro": build_macro, "tickers": build_tickers, "daily": build_daily, "analyst": build_analyst}[s]()
