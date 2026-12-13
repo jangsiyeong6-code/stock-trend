@@ -240,6 +240,12 @@ def stored_scorecard():
     return drop_model.load_scorecard()
 
 
+@st.cache_data(show_spinner=False)
+def core_symbols():
+    """S&P 1500 종목(프로필에 지수 표시가 있는 종목). 그 밖의 작은 종목은 확률 오차가 더 크다는 안내를 붙인다."""
+    return {s for s, p in equity_history.load_profiles().items() if p.index}
+
+
 def drop_result(symbol):
     """(결과 dict, None) 또는 (None, 이유). 신용 스프레드만 못 받으면 그 입력 없이 계산한다."""
     try:
@@ -283,6 +289,8 @@ def show_drop_probability(symbol):
         st.markdown(drop_cards_html(result), unsafe_allow_html=True)
         st.markdown(drop_model.move_line(result["usual_move"], result["week_move"]))
         st.markdown(drop_model.ACCURACY_LINE + " " + drop_model.RANGE_NOTE)
+        if symbol not in core_symbols():
+            st.markdown(drop_model.SMALL_NOTE)
         if not result["credit_used"]:
             st.markdown("신용 스프레드 자료를 받지 못해 그 입력을 뺀 모델로 계산했습니다.")
         show_drop_record()

@@ -120,9 +120,9 @@ def test_text_helpers():
     assert "2~4%p" in dm.ACCURACY_LINE and "약속하지 않습니다" in dm.ACCURACY_LINE
 
 
-def test_stored_scorecard_matches_round7_baseline():
+def test_stored_scorecard_matches_wide_universe_build():
     card = dm.load_scorecard()
-    expected_ece = {"1": 0.0134, "4": 0.0192, "12": 0.0174, "26": 0.0239}      # docs/PREDICTION_RESEARCH.md 7차 2단계(고정)
+    expected_ece = {"1": 0.0143, "4": 0.0205, "12": 0.0239, "26": 0.0273}       # 시가총액 3억 달러 이상 전체 종목, 2022+ 바깥 표본
     for h, t in card["targets"].items():
         assert t["ECE"] == pytest.approx(expected_ece[h], abs=0.001)
         assert sum(r["건수"] for r in t["구간"]) == t["건수"]
@@ -168,3 +168,14 @@ def test_scorecard_page_loads_with_all_four_targets():
     assert not page.exception
     assert len(page.metric) == 12 and len(page.dataframe) == 8
     assert "상승" not in " ".join(m.value for m in page.markdown)
+
+
+def test_wider_fit_was_kept_only_if_old_stocks_did_not_get_worse():
+    check = dm.load_scorecard()["check"]
+    for h, r in check.items():
+        old, new = r["옛 학습"]["a 옛 종목"], r["넓힌 학습"]["a 옛 종목"]
+        ok = new["Brier"] <= old["Brier"] + 0.00005 and new["최악 연도 ECE"] <= old["최악 연도 ECE"] + 0.003
+        assert r["넓힌 학습을 쓴다"] == ok
+        assert set(r["넓힌 학습"]) == {"a 옛 종목", "b 새 종목", "c 전체"}
+        if not r["넓힌 학습을 쓴다"]:
+            assert "part2_old" in dm.load_model()["horizons"][h]

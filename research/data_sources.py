@@ -260,26 +260,36 @@ def build_daily_long(chunk=60):
     import yfinance as yf
     CACHE.mkdir(exist_ok=True)
     w = pd.read_csv(CACHE.parent.parent / "data" / "weekly_prices.csv.gz", usecols=["symbol"], dtype={"symbol": str})
-    syms = sorted(set(w["symbol"])) + ["SPY", "^VIX", "^VIX9D", "^VIX3M"]
+    old_close, failed_before = None, []
+    path = CACHE / "daily_long.pkl"
+    if path.exists():                                     # 이미 받은 종목은 다시 받지 않는다 (종목 범위를 넓힐 때 새 종목만 추가)
+        with open(path, "rb") as f:
+            saved = pickle.load(f)
+        old_close, failed_before = saved["Close"], saved.get("failed", [])
+    have = set(old_close.columns) if old_close is not None else set()
+    syms = [s for s in sorted(set(w["symbol"])) if s not in have and s not in failed_before]
+    syms += [s for s in ("SPY", "^VIX", "^VIX9D", "^VIX3M") if s not in have]
     parts, failed = [], []
     for i in range(0, len(syms), chunk):
         part = syms[i:i + chunk]
         d = None
         for _ in range(3):
             try:
-                d = yf.download(part, start="1999-01-01", auto_adjust=True, progress=False, group_by="column", threads=True)
+                d = yf.download([p.replace(".", "-") for p in part], start="1999-01-01", auto_adjust=True, progress=False, group_by="column", threads=True)
                 break
             except Exception as exc:  # noqa: BLE001
                 print("retry", i, exc)
         if d is None or d.empty:
             failed += part
             continue
-        x = d["Close"] if isinstance(d.columns, pd.MultiIndex) else d[["Close"]].rename(columns={"Close": part[0]})
+        x = d["Close"] if isinstance(d.columns, pd.MultiIndex) else d[["Close"]].rename(columns={"Close": part[0].replace(".", "-")})
+        x = x.rename(columns={p.replace(".", "-"): p for p in part})
         parts.append(x.astype("float32"))
         print("daily_long", min(i + chunk, len(syms)), "/", len(syms), flush=True)
-    close = pd.concat(parts, axis=1).sort_index()
-    with open(CACHE / "daily_long.pkl", "wb") as f:
-        pickle.dump({"Close": close, "failed": failed}, f)
+    close = pd.concat(([old_close] if old_close is not None else []) + parts, axis=1).sort_index()
+    close = close.loc[:, ~close.columns.duplicated()]
+    with open(path, "wb") as f:
+        pickle.dump({"Close": close, "failed": sorted(set(failed_before + failed))}, f)
 
 
 SECTOR_ETFS = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"]
