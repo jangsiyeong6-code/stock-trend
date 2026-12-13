@@ -2,7 +2,8 @@
 
 Run:  python build_ticker_profiles.py            (fetch tickers missing from data/ticker_profiles.csv; resume-safe)
       python build_ticker_profiles.py --refresh  (re-fetch everything)
-Universe = the repo's own tickers + S&P Composite 1500 members (data/sp1500_members.csv, see sp1500.py).
+Universe = the repo's own tickers + S&P Composite 1500 members (data/sp1500_members.csv, see sp1500.py)
++ the wider >= $300M list (data/universe_300m.csv, see build_universe.py).
 Peers in the search screen's similar-case lookup are chosen from this snapshot.
 Tickers that could not be fetched are listed in data/ticker_profiles_failed.csv.
 """
@@ -27,7 +28,9 @@ SAVE_EVERY = 200
 
 def universe():
     listed = pd.read_csv(analysis.DATA_DIR / "downloaded_tickers.csv", encoding="utf-8-sig")["종목"]
-    return sorted({*analysis.TICKERS, *listed, *sp1500.load_members()["symbol"]})
+    wide = analysis.DATA_DIR / "universe_300m.csv"      # 시가총액 3억 달러 이상 미국 보통주 (build_universe.py)
+    extra = pd.read_csv(wide, encoding="utf-8-sig")["symbol"] if wide.exists() else []
+    return sorted({*analysis.TICKERS, *listed, *sp1500.load_members()["symbol"], *extra})
 
 
 def membership():
@@ -64,7 +67,7 @@ def main(argv=None):
     kept = old[old["market_cap"] != ""] if len(old) else old
     rows, failed = [], []
     for i in range(0, len(todo), SAVE_EVERY):
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool:
             for row in pool.map(lambda s: profile(s, index_of), todo[i:i + SAVE_EVERY]):
                 (failed if row.pop("failed", False) or row["market_cap"] == "" else rows).append(row)
         out = pd.concat([kept, pd.DataFrame(rows, columns=COLUMNS)], ignore_index=True)
