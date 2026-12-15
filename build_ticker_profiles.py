@@ -30,7 +30,18 @@ def universe():
     listed = pd.read_csv(analysis.DATA_DIR / "downloaded_tickers.csv", encoding="utf-8-sig")["종목"]
     wide = analysis.DATA_DIR / "universe_300m.csv"      # 시가총액 3억 달러 이상 미국 보통주 (build_universe.py)
     extra = pd.read_csv(wide, encoding="utf-8-sig")["symbol"] if wide.exists() else []
-    return sorted({*analysis.TICKERS, *listed, *sp1500.load_members()["symbol"], *extra})
+    return sorted({*analysis.TICKERS, *listed, *sp1500.load_members()["symbol"], *extra, *trends_symbols()})
+
+
+def trends_symbols():
+    """Tickers with weekly search data (weekly_us_stock_search*.csv) plus the Google Trends collector targets."""
+    found = set()
+    for path in analysis.DATA_DIR.glob("weekly_us_stock_search*.csv"):
+        found |= set(pd.read_csv(path, nrows=0, encoding="utf-8-sig").columns[1:])
+    targets = analysis.DATA_DIR / "trends_targets.csv"
+    if targets.exists():
+        found |= set(pd.read_csv(targets, encoding="utf-8-sig")["symbol"])
+    return found
 
 
 def membership():
