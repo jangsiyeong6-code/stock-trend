@@ -1,0 +1,101 @@
+{
+ "opened": "2026-12-16 04:53:54",
+ "n_trials": 46,
+ "specs": {
+  "최종 규칙 (코인 위성형, R6b)": {
+   "base": {
+    "SPY": 0.4,
+    "TLT": 0.2,
+    "GLD": 0.2,
+    "IEF": 0.2
+   },
+   "crypto": {
+    "w": 0.05,
+    "months": 10,
+    "asset": "BTC"
+   }
+  },
+  "기본형 (코인 없음, R2a)": {
+   "base": {
+    "SPY": 0.4,
+    "TLT": 0.2,
+    "GLD": 0.2,
+    "IEF": 0.2
+   },
+   "rebal": "A"
+  },
+  "SPY 보유": {
+   "base": {
+    "SPY": 1.0
+   },
+   "rebal": "A"
+  },
+  "60/40": {
+   "base": {
+    "SPY": 0.6,
+    "AGG": 0.4
+   },
+   "rebal": "A"
+  },
+  "영구 포트폴리오": {
+   "base": {
+    "SPY": 0.25,
+    "TLT": 0.25,
+    "GLD": 0.25
+   },
+   "rebal": "A"
+  },
+  "PAA": {
+   "base": "paa"
+  },
+  "B50 (SPY)": {
+   "base": {
+    "SPY": 1.0
+   },
+   "b50": {
+    "cut": 0.5,
+    "assets": [
+     "SPY"
+    ]
+   },
+   "dec": "W",
+   "rebal": "A"
+  },
+  "낙폭 최소 대안 (R7a: 고정 비중+PAA 반반)": {
+   "ensemble": [
+    {
+     "base": {
+      "SPY": 0.4,
+      "TLT": 0.2,
+      "GLD": 0.2,
+      "IEF": 0.2
+     },
+     "crypto": {
+      "w": 0.05,
+      "months": 10,
+      "asset": "BTC"
+     }
+    },
+    {
+     "base": "paa"
+    }
+   ]
+  },
+  "보유보다 더 버나? 최선 후보 (T9e: SPY80+코인20)": {
+   "base": {
+    "SPY": 1.0
+   },
+   "crypto": {
+    "w": 0.2,
+    "months": 10,
+    "asset": "BTC"
+   }
+  },
+  "나스닥100 보유 (T10a)": {
+   "base": {
+    "QQQ": 1.0
+   },
+   "rebal": "A"
+  }
+ }
+}
