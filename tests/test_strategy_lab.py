@@ -202,8 +202,47 @@ def test_repo_log_is_consistent():
     log = json.loads((ROOT / "research" / "lab_log.json").read_text(encoding="utf-8"))
     res = json.loads((ROOT / "research" / "results_lab.json").read_text(encoding="utf-8"))
     lock = json.loads((ROOT / "research" / "holdout_lock.json").read_text(encoding="utf-8"))
-    assert log["n_trials"] == len(log["variants"]) == res["n_trials"] == lock["n_trials"]
+    assert log["n_trials"] == len(log["variants"]) == res["n_trials"] >= lock["n_trials"] == res["n_trials_at_holdout"] == 46
     assert all(v["decision"] for v in log["variants"].values())
     assert len([r for r in log["rounds"] if r["round"] >= 1]) >= 6
     assert set(res["holdout"]).issuperset({"최종 규칙 (코인 위성형, R6b)", "SPY 보유"})
     assert res["holdout_start"] == sl.HOLD_START
+
+
+def test_fresh_lock_matches_code():
+    lock = json.loads((ROOT / "research" / "fresh_lock.json").read_text(encoding="utf-8"))
+    assert lock["markets"] == sl.FRESH_MARKETS and len(lock["markets"]) == 8
+    log = json.loads((ROOT / "research" / "lab_log.json").read_text(encoding="utf-8"))
+    assert len([r for r in log["rounds"] if r["round"] >= 11]) >= 4
+
+
+def test_swap_applies_to_trend_assets():
+    D = make_data()
+    D.R["EWJ"] = D.R["EFA"]
+    D.px = (1 + D.R.fillna(0.0)).cumprod().where(D.R.ffill().notna())
+    sp = {"base": {"SPY": .5, "TLT": .5}, "trend": {"months": 10, "assets": ["SPY"]}, "swap": {"SPY": "EWJ"}}
+    W = sl.build_W(D, sp, start="2006-01-02")
+    assert "EWJ" in W.columns and "SPY" not in W.columns
+
+
+def test_crypto_funded_from_equity_only():
+    D = make_data(n=2600)
+    D.R.loc[:, "BTC"] = 0.002
+    D.px = (1 + D.R.fillna(0.0)).cumprod().where(D.R.ffill().notna())
+    sp = {"base": {"SPY": .5, "TLT": .5}, "crypto": {"w": 0.05, "months": 10, "asset": "BTC", "fund": "equity"}}
+    W = sl.build_W(D, sp, start="2009-01-02").dropna(how="all")
+    r = W.iloc[-1]
+    assert r["BTC"] == pytest.approx(0.05) and r["TLT"] == pytest.approx(0.5) and r["SPY"] == pytest.approx(0.45)
+
+
+def test_krw_conversion_and_tax_modes():
+    D = make_data()
+    D.extra["fx"] = pd.Series(1000.0 * (1.0002 ** np.arange(len(D.idx))), index=D.idx)
+    K = sl.krw_data(D)
+    r = (1 + D.R["SPY"].iloc[10]) * (1 + D.extra["fx"].pct_change().iloc[10]) - 1
+    assert K.R["SPY"].iloc[10] == pytest.approx(r)
+    W = bf.make_W(D.idx, ["SPY"], {D.idx[0]: {"SPY": 1.0}})
+    sim = sl.simulate(W, K.R, K.cash, start=str(D.idx[5].date()))
+    big = sl.after_tax_cagr(sim, "overseas", 0.0, 300_000_000)
+    small = sl.after_tax_cagr(sim, "overseas", 0.0, 1_000_000)
+    assert small >= big                                    # 250만 원 공제는 작은 돈에 더 유리

@@ -44,13 +44,17 @@ LOCK_PATH = HERE / "holdout_lock.json"
 DEV_START, DEV_END = "2005-01-03", "2023-12-31"
 HOLD_START = "2024-01-01"
 COST = 0.0015
-ENGINE_VERSION = 2               # 계산 방식이 바뀌면 올려서 옛 캐시를 버린다
+ENGINE_VERSION = 4               # 계산 방식이 바뀌면 올려서 옛 캐시를 버린다
 DAYS = 252
 START_KRW, FREE_KRW = 100_000_000, 2_500_000
 TAX_OVERSEAS, TAX_KR_ETF = 0.22, 0.154
 KR_ETF_EXTRA_FEE = 0.003            # 국내 상장 해외 ETF 는 보수가 조금 더 비싸다고 보고 연 0.3% 를 더 뺀다 (가정)
 FOLDS = [("2005-01-03", "2009-12-31"), ("2010-01-01", "2014-12-31"), ("2015-01-01", "2019-12-31"), ("2020-01-01", "2023-12-31")]
-EQUITY_LIKE = ["SPY", "QQQ", "IWM", "IWN", "EFA", "VGK", "EWJ", "EEM", "VNQ", "HYG"]
+EQUITY_LIKE = ["SPY", "QQQ", "IWM", "IWN", "EFA", "VGK", "EWJ", "EEM", "VNQ", "HYG", "EWG", "EWU", "EWY", "EWA", "EWC", "EWQ", "EWH"]
+# 신선한 시장 (라운드 11 전에, 결과를 보기 전에 고정; research/fresh_lock.json): 지금까지 규칙 선택에 쓰지 않은 나라 주식 ETF.
+# 같은 규칙에서 '미국 주식(SPY)'만 이 시장으로 바꾸고 나머지(장기채·중기채·금·코인)는 그대로 둔다 (달러 기준).
+FRESH_MARKETS = ["EWJ", "EWG", "EWU", "EWY", "EWA", "EWC", "EWQ", "EWH"]
+FRESH_LOCK = HERE / "fresh_lock.json"
 SECTORS = ["XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB"]
 
 
@@ -74,6 +78,16 @@ def load_lab_data():
             name = a.replace("-USD", "")
             r = close[a].pct_change(fill_method=None)
             D.R[name] = r.where(r.abs() < 0.6)
+    fp = CACHE / "lab_fresh.pkl"
+    if fp.exists():                                   # 새 시장·원화·국내 ETF 자료 (2라운드 11~)
+        fr = pickle.load(open(fp, "rb"))
+        fr = fr.reindex(D.idx.union(fr.index)).ffill(limit=5).reindex(D.idx)
+        for a in FRESH_MARKETS + ["EWT", "EWZ", "EWS", "TIP"]:
+            if a in fr:
+                r = fr[a].pct_change(fill_method=None)
+                D.R[a] = r.where(r.abs() < 0.5)
+        D.extra["fx"] = fr["KRW=X"]
+        D.extra["kr"] = fr[[c for c in fr.columns if c.endswith(".KS")]]
     D.px = (1 + D.R.fillna(0.0)).cumprod().where(D.R.ffill().notna())
     return D, ex["credit"]
 
@@ -81,7 +95,8 @@ def load_lab_data():
 def cut(D, end):
     """end 까지만 보이는 자료 (봉인 장치: 개발 때는 항상 DEV_END 로 자른 자료만 쓴다)."""
     e = pd.Timestamp(end)
-    return replace(D, px=D.px.loc[:e], R=D.R.loc[:e], cash=D.cash.loc[:e], ohlc=D.ohlc.loc[:e], vix=D.vix.loc[:e])
+    extra = {k: (v.loc[:e] if hasattr(v, "loc") else v) for k, v in D.extra.items()}
+    return replace(D, px=D.px.loc[:e], R=D.R.loc[:e], cash=D.cash.loc[:e], ohlc=D.ohlc.loc[:e], vix=D.vix.loc[:e], extra=extra)
 
 
 # ================================================================ 신호
@@ -147,6 +162,19 @@ def rotation_W(D, cfg):
     return bf.make_W(D.idx, u, rows)
 
 
+def invvol_W(D, cfg, swap=None):
+    """같은 위험 비중 (역변동성): 월말, 후보 자산을 최근 lb 일 변동성의 역수 비중으로 (레버리지 없음, 합 1). cfg: {"assets":[...], "lb":126}"""
+    cols = [(swap or {}).get(a, a) for a in cfg["assets"]]
+    vol = D.R[cols].rolling(cfg.get("lb", 126), min_periods=cfg.get("lb", 126)).std()
+    rows = {}
+    for t in D.idx[bf.month_end_mask(D.idx)]:
+        v = vol.loc[t]
+        if v.notna().all() and (v > 0).all():
+            inv = 1 / v
+            rows[t] = (inv / inv.sum()).to_dict()
+    return bf.make_W(D.idx, cols, rows)
+
+
 def _norm(spec):
     s = {"base": None, "trend": None, "b50": None, "vt": None, "crypto": None, "rebal": "M", "dec": "M", "band": 0.0,
          "ensemble": None, "swap": None}
@@ -164,7 +192,9 @@ def n_params(spec):
     if s["ensemble"]:
         return sum(n_params(e) for e in s["ensemble"]) + len(s["ensemble"]) - 1
     n = 0
-    if isinstance(s["base"], dict) and "rot" in s["base"]:
+    if isinstance(s["base"], dict) and "invvol" in s["base"]:
+        n += 1                                   # 변동성 되돌아보는 기간
+    elif isinstance(s["base"], dict) and "rot" in s["base"]:
         n += 3                                   # 갈아타기: 후보 묶음, 상위 개수, 되돌아보는 기간
     elif isinstance(s["base"], str):
         n += 2                                   # PAA: 보호 수준, 상위 개수
@@ -220,7 +250,11 @@ def build_W(D, spec, credit=None, flag_cache=None, start=DEV_START):
     R = D.R
     # 기본 비중
     dyn_rows = None
-    if isinstance(s["base"], dict) and "rot" in s["base"]:
+    if isinstance(s["base"], dict) and "invvol" in s["base"]:
+        Wd = invvol_W(D, s["base"]["invvol"], s["swap"])
+        dyn_rows = Wd.dropna(how="all")
+        base_cols = list(Wd.columns)
+    elif isinstance(s["base"], dict) and "rot" in s["base"]:
         Wd = rotation_W(D, s["base"]["rot"])
         dyn_rows = Wd.dropna(how="all")
         base_cols = list(Wd.columns)
@@ -237,7 +271,7 @@ def build_W(D, spec, credit=None, flag_cache=None, start=DEV_START):
     tf = None
     tcols = base_cols
     if s["trend"]:
-        tcols = s["trend"].get("assets") or base_cols
+        tcols = [(s["swap"] or {}).get(c, c) for c in (s["trend"].get("assets") or base_cols)]
         tcols = [c for c in tcols if c in base_cols]
         tf = trend_flags(D.px[tcols], s["trend"]["months"]) if s["trend"].get("kind", "M") == "M" else trend_flags_daily(D.px[tcols], s["trend"]["days"])
     b50 = None
@@ -247,6 +281,11 @@ def build_W(D, spec, credit=None, flag_cache=None, start=DEV_START):
     if s["crypto"]:
         asset = s["crypto"].get("asset", "BTC")
         cf = trend_flags(D.px[[asset]], s["crypto"]["months"])[asset] if s["crypto"].get("months", 10) else D.px[asset].notna()
+        if s["crypto"].get("confirm", 1) > 1:                       # 신호가 켜지려면 월말 n번 연속 위여야 함 (잦은 켜짐·꺼짐 줄이기), 꺼지는 건 바로
+            me_i = D.idx[bf.month_end_mask(D.idx)]
+            m = cf.loc[me_i].astype(int)
+            conf = m.rolling(s["crypto"]["confirm"]).min().fillna(0).astype(bool) & m.astype(bool)
+            cf = (conf.reindex(D.idx).ffill().fillna(False)).astype(bool)
     rows, prev_state = {}, None
     ok_static = None
     if dyn_rows is None:
@@ -282,7 +321,11 @@ def build_W(D, spec, credit=None, flag_cache=None, start=DEV_START):
             state.append(on)
             if on:
                 sw = s["crypto"]["w"]
-                w = {a: v * (1 - sw) for a, v in w.items()}
+                eq = sum(v for a, v in w.items() if a in EQUITY_LIKE)
+                if s["crypto"].get("fund") == "equity" and eq >= sw:          # 코인 칸을 주식 몫에서만 떼어 온다
+                    w = {a: (v * (1 - sw / eq) if a in EQUITY_LIKE else v) for a, v in w.items()}
+                else:
+                    w = {a: v * (1 - sw) for a, v in w.items()}
                 w[s["crypto"].get("asset", "BTC")] = sw
         if s["vt"]:
             wv = pd.Series(w)
@@ -333,7 +376,9 @@ def simulate(W, R, cash, cost=COST, band=0.0, start=DEV_START):
     w = np.zeros(m)
     B = np.zeros(m)                      # 자산별 매입 원가 (시작 자산 = 1 단위)
     u = 1.0
+    wsum = np.zeros(m)
     for j in range(n):
+        wsum += w
         g = float(w @ Rn[j]) + (1.0 - w.sum()) * cn[j]
         gross[j] = g
         cashw[j] = 1.0 - w.sum()
@@ -359,15 +404,22 @@ def simulate(W, R, cash, cost=COST, band=0.0, start=DEV_START):
     V = w * u
     df = pd.DataFrame({"gross": gross, "net": net, "turnover": turn, "cash": cashw}, index=R.index)
     return {"df": df, "realized": pd.DataFrame(real, index=R.index, columns=cols), "realized_pos": pd.Series(realpos, index=R.index),
-            "unreal": float((V - B).sum()), "unreal_pos": float(np.clip(V - B, 0, None).sum()), "u_end": u}
+            "avg_w": pd.Series(wsum / n, index=cols), "unreal": float((V - B).sum()), "unreal_pos": float(np.clip(V - B, 0, None).sum()), "u_end": u}
 
 
-def after_tax_cagr(sim, mode="overseas", extra_fee=0.0):
+DIV_YIELD = {"SPY": .018, "EFA": .025, "TLT": .028, "IEF": .022, "TIP": .02, "GLD": 0.0, "BTC": 0.0, "AGG": .03, "SHY": .02, "VNQ": .04,
+             "EWJ": .02, "EWG": .025, "EWU": .035, "EWY": .02, "EWA": .04, "EWC": .025, "EWQ": .028, "EWH": .035}   # 대략적인 배당률 (가정)
+US_DIV_WITHHOLDING = 0.15
+
+
+def after_tax_cagr(sim, mode="overseas", extra_fee=0.0, start_krw=START_KRW, div_tax=False):
     """세후 연수익률(청산 가정 포함). mode: 'overseas'(해외 직접투자: 한 해 실현 순이익에서 250만 원 공제 후 22%, 연말 납부, 손실 이월 없음)
     / 'kr_etf'(국내 상장 해외 ETF: 이익 난 매도마다 15.4%, 공제 없음, 손실 상계 없음, 보수 extra_fee 만큼 더 낮게).
     마지막에 전부 팔아 미실현 이익에도 같은 세금을 낸다고 본다. 시작 자산 1억 원 가정."""
     df = sim["df"]
     net = df["net"] - extra_fee / DAYS
+    if div_tax and mode == "overseas":                  # 미국 ETF 배당에서 미국이 먼저 15% 를 뗀다 (근사: 평균 비중 x 배당률)
+        net = net - US_DIV_WITHHOLDING * float(sum(DIV_YIELD.get(a, 0.0) * w for a, w in sim["avg_w"].items())) / DAYS
     u = (1 + net).cumprod()
     k = 1.0
     years = (df.index[-1] - df.index[0]).days / 365.25
@@ -377,18 +429,18 @@ def after_tax_cagr(sim, mode="overseas", extra_fee=0.0):
         uy = u[m]
         if mode == "overseas":
             r = float(sim["realized"].sum(axis=1)[m].sum())
-            tax = TAX_OVERSEAS * max(0.0, r * START_KRW * k - FREE_KRW)
+            tax = TAX_OVERSEAS * max(0.0, r * start_krw * k - FREE_KRW)
         else:
-            tax = TAX_KR_ETF * float(sim["realized_pos"][m].sum()) * START_KRW * k
-        end = START_KRW * k * float(uy.iloc[-1])
-        k = (end - tax) / (START_KRW * float(uy.iloc[-1]))
-    end = START_KRW * k * float(u.iloc[-1])
+            tax = TAX_KR_ETF * float(sim["realized_pos"][m].sum()) * start_krw * k
+        end = start_krw * k * float(uy.iloc[-1])
+        k = (end - tax) / (start_krw * float(uy.iloc[-1]))
+    end = start_krw * k * float(u.iloc[-1])
     if mode == "overseas":
-        tax_f = TAX_OVERSEAS * max(0.0, sim["unreal"] * START_KRW * k - FREE_KRW)
+        tax_f = TAX_OVERSEAS * max(0.0, sim["unreal"] * start_krw * k - FREE_KRW)
     else:
-        tax_f = TAX_KR_ETF * max(0.0, sim["unreal_pos"]) * START_KRW * k
+        tax_f = TAX_KR_ETF * max(0.0, sim["unreal_pos"]) * start_krw * k
     end -= tax_f
-    return float((end / START_KRW) ** (1 / years) - 1)
+    return float((end / start_krw) ** (1 / years) - 1)
 
 
 # ================================================================ 지표
@@ -687,7 +739,38 @@ def check_improvement(lab, name, spec, best_name, best_spec, mode="sharpe"):
     return r
 
 
-def run_round(lab, n, previous, weakest, proposals, mode="sharpe", log_path=None):
+def lock_fresh():
+    """신선한 시장 목록을 결과를 보기 전에 파일로 못 박는다 (이미 있으면 그대로)."""
+    if not FRESH_LOCK.exists():
+        FRESH_LOCK.write_text(json.dumps({"locked": time.strftime("%Y-%m-%d %H:%M:%S"), "markets": FRESH_MARKETS,
+                                          "how": "같은 규칙에서 SPY 만 이 시장 ETF 로 바꿔 개발 구간(2005~2023)에서 비교. 봉인 구간은 쓰지 않는다."},
+                                         ensure_ascii=False, indent=1), encoding="utf-8")
+    assert json.loads(FRESH_LOCK.read_text(encoding="utf-8"))["markets"] == FRESH_MARKETS
+
+
+FRESH_MIN_MEAN, FRESH_MIN_WINS = 0.01, 5      # 신선한 시장 8곳에서 평균 샤프가 0.01 이상 오르고 5곳 이상에서 올라야 한다
+
+
+def fresh_check(lab, spec, best_spec, loose=False):
+    """같은 규칙에서 SPY 를 신선한 시장 ETF 로 바꿔 후보와 현재 최선을 견준다 (개발 구간, 비용 후)."""
+    lock_fresh()
+    rows, ds = {}, []
+    for m in FRESH_MARKETS:
+        res = {}
+        for tag, sp in (("cand", spec), ("best", best_spec)):
+            t = json.loads(json.dumps(sp))
+            t["swap"] = dict(t.get("swap") or {}, SPY=m)
+            res[tag], _ = lab.evaluate(t, folds=False)
+        d = res["cand"]["sharpe"] - res["best"]["sharpe"]
+        rows[m] = {"sharpe": res["cand"]["sharpe"], "sharpe_best": res["best"]["sharpe"], "d_sharpe": d,
+                   "d_cagr": res["cand"]["cagr"] - res["best"]["cagr"], "d_mdd": res["cand"]["mdd"] - res["best"]["mdd"]}
+        ds.append(d)
+    out = {"markets": rows, "mean_d_sharpe": float(np.mean(ds)), "wins": int(sum(x > 0 for x in ds))}
+    out["pass"] = bool(out["mean_d_sharpe"] >= FRESH_MIN_MEAN and out["wins"] >= FRESH_MIN_WINS) if not loose else bool(out["mean_d_sharpe"] >= -0.03)
+    return out
+
+
+def run_round(lab, n, previous, weakest, proposals, mode="sharpe", log_path=None, fresh=False):
     """한 라운드: 현재 최선(lab.state['best'])과 제안들을 견주어 기록하고, 통과한 것 중 가장 나은 하나(또 합쳐 본 것)를 채택한다.
     proposals: [(이름, 규칙, 이유)]. 반환: 채택 결과 dict."""
     prior = [x for x in lab.state["rounds"] if x["round"] == n]
@@ -702,6 +785,11 @@ def run_round(lab, n, previous, weakest, proposals, mode="sharpe", log_path=None
         ref = prop[3] if len(prop) > 3 else None      # 비교 대상을 따로 줄 수 있다 (예: 다시 맞추는 주기까지 같게 한 대조군)
         m, _ = lab.register(n, name, spec, why)
         r = check_improvement(lab, name, spec, best["name"], ref or best["spec"], mode)
+        if fresh:
+            fc = fresh_check(lab, spec, ref or best["spec"], loose=mode != "sharpe")
+            r["fresh"] = fc
+            r["checks"]["신선한 시장 8곳에서도 나은가"] = fc["pass"]
+            r["pass"] = all(r["checks"].values())
         if ref:
             r["vs_control"] = True
             bm, _ = lab.evaluate(best["spec"], folds=False)
@@ -872,6 +960,57 @@ def _has_b50(spec):
     return any(_has_b50(e) for e in (s["ensemble"] or []))
 
 
+# ================================================================ 한국 투자자 판 (원화)
+
+def krw_data(D):
+    """달러 수익률을 원화 수익률로: (1+r)(1+환율변화)-1. 현금(미국 단기국채)도 원화로 환산."""
+    fx = D.extra["fx"].reindex(D.idx).ffill()
+    fr = fx.pct_change(fill_method=None).fillna(0.0)
+    R = (1 + D.R).mul(1 + fr, axis=0) - 1
+    cash = (1 + D.cash) * (1 + fr) - 1
+    px = (1 + R.fillna(0.0)).cumprod().where(R.ffill().notna())
+    return replace(D, R=R, cash=cash, px=px)
+
+
+SIZES_KRW = (10_000_000, 30_000_000, 100_000_000, 300_000_000)
+
+
+def korean_report(lab, spec_final, spec_base):
+    """같은 규칙을 원화로, 두 가지 보유 방식의 세후 수익을 비교한다.
+    (가) 미국 상장 ETF 직접(해외주식): 양도차익 연 250만 원 공제 후 22%, 배당은 미국이 15% 먼저 뗌.
+    (나) 국내 상장 ETF: 매매차익·분배금 15.4% (공제 없음), 보수 연 0.3% 더 (가정).
+    구간: 개발(2005~2023)과 지금까지(2005~최신, 참고용 — 규칙 선택에 쓰지 않음)."""
+    out = {"sizes_krw": list(SIZES_KRW), "periods": {}}
+    for tag, D0, end in (("개발 2005~2023", lab.D, DEV_END), ("지금까지 2005~최신", lab.full, None)):
+        Dk = krw_data(D0)
+        res = {}
+        for name, sp in (("최종 규칙(R6b)", spec_final), ("기본형(R2a)", spec_base), ("SPY 보유", SPY_BH)):
+            W = build_W(Dk, sp, lab.credit, None, DEV_START)
+            sim = simulate(W, Dk.R, Dk.cash, band=_norm(sp)["band"], start=DEV_START)
+            m = window_metrics(sim["df"], Dk.cash, DEV_START, end)
+            m["tax_overseas"] = {str(sz): after_tax_cagr(sim, "overseas", 0.0, sz, div_tax=True) for sz in SIZES_KRW}
+            m["tax_kr_etf"] = {str(sz): after_tax_cagr(sim, "kr_etf", KR_ETF_EXTRA_FEE, sz) for sz in SIZES_KRW}
+            res[name] = m
+        out["periods"][tag] = res
+    # 진짜 국내 상장 ETF 가 대용(미국 ETF 원화 환산)을 얼마나 따라가는지
+    kr = lab.full.extra["kr"]
+    Dk = krw_data(lab.full)
+    pairs = {"TIGER 미국S&P500 (360750) vs SPY": ("360750.KS", "SPY"), "KODEX 미국S&P500TR (379800) vs SPY": ("379800.KS", "SPY"),
+             "TIGER 미국채10년선물 (305080) vs IEF": ("305080.KS", "IEF"), "ACE KRX금현물 (411060) vs GLD": ("411060.KS", "GLD"),
+             "KODEX 골드선물(H) (132030) vs GLD(환헤지라 환율 차이 있음)": ("132030.KS", "GLD")}
+    tr = {}
+    for k, (kt, ut) in pairs.items():
+        a = kr[kt].pct_change(fill_method=None)
+        b = Dk.R[ut]
+        d = pd.concat([a, b], axis=1).dropna().loc[kr[kt].first_valid_index():]
+        d = d[(d.iloc[:, 0].abs() < 0.2)]
+        yrs = len(d) / DAYS
+        tr[k] = {"start": str(d.index[0].date()), "cagr_etf": float((1 + d.iloc[:, 0]).prod() ** (1 / yrs) - 1), "cagr_proxy": float((1 + d.iloc[:, 1]).prod() ** (1 / yrs) - 1),
+                 "corr_monthly": float(((1 + d).groupby(d.index.to_period("M")).prod() - 1).corr().iloc[0, 1])}
+    out["tracking"] = tr
+    return out
+
+
 def final_specs(lab):
     v = lab.state["variants"]
     pick = lambda n: v[n]["spec"]
@@ -922,6 +1061,13 @@ def dev_summary(lab, out_path=RESULTS_PATH, holdout=None):
                                 "same_period_fixed": {n: {k: m[k] for k in ("cagr", "sharpe", "mdd")} for n, m in fixed.items()}}
     res["track_b"] = lab.state.get("track_b", {})
     res["rounds"] = [{"round": r["round"], "best_after": r.get("best_after"), "improved": r.get("improved"), "track": r.get("track", "A")} for r in sorted(lab.state["rounds"], key=lambda r: r["round"])]
+    res["fresh_baseline"] = lab.state.get("fresh_baseline", {})
+    res["fresh_rounds"] = {str(r["round"]): {p["name"]: {"mean_d_sharpe": p["check"]["fresh"]["mean_d_sharpe"], "wins": p["check"]["fresh"]["wins"], "kept": p["kept"]}
+                                              for p in r["proposals"] if "fresh" in p["check"]} for r in lab.state["rounds"] if r["round"] >= 11}
+    res["korean"] = korean_report(lab, v["R6b 비트코인 5% (10개월 추세일 때만, 매달 5%로 맞춤)"]["spec"], v["R2a 주식40·장기채20·금20·중기채20"]["spec"])
+    res["n_trials_at_holdout"] = json.loads(LOCK_PATH.read_text(encoding="utf-8"))["n_trials"] if LOCK_PATH.exists() else None
+    if holdout is None and Path(out_path).exists():                  # 봉인 구간 결과는 한 번 연 것을 그대로 보존
+        holdout = json.loads(Path(out_path).read_text(encoding="utf-8")).get("holdout")
     if holdout is not None:
         res["holdout"] = holdout
     Path(out_path).write_text(json.dumps(clean(res), ensure_ascii=False, indent=1), encoding="utf-8")
