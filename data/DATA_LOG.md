@@ -205,3 +205,8 @@
 - 수집(`refresh-data/trends_staging/`, 읽기만 함) 1,058종목 중 5년 평균 5 미만 560종목을 제외(`data/trends_v6_excluded.csv`)하고 498종목을 `data/weekly_us_stock_search_v6.csv`, `ticker_groups_v6.csv`에 합쳤다 (ARW는 v5에 이미 있어 건너뜀). 급증 주 5,086건(485종목): `data/new_spikes_v6.csv` (v5와 같은 기본 급증 기준, 끝난 주만).
 - 뉴스: 1,648건 조사(원인 1,596·뉴스 없음 52; 실적 1,148·SEC 410·Google News 37·GDELT 1), 3,438건은 Google News·GDELT가 이 PC를 429로 제한해 **대기**(분류 파일에 넣지 않음). 헤드라인은 v5와 달리 사람 선별 없이 규칙만 써서 확신도 '낮음'. 새 종목 실적 이력 498종목을 `earnings_results.py`로 받았다. 상세 `docs/NEWS_V6.md`.
 - 이후 한 번에 이어가기: `python update_v6.py` (새 수집 CSV 합치기 → 새 종목 실적 → 급증 → 대기 뉴스 조회 → 분류 추가; 모두 멱등·재개 가능. 네트워크 없이 합치기만: `--no-news`).
+
+## 조사 종목 범위 확대 (시가총액 3억 달러 이상, 2026-12-13)
+- `build_universe.py` → `data/universe_300m.csv`: 미국 상장 보통주 중 시가총액 ≥ $300M, 가격 ≥ $5, 최근 60거래일 평균 거래대금 ≥ $1M (NASDAQ Trader 상장 목록 + yfinance). ETF·펀드·우선주·워런트·권리·유닛·SPAC·ADR 제외(이름 필터 + 빠져나간 50개 수동 제외). 2,690개 = 기존 S&P 1500 `old` 1,440 + 새로 넣은 `new` 1,250. 만든 날짜는 `built` 열.
+- 새 종목의 프로필은 `data/ticker_profiles.csv`, 주간 가격(10년)은 `data/weekly_prices.csv.gz`에 추가(10.1MB → 16.1MB). 한글명은 `data/korean_names.csv`에 49개 추가.
+- 크게 떨어질 확률 모델(`build_drop_model.py`)을 이 넓은 종목으로 2000년부터 다시 맞췄다(2022+ 비교는 docs/PREDICTION_RESEARCH.md가 아닌 `data/drop_scorecard.json`의 `check`).

@@ -50,7 +50,7 @@ def to_weekly(daily, symbol, today):
 def download(symbols, start):
     for attempt in range(RETRIES):
         try:
-            data = yf.download(symbols, start=start, auto_adjust=True, progress=False, threads=False,
+            data = yf.download(symbols, start=start, auto_adjust=True, progress=False, threads=True,
                                multi_level_index=True)
             if not data.empty:
                 return data
@@ -74,7 +74,8 @@ def main(argv=None):
     start = (today - pd.DateOffset(years=HISTORY_YEARS)).strftime("%Y-%m-%d")
     symbols = sorted(set(pd.read_csv(PROFILES, encoding="utf-8-sig")["symbol"]))
     old = pd.DataFrame(columns=COLUMNS) if args.refresh else load()
-    todo = [s for s in symbols if s not in set(old["symbol"])]
+    have = set(old["symbol"])
+    todo = [s for s in symbols if s not in have]
     frames, failed = [old], []
     for i in range(0, len(todo), BATCH):
         chunk = todo[i:i + BATCH]

@@ -31,3 +31,6 @@ desktop.ini
 
 # v5 뉴스 효과 분석 중간 결과
 /data/_effect_v5_*.pkl
+
+# 연구용 내려받은 원자료 캐시 (크다, 올리지 않는다)
+research/cache/

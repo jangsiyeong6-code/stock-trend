@@ -91,6 +91,55 @@ class FinnhubTests(TestCase):
 
 
 class TickerNewsAppTests(TestCase):
+    def setUp(self):
+        offline = patch("drop_model.fetch_prices", side_effect=RuntimeError("offline"))   # 하락 확률 카드는 네트워크 없이도 안내 문구로 끝난다
+        offline.start()
+        self.addCleanup(offline.stop)
+        no_credit = patch("drop_model.fetch_credit", return_value=None)
+        no_credit.start()
+        self.addCleanup(no_credit.stop)
+        import equity_search_view
+        for cached in (equity_search_view.live_prices, equity_search_view.live_credit):
+            cached.clear()
+
+    def test_drop_probability_card_replaces_the_up_probability(self):
+        import numpy as np
+        import pandas as pd
+        idx = pd.bdate_range("2025-01-01", periods=480)
+        rng = np.random.default_rng(0)
+        series = lambda s, v: pd.Series(100 * np.exp(np.cumsum(rng.normal(0, v, len(idx)))), index=idx)
+        prices = {"AMD": series(1, 0.02), "SPY": series(2, 0.01), "^VIX": pd.Series(18 + rng.normal(0, 1, len(idx)), index=idx)}
+        with (
+            patch("equity_search_view.find_listings", return_value=[AMD]),
+            patch("equity_search_view.SEC_WORKERS.submit", return_value=Future()),
+            patch("equity_market.prices", return_value=(BARS, None)),
+            patch("equity_market.history", return_value={"error": "fixture"}),
+            patch("drop_model.fetch_prices", return_value=prices),
+            patch("drop_model.fetch_credit", return_value=None),
+        ):
+            app = search(AppTest.from_file(APP).run(), "AMD")
+        self.assertFalse(app.exception)
+        self.assertIn("크게 떨어질 확률", [item.value for item in app.subheader])
+        text = " ".join(item.value for item in app.markdown)
+        self.assertIn("1주 안에 5% 넘게 떨어질 확률", text)
+        self.assertIn("6개월 안에 20% 넘게 떨어질 확률", text)
+        self.assertIn("전체 평균", text)
+        self.assertIn("평소 한 주에", text)
+        self.assertIn("신용 스프레드 자료를 받지 못해", text)
+        self.assertNotIn("상승 확률", text + " ".join(item.value for item in app.subheader))
+        self.assertNotIn("과거 예측 성적", [item.value for item in app.subheader])
+
+    def test_drop_probability_card_says_when_it_cannot_be_computed(self):
+        with (
+            patch("equity_search_view.find_listings", return_value=[AMD]),
+            patch("equity_search_view.SEC_WORKERS.submit", return_value=Future()),
+            patch("equity_market.prices", return_value=(BARS, None)),
+            patch("equity_market.history", return_value={"error": "fixture"}),
+        ):
+            app = search(AppTest.from_file(APP).run(), "AMD")
+        self.assertFalse(app.exception)
+        self.assertTrue(any("지금 계산할 수 없어요" in item.value for item in app.info))
+
     def test_amd_news_chart_and_summary_render_while_sec_is_pending_and_after_403(self):
         pending = Future()
         feed = ISSUER_FEEDS["AMD"][1]

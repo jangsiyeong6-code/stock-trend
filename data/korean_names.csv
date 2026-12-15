@@ -1,4 +1,4 @@
-symbol,korean_name,english_name,aliases
+﻿symbol,korean_name,english_name,aliases
 NVDA,엔비디아,NVIDIA Corporation,엔비|엔비디아주|nvidia|엔비다
 TSLA,테슬라,Tesla Inc.,테슬|일론머스크회사|전기차대장
 AAPL,애플,Apple Inc.,아이폰|사과
@@ -3333,11 +3333,58 @@ TBF,프로셰어즈 숏 20년+ 국채 ETF,ProShares Short 20+ Year Treasury,TBF|
 UVIX,볼라틸리티셰어스 2X 롱 VIX ETF,Volatility Shares 2x Long VIX Futures ETF,UVIX|VIX2배
 VXX,아이패스 S&P500 VIX 단기선물 ETN,iPath Series B S&P 500 VIX Short-Term Futures ETN,VXX
 ADSE,에이디에스텍에너지,ADS-TEC Energy PLC,
-BIOA,바이오에이지랩스,"BioAge Labs, Inc.",
+BIOA,바이오에이지 랩스,"BioAge Labs, Inc.",
 DTIL,프리시전바이오사이언시스,"Precision BioSciences, Inc.",
 IPSC,센추리테라퓨틱스,"Century Therapeutics, Inc.",
 NNBR,엔엔,"NN, Inc.",
 QSPC,퀀텀스페이스,"Quantum Space, Inc.",
-RXST,룩스사이트,"RxSight, Inc.",
+RXST,알엑스사이트,"RxSight, Inc.",
 SMDS,디에스스미스,DS Smith plc,
 TLWR,탈라와르,Talawar Tx Inc.,
+ACEL,액셀 엔터테인먼트,"Accel Entertainment, Inc.",
+ARCO,아르코스 도라도스,Arcos Dorados Holdings Inc.,맥도날드 남미
+ASBH,아메리칸 세이빙스 뱅크,"American Savings Bank, N.A.",
+BAM,브룩필드 에셋 매니지먼트,Brookfield Asset Management Ltd.,브룩필드자산운용
+BBUC,브룩필드 비즈니스 코퍼레이션,Brookfield Business Corporation,
+BEPC,브룩필드 리뉴어블 코퍼레이션,Brookfield Renewable Corporation,브룩필드재생에너지
+BF.A,브라운포먼 A,Brown-Forman Corporation Class A,잭다니엘
+BH.A,비글라리 홀딩스 A,Biglari Holdings Inc. Class A,스틸 아이언
+BIP,브룩필드 인프라스트럭처 파트너스,Brookfield Infrastructure Partners L.P.,브룩필드인프라
+BN,브룩필드 코퍼레이션,Brookfield Corporation,브룩필드
+CECO,세코 인바이런멘탈,CECO Environmental Corp.,
+CIGI,콜리어스 인터내셔널,Colliers International Group Inc.,콜리어스
+CMPS,컴퍼스 패스웨이즈,COMPASS Pathways Plc,
+CTRN,시티 트렌즈,"Citi Trends, Inc.",
+DDI,더블다운 인터랙티브,"DoubleDown Interactive Co., Ltd.",
+DDS,딜라즈,"Dillard's, Inc.",
+DHT,DHT 홀딩스,"DHT Holdings, Inc.",
+DOO,BRP,BRP Inc.,스키두|씨두
+ELVR,엘레브라 리튬,Elevra Lithium Limited,
+EROK,이글록 랜드,"EagleRock Land, LLC",
+FNV,프랑코 네바다,Franco-Nevada Corporation,
+GAIN,글래드스톤 인베스트먼트,Gladstone Investment Corporation,
+GFL,GFL 인바이런멘탈,GFL Environmental Inc.,
+GOOD,글래드스톤 커머셜,Gladstone Commercial Corporation,
+GOOS,캐나다 구스,Canada Goose Holdings Inc.,캐나다구스
+HEI.A,하이코 A,HEICO Corporation Class A,
+HESM,헤스 미드스트림,Hess Midstream LP,
+KODK,코닥,Eastman Kodak Company,이스트먼 코닥
+LEN.B,레나 B,Lennar Corporation Class B,레나
+LOGI,로지텍,Logitech International S.A.,로지텍인터내셔널
+LSPD,라이트스피드 커머스,Lightspeed Commerce Inc.,라이트스피드
+MFA,MFA 파이낸셜,"MFA Financial, Inc.",
+NBR,내버스 인더스트리즈,Nabors Industries Ltd.,
+NRP,내추럴 리소스 파트너스,Natural Resource Partners L.P.,
+OBK,오리진 뱅코프,"Origin Bancorp, Inc.",
+PAYP,페이페이,PayPay Corporation,
+PPHC,퍼블릭 폴리시 홀딩,"Public Policy Holding Company, Inc.",
+PWRL,파워로,Powerlaw Corp.,
+TJGC,TJGC 그룹,TJGC Group Limited,
+TNK,티키 탱커스,Teekay Tankers Ltd.,
+TRLV,트룰리브 캐너비스,Trulieve Cannabis Corp.,트룰리브
+VET,버밀리언 에너지,Vermilion Energy Inc.,
+VNDA,반다 파마슈티컬스,Vanda Pharmaceuticals Inc.,
+WBI,워터브리지 인프라스트럭처,WaterBridge Infrastructure LLC,
+SBR,사빈 로열티 트러스트,Sabine Royalty Trust,
+SFL,SFL 코퍼레이션,SFL Corporation Ltd.,
+SLN,사일런스 테라퓨틱스,Silence Therapeutics Plc,

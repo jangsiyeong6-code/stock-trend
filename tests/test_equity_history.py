@@ -164,4 +164,5 @@ class SummaryTests(TestCase):
         self.assertIn("3.0배", sections["거래량"])
         self.assertIn("중형주", sections["업종·시장"])
         self.assertIn("A 측이 B 인수", sections["뉴스"])
-        self.assertIn("60%", sections["다음에 볼 점"])
+        self.assertNotIn("60%", sections["다음에 볼 점"])      # 예전 상승 확률은 더 이상 요약에 넣지 않는다
+        self.assertNotIn("상승", sections["다음에 볼 점"])

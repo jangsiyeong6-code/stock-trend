@@ -209,12 +209,6 @@ def situation_summary(bars, current, brief, history=None):
     if earnings and (earnings.get("latest") or earnings.get("next")):
         sections.append(("실적", earnings_text(earnings)))
     watch = []
-    if history and history.get("probability"):
-        p = history["probability"]
-        watch.append(f"비슷한 과거 {p['n']}건 기준 다음 주 {'SPY 대비 ' if history.get('vs_spy', True) else ''}상승 {p['up'] * 100:.0f}% / 하락 {p['down'] * 100:.0f}% (과거 기준율, 예측 아님)")
-        pe = history.get("probability_earnings")
-        if pe:
-            watch.append(f"이번 주에 실적 발표가 있어 실적 주 사례만 보면 {pe['n']}건 중 상승 {pe['up'] * 100:.0f}% / 하락 {pe['down'] * 100:.0f}%")
     watch.append("관련 후속 공시·보도와 거래량이 유지되는지, 직전 고가·저가 부근에서 가격이 어떻게 반응하는지")
     sections.append(("다음에 볼 점", "; ".join(watch) + "."))
     return sections
