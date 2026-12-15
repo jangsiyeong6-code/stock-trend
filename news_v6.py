@@ -4,6 +4,7 @@
     python news_v6.py targets   # new_spikes_v6.csv -> news_v6_targets.csv (이미 있는 행은 그대로, 새 급증 주만 뒤에 더한다)
     python news_v6.py collect   # 1) 실적 이력 2) (실적 없는 주만) SEC EDGAR -> news_v6_evidence.jsonl
     python news_v6.py gnews     # 3) (1·2에서 원인이 안 나온 주만) Google News RSS -> news_v6_gnews.jsonl
+    python news_v6.py gdelt     # 3') Google News 대신(막혔을 때) GDELT DOC 2.0 -> news_v6_gdelt.jsonl, 5초에 1건
     python news_v6.py build     # news_classification_v3_v4.csv / news_sentiment_v3_v4.csv 에 차수=v6 행 추가, docs/NEWS_V6.md 작성
 
 news_v5 의 함수를 그대로 쓰고 경로·차수만 v6 로 바꾼다. v5 와 다른 한 가지: v5 는 사람이 Google News 헤드라인을 읽고 골랐지만,
@@ -12,6 +13,7 @@ v6 는 사람 선별 없이 규칙(fill_news_build.headline_cause 의 JUNK_TITLE
 실적·SEC 원인은 v5 와 똑같이 규칙으로 분류한다.
 """
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -35,6 +37,9 @@ nv.TARGETS = DATA / "news_v6_targets.csv"
 nv.EVIDENCE = DATA / "news_v6_evidence.jsonl"
 nv.GNEWS = DATA / "news_v6_gnews.jsonl"
 nv.TIMING = DATA / "news_v6_timing.json"
+GDELT = DATA / "news_v6_gdelt.jsonl"
+GDELT_GAP = 5.0            # 초 (GDELT 에 5초에 1건)
+GDELT_STOP_AFTER = 3       # 연달아 이만큼 실패하면 멈춘다 (오래 기다리지 않고 나머지는 대기로 두었다가 다음 실행에서)
 DOC = Path(__file__).parent / "docs" / "NEWS_V6.md"
 HEADLINE_CONFIDENCE = "낮음"
 
@@ -47,12 +52,16 @@ def headline_candidates(key, gn):
         if res:
             cat, tone = res
             out.append((9, dict(분류=cat, 요약=e["head"], 감성=tone, 근거=f"헤드라인: {e['head'][:50]}", 날짜=e["date"],
-                                출처=f"Google News · {e.get('domain', '')}", 링크=e["url"])))
+                                출처=f"{e.get('src', 'Google News')} · {e.get('domain', '')}", 링크=e["url"])))
     return out
 
 
 nv.headline_candidates = headline_candidates
 _read_jsonl = nv.read_jsonl
+
+
+def done_news_keys():
+    return {(r["종목"], r["주"]) for p in (nv.GNEWS, GDELT) for r in _read_jsonl(p)}
 
 
 def pending(rec, done_gnews):
@@ -63,9 +72,16 @@ def pending(rec, done_gnews):
 def read_jsonl(path):
     """build 가 증거를 읽을 때, 뉴스 조회가 끝나지 않은 주는 빼서 '뉴스 없음'으로 잘못 굳히지 않는다 (나중 실행에서 채워진다)."""
     rows = _read_jsonl(path)
+    if Path(path) == nv.GNEWS:               # Google News + GDELT 헤드라인을 같은 규칙으로 함께 본다
+        merged = {}
+        for p in (nv.GNEWS, GDELT):
+            for r in _read_jsonl(p):
+                m = merged.setdefault((r["종목"], r["주"]), {**r, "증거": []})
+                m["증거"] = m["증거"] + r["증거"]
+        return list(merged.values())
     if Path(path) != nv.EVIDENCE:
         return rows
-    done = {(r["종목"], r["주"]) for r in _read_jsonl(nv.GNEWS)}
+    done = done_news_keys()
     return [r for r in rows if not pending(r, done)]
 
 
@@ -89,6 +105,41 @@ def make_targets():
     print(f"조사 대상 {len(t)}개 -> {nv.TARGETS.name}")
 
 
+def collect_gdelt(limit=None):
+    """Google News 가 막혀서 GDELT DOC 2.0 으로 같은 헤드라인 단계를 대신한다. 5초에 1건, 429 는 짧게 두 번만 다시 해보고
+    연달아 실패하면 멈춘다 (진행은 news_v6_gdelt.jsonl 에 한 줄씩 저장, 다시 실행하면 이어서)."""
+    import functools
+    import time
+    fmn = nv.fmn
+    fmn.GDELT_GAP = GDELT_GAP
+    real_fetch = fmn.fetch
+    fmn.fetch = functools.partial(real_fetch, retries=2)
+    try:
+        done = done_news_keys()
+        todo = [r for r in nv.read_jsonl(nv.EVIDENCE) if pending(r, done)]
+        if limit:
+            todo = todo[:limit]
+        print(f"GDELT {len(todo)}개 남음", flush=True)
+        fails = 0
+        for i, rec in enumerate(todo, 1):
+            name = nv.gnews_name(rec)
+            res = fmn.gdelt_evidence(name, pd.Timestamp(rec["창"][0]), pd.Timestamp(rec["창"][1]))
+            if res is None:
+                fails += 1
+                print(f"GDELT 실패 {fails}/{GDELT_STOP_AFTER}: {rec['종목']} {rec['주']}", flush=True)
+                if fails >= GDELT_STOP_AFTER:
+                    print("GDELT 연속 실패, 중단 (나머지는 대기, 나중에 update_v6.py 다시 실행)", flush=True)
+                    return
+                continue
+            fails = 0
+            with open(GDELT, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"종목": rec["종목"], "주": rec["주"], "name": name, "증거": res}, ensure_ascii=False) + "\n")
+            if i % 20 == 0:
+                print(f"{i}/{len(todo)} {rec['종목']} {rec['주']} 헤드라인 {len(res)}건", flush=True)
+    finally:
+        fmn.fetch = real_fetch
+
+
 def write_doc():
     cls = pd.read_csv(nv.fnb.CLASS_FILE, encoding="utf-8-sig")
     sent = pd.read_csv(nv.fnb.SENT_FILE, encoding="utf-8-sig")
@@ -104,7 +155,7 @@ def write_doc():
 > `python update_v6.py` 한 번으로 새 종목 합치기 → 급증 계산 → 뉴스 조사를 이어서 한다 (끝난 것은 건너뜀). 규칙은 `docs/NEWS_V5.md`·`docs/NEWS_FILL.md`와 같다. AI/LLM 호출 없음.
 
 - 대상: `data/new_spikes_v6.csv` (검색 수집 후 합친 종목의 급증 주 전부), 목록 `data/news_v6_targets.csv`
-- **뉴스 조회 대기: {total - len(t)}건**: 실적·SEC 원인이 없어 Google News 조회가 필요한데 Google이 이 PC를 막아 못 했다. 분류 파일에는 넣지 않았다('뉴스 없음'과 구별). `python update_v6.py`를 나중에 다시 실행하면 이어서 조회하고 채운다.
+- **뉴스 조회 대기: {total - len(t)}건**: 실적·SEC 원인이 없어 헤드라인 조회(Google News 88건 이후 Google·GDELT 모두 이 PC를 429로 제한)가 필요한데 못 했다. 분류 파일에는 넣지 않았다('뉴스 없음'과 구별). `python update_v6.py`를 나중에 다시 실행하면 이어서 조회하고 채운다.
 - **원인 뉴스를 찾은 것: {len(found)}건 / {len(t)}건**, 조사했지만 뉴스 없음 {none}건 (분류 `data/news_classification_v3_v4.csv`, 차수=`v6`)
 - 감성 (`data/news_sentiment_v3_v4.csv`): 긍정 {tone['긍정']}, 부정 {tone['부정']}, 중립 {tone['중립']}
 
@@ -122,7 +173,7 @@ def write_doc():
 
 ## v5와 다른 점 (한계)
 
-- v5는 Google News 헤드라인을 사람이 읽고 골랐지만, v6는 사람 선별 없이 규칙(회사명이 제목에 있고 `JUNK_TITLE`에 걸리지 않음)만 쓴다. 이름이 같은 다른 대상·지역 소식 같은 오탐이 섞일 수 있어 헤드라인 원인은 확신도 "{HEADLINE_CONFIDENCE}"이고 감성은 제목 단어 규칙(`POS`/`NEG`)이다.
+- 헤드라인은 Google이 이 PC를 막아 GDELT DOC 2.0(영어 기사, 5초에 1건)으로 받았다 (Google News 88건은 이미 받은 것 그대로). v5는 Google News 헤드라인을 사람이 읽고 골랐지만, v6는 사람 선별 없이 규칙(회사명이 제목에 있고 `JUNK_TITLE`에 걸리지 않음)만 쓴다. 이름이 같은 다른 대상·지역 소식 같은 오탐이 섞일 수 있어 헤드라인 원인은 확신도 "{HEADLINE_CONFIDENCE}"이고 감성은 제목 단어 규칙(`POS`/`NEG`)이다.
 - 실적·SEC 원인은 v5와 같은 규칙이다. 실적 이력은 `earnings_results.py`로 새 종목을 받아 썼고, 받지 못한 종목은 SEC·뉴스만 본다.
 - 검색 급증과 같은 창에 있다는 것만 확인했고 인과는 아니다.
 """
@@ -137,7 +188,7 @@ def build():
         nv.read_jsonl = _read_jsonl
     cls = pd.read_csv(nv.fnb.CLASS_FILE, encoding="utf-8-sig")
     # 사람이 확인하지 않은 헤드라인 원인은 확신도를 낮게 둔다 (멱등: 이미 낮음이면 그대로)
-    is_head = (cls["차수"] == nv.VERSION) & cls["출처(날짜)"].fillna("").str.startswith("Google News")
+    is_head = (cls["차수"] == nv.VERSION) & cls["출처(날짜)"].fillna("").str.startswith(("Google News", "GDELT"))
     sent = pd.read_csv(nv.fnb.SENT_FILE, encoding="utf-8-sig")
     cls.loc[is_head, "확신도"] = HEADLINE_CONFIDENCE
     heads = set(zip(cls.loc[is_head, "종목"], cls.loc[is_head, nv.WEEK_COL]))
@@ -150,4 +201,4 @@ def build():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "collect"
     lim = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None
-    {"targets": make_targets, "collect": lambda: nv.collect(lim), "gnews": lambda: nv.collect_gnews(lim), "build": build, "doc": write_doc}[cmd]()
+    {"targets": make_targets, "collect": lambda: nv.collect(lim), "gnews": lambda: nv.collect_gnews(lim), "gdelt": lambda: collect_gdelt(lim), "build": build, "doc": write_doc}[cmd]()

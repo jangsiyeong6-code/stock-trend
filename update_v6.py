@@ -5,7 +5,8 @@
 Steps (each skips what is already done, so it is safe to run again and again, also while collect_trends.py is running):
   1. build_trends_v6.merge   new staging CSVs -> weekly_us_stock_search_v6 / ticker_groups_v6 / new_spikes_v6 (mean < 5 excluded)
   2. earnings_results.py     earnings history for the newly added tickers (Yahoo Finance)
-  3. news_v6 targets/collect/gnews/build   news cause + mood for the new spike weeks only (SEC EDGAR, Google News RSS)
+  3. news_v6 targets/collect/gdelt/build   news cause + mood for the new spike weeks only (earnings, SEC EDGAR, GDELT headlines;
+     Google News RSS only with --gnews). Weeks whose headlines could not be fetched stay pending (not 'no news') until a later run.
 Options: --no-news  stop after step 1 (offline); --no-earnings  skip step 2.
 """
 import sys
@@ -36,7 +37,9 @@ def main(argv):
         er.main(["--tickers", ",".join(todo)])
     n6.make_targets()
     n6.nv.collect()
-    n6.nv.collect_gnews()
+    if "--gnews" in argv:
+        n6.nv.collect_gnews()
+    n6.collect_gdelt()
     n6.build()
 
 
