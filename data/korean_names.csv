@@ -1,4 +1,4 @@
-symbol,korean_name,english_name,aliases
+﻿symbol,korean_name,english_name,aliases
 NVDA,엔비디아,NVIDIA Corporation,엔비|엔비디아주|nvidia|엔비다
 TSLA,테슬라,Tesla Inc.,테슬|일론머스크회사|전기차대장
 AAPL,애플,Apple Inc.,아이폰|사과
@@ -3332,6 +3332,15 @@ TBT,프로셰어즈 울트라숏 20년+ 국채 ETF,ProShares UltraShort 20+ Year
 TBF,프로셰어즈 숏 20년+ 국채 ETF,ProShares Short 20+ Year Treasury,TBF|국채인버스
 UVIX,볼라틸리티셰어스 2X 롱 VIX ETF,Volatility Shares 2x Long VIX Futures ETF,UVIX|VIX2배
 VXX,아이패스 S&P500 VIX 단기선물 ETN,iPath Series B S&P 500 VIX Short-Term Futures ETN,VXX
+ADSE,에이디에스텍에너지,ADS-TEC Energy PLC,
+BIOA,바이오에이지 랩스,"BioAge Labs, Inc.",
+DTIL,프리시전바이오사이언시스,"Precision BioSciences, Inc.",
+IPSC,센추리테라퓨틱스,"Century Therapeutics, Inc.",
+NNBR,엔엔,"NN, Inc.",
+QSPC,퀀텀스페이스,"Quantum Space, Inc.",
+RXST,알엑스사이트,"RxSight, Inc.",
+SMDS,디에스스미스,DS Smith plc,
+TLWR,탈라와르,Talawar Tx Inc.,
 ACEL,액셀 엔터테인먼트,"Accel Entertainment, Inc.",
 ARCO,아르코스 도라도스,Arcos Dorados Holdings Inc.,맥도날드 남미
 ASBH,아메리칸 세이빙스 뱅크,"American Savings Bank, N.A.",
@@ -3340,7 +3349,6 @@ BBUC,브룩필드 비즈니스 코퍼레이션,Brookfield Business Corporation,
 BEPC,브룩필드 리뉴어블 코퍼레이션,Brookfield Renewable Corporation,브룩필드재생에너지
 BF.A,브라운포먼 A,Brown-Forman Corporation Class A,잭다니엘
 BH.A,비글라리 홀딩스 A,Biglari Holdings Inc. Class A,스틸 아이언
-BIOA,바이오에이지 랩스,"BioAge Labs, Inc.",
 BIP,브룩필드 인프라스트럭처 파트너스,Brookfield Infrastructure Partners L.P.,브룩필드인프라
 BN,브룩필드 코퍼레이션,Brookfield Corporation,브룩필드
 CECO,세코 인바이런멘탈,CECO Environmental Corp.,
@@ -3371,7 +3379,6 @@ OBK,오리진 뱅코프,"Origin Bancorp, Inc.",
 PAYP,페이페이,PayPay Corporation,
 PPHC,퍼블릭 폴리시 홀딩,"Public Policy Holding Company, Inc.",
 PWRL,파워로,Powerlaw Corp.,
-RXST,알엑스사이트,"RxSight, Inc.",
 TJGC,TJGC 그룹,TJGC Group Limited,
 TNK,티키 탱커스,Teekay Tankers Ltd.,
 TRLV,트룰리브 캐너비스,Trulieve Cannabis Corp.,트룰리브

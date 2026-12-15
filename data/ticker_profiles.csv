@@ -1,6 +1,7 @@
 ﻿symbol,sector,industry,market_cap,as_of,index
 A,Healthcare,Diagnostics & Research,51958939648,2026-12-09,S&P 500
 AA,Basic Materials,Aluminum,9326056448,2026-12-09,S&P 400
+AAC,Financial Services,Shell Companies,492268768,2026-12-12,
 AADX,Industrials,Aerospace & Defense,1451553408,2026-12-13,
 AAL,Industrials,Airlines,7550537216,2026-12-09,S&P 400
 AAMI,Financial Services,Asset Management,3138770176,2026-12-08,S&P 600
@@ -13,19 +14,26 @@ AAUC,Basic Materials,Gold,3050257408,2026-12-13,
 ABBV,Healthcare,Drug Manufacturers - General,512891551744,2026-12-09,S&P 500
 ABCB,Financial Services,Banks - Regional,5015482368,2026-12-09,S&P 600
 ABCL,Healthcare,Biotechnology,3436020224,2026-12-13,
+ABEV,Consumer Defensive,Beverages - Brewers,40538861568,2026-12-12,
 ABG,Consumer Cyclical,Auto & Truck Dealerships,3520892160,2026-12-09,S&P 600
 ABM,Industrials,Specialty Business Services,3226147072,2026-12-09,S&P 600
 ABNB,Consumer Cyclical,Travel Services,109893058560,2026-12-09,S&P 500
 ABR,Real Estate,REIT - Mortgage,160337584,2026-12-09,S&P 600
 ABSI,Healthcare,Biotechnology,1819013376,2026-12-13,
 ABT,Healthcare,Medical Devices,186634027008,2026-12-09,S&P 500
+ABTC,Financial Services,Capital Markets,315320576,2026-12-12,
+ABUS,Healthcare,Biotechnology,634632320,2026-12-12,
+ABVX,Healthcare,Biotechnology,6304263680,2026-12-12,
 ABX,Financial Services,Insurance - Life,620594560,2026-12-13,
 ACA,Industrials,Engineering & Construction,7324280320,2026-12-09,S&P 600
 ACAD,Healthcare,Biotechnology,3183509760,2026-12-09,S&P 600
+ACCO,Industrials,Business Equipment & Supplies,456167072,2026-12-12,
 ACCV,Industrials,Electrical Equipment & Parts,2537999872,2026-12-13,
+ACDC,Energy,Oil & Gas Equipment & Services,543636416,2026-12-12,
 ACEL,Consumer Cyclical,Gambling,1088959232,2026-12-13,
 ACGL,Financial Services,Insurance - Diversified,34004377600,2026-12-09,S&P 500
 ACHC,Healthcare,Medical Care Facilities,3300782336,2026-12-09,S&P 600
+ACHR,Industrials,Aerospace & Defense,2997996032,2026-12-12,
 ACI,Consumer Defensive,Grocery Stores,5935135744,2026-12-09,S&P 400
 ACIC,Financial Services,Insurance - Property & Casualty,451138848,2026-12-13,
 ACIW,Technology,Software - Infrastructure,4694113792,2026-12-09,S&P 600
@@ -34,7 +42,9 @@ ACM,Industrials,Engineering & Construction,11039021056,2026-12-09,S&P 400
 ACMR,Technology,Semiconductor Equipment & Materials,2750038272,2026-12-09,S&P 600
 ACN,Technology,Information Technology Services,149302984704,2026-12-09,S&P 500
 ACNB,Financial Services,Banks - Regional,614637184,2026-12-13,
+ACRS,Healthcare,Biotechnology,571003712,2026-12-12,
 ACT,Financial Services,Insurance - Specialty,5858973696,2026-12-09,S&P 600
+ACTG,Industrials,Business Equipment & Supplies,412821632,2026-12-12,
 AD,Communication Services,Telecom Services,2996495872,2026-12-13,
 ADAM,Real Estate,REIT - Mortgage,419014016,2026-12-08,S&P 600
 ADBE,Technology,Software - Application,83642974208,2026-12-08,S&P 500
@@ -48,6 +58,7 @@ ADNT,Consumer Cyclical,Auto Parts,1112512768,2026-12-09,S&P 600
 ADP,Technology,Software - Application,126948704256,2026-12-09,S&P 500
 ADPT,Healthcare,Diagnostics & Research,4880582144,2026-12-13,
 ADRX,Healthcare,Biotechnology,1535581568,2026-12-13,
+ADSE,Industrials,Electrical Equipment & Parts,833812544,2026-12-12,
 ADSK,Technology,Software - Application,49836802048,2026-12-09,S&P 500
 ADT,Industrials,Security & Protection Services,7270664192,2026-12-09,S&P 600
 ADTN,Technology,Communication Equipment,455561664,2026-12-13,
@@ -61,13 +72,17 @@ AEM,Basic Materials,Gold,87863984128,2026-12-13,
 AEO,Consumer Cyclical,Apparel Retail,3303157504,2026-12-09,S&P 600
 AEP,Utilities,Utilities - Regulated Electric,68866244608,2026-12-09,S&P 500
 AER,Industrials,Rental & Leasing Services,26096240640,2026-12-13,
+AERO,Industrials,Airlines,2758045952,2026-12-12,
 AESI,Energy,Oil & Gas Equipment & Services,704575104,2026-12-09,S&P 600
 AEVA,Technology,Software - Infrastructure,665412544,2026-12-13,
 AFG,Financial Services,Insurance - Property & Casualty,12670601216,2026-12-09,S&P 400
 AFL,Financial Services,Insurance - Life,61652770816,2026-12-09,S&P 500
+AFRI,Consumer Defensive,Farm Products,326531808,2026-12-12,
 AFRM,Financial Services,Credit Services,22432552960,2026-12-13,
 AFYA,Consumer Defensive,Education & Training Services,983980160,2026-12-13,
 AG,Basic Materials,Silver,6005373440,2026-12-13,
+AGBK,Financial Services,Banks - Regional,1288395520,2026-12-12,
+AGCC,Consumer Defensive,Beverages - Wineries & Distilleries,323465952,2026-12-12,
 AGCO,Industrials,Farm & Heavy Construction Machinery,6785796096,2026-12-09,S&P 400
 AGEN,Healthcare,Biotechnology,308128736,2026-12-13,
 AGI,Basic Materials,Gold,11836911616,2026-12-13,
@@ -80,12 +95,17 @@ AGNT,Real Estate,Real Estate Services,392019392,2026-12-08,S&P 600
 AGO,Financial Services,Insurance - Specialty,3023413760,2026-12-09,S&P 600
 AGRO,Consumer Defensive,Farm Products,1131174528,2026-12-13,
 AGX,Industrials,Engineering & Construction,4140918016,2026-12-09,S&P 600
+AGXI,Industrials,Electrical Equipment & Parts,708415488,2026-12-12,
 AGYS,Technology,Software - Application,3265697024,2026-12-09,S&P 600
 AHCO,Healthcare,Medical Devices,1044418880,2026-12-09,S&P 600
+AHG,Healthcare,Medical Distribution,1092297856,2026-12-12,
 AHR,Real Estate,REIT - Healthcare Facilities,14391724032,2026-12-09,S&P 400
 AHRT,Real Estate,REIT - Diversified,583270720,2026-12-13,
+AI,Technology,Software - Infrastructure,813536896,2026-12-12,
+AIFU,Financial Services,Insurance Brokers,659812032,2026-12-12,
 AIG,Financial Services,Insurance - Diversified,40972222464,2026-12-09,S&P 500
 AII,Financial Services,Insurance - Property & Casualty,564340800,2026-12-13,
+AIIR,Consumer Defensive,Tobacco,1022463360,2026-12-12,
 AIN,Consumer Cyclical,Textile Manufacturing,1858401792,2026-12-09,S&P 600
 AIP,Technology,Semiconductors,897717888,2026-12-13,
 AIR,Industrials,Aerospace & Defense,4335347712,2026-12-08,S&P 600
@@ -98,6 +118,7 @@ AKTS,Healthcare,Biotechnology,870446400,2026-12-13,
 ALAB,Technology,Semiconductors,32696485888,2026-12-13,
 ALB,Basic Materials,Specialty Chemicals,9962391552,2026-12-08,S&P 500
 ALC,Healthcare,Medical Instruments & Supplies,35424694272,2026-12-13,
+ALEC,Healthcare,Biotechnology,477895392,2026-12-12,
 ALG,Industrials,Farm & Heavy Construction Machinery,1812088960,2026-12-08,S&P 600
 ALGM,Technology,Semiconductors,5480745984,2026-12-09,S&P 400
 ALGN,Healthcare,Medical Instruments & Supplies,10904347648,2026-12-09,S&P 500
@@ -113,18 +134,22 @@ ALLT,Technology,Software - Infrastructure,446193024,2026-12-13,
 ALLY,Financial Services,Credit Services,10950645760,2026-12-09,S&P 400
 ALM,Basic Materials,Other Industrial Metals & Mining,2059682944,2026-12-13,
 ALMR,Healthcare,Medical Devices,1708553728,2026-12-13,
+ALMS,Healthcare,Biotechnology,543949888,2026-12-12,
 ALNT,Technology,Electronic Components,1335037952,2026-12-13,
 ALNY,Healthcare,Biotechnology,22897969152,2026-12-13,
 ALRM,Technology,Software - Application,3334114560,2026-12-09,S&P 600
 ALRS,Financial Services,Banks - Regional,729006912,2026-12-13,
 ALSN,Consumer Cyclical,Auto Parts,10444151808,2026-12-08,S&P 400
 ALV,Consumer Cyclical,Auto Parts,8583918080,2026-12-09,S&P 400
+ALVO,Healthcare,Drug Manufacturers - Specialty & Generic,1056178432,2026-12-12,
 ALX,Real Estate,REIT - Retail,1212623872,2026-12-13,
 AM,Energy,Oil & Gas Midstream,10082225152,2026-12-09,S&P 400
 AMAL,Financial Services,Banks - Regional,1268401536,2026-12-13,
 AMAT,Technology,Semiconductor Equipment & Materials,247650009088,2026-12-08,S&P 500
 AMBA,Technology,Semiconductor Equipment & Materials,1379544448,2026-12-13,
+AMBP,Consumer Cyclical,Packaging & Containers,2653816064,2026-12-12,
 AMBQ,Technology,Semiconductors,1040269312,2026-12-13,
+AMC,Communication Services,Entertainment,3284784896,2026-12-12,
 AMCR,Consumer Cyclical,Packaging & Containers,20653740032,2026-12-08,S&P 500
 AMCX,Communication Services,Entertainment,387721152,2026-12-13,
 AMD,Technology,Semiconductors,709510103040,2026-12-08,S&P 500
@@ -148,6 +173,7 @@ AMSF,Financial Services,Insurance - Specialty,314968704,2026-12-09,S&P 600
 AMT,Real Estate,REIT - Specialty,86058287104,2026-12-09,S&P 500
 AMTB,Financial Services,Banks - Regional,1006400896,2026-12-13,
 AMTM,Industrials,Engineering & Construction,6172055552,2026-12-09,S&P 600
+AMX,Communication Services,Telecom Services,73092857856,2026-12-12,
 AMZN,Consumer Cyclical,Internet Retail,2760161624064,2026-12-08,S&P 500
 AN,Consumer Cyclical,Auto & Truck Dealerships,5650533888,2026-12-09,S&P 400
 ANAB,Healthcare,Biotechnology,1523357440,2026-12-13,
@@ -156,7 +182,10 @@ ANDG,Consumer Cyclical,Personal Services,943669696,2026-12-13,
 ANET,Technology,Computer Hardware,246312927232,2026-12-09,S&P 500
 ANF,Consumer Cyclical,Apparel Retail,7518347264,2026-12-08,S&P 400
 ANGO,Healthcare,Medical Instruments & Supplies,474374176,2026-12-13,
+ANGX,Communication Services,Entertainment,848907712,2026-12-12,
 ANIP,Healthcare,Drug Manufacturers - Specialty & Generic,1630862848,2026-12-09,S&P 600
+ANL,Healthcare,Biotechnology,645911296,2026-12-12,
+ANNX,Healthcare,Biotechnology,579922496,2026-12-12,
 ANRO,Healthcare,Biotechnology,1188477696,2026-12-13,
 ANT,Technology,Software - Application,1625918406656,2026-12-13,
 AON,Financial Services,Insurance Brokers,70493462528,2026-12-09,S&P 500
@@ -180,21 +209,29 @@ APPF,Technology,Software - Application,7669349888,2026-12-09,S&P 400
 APPN,Technology,Software - Infrastructure,3932510976,2026-12-13,
 APPS,Technology,Software - Application,922747200,2026-12-13,
 APTV,Consumer Cyclical,Auto Parts,7328981504,2026-12-09,S&P 500
+APXC,Basic Materials,Other Industrial Metals & Mining,60843608,2026-12-12,
 AQN,Utilities,Utilities - Diversified,4396503552,2026-12-13,
+AQST,Healthcare,Drug Manufacturers - Specialty & Generic,515319584,2026-12-12,
 AR,Energy,Oil & Gas E&P,11155179520,2026-12-09,S&P 400
 ARCB,Industrials,Trucking,2905261568,2026-12-09,S&P 600
 ARCO,Consumer Cyclical,Restaurants,1367203200,2026-12-13,
 ARDT,Healthcare,Medical Care Facilities,2364841216,2026-12-13,
+ARDX,Healthcare,Biotechnology,774227456,2026-12-12,
 ARE,Real Estate,REIT - Healthcare Facilities,6665127936,2026-12-08,S&P 500
 ARES,Financial Services,Asset Management,43814903808,2026-12-08,S&P 500
 ARHS,Consumer Cyclical,Specialty Retail,1508990464,2026-12-13,
 ARIS,Basic Materials,Gold,2907632384,2026-12-13,
+ARKO,Consumer Cyclical,Specialty Retail,381396416,2026-12-12,
+ARL,Real Estate,Real Estate Services,388456608,2026-12-12,
 ARLO,Industrials,Building Products & Equipment,1539308928,2026-12-09,S&P 600
+ARLP,Energy,Thermal Coal,2878097408,2026-12-12,
+ARM,Technology,Semiconductors,167936491520,2026-12-12,
 ARMK,Industrials,Specialty Business Services,15889855488,2026-12-09,S&P 400
 AROC,Energy,Oil & Gas Equipment & Services,4809961472,2026-12-09,S&P 600
 AROW,Financial Services,Banks - Regional,634271232,2026-12-13,
 ARQT,Healthcare,Biotechnology,4065529344,2026-12-13,
 ARR,Real Estate,REIT - Mortgage,1708261504,2026-12-08,S&P 600
+ARRY,Technology,Solar,603193216,2026-12-12,
 ARTNA,Utilities,Utilities - Regulated Water,330704992,2026-12-13,
 ARVN,Healthcare,Biotechnology,486553600,2026-12-13,
 ARW,Technology,Electronics & Computer Distribution,8860204032,2026-12-09,S&P 400
@@ -209,20 +246,28 @@ ASC,Industrials,Marine Shipping,734039040,2026-12-13,
 ASH,Basic Materials,Specialty Chemicals,3290156800,2026-12-09,S&P 400
 ASIC,Financial Services,Insurance - Property & Casualty,1217789568,2026-12-13,
 ASIX,Basic Materials,Chemicals,335716992,2026-12-13,
+ASM,Basic Materials,Other Precious Metals & Mining,649639040,2026-12-12,
 ASMB,Healthcare,Biotechnology,481010464,2026-12-13,
 ASML,Technology,Semiconductor Equipment & Materials,506095861760,2026-12-13,
 ASND,Healthcare,Biotechnology,17718028288,2026-12-13,
 ASO,Consumer Cyclical,Specialty Retail,3709512448,2026-12-09,S&P 600
 ASPE,Healthcare,Biotechnology,417744736,2026-12-13,
+ASPI,Basic Materials,Specialty Chemicals,417636288,2026-12-12,
+ASPN,Basic Materials,Specialty Chemicals,374909280,2026-12-12,
 ASR,Industrials,Airports & Air Services,7882530304,2026-12-13,
 ASST,Financial Services,Asset Management,1096986752,2026-12-13,
 ASTE,Industrials,Farm & Heavy Construction Machinery,852026752,2026-12-09,S&P 600
 ASTH,Healthcare,Medical Care Facilities,1490017792,2026-12-09,S&P 600
+ASTL,Basic Materials,Steel,482679840,2026-12-12,
 ASTS,Technology,Communication Equipment,9581406208,2026-12-13,
 ASUR,Technology,Software - Application,340314752,2026-12-13,
+ASX,Technology,Semiconductors,68876304384,2026-12-12,
+ATAT,Consumer Cyclical,Lodging,5785845760,2026-12-12,
 ATEC,Healthcare,Medical Devices,1062589504,2026-12-13,
 ATEN,Technology,Software - Infrastructure,3091933696,2026-12-09,S&P 600
+ATER,Consumer Cyclical,"Furnishings, Fixtures & Appliances",508051904,2026-12-12,
 ATEX,Communication Services,Telecom Services,2029730176,2026-12-13,
+ATHM,Communication Services,Internet Content & Information,2601710848,2026-12-12,
 ATI,Industrials,Metal Fabrication,26858940416,2026-12-08,S&P 400
 ATLC,Financial Services,Credit Services,1190526720,2026-12-13,
 ATMU,Consumer Cyclical,Auto Parts,4413466624,2026-12-09,S&P 600
@@ -237,7 +282,9 @@ AU,Basic Materials,Gold,39635914752,2026-12-13,
 AUB,Financial Services,Banks - Regional,4819424256,2026-12-09,S&P 600
 AUGO,Basic Materials,Gold,5905057792,2026-12-13,
 AUPH,Healthcare,Biotechnology,1945660544,2026-12-13,
+AUR,Consumer Cyclical,Auto Parts,6909932032,2026-12-12,
 AURA,Healthcare,Biotechnology,700420096,2026-12-13,
+AUXX,Basic Materials,Gold,348334880,2026-12-12,
 AVA,Utilities,Utilities - Diversified,3277391360,2026-12-09,S&P 600
 AVAH,Healthcare,Medical Care Facilities,2679885824,2026-12-13,
 AVAV,Industrials,Aerospace & Defense,5061742080,2026-12-09,S&P 400
@@ -246,6 +293,7 @@ AVBH,Financial Services,Banks - Regional,347817728,2026-12-13,
 AVBP,Healthcare,Biotechnology,587056896,2026-12-13,
 AVEX,Industrials,Aerospace & Defense,1176359296,2026-12-13,
 AVGO,Technology,Semiconductors,1480875442176,2026-12-08,S&P 500
+AVIR,Healthcare,Biotechnology,326837888,2026-12-12,
 AVLN,Healthcare,Biotechnology,1369926400,2026-12-13,
 AVNT,Basic Materials,Specialty Chemicals,4220308736,2026-12-09,S&P 400
 AVO,Consumer Defensive,Food Distribution,969723136,2026-12-13,
@@ -255,6 +303,7 @@ AVT,Technology,Electronics & Computer Distribution,6185709056,2026-12-09,S&P 400
 AVTR,Healthcare,Medical Instruments & Supplies,9340933120,2026-12-09,S&P 400
 AVTX,Healthcare,Biotechnology,411122144,2026-12-13,
 AVY,Consumer Cyclical,Packaging & Containers,13876738048,2026-12-09,S&P 500
+AVZO,Healthcare,Biotechnology,654604544,2026-12-12,
 AWI,Industrials,Building Products & Equipment,7552692224,2026-12-09,S&P 600
 AWK,Utilities,Utilities - Regulated Water,31507314688,2026-12-09,S&P 500
 AWR,Utilities,Utilities - Regulated Water,3554729728,2026-12-09,S&P 600
@@ -271,9 +320,11 @@ AYI,Industrials,Electrical Equipment & Parts,9444511744,2026-12-09,S&P 400
 AZN,Healthcare,Drug Manufacturers - General,286440292352,2026-12-13,
 AZO,Consumer Cyclical,Auto Parts,50059194368,2026-12-09,S&P 500
 AZTA,Healthcare,Medical Instruments & Supplies,2067297536,2026-12-09,S&P 600
+AZUL,Industrials,Airlines,832694912,2026-12-12,
 AZZ,Industrials,Specialty Business Services,3778199808,2026-12-09,S&P 600
 B,Basic Materials,Gold,57409310720,2026-12-13,
 BA,Industrials,Aerospace & Defense,128868204544,2026-12-09,S&P 500
+BABA,Consumer Cyclical,Internet Retail,217135955968,2026-12-12,
 BAC,Financial Services,Banks - Diversified,321135738880,2026-12-08,S&P 500
 BAH,Industrials,Consulting Services,13162521600,2026-12-09,S&P 400
 BALL,Consumer Cyclical,Packaging & Containers,17129785344,2026-12-09,S&P 500
@@ -288,8 +339,11 @@ BATRA,Communication Services,Entertainment,3993778944,2026-12-13,
 BATRK,Communication Services,Entertainment,3786092288,2026-12-13,
 BAX,Healthcare,Medical Instruments & Supplies,13795090432,2026-12-09,S&P 500
 BB,Technology,Software - Infrastructure,6193190400,2026-12-13,
+BBAI,Technology,Information Technology Services,823178560,2026-12-12,
 BBCP,Industrials,Engineering & Construction,490327968,2026-12-13,
+BBD,Financial Services,Banks - Regional,26573600768,2026-12-12,
 BBDC,Financial Services,Asset Management,821948992,2026-12-13,
+BBDO,Financial Services,Banks - Regional,24340523008,2026-12-12,
 BBIO,Healthcare,Biotechnology,17504798720,2026-12-13,
 BBNX,Healthcare,Medical Devices,1126485632,2026-12-13,
 BBSI,Industrials,Staffing & Employment Services,671719552,2026-12-13,
@@ -311,9 +365,11 @@ BCRX,Healthcare,Drug Manufacturers - Specialty & Generic,1856414208,2026-12-13,
 BCS,Financial Services,Banks - Diversified,68215865344,2026-12-13,
 BCSF,Financial Services,Asset Management,648036352,2026-12-13,
 BDC,Technology,Communication Equipment,3950861824,2026-12-09,S&P 400
+BDN,Real Estate,REIT - Office,501449888,2026-12-12,
 BDX,Healthcare,Medical Instruments & Supplies,58875404288,2026-12-09,S&P 500
 BE,Industrials,Electrical Equipment & Parts,54093352960,2026-12-09,S&P 500
 BEAM,Healthcare,Biotechnology,2891668480,2026-12-13,
+BEKE,Real Estate,Real Estate Services,20978280448,2026-12-12,
 BELFA,Technology,Electronic Components,2352870144,2026-12-13,
 BELFB,Technology,Electronic Components,2864916224,2026-12-13,
 BEN,Financial Services,Asset Management,17122624512,2026-12-09,S&P 500
@@ -330,6 +386,7 @@ BFST,Financial Services,Banks - Regional,921744448,2026-12-13,
 BG,Consumer Defensive,Farm Products,16983460864,2026-12-09,S&P 500
 BGC,Financial Services,Capital Markets,5371598848,2026-12-09,S&P 600
 BGIN,Technology,Computer Hardware,679947072,2026-12-13,
+BGS,Consumer Defensive,Packaged Foods,344036864,2026-12-12,
 BGSI,Consumer Cyclical,Auto & Truck Dealerships,2099554944,2026-12-13,
 BH,Consumer Cyclical,Restaurants,1336927232,2026-12-13,
 BH.A,Consumer Cyclical,Restaurants,1322389376,2026-12-13,
@@ -337,9 +394,12 @@ BHB,Financial Services,Banks - Regional,599219712,2026-12-13,
 BHC,Healthcare,Drug Manufacturers - Specialty & Generic,3207465728,2026-12-13,
 BHE,Technology,Electronic Components,2059547008,2026-12-09,S&P 600
 BHF,Financial Services,Insurance - Life,2035646336,2026-12-09,S&P 400
+BHP,Basic Materials,Other Industrial Metals & Mining,187891384320,2026-12-12,
 BHRB,Financial Services,Banks - Regional,1359034752,2026-12-13,
 BHVN,Healthcare,Biotechnology,2031740672,2026-12-13,
+BIDU,Communication Services,Internet Content & Information,22375002112,2026-12-12,
 BIIB,Healthcare,Drug Manufacturers - General,44510146560,2026-12-09,S&P 500
+BILI,Communication Services,Internet Content & Information,5044531200,2026-12-12,
 BILL,Technology,Software - Application,5318178816,2026-12-09,S&P 400
 BIO,Healthcare,Medical Devices,9812966400,2026-12-09,S&P 400
 BIOA,Healthcare,Drug Manufacturers - Specialty & Generic,335037536,2026-12-13,
@@ -357,6 +417,7 @@ BKV,Energy,Oil & Gas E&P,1207468928,2026-12-13,
 BL,Technology,Software - Application,1504819456,2026-12-09,S&P 600
 BLBD,Industrials,Farm & Heavy Construction Machinery,1340840704,2026-12-13,
 BLCO,Healthcare,Medical Instruments & Supplies,7185697280,2026-12-13,
+BLDP,Industrials,Electrical Equipment & Parts,372743776,2026-12-12,
 BLDR,Industrials,Building Products & Equipment,5820425728,2026-12-13,
 BLFS,Healthcare,Medical Instruments & Supplies,1888929920,2026-12-09,S&P 600
 BLK,Financial Services,Asset Management,172824526848,2026-12-09,S&P 500
@@ -365,8 +426,10 @@ BLLN,Healthcare,Diagnostics & Research,4182688000,2026-12-13,
 BLMN,Consumer Cyclical,Restaurants,857523904,2026-12-13,
 BLSH,Technology,Software - Infrastructure,3207362560,2026-12-13,
 BLSM,Healthcare,Biotechnology,320391872,2026-12-13,
+BLTE,Healthcare,Biotechnology,5218513408,2026-12-12,
 BLX,Financial Services,Banks - Regional,1809760384,2026-12-13,
 BLZE,Technology,Software - Infrastructure,553000000,2026-12-13,
+BMA,Financial Services,Banks - Regional,3495546880,2026-12-12,
 BMBL,Communication Services,Internet Content & Information,929148032,2026-12-13,
 BMI,Technology,Scientific & Technical Instruments,4705724928,2026-12-09,S&P 600
 BMNR,Financial Services,Capital Markets,7085160960,2026-12-13,
@@ -378,39 +441,58 @@ BN,Financial Services,Asset Management,92643385344,2026-12-13,
 BNED,Consumer Cyclical,Specialty Retail,550968576,2026-12-13,
 BNL,Real Estate,REIT - Diversified,3634083328,2026-12-09,S&P 600
 BNS,Financial Services,Banks - Diversified,96369172480,2026-12-13,
+BNTX,Healthcare,Biotechnology,21864785920,2026-12-12,
 BNY,Financial Services,Banks - Diversified,97227104256,2026-12-09,S&P 500
 BOBS,Consumer Cyclical,Specialty Retail,2544831232,2026-12-13,
 BOC,Industrials,Conglomerates,394003232,2026-12-13,
 BOH,Financial Services,Banks - Regional,2433690624,2026-12-09,S&P 600
 BOKF,Financial Services,Banks - Regional,6656123904,2026-12-13,
 BOOT,Consumer Cyclical,Apparel Retail,3925112832,2026-12-09,S&P 600
+BORR,Energy,Oil & Gas Drilling,1370901760,2026-12-12,
 BOX,Technology,Software - Infrastructure,6867828736,2026-12-09,S&P 600
 BP,Energy,Oil & Gas Integrated,107613265920,2026-12-13,
 BPOP,Financial Services,Banks - Regional,8365867008,2026-12-13,
 BR,Technology,Information Technology Services,22055151616,2026-12-09,S&P 500
 BRBR,Consumer Defensive,Packaged Foods,1941349376,2026-12-13,
+BRBS,Financial Services,Banks - Regional,310299904,2026-12-12,
 BRC,Industrials,Security & Protection Services,3694251008,2026-12-09,S&P 600
+BRCB,Consumer Cyclical,Restaurants,245579136,2026-12-12,
 BRK.A,Financial Services,Insurance - Diversified,1191741882368,2026-12-13,
 BRK.B,Financial Services,Insurance - Diversified,1221598642176,2026-12-09,S&P 500
 BRKR,Healthcare,Medical Devices,8937314304,2026-12-09,S&P 400
 BRO,Financial Services,Insurance Brokers,25037758464,2026-12-09,S&P 500
 BROS,Consumer Cyclical,Restaurants,4872416768,2026-12-09,S&P 400
 BRSL,Consumer Cyclical,Gambling,1553688320,2026-12-13,
+BRSP,Real Estate,REIT - Mortgage,410186464,2026-12-12,
 BRVE,Healthcare,Biotechnology,2259433728,2026-12-13,
 BRX,Real Estate,REIT - Retail,9312039936,2026-12-09,S&P 400
 BRZE,Technology,Software - Application,5340179456,2026-12-13,
+BSBR,Financial Services,Banks - Regional,34518925312,2026-12-12,
+BSM,Energy,Oil & Gas E&P,2777846528,2026-12-12,
 BSP,Technology,Software - Application,26840928256,2026-12-13,
 BSRR,Financial Services,Banks - Regional,484165280,2026-12-13,
 BSVN,Financial Services,Banks - Regional,560398528,2026-12-13,
 BSX,Healthcare,Medical Devices,63269511168,2026-12-09,S&P 500
 BSY,Technology,Software - Application,12935282688,2026-12-09,S&P 400
+BTBT,Financial Services,Capital Markets,174038560,2026-12-12,
+BTDR,Technology,Software - Application,820298624,2026-12-12,
+BTE,Energy,Oil & Gas E&P,2518496000,2026-12-12,
+BTG,Basic Materials,Gold,6441208832,2026-12-12,
+BTGO,Financial Services,Capital Markets,381727872,2026-12-12,
+BTI,Consumer Defensive,Tobacco,123537588224,2026-12-12,
+BTQ,Technology,Software - Infrastructure,285742816,2026-12-12,
 BTSG,Healthcare,Health Information Services,13685167104,2026-12-09,S&P 400
 BTU,Energy,Thermal Coal,1852270464,2026-12-09,S&P 600
+BULL,Technology,Software - Application,2016704640,2026-12-12,
+BUR,Financial Services,Asset Management,764192704,2026-12-12,
 BURL,Consumer Cyclical,Apparel Retail,13632334848,2026-12-09,S&P 400
 BUSE,Financial Services,Banks - Regional,2024078208,2026-12-13,
+BUUU,Industrials,Specialty Business Services,711632384,2026-12-12,
 BV,Industrials,Specialty Business Services,771400000,2026-12-13,
 BVS,Healthcare,Medical Devices,669677824,2026-12-13,
+BW,Industrials,Specialty Industrial Machinery,546876928,2026-12-12,
 BWA,Consumer Cyclical,Auto Parts,9987487744,2026-12-09,S&P 400
+BWAY,Healthcare,Medical Devices,389353760,2026-12-12,
 BWB,Financial Services,Banks - Regional,526667904,2026-12-13,
 BWFG,Financial Services,Banks - Regional,504107648,2026-12-13,
 BWIN,Financial Services,Insurance Brokers,4556398080,2026-12-13,
@@ -438,6 +520,7 @@ CALM,Consumer Defensive,Farm Products,3123538688,2026-12-09,S&P 600
 CALX,Technology,Software - Infrastructure,2080881408,2026-12-09,S&P 600
 CALY,Consumer Cyclical,Leisure,3158424576,2026-12-08,S&P 600
 CAMT,Technology,Semiconductor Equipment & Materials,3966505472,2026-12-13,
+CAPL,Energy,Oil & Gas Refining & Marketing,640929024,2026-12-12,
 CAR,Industrials,Rental & Leasing Services,4818665472,2026-12-09,S&P 400
 CARE,Financial Services,Banks - Regional,580889216,2026-12-13,
 CARG,Communication Services,Internet Content & Information,2981803008,2026-12-09,S&P 600
@@ -473,6 +556,8 @@ CCAP,Financial Services,Asset Management,357405728,2026-12-13,
 CCB,Financial Services,Banks - Regional,539021504,2026-12-13,
 CCBG,Financial Services,Banks - Regional,785438208,2026-12-13,
 CCC,Technology,Software - Application,4559956992,2026-12-13,
+CCCC,Healthcare,Biotechnology,453045344,2026-12-12,
+CCEC,Industrials,Marine Shipping,1231373440,2026-12-12,
 CCEP,Consumer Defensive,Beverages - Non-Alcoholic,51424342016,2026-12-13,
 CCI,Real Estate,REIT - Specialty,35995709440,2026-12-09,S&P 500
 CCJ,Energy,Uranium,27669409792,2026-12-13,
@@ -483,12 +568,14 @@ CCOI,Communication Services,Telecom Services,133642128,2026-12-09,S&P 600
 CCS,Real Estate,Real Estate - Development,1403513472,2026-12-09,S&P 600
 CCSI,Technology,Software - Infrastructure,720841792,2026-12-13,
 CCU,Consumer Defensive,Beverages - Brewers,1755120768,2026-12-13,
+CD,Financial Services,Capital Markets,431214912,2026-12-12,
 CDE,Basic Materials,Gold,13545330688,2026-12-09,S&P 400
 CDLR,Industrials,Engineering & Construction,1837443072,2026-12-13,
 CDNA,Healthcare,Diagnostics & Research,4264897792,2026-12-13,
 CDNS,Technology,Software - Application,79608332288,2026-12-08,S&P 500
 CDP,Real Estate,REIT - Office,3572320256,2026-12-09,S&P 400
 CDRE,Industrials,Aerospace & Defense,1415100544,2026-12-13,
+CDRO,Consumer Cyclical,Gambling,354665344,2026-12-12,
 CDW,Technology,Information Technology Services,22969907200,2026-12-08,S&P 500
 CE,Basic Materials,Chemicals,4963019776,2026-12-09,S&P 600
 CECO,Industrials,Pollution & Treatment Controls,3140660480,2026-12-13,
@@ -498,6 +585,8 @@ CELH,Consumer Defensive,Beverages - Non-Alcoholic,8624147456,2026-12-09,S&P 400
 CENT,Consumer Defensive,Packaged Foods,2214591232,2026-12-09,S&P 600
 CENTA,Consumer Defensive,Packaged Foods,1969361664,2026-12-09,S&P 600
 CENX,Basic Materials,Aluminum,2886644480,2026-12-09,S&P 600
+CEPU,Utilities,Utilities - Regulated Electric,1597082240,2026-12-12,
+CERS,Healthcare,Medical Devices,482670496,2026-12-12,
 CERT,Healthcare,Health Information Services,1682553728,2026-12-09,S&P 600
 CEVA,Technology,Semiconductors,727160192,2026-12-13,
 CF,Basic Materials,Agricultural Inputs,17008545792,2026-12-09,S&P 500
@@ -511,6 +600,7 @@ CGEM,Healthcare,Biotechnology,663491840,2026-12-13,
 CGNT,Technology,Software - Infrastructure,574868416,2026-12-13,
 CGNX,Technology,Scientific & Technical Instruments,8208430592,2026-12-09,S&P 400
 CGON,Healthcare,Biotechnology,7057087488,2026-12-13,
+CHA,Consumer Cyclical,Restaurants,2516168192,2026-12-12,
 CHCO,Financial Services,Banks - Regional,1867757696,2026-12-09,S&P 600
 CHCT,Real Estate,REIT - Healthcare Facilities,432527744,2026-12-13,
 CHD,Consumer Defensive,Household & Personal Products,26690504704,2026-12-09,S&P 500
@@ -527,24 +617,32 @@ CHTR,Communication Services,Telecom Services,32279412736,2026-12-09,S&P 500
 CHWY,Consumer Cyclical,Internet Retail,8206349824,2026-12-09,S&P 400
 CHYM,Technology,Software - Application,13787359232,2026-12-09,S&P 400
 CI,Healthcare,Healthcare Plans,70908542976,2026-12-09,S&P 500
+CIB,Financial Services,Banks - Regional,18704306176,2026-12-12,
 CIEN,Technology,Communication Equipment,37148160000,2026-12-09,S&P 500
 CIFR,Technology,Information Technology Services,3021137152,2026-12-13,
+CIG,Utilities,Utilities - Regulated Electric,5320868352,2026-12-12,
+CIG.C,Utilities,Utilities - Regulated Electric,8353191424,2026-12-12,
 CIGI,Real Estate,Real Estate Services,4623362560,2026-12-13,
 CIM,Real Estate,REIT - Mortgage,577616256,2026-12-13,
 CINF,Financial Services,Insurance - Property & Casualty,28652699648,2026-12-09,S&P 500
+CINT,Technology,Software - Infrastructure,362503488,2026-12-12,
 CIVB,Financial Services,Banks - Regional,515521952,2026-12-13,
+CIX,Industrials,Security & Protection Services,641784832,2026-12-12,
 CL,Consumer Defensive,Household & Personal Products,78816370688,2026-12-09,S&P 500
 CLB,Energy,Oil & Gas Equipment & Services,385831392,2026-12-13,
 CLBK,Financial Services,Banks - Regional,2741302784,2026-12-13,
 CLBT,Technology,Software - Infrastructure,2830100224,2026-12-13,
+CLDT,Real Estate,REIT - Hotel & Motel,768833344,2026-12-12,
 CLDX,Healthcare,Biotechnology,2480087040,2026-12-13,
 CLF,Basic Materials,Steel,6350610432,2026-12-09,S&P 400
 CLFD,Technology,Communication Equipment,358114336,2026-12-13,
 CLH,Industrials,Waste Management,15207285760,2026-12-09,S&P 400
 CLMB,Technology,Electronics & Computer Distribution,795015872,2026-12-13,
 CLMT,Basic Materials,Specialty Chemicals,2387305216,2026-12-13,
+CLOV,Healthcare,Healthcare Plans,2098849408,2026-12-12,
 CLS,Technology,Electronic Components,25516201984,2026-12-13,
 CLSK,Financial Services,Capital Markets,1154058112,2026-12-09,S&P 600
+CLVT,Technology,Information Technology Services,1298996992,2026-12-12,
 CLX,Consumer Defensive,Household & Personal Products,13682386944,2026-12-09,S&P 500
 CLYM,Healthcare,Biotechnology,691935680,2026-12-13,
 CM,Financial Services,Banks - Diversified,92710166528,2026-12-13,
@@ -582,6 +680,7 @@ CNXC,Technology,Information Technology Services,1988676480,2026-12-09,S&P 600
 CNXN,Technology,Electronics & Computer Distribution,2119183232,2026-12-09,S&P 600
 COAG,Healthcare,Biotechnology,1982779648,2026-12-13,
 COCO,Consumer Defensive,Beverages - Non-Alcoholic,3401006080,2026-12-08,S&P 600
+CODI,Industrials,Conglomerates,1042018176,2026-12-12,
 COF,Financial Services,Credit Services,104549474304,2026-12-09,S&P 500
 COFS,Financial Services,Banks - Regional,482193568,2026-12-13,
 COGT,Healthcare,Biotechnology,4332461568,2026-12-13,
@@ -603,8 +702,10 @@ CORZ,Technology,Software - Infrastructure,3476928512,2026-12-13,
 COSO,Financial Services,Banks - Regional,301525408,2026-12-13,
 COST,Consumer Defensive,Discount Stores,485993250816,2026-12-08,S&P 500
 COTY,Consumer Defensive,Household & Personal Products,3904261888,2026-12-09,S&P 600
+COUR,Consumer Defensive,Education & Training Services,934676992,2026-12-12,
 CP,Industrials,Railroads,78438514688,2026-12-13,
 CPA,Industrials,Airlines,6457132032,2026-12-13,
+CPAC,Basic Materials,Building Materials,689252032,2026-12-12,
 CPAY,Technology,Software - Infrastructure,29421602816,2026-12-09,S&P 500
 CPB,Consumer Defensive,Packaged Foods,6884967424,2026-12-09,S&P 600
 CPF,Financial Services,Banks - Regional,885440256,2026-12-09,S&P 600
@@ -614,6 +715,7 @@ CPRI,Consumer Cyclical,Luxury Goods,1716638592,2026-12-13,
 CPRT,Industrials,Specialty Business Services,27291095040,2026-12-09,S&P 500
 CPS,Consumer Cyclical,Auto Parts,313488608,2026-12-13,
 CPT,Real Estate,REIT - Residential,9759909888,2026-12-09,S&P 500
+CQP,Energy,Oil & Gas Midstream,28317374464,2026-12-12,
 CR,Industrials,Specialty Industrial Machinery,12774766592,2026-12-09,S&P 400
 CRAI,Industrials,Consulting Services,1462442880,2026-12-13,
 CRBG,Financial Services,Asset Management,14895027200,2026-12-08,S&P 400
@@ -621,6 +723,7 @@ CRC,Energy,Oil & Gas E&P,3870451968,2026-12-09,S&P 600
 CRCL,Financial Services,Capital Markets,11308861440,2026-12-13,
 CRCT,Technology,Computer Hardware,1951735936,2026-12-13,
 CRDO,Technology,Semiconductors,16713838592,2026-12-13,
+CRESY,Industrials,Conglomerates,582303296,2026-12-12,
 CRGY,Energy,Oil & Gas E&P,5138552832,2026-12-09,S&P 600
 CRH,Basic Materials,Building Materials,61241139200,2026-12-09,S&P 500
 CRI,Consumer Cyclical,Apparel Retail,1198743936,2026-12-09,S&P 600
@@ -628,7 +731,9 @@ CRK,Energy,Oil & Gas E&P,3416195072,2026-12-09,S&P 600
 CRL,Healthcare,Diagnostics & Research,16483608576,2026-12-08,S&P 500
 CRM,Technology,Software - Application,143447162880,2026-12-08,S&P 500
 CRMD,Healthcare,Biotechnology,422344768,2026-12-13,
+CRML,Basic Materials,Other Industrial Metals & Mining,442820768,2026-12-12,
 CRNC,Technology,Software - Application,387349472,2026-12-13,
+CRON,Healthcare,Drug Manufacturers - Specialty & Generic,1106743296,2026-12-12,
 CROX,Consumer Cyclical,Footwear & Accessories,7238501888,2026-12-09,S&P 400
 CRS,Industrials,Aerospace & Defense,14479299584,2026-12-09,S&P 400
 CRSP,Healthcare,Biotechnology,4169094912,2026-12-13,
@@ -641,6 +746,7 @@ CRWD,Technology,Software - Infrastructure,269882310656,2026-12-09,S&P 500
 CRWV,Technology,Software - Infrastructure,22947373056,2026-12-13,
 CSCO,Technology,Communication Equipment,467929169920,2026-12-09,S&P 500
 CSGP,Real Estate,Real Estate Services,13747866624,2026-12-09,S&P 500
+CSHR,Financial Services,Capital Markets,384798208,2026-12-12,
 CSL,Industrials,Building Products & Equipment,15829693440,2026-12-09,S&P 400
 CSQR,Technology,Information Technology Services,2524504832,2026-12-13,
 CSR,Real Estate,REIT - Residential,1943787648,2026-12-09,S&P 600
@@ -655,6 +761,7 @@ CTBI,Financial Services,Banks - Regional,1145471744,2026-12-13,
 CTEV,Healthcare,Health Information Services,382645920,2026-12-13,
 CTGO,Basic Materials,Gold,345672928,2026-12-13,
 CTKB,Healthcare,Medical Devices,827862528,2026-12-13,
+CTMX,Healthcare,Biotechnology,462170432,2026-12-12,
 CTNM,Healthcare,Biotechnology,376951808,2026-12-13,
 CTO,Real Estate,REIT - Diversified,743033664,2026-12-13,
 CTOS,Industrials,Rental & Leasing Services,2139972864,2026-12-13,
@@ -665,6 +772,7 @@ CTS,Technology,Electronic Components,1648586752,2026-12-09,S&P 600
 CTSH,Technology,Information Technology Services,29048039424,2026-12-09,S&P 500
 CTVA,Basic Materials,Agricultural Inputs,5178426880,2026-12-09,S&P 400
 CTY,Healthcare,Biotechnology,1294204544,2026-12-13,
+CUB,Financial Services,Shell Companies,288183616,2026-12-12,
 CUBE,Real Estate,REIT - Industrial,10088435712,2026-12-08,S&P 400
 CUBI,Financial Services,Banks - Regional,2417885184,2026-12-09,S&P 600
 CURB,Real Estate,REIT - Retail,3486058240,2026-12-09,S&P 600
@@ -685,6 +793,7 @@ CW,Industrials,Aerospace & Defense,16762500096,2026-12-09,S&P 400
 CWBC,Financial Services,Banks - Regional,600839872,2026-12-13,
 CWCO,Utilities,Utilities - Regulated Water,399908832,2026-12-13,
 CWEN,Utilities,Utilities - Renewable,3915163136,2026-12-08,S&P 600
+CWH,Consumer Cyclical,Auto & Truck Dealerships,465102592,2026-12-12,
 CWK,Real Estate,Real Estate Services,3210915328,2026-12-09,S&P 600
 CWST,Industrials,Waste Management,6283268096,2026-12-09,S&P 600
 CWT,Utilities,Utilities - Regulated Water,3157051904,2026-12-09,S&P 600
@@ -702,12 +811,15 @@ DAC,Industrials,Marine Shipping,2693951744,2026-12-13,
 DAKT,Technology,Electronic Components,670471680,2026-12-13,
 DAL,Industrials,Airlines,51948761088,2026-12-09,S&P 500
 DAN,Consumer Cyclical,Auto Parts,1924208000,2026-12-09,S&P 600
+DAO,Consumer Defensive,Education & Training Services,2071296640,2026-12-12,
 DAR,Consumer Defensive,Packaged Foods,7458574336,2026-12-09,S&P 400
 DASH,Consumer Cyclical,Internet Retail,78732959744,2026-12-08,S&P 500
 DAVE,Technology,Software - Application,3063235840,2026-12-09,S&P 600
 DB,Financial Services,Banks - Regional,57532940288,2026-12-13,
 DBD,Technology,Software - Application,1758241536,2026-12-09,S&P 600
+DBVT,Healthcare,Biotechnology,539983936,2026-12-12,
 DBX,Technology,Software - Infrastructure,8400628224,2026-12-09,S&P 400
+DC,Basic Materials,Gold,547526976,2026-12-12,
 DCBO,Technology,Software - Application,855932032,2026-12-13,
 DCH,Consumer Cyclical,Auto Parts,946966528,2026-12-09,S&P 600
 DCI,Industrials,Specialty Industrial Machinery,10316057600,2026-12-09,S&P 400
@@ -716,6 +828,7 @@ DCOM,Financial Services,Banks - Regional,1608591872,2026-12-09,S&P 600
 DCTH,Healthcare,Medical Devices,720113024,2026-12-13,
 DD,Basic Materials,Specialty Chemicals,20758540288,2026-12-09,S&P 500
 DDI,Communication Services,Electronic Gaming & Multimedia,800288064,2026-12-13,
+DDL,Consumer Defensive,Grocery Stores,378276832,2026-12-12,
 DDOG,Technology,Software - Application,69858123776,2026-12-09,S&P 500
 DDS,Consumer Cyclical,Department Stores,7278664192,2026-12-13,
 DE,Industrials,Farm & Heavy Construction Machinery,174951841792,2026-12-09,S&P 500
@@ -730,8 +843,10 @@ DFIN,Technology,Software - Application,1563719936,2026-12-09,S&P 600
 DFTX,Healthcare,Biotechnology,4230208000,2026-12-13,
 DG,Consumer Defensive,Discount Stores,29813346304,2026-12-09,S&P 500
 DGICA,Financial Services,Insurance - Property & Casualty,639874496,2026-12-13,
+DGICB,Financial Services,Insurance - Property & Casualty,1289852288,2026-12-12,
 DGII,Technology,Communication Equipment,2179611392,2026-12-09,S&P 600
 DGX,Healthcare,Diagnostics & Research,29822736384,2026-12-09,S&P 500
+DHC,Real Estate,REIT - Healthcare Facilities,1901428608,2026-12-12,
 DHI,Consumer Cyclical,Residential Construction,39002054656,2026-12-09,S&P 500
 DHR,Healthcare,Diagnostics & Research,164193533952,2026-12-09,S&P 500
 DHT,Energy,Oil & Gas Midstream,3837584896,2026-12-13,
@@ -740,7 +855,9 @@ DINO,Energy,Oil & Gas Refining & Marketing,14806994944,2026-12-09,S&P 400
 DIOD,Technology,Semiconductors,3654653440,2026-12-09,S&P 600
 DIS,Communication Services,Entertainment,227065479168,2026-12-08,S&P 500
 DJCO,Technology,Software - Application,680625600,2026-12-13,
+DJT,Communication Services,Internet Content & Information,885401856,2026-12-12,
 DK,Energy,Oil & Gas Refining & Marketing,3214974720,2026-12-13,
+DKL,Energy,Oil & Gas Refining & Marketing,2880173568,2026-12-12,
 DKNG,Consumer Cyclical,Gambling,8241735168,2026-12-13,
 DKS,Consumer Cyclical,Specialty Retail,11791411200,2026-12-09,S&P 400
 DLB,Industrials,Specialty Business Services,5142416896,2026-12-09,S&P 400
@@ -750,11 +867,14 @@ DLTR,Consumer Defensive,Discount Stores,27872122880,2026-12-09,S&P 500
 DLX,Industrials,Conglomerates,961459392,2026-12-09,S&P 600
 DMAC,Healthcare,Biotechnology,593367552,2026-12-13,
 DMC,Consumer Defensive,Farm Products,1167376128,2026-12-09,S&P 600
+DMLP,Energy,Oil & Gas E&P,1268100096,2026-12-12,
 DMRA,Healthcare,Biotechnology,1611999616,2026-12-13,
 DNA,Healthcare,Biotechnology,438811968,2026-12-13,
 DNLI,Healthcare,Biotechnology,3648212736,2026-12-13,
+DNN,Energy,Uranium,1675073920,2026-12-12,
 DNOW,Industrials,Industrial Distribution,2401240576,2026-12-09,S&P 600
 DNTH,Healthcare,Biotechnology,5671252992,2026-12-13,
+DNUT,Consumer Defensive,Grocery Stores,473655008,2026-12-12,
 DOC,Real Estate,REIT - Healthcare Facilities,14600237056,2026-12-09,S&P 500
 DOCN,Technology,Software - Infrastructure,9103454208,2026-12-09,S&P 400
 DOCS,Healthcare,Health Information Services,5280027648,2026-12-09,S&P 400
@@ -767,15 +887,21 @@ DOW,Basic Materials,Chemicals,20826083328,2026-12-08,S&P 500
 DOX,Technology,Software - Infrastructure,4415696384,2026-12-13,
 DPC,Industrials,Aerospace & Defense,5118204928,2026-12-13,
 DPZ,Consumer Cyclical,Restaurants,11878436864,2026-12-09,S&P 500
+DQ,Technology,Semiconductor Equipment & Materials,608995200,2026-12-12,
+DRD,Basic Materials,Gold,1994664960,2026-12-12,
 DRH,Real Estate,REIT - Hotel & Motel,3089341952,2026-12-09,S&P 600
 DRI,Consumer Cyclical,Restaurants,27131746304,2026-12-09,S&P 500
 DRS,Industrials,Aerospace & Defense,9795658752,2026-12-13,
 DRTS,Healthcare,Biotechnology,1152390272,2026-12-13,
 DRUG,Healthcare,Biotechnology,325514016,2026-12-13,
+DRVN,Consumer Cyclical,Auto & Truck Dealerships,1765283968,2026-12-12,
 DSGN,Healthcare,Biotechnology,578247616,2026-12-13,
 DSGX,Technology,Software - Application,7483996672,2026-12-13,
+DSP,Technology,Software - Application,723359552,2026-12-12,
+DSX,Industrials,Marine Shipping,319025408,2026-12-12,
 DT,Technology,Software - Application,14470592512,2026-12-09,S&P 400
 DTE,Utilities,Utilities - Regulated Electric,28505853952,2026-12-09,S&P 500
+DTIL,Healthcare,Biotechnology,279791936,2026-12-12,
 DTM,Energy,Oil & Gas Midstream,12382616576,2026-12-08,S&P 400
 DUK,Utilities,Utilities - Regulated Electric,102297722880,2026-12-09,S&P 500
 DUOL,Technology,Software - Application,7581074944,2026-12-09,S&P 400
@@ -793,23 +919,30 @@ EAT,Consumer Cyclical,Restaurants,8846726144,2026-12-09,S&P 400
 EBAY,Consumer Cyclical,Internet Retail,47679791104,2026-12-09,S&P 500
 EBC,Financial Services,Banks - Regional,4496717312,2026-12-09,S&P 600
 EBF,Industrials,Specialty Business Services,476480736,2026-12-13,
+EC,Energy,Oil & Gas Integrated,26170775552,2026-12-12,
 ECG,Industrials,Engineering & Construction,4175516160,2026-12-09,S&P 600
 ECHO,Communication Services,Telecom Services,27107524608,2026-12-09,S&P 500
 ECL,Basic Materials,Specialty Chemicals,86353223680,2026-12-09,S&P 500
 ECO,Industrials,Marine Shipping,3102097920,2026-12-13,
 ECPG,Financial Services,Credit Services,2161753088,2026-12-08,S&P 600
 ECVT,Basic Materials,Specialty Chemicals,1009036864,2026-12-13,
+ECX,Consumer Cyclical,Auto Parts,352198432,2026-12-12,
 ED,Utilities,Utilities - Regulated Electric,44764790784,2026-12-09,S&P 500
+EDN,Utilities,Utilities - Regulated Electric,634639616,2026-12-12,
+EDU,Consumer Defensive,Education & Training Services,7303443968,2026-12-12,
 EE,Energy,Oil & Gas Midstream,4247703040,2026-12-13,
 EEFT,Technology,Software - Infrastructure,2480532736,2026-12-09,S&P 400
 EFC,Real Estate,REIT - Mortgage,1476551040,2026-12-09,S&P 600
 EFOR,Technology,Information Technology Services,1528714496,2026-12-09,S&P 600
 EFSC,Financial Services,Banks - Regional,1929035776,2026-12-13,
 EFX,Industrials,Consulting Services,21142663168,2026-12-09,S&P 500
+EFXT,Energy,Oil & Gas Equipment & Services,2334607104,2026-12-12,
 EG,Financial Services,Insurance - Reinsurance,15374695424,2026-12-09,S&P 500
 EGBN,Financial Services,Banks - Regional,931857984,2026-12-09,S&P 600
+EGG,Industrials,Consulting Services,328220960,2026-12-12,
 EGO,Basic Materials,Gold,7894488064,2026-12-13,
 EGP,Real Estate,REIT - Industrial,10639313920,2026-12-09,S&P 400
+EGY,Energy,Oil & Gas E&P,468103392,2026-12-12,
 EHC,Healthcare,Medical Care Facilities,13480222720,2026-12-08,S&P 400
 EIG,Financial Services,Insurance - Specialty,742097600,2026-12-09,S&P 600
 EIX,Utilities,Utilities - Regulated Electric,24524414976,2026-12-09,S&P 500
@@ -818,17 +951,21 @@ ELAN,Healthcare,Drug Manufacturers - Specialty & Generic,14247570432,2026-12-09,
 ELE,Basic Materials,Gold,1060733952,2026-12-13,
 ELF,Consumer Defensive,Household & Personal Products,7190282752,2026-12-09,S&P 400
 ELMT,Industrials,Aerospace & Defense,541165632,2026-12-13,
+ELPC,Utilities,Utilities - Regulated Electric,7683867648,2026-12-12,
+ELRY,Industrials,Aerospace & Defense,435552896,2026-12-12,
 ELS,Real Estate,REIT - Residential,12658493440,2026-12-09,S&P 400
 ELV,Healthcare,Healthcare Plans,82273001472,2026-12-09,S&P 500
 ELVN,Healthcare,Biotechnology,3615729152,2026-12-13,
 ELVR,Basic Materials,Other Industrial Metals & Mining,352409088,2026-12-13,
 EMA,Utilities,Utilities - Regulated Electric,15926777856,2026-12-13,
+EMAT,Basic Materials,Other Industrial Metals & Mining,404387392,2026-12-12,
 EMBC,Healthcare,Medical Instruments & Supplies,433117664,2026-12-13,
 EMBJ,Industrials,Aerospace & Defense,13966167040,2026-12-13,
 EME,Industrials,Engineering & Construction,28230635520,2026-12-09,S&P 500
 EMN,Basic Materials,Specialty Chemicals,6800719360,2026-12-09,S&P 600
 EMR,Industrials,Specialty Industrial Machinery,87608680448,2026-12-09,S&P 500
 ENB,Energy,Oil & Gas Midstream,104187707392,2026-12-13,
+ENIC,Utilities,Utilities - Renewable,5699324416,2026-12-12,
 ENLT,Utilities,Utilities - Renewable,10408879104,2026-12-13,
 ENOV,Healthcare,Medical Devices,1648340608,2026-12-09,S&P 600
 ENPH,Technology,Solar,2699211264,2026-12-09,S&P 600
@@ -836,9 +973,11 @@ ENR,Industrials,Electrical Equipment & Parts,1835019008,2026-12-09,S&P 600
 ENS,Industrials,Electrical Equipment & Parts,4701006848,2026-12-09,S&P 400
 ENSG,Healthcare,Medical Care Facilities,11231745024,2026-12-09,S&P 400
 ENTG,Technology,Semiconductor Equipment & Materials,22922672128,2026-12-09,S&P 400
+ENTX,Healthcare,Biotechnology,590327104,2026-12-12,
 ENVA,Financial Services,Credit Services,4018424064,2026-12-09,S&P 600
 EOG,Energy,Oil & Gas E&P,76943056896,2026-12-09,S&P 500
 EOLS,Healthcare,Drug Manufacturers - Specialty & Generic,479865664,2026-12-13,
+EOSE,Industrials,Electrical Equipment & Parts,478104992,2026-12-12,
 EPAC,Industrials,Specialty Industrial Machinery,1872914048,2026-12-09,S&P 600
 EPAM,Technology,Information Technology Services,8377521664,2026-12-09,S&P 600
 EPC,Consumer Defensive,Household & Personal Products,1293337088,2026-12-09,S&P 600
@@ -852,6 +991,7 @@ EQPT,Industrials,Rental & Leasing Services,4092829952,2026-12-13,
 EQT,Energy,Oil & Gas E&P,31452624896,2026-12-09,S&P 500
 EQX,Basic Materials,Gold,11358114816,2026-12-13,
 ERAS,Healthcare,Biotechnology,6348801536,2026-12-13,
+ERIC,Technology,Communication Equipment,32475744256,2026-12-12,
 ERIE,Financial Services,Insurance Brokers,14340496384,2026-12-09,S&P 500
 ERII,Industrials,Pollution & Treatment Controls,362956832,2026-12-13,
 ERO,Basic Materials,Copper,2135372928,2026-12-13,
@@ -879,8 +1019,12 @@ ETSY,Consumer Cyclical,Internet Retail,6910694912,2026-12-09,S&P 600
 EVC,Communication Services,Advertising Agencies,897965184,2026-12-13,
 EVCM,Technology,Software - Application,1004627456,2026-12-13,
 EVER,Communication Services,Internet Content & Information,1027982400,2026-12-13,
+EVEX,Industrials,Aerospace & Defense,439108480,2026-12-12,
+EVGO,Consumer Cyclical,Specialty Retail,393664160,2026-12-12,
+EVH,Healthcare,Health Information Services,447897856,2026-12-12,
 EVLV,Industrials,Security & Protection Services,997620032,2026-12-13,
 EVMN,Healthcare,Biotechnology,331625888,2026-12-13,
+EVO,Healthcare,Drug Manufacturers - Specialty & Generic,520117568,2026-12-12,
 EVR,Financial Services,Capital Markets,10851103744,2026-12-09,S&P 400
 EVRG,Utilities,Utilities - Regulated Electric,20260511744,2026-12-09,S&P 500
 EVTC,Technology,Software - Infrastructure,1815782016,2026-12-09,S&P 600
@@ -902,6 +1046,7 @@ EYE,Consumer Cyclical,Specialty Retail,1445803136,2026-12-08,S&P 600
 EZPW,Financial Services,Credit Services,1526346368,2026-12-09,S&P 600
 F,Consumer Cyclical,Auto Manufacturers,46873186304,2026-12-09,S&P 500
 FA,Industrials,Specialty Business Services,3826338560,2026-12-09,S&P 600
+FAC,Industrials,Electrical Equipment & Parts,505119968,2026-12-12,
 FAF,Financial Services,Insurance - Specialty,6051467264,2026-12-09,S&P 400
 FANG,Energy,Oil & Gas E&P,50272546816,2026-12-09,S&P 500
 FAST,Industrials,Industrial Distribution,60371005440,2026-12-09,S&P 500
@@ -911,6 +1056,7 @@ FBK,Financial Services,Banks - Regional,2348999168,2026-12-09,S&P 600
 FBNC,Financial Services,Banks - Regional,2362254336,2026-12-09,S&P 600
 FBP,Financial Services,Banks - Regional,3439308032,2026-12-09,S&P 600
 FBRT,Real Estate,REIT - Mortgage,428308576,2026-12-09,S&P 600
+FBYD,Industrials,Conglomerates,185092560,2026-12-12,
 FCBC,Financial Services,Banks - Regional,737161088,2026-12-13,
 FCBM,Financial Services,Banks - Regional,386198272,2026-12-13,
 FCEL,Industrials,Electrical Equipment & Parts,638833984,2026-12-13,
@@ -920,6 +1066,7 @@ FCN,Industrials,Consulting Services,5753972224,2026-12-09,S&P 400
 FCNCA,Financial Services,Banks - Regional,21373128704,2026-12-13,
 FCPT,Real Estate,REIT - Retail,2498465792,2026-12-09,S&P 600
 FCX,Basic Materials,Copper,74634616832,2026-12-09,S&P 500
+FDBC,Financial Services,Banks - Regional,348568544,2026-12-12,
 FDMT,Healthcare,Biotechnology,571123328,2026-12-13,
 FDS,Financial Services,Financial Data & Stock Exchanges,11546933248,2026-12-08,S&P 500
 FDX,Industrials,Integrated Freight & Logistics,71660322816,2026-12-09,S&P 500
@@ -941,8 +1088,12 @@ FHN,Financial Services,Banks - Regional,9793966080,2026-12-09,S&P 400
 FIBK,Financial Services,Banks - Regional,3095909632,2026-12-09,S&P 600
 FICO,Technology,Software - Application,13688413184,2026-12-09,S&P 500
 FIG,Technology,Software - Application,8345182720,2026-12-13,
+FIGR,Financial Services,Capital Markets,5753484800,2026-12-12,
 FIGS,Consumer Cyclical,Apparel Manufacturing,3646975488,2026-12-13,
+FINV,Financial Services,Credit Services,708281984,2026-12-12,
+FIP,Industrials,Conglomerates,366363360,2026-12-12,
 FIS,Technology,Information Technology Services,12726187008,2026-12-09,S&P 500
+FISI,Financial Services,Banks - Regional,706025728,2026-12-12,
 FISV,,,27304687616,2026-12-09,S&P 500
 FITB,Financial Services,Banks - Regional,44061765632,2026-12-09,S&P 500
 FIVE,Consumer Cyclical,Specialty Retail,10539803648,2026-12-09,S&P 400
@@ -965,6 +1116,7 @@ FMAO,Financial Services,Banks - Regional,444476928,2026-12-13,
 FMBH,Financial Services,Banks - Regional,1178964864,2026-12-13,
 FMC,Basic Materials,Agricultural Inputs,581010624,2026-12-09,S&P 600
 FMNB,Financial Services,Banks - Regional,787526400,2026-12-13,
+FMS,Healthcare,Medical Care Facilities,10375184384,2026-12-12,
 FMX,Consumer Defensive,Beverages - Brewers,40796606464,2026-12-13,
 FN,Technology,Electronic Components,11060028416,2026-12-09,S&P 400
 FNB,Financial Services,Banks - Regional,5531009536,2026-12-09,S&P 400
@@ -973,13 +1125,16 @@ FNF,Financial Services,Insurance - Specialty,11355284480,2026-12-09,S&P 400
 FNKO,Consumer Cyclical,Leisure,370222976,2026-12-13,
 FNLC,Financial Services,Banks - Regional,373361472,2026-12-13,
 FNV,Basic Materials,Gold,48333041664,2026-12-13,
+FOIL,Industrials,Electrical Equipment & Parts,1260552704,2026-12-12,
 FOR,Real Estate,Real Estate - Development,1072236928,2026-12-13,
 FORM,Technology,Semiconductor Equipment & Materials,5982657024,2026-12-08,S&P 400
+FORTY,Technology,Information Technology Services,1985839360,2026-12-12,
 FOSL,Consumer Cyclical,Footwear & Accessories,586706432,2026-12-13,
 FOUR,Technology,Software - Infrastructure,2955414528,2026-12-09,S&P 400
 FOX,Communication Services,Entertainment,26851876864,2026-12-09,S&P 500
 FOXA,Communication Services,Entertainment,40491683840,2026-12-09,S&P 500
 FOXF,Consumer Cyclical,Auto Parts,680076096,2026-12-09,S&P 600
+FPH,Real Estate,Real Estate - Development,635089728,2026-12-12,
 FPI,Real Estate,REIT - Specialty,429052896,2026-12-13,
 FPS,Industrials,Electrical Equipment & Parts,6438670848,2026-12-13,
 FR,Real Estate,REIT - Industrial,7586322432,2026-12-09,S&P 400
@@ -987,6 +1142,7 @@ FRBA,Financial Services,Banks - Regional,442696160,2026-12-13,
 FRBT,Financial Services,Banks - Diversified,908682368,2026-12-13,
 FRHC,Financial Services,Financial Conglomerates,11756670976,2026-12-13,
 FRME,Financial Services,Banks - Regional,2160475904,2026-12-13,
+FRMI,Real Estate,REIT - Specialty,1358602240,2026-12-12,
 FRNM,Healthcare,Diagnostics & Research,1106089472,2026-12-13,
 FRO,Energy,Oil & Gas Midstream,9960148992,2026-12-13,
 FROG,Technology,Software - Application,12920861696,2026-12-13,
@@ -998,6 +1154,7 @@ FRT,Real Estate,REIT - Retail,9659186176,2026-12-09,S&P 500
 FRVO,Utilities,Utilities - Renewable,3560901632,2026-12-13,
 FSBC,Financial Services,Banks - Regional,943205312,2026-12-13,
 FSBW,Financial Services,Banks - Regional,306681056,2026-12-13,
+FSCO,Financial Services,Asset Management,934485760,2026-12-12,
 FSK,Financial Services,Asset Management,2959624448,2026-12-13,
 FSLR,Technology,Solar,15191386112,2026-12-09,S&P 500
 FSLY,Technology,Software - Application,2829059840,2026-12-13,
@@ -1014,9 +1171,12 @@ FTNT,Technology,Software - Infrastructure,133276344320,2026-12-09,S&P 500
 FTRE,Healthcare,Biotechnology,1982110080,2026-12-09,S&P 600
 FTS,Utilities,Utilities - Regulated Electric,30359988224,2026-12-13,
 FTV,Technology,Scientific & Technical Instruments,19986825216,2026-12-09,S&P 500
+FTW,Energy,Oil & Gas E&P,319748448,2026-12-12,
+FUBO,Communication Services,Broadcasting,147339536,2026-12-12,
 FUL,Basic Materials,Specialty Chemicals,2622016512,2026-12-08,S&P 600
 FULT,Financial Services,Banks - Regional,3988009216,2026-12-09,S&P 600
 FUN,Consumer Cyclical,Leisure,1136150528,2026-12-09,S&P 600
+FUTU,Financial Services,Capital Markets,12530583552,2026-12-12,
 FVR,Real Estate,REIT - Diversified,571379328,2026-12-13,
 FWONA,Communication Services,Entertainment,27964547072,2026-12-13,
 FWONK,Communication Services,Entertainment,28617551872,2026-12-13,
@@ -1030,25 +1190,34 @@ GATX,Industrials,Rental & Leasing Services,6701869568,2026-12-09,S&P 400
 GBC,Financial Services,Banks - Regional,383838624,2026-12-13,
 GBCI,Financial Services,Banks - Regional,5481755648,2026-12-09,S&P 400
 GBX,Industrials,Railroads,1107322112,2026-12-09,S&P 600
+GCBC,Financial Services,Banks - Regional,552987712,2026-12-12,
 GCMG,Financial Services,Asset Management,764451648,2026-12-13,
 GCT,Technology,Software - Infrastructure,2536430336,2026-12-13,
 GD,Industrials,Aerospace & Defense,101663563776,2026-12-09,S&P 500
 GDDY,Technology,Software - Infrastructure,12156575744,2026-12-09,S&P 500
 GDOT,Financial Services,Credit Services,587820736,2026-12-13,
+GDRX,Healthcare,Health Information Services,681796480,2026-12-12,
+GDS,Technology,Information Technology Services,2544795648,2026-12-12,
 GDYN,Technology,Information Technology Services,1168592128,2026-12-13,
 GE,Industrials,Aerospace & Defense,338794741760,2026-12-09,S&P 500
 GEF,Consumer Cyclical,Packaging & Containers,3644731648,2026-12-09,S&P 400
 GEF.B,Consumer Cyclical,Packaging & Containers,3361574144,2026-12-13,
 GEHC,Healthcare,Medical Devices,37694730240,2026-12-09,S&P 500
+GEL,Energy,Oil & Gas Midstream,1454350336,2026-12-12,
 GEN,Technology,Software - Infrastructure,19414960128,2026-12-09,S&P 500
 GENB,Healthcare,Biotechnology,1346478208,2026-12-13,
 GENI,Communication Services,Internet Content & Information,1508374272,2026-12-13,
 GEO,Industrials,Security & Protection Services,4496124928,2026-12-09,S&P 600
+GERN,Healthcare,Biotechnology,624396288,2026-12-12,
 GEV,Industrials,Specialty Industrial Machinery,190480138240,2026-12-09,S&P 500
+GEVO,Basic Materials,Specialty Chemicals,366116832,2026-12-12,
 GFF,Industrials,Building Products & Equipment,4593553408,2026-12-09,S&P 600
+GFI,Basic Materials,Gold,33238503424,2026-12-12,
 GFL,Industrials,Waste Management,18189189120,2026-12-13,
 GFR,Energy,Oil & Gas E&P,1827163008,2026-12-13,
 GFS,Technology,Semiconductors,20575434752,2026-12-13,
+GGAL,Financial Services,Banks - Regional,4759947264,2026-12-12,
+GGB,Basic Materials,Steel,8316319232,2026-12-12,
 GGG,Industrials,Specialty Industrial Machinery,11394654208,2026-12-09,S&P 400
 GH,Healthcare,Diagnostics & Research,21920385024,2026-12-13,
 GHC,Industrials,Conglomerates,5089545728,2026-12-09,S&P 400
@@ -1059,6 +1228,7 @@ GIC,Industrials,Industrial Distribution,1735417984,2026-12-13,
 GIII,Consumer Cyclical,Apparel Manufacturing,1214691456,2026-12-09,S&P 600
 GIL,Consumer Cyclical,Apparel Manufacturing,6372839424,2026-12-13,
 GILD,Healthcare,Drug Manufacturers - General,213914992640,2026-12-09,S&P 500
+GILT,Technology,Communication Equipment,380911648,2026-12-12,
 GIS,Consumer Defensive,Packaged Foods,17609922560,2026-12-09,S&P 500
 GKOS,Healthcare,Medical Devices,15583873024,2026-12-09,S&P 400
 GL,Financial Services,Insurance - Life,11660720128,2026-12-09,S&P 500
@@ -1067,12 +1237,14 @@ GLIBA,Communication Services,Telecom Services,1037529792,2026-12-13,
 GLIBK,Communication Services,Telecom Services,1060674688,2026-12-13,
 GLNG,Energy,Oil & Gas Midstream,4379961344,2026-12-13,
 GLOB,Technology,Information Technology Services,1894287104,2026-12-13,
+GLP,Energy,Oil & Gas Midstream,1363782912,2026-12-12,
 GLPI,Real Estate,REIT - Specialty,11014794240,2026-12-08,S&P 400
 GLRE,Financial Services,Insurance - Reinsurance,490693472,2026-12-13,
 GLUE,Healthcare,Biotechnology,904916800,2026-12-13,
 GLW,Technology,Electronic Components,90778755072,2026-12-09,S&P 500
 GLXY,Financial Services,Capital Markets,3529492992,2026-12-13,
 GM,Consumer Cyclical,Auto Manufacturers,70318284800,2026-12-09,S&P 500
+GMAB,Healthcare,Biotechnology,34438033408,2026-12-12,
 GME,Consumer Cyclical,Specialty Retail,12960630784,2026-12-09,S&P 400
 GMED,Healthcare,Medical Devices,9961871360,2026-12-09,S&P 400
 GMRS,Healthcare,Medical Care Facilities,721010496,2026-12-13,
@@ -1083,13 +1255,17 @@ GNRC,Industrials,Specialty Industrial Machinery,12474400768,2026-12-09,S&P 500
 GNTX,Consumer Cyclical,Auto Parts,4017213440,2026-12-09,S&P 400
 GNW,Financial Services,Insurance - Life,2766715648,2026-12-09,S&P 600
 GO,Consumer Defensive,Grocery Stores,1128994048,2026-12-09,S&P 600
+GOGO,Communication Services,Telecom Services,336381376,2026-12-12,
 GOLD,Financial Services,Capital Markets,1172125440,2026-12-13,
 GOLF,Consumer Cyclical,Leisure,4841239552,2026-12-09,S&P 600
 GOOD,Real Estate,REIT - Diversified,436572288,2026-12-13,
 GOOG,Communication Services,Internet Content & Information,3451540471808,2026-12-09,S&P 500
 GOOGL,Communication Services,Internet Content & Information,3537598414848,2026-12-08,S&P 500
 GOOS,Consumer Cyclical,Apparel Manufacturing,692626112,2026-12-13,
+GORO,Basic Materials,Gold,486722624,2026-12-12,
+GOTU,Consumer Defensive,Education & Training Services,396534720,2026-12-12,
 GPC,Consumer Cyclical,Auto Parts,17197930496,2026-12-09,S&P 500
+GPCR,Healthcare,Biotechnology,1429659264,2026-12-12,
 GPGI,Industrials,Metal Fabrication,4681915392,2026-12-13,
 GPI,Consumer Cyclical,Auto & Truck Dealerships,2858246400,2026-12-09,S&P 600
 GPK,Consumer Cyclical,Packaging & Containers,3279197184,2026-12-09,S&P 400
@@ -1097,19 +1273,26 @@ GPN,Industrials,Specialty Business Services,24420591616,2026-12-09,S&P 500
 GPOR,Energy,Oil & Gas E&P,2797242880,2026-12-09,S&P 600
 GPRE,Basic Materials,Chemicals,853083392,2026-12-13,
 GPRK,Energy,Oil & Gas E&P,884301824,2026-12-13,
+GRAB,Technology,Software - Application,11263229952,2026-12-12,
 GRAL,Healthcare,Diagnostics & Research,4517799424,2026-12-13,
 GRBK,Consumer Cyclical,Residential Construction,2328289024,2026-12-08,S&P 600
 GRC,Industrials,Specialty Industrial Machinery,1800386304,2026-12-13,
 GRDN,Healthcare,Medical Care Facilities,3336850944,2026-12-13,
+GRFS,Healthcare,Drug Manufacturers - General,4478682624,2026-12-12,
 GRMN,Technology,Scientific & Technical Instruments,55037628416,2026-12-09,S&P 500
 GRND,Technology,Software - Application,3027376896,2026-12-13,
+GRNT,Energy,Oil & Gas E&P,621480896,2026-12-12,
+GROY,Basic Materials,Gold,624934272,2026-12-12,
 GRPN,Communication Services,Internet Content & Information,474073568,2026-12-13,
+GRVY,Communication Services,Electronic Gaming & Multimedia,500042848,2026-12-12,
 GS,Financial Services,Capital Markets,229885263872,2026-12-09,S&P 500
 GSAT,Communication Services,Telecom Services,11169300480,2026-12-13,
 GSBC,Financial Services,Banks - Regional,757713600,2026-12-13,
 GSBD,Financial Services,Asset Management,801774656,2026-12-13,
 GSHD,Financial Services,Insurance Brokers,1659681536,2026-12-09,S&P 600
+GSK,Healthcare,Drug Manufacturers - General,101338144768,2026-12-12,
 GSL,Industrials,Marine Shipping,1476560768,2026-12-13,
+GSM,Basic Materials,Other Industrial Metals & Mining,424173344,2026-12-12,
 GT,Consumer Cyclical,Auto Parts,893516544,2026-12-09,S&P 600
 GTE,Energy,Oil & Gas E&P,338957760,2026-12-13,
 GTES,Industrials,Specialty Industrial Machinery,5843966976,2026-12-09,S&P 600
@@ -1122,6 +1305,7 @@ GVA,Industrials,Engineering & Construction,5604547072,2026-12-09,S&P 600
 GWRE,Technology,Software - Application,11849330688,2026-12-09,S&P 400
 GWW,Industrials,Industrial Distribution,68718489600,2026-12-08,S&P 500
 GXO,Industrials,Integrated Freight & Logistics,6551171072,2026-12-09,S&P 400
+GYRE,Healthcare,Biotechnology,480492384,2026-12-12,
 H,Consumer Cyclical,Lodging,17918754816,2026-12-09,S&P 400
 HAE,Healthcare,Medical Devices,5826069504,2026-12-09,S&P 400
 HAFC,Financial Services,Banks - Regional,851123072,2026-12-09,S&P 600
@@ -1137,20 +1321,25 @@ HBAN,Financial Services,Banks - Regional,28336345088,2026-12-08,S&P 500
 HBB,Consumer Cyclical,"Furnishings, Fixtures & Appliances",393094560,2026-12-13,
 HBCP,Financial Services,Banks - Regional,432441408,2026-12-13,
 HBM,Basic Materials,Copper,8301178880,2026-12-13,
+HBNB,Real Estate,Real Estate Services,1057826368,2026-12-12,
 HBNC,Financial Services,Banks - Regional,936583936,2026-12-13,
 HBT,Financial Services,Banks - Regional,1187155456,2026-12-13,
 HCA,Healthcare,Medical Care Facilities,96677535744,2026-12-09,S&P 500
 HCC,Basic Materials,Coking Coal,4270632704,2026-12-08,S&P 600
 HCI,Financial Services,Insurance - Property & Casualty,2282646272,2026-12-09,S&P 600
 HCKT,Technology,Information Technology Services,314519840,2026-12-13,
+HCM,Healthcare,Drug Manufacturers - Specialty & Generic,2535948800,2026-12-12,
+HCMA,Financial Services,Shell Companies,350826624,2026-12-12,
 HCSG,Healthcare,Medical Care Facilities,1755255168,2026-12-09,S&P 600
 HD,Consumer Cyclical,Home Improvement Retail,351443550208,2026-12-08,S&P 500
 HDB,Financial Services,Banks - Regional,147094601728,2026-12-13,
+HDL,Consumer Cyclical,Restaurants,573656832,2026-12-12,
 HE,Utilities,Utilities - Regulated Electric,1342960256,2026-12-09,S&P 600
 HEI,Industrials,Aerospace & Defense,50863312896,2026-12-13,
 HEI.A,Industrials,Aerospace & Defense,37002174464,2026-12-13,
 HELE,Consumer Defensive,Household & Personal Products,777153856,2026-12-13,
 HELP,Healthcare,Biotechnology,769104896,2026-12-13,
+HEPS,Consumer Cyclical,Internet Retail,1131645824,2026-12-12,
 HESM,Energy,Oil & Gas Midstream,6061643776,2026-12-13,
 HFWA,Financial Services,Banks - Regional,1014421888,2026-12-09,S&P 600
 HG,Financial Services,Insurance - Reinsurance,3473838336,2026-12-13,
@@ -1161,7 +1350,9 @@ HIFS,Financial Services,Banks - Regional,578044608,2026-12-13,
 HIG,Financial Services,Insurance - Diversified,35750498304,2026-12-09,S&P 500
 HII,Industrials,Aerospace & Defense,12080321536,2026-12-09,S&P 500
 HIMS,Healthcare,Drug Manufacturers - Specialty & Generic,3396635904,2026-12-08,S&P 400
+HIMX,Technology,Semiconductors,1294240384,2026-12-12,
 HIPO,Financial Services,Insurance - Property & Casualty,926701760,2026-12-13,
+HIVE,Financial Services,Capital Markets,343329024,2026-12-12,
 HIW,Real Estate,REIT - Office,3229561344,2026-12-09,S&P 600
 HL,Basic Materials,Silver,8729746432,2026-12-09,S&P 400
 HLF,Consumer Defensive,Packaged Foods,1865047168,2026-12-13,
@@ -1169,14 +1360,17 @@ HLI,Financial Services,Capital Markets,9343439872,2026-12-09,S&P 400
 HLIO,Industrials,Specialty Industrial Machinery,1523243648,2026-12-13,
 HLIT,Technology,Communication Equipment,1116408576,2026-12-09,S&P 600
 HLMN,Industrials,Tools & Accessories,1483225088,2026-12-13,
+HLN,Healthcare,Drug Manufacturers - Specialty & Generic,41264537600,2026-12-12,
 HLNE,Financial Services,Asset Management,5570576384,2026-12-09,S&P 400
 HLT,Consumer Cyclical,Lodging,83581534208,2026-12-09,S&P 500
 HLX,Energy,Oil & Gas Equipment & Services,1562253952,2026-12-09,S&P 600
 HMC,Consumer Cyclical,Auto Manufacturers,43653697536,2026-12-13,
+HMH,Energy,Oil & Gas Equipment & Services,136900848,2026-12-12,
 HMN,Financial Services,Insurance - Property & Casualty,2055110784,2026-12-09,S&P 600
 HNGE,Healthcare,Health Information Services,9351075840,2026-12-13,
 HNI,Consumer Cyclical,"Furnishings, Fixtures & Appliances",3679073280,2026-12-09,S&P 600
 HNRG,Utilities,Utilities - Independent Power Producers,424307264,2026-12-13,
+HNST,Consumer Defensive,Household & Personal Products,499608000,2026-12-12,
 HOG,Consumer Cyclical,Recreational Vehicles,3231250432,2026-12-09,S&P 400
 HOMB,Financial Services,Banks - Regional,5452176896,2026-12-08,S&P 400
 HON,Industrials,Conglomerates,72732221440,2026-12-09,S&P 500
@@ -1199,9 +1393,11 @@ HRL,Consumer Defensive,Packaged Foods,10762683392,2026-12-09,S&P 500
 HRMY,Healthcare,Biotechnology,2045329152,2026-12-09,S&P 600
 HROW,Healthcare,Drug Manufacturers - Specialty & Generic,1336180480,2026-12-13,
 HRTG,Financial Services,Insurance - Property & Casualty,891639424,2026-12-13,
+HSAI,Consumer Cyclical,Auto Parts,2079778944,2026-12-12,
 HSBC,Financial Services,Banks - Diversified,267868618752,2026-12-13,
 HSHP,Industrials,Marine Shipping,747172800,2026-12-13,
 HSIC,Healthcare,Medical Distribution,9449387008,2026-12-09,S&P 500
+HSLV,Basic Materials,Silver,761850112,2026-12-12,
 HST,Real Estate,REIT - Hotel & Motel,18044508160,2026-12-09,S&P 500
 HSTM,Healthcare,Health Information Services,803809088,2026-12-09,S&P 600
 HSY,Consumer Defensive,Confectioners,36280979456,2026-12-09,S&P 500
@@ -1209,8 +1405,10 @@ HTB,Financial Services,Banks - Regional,635977856,2026-12-13,
 HTFL,Healthcare,Health Information Services,3603389952,2026-12-13,
 HTGC,Financial Services,Asset Management,2879246080,2026-12-13,
 HTH,Financial Services,Financial Conglomerates,1930826496,2026-12-08,S&P 600
+HTHT,Consumer Cyclical,Lodging,16990919680,2026-12-12,
 HTLD,Industrials,Trucking,771915328,2026-12-09,S&P 600
 HTO,Utilities,Utilities - Regulated Water,2873530624,2026-12-09,S&P 600
+HTZ,Industrials,Rental & Leasing Services,368189760,2026-12-12,
 HUBB,Industrials,Electrical Equipment & Parts,22757107712,2026-12-09,S&P 500
 HUBG,Industrials,Integrated Freight & Logistics,1227962496,2026-12-09,S&P 600
 HUBS,Technology,Software - Application,9107999744,2026-12-08,S&P 400
@@ -1218,12 +1416,14 @@ HUM,Healthcare,Healthcare Plans,50162925568,2026-12-09,S&P 500
 HUN,Basic Materials,Chemicals,1358841216,2026-12-13,
 HURN,Industrials,Consulting Services,2867993600,2026-12-13,
 HUT,Financial Services,Capital Markets,6712499712,2026-12-13,
+HUYA,Communication Services,Entertainment,451154688,2026-12-12,
 HVT,Consumer Cyclical,Home Improvement Retail,361018784,2026-12-13,
 HWC,Financial Services,Banks - Regional,4403977728,2026-12-09,S&P 400
 HWKN,Basic Materials,Specialty Chemicals,3208007168,2026-12-09,S&P 600
 HWM,Industrials,Aerospace & Defense,89696296960,2026-12-09,S&P 500
 HXL,Industrials,Aerospace & Defense,5888474112,2026-12-09,S&P 400
 HY,Industrials,Farm & Heavy Construction Machinery,324451456,2026-12-13,
+HYLN,Industrials,Electrical Equipment & Parts,354269184,2026-12-12,
 HYMC,Basic Materials,Gold,1630712192,2026-12-13,
 HZN,Utilities,Utilities - Regulated Gas,10755457024,2026-12-09,S&P 400
 HZO,Consumer Cyclical,Specialty Retail,1189466112,2026-12-09,S&P 600
@@ -1231,6 +1431,7 @@ IA,Industrials,Aerospace & Defense,371944800,2026-12-13,
 IAG,Basic Materials,Gold,9979980800,2026-12-13,
 IAM,Healthcare,Biotechnology,879831168,2026-12-13,
 IART,Healthcare,Medical Devices,1011801728,2026-12-09,S&P 600
+IAUX,Basic Materials,Gold,1015826368,2026-12-12,
 IBCP,Financial Services,Banks - Regional,714239104,2026-12-13,
 IBEX,Technology,Information Technology Services,828164736,2026-12-13,
 IBKR,Financial Services,Capital Markets,130071224320,2026-12-09,S&P 500
@@ -1238,10 +1439,12 @@ IBM,Technology,Information Technology Services,253367975936,2026-12-08,S&P 500
 IBN,Financial Services,Banks - Regional,134325592064,2026-12-13,
 IBOC,Financial Services,Banks - Regional,3810626816,2026-12-09,S&P 400
 IBP,Consumer Cyclical,Residential Construction,6662532608,2026-12-09,S&P 600
+IBRX,Healthcare,Biotechnology,4755302400,2026-12-12,
 IBTA,Technology,Software - Application,1273670144,2026-12-13,
 ICE,Financial Services,Financial Data & Stock Exchanges,100784529408,2026-12-09,S&P 500
 ICFI,Industrials,Consulting Services,1435755264,2026-12-13,
 ICHR,Technology,Semiconductor Equipment & Materials,974729344,2026-12-09,S&P 600
+ICL,Basic Materials,Agricultural Inputs,5846954496,2026-12-12,
 ICLR,Healthcare,Diagnostics & Research,14874715136,2026-12-13,
 ICUI,Healthcare,Medical Instruments & Supplies,4184439808,2026-12-09,S&P 600
 IDA,Utilities,Utilities - Regulated Electric,8373785088,2026-12-09,S&P 400
@@ -1255,23 +1458,32 @@ IEX,Industrials,Specialty Industrial Machinery,17164449792,2026-12-08,S&P 500
 IFF,Basic Materials,Specialty Chemicals,21001570304,2026-12-09,S&P 500
 IFS,Financial Services,Banks - Regional,5262375936,2026-12-13,
 IGIC,Financial Services,Insurance - Diversified,958196160,2026-12-13,
+IHG,Consumer Cyclical,Lodging,26069889024,2026-12-12,
 IHS,Real Estate,Real Estate Services,2875896320,2026-12-13,
+III,Technology,Information Technology Services,290422656,2026-12-12,
 IIIN,Industrials,Metal Fabrication,488872896,2026-12-13,
 IIIV,Technology,Software - Infrastructure,494901696,2026-12-13,
 IIPR,Real Estate,REIT - Industrial,1254198528,2026-12-08,S&P 600
 ILMN,Healthcare,Diagnostics & Research,32841396224,2026-12-09,S&P 500
+ILPT,Real Estate,REIT - Industrial,365056416,2026-12-12,
 IMAX,Communication Services,Entertainment,2809275648,2026-12-13,
+IMC,Basic Materials,Other Industrial Metals & Mining,1031695424,2026-12-12,
+IMCR,Healthcare,Biotechnology,1515814784,2026-12-12,
 IMKTA,Consumer Defensive,Grocery Stores,1340243072,2026-12-13,
 IMMX,Healthcare,Biotechnology,593392192,2026-12-13,
 IMNM,Healthcare,Biotechnology,1937576960,2026-12-13,
 IMO,Energy,Oil & Gas Integrated,53809344512,2026-12-13,
+IMOS,Technology,Semiconductors,1416566656,2026-12-12,
 IMTX,Healthcare,Biotechnology,918168640,2026-12-13,
 IMVT,Healthcare,Biotechnology,7106586112,2026-12-13,
 INBX,Healthcare,Biotechnology,1126142080,2026-12-13,
 INCY,Healthcare,Biotechnology,24300910592,2026-12-09,S&P 500
 INDB,Financial Services,Banks - Regional,3495624704,2026-12-09,S&P 600
+INDI,Technology,Semiconductors,411890912,2026-12-12,
+INDP,Healthcare,Biotechnology,615946368,2026-12-12,
 INDV,Healthcare,Drug Manufacturers - Specialty & Generic,4282319616,2026-12-09,S&P 600
 INFQ,Technology,Software - Infrastructure,1904999296,2026-12-13,
+INFY,Technology,Information Technology Services,52172500992,2026-12-12,
 ING,Financial Services,Banks - Diversified,80875757568,2026-12-13,
 INGM,Technology,Information Technology Services,5673120768,2026-12-13,
 INGR,Consumer Defensive,Packaged Foods,5420572672,2026-12-09,S&P 400
@@ -1286,6 +1498,7 @@ INSP,Healthcare,Medical Devices,1700021504,2026-12-09,S&P 600
 INSW,Energy,Oil & Gas Midstream,5520173568,2026-12-09,S&P 600
 INTA,Technology,Software - Application,3199428608,2026-12-13,
 INTC,Technology,Semiconductors,295726579712,2026-12-08,S&P 500
+INTR,Financial Services,Banks - Regional,1766172928,2026-12-12,
 INTU,Technology,Software - Application,73181249536,2026-12-09,S&P 500
 INVA,Healthcare,Biotechnology,1351259008,2026-12-09,S&P 600
 INVH,Real Estate,REIT - Residential,15849712640,2026-12-09,S&P 500
@@ -1300,6 +1513,10 @@ IP,Consumer Cyclical,Packaging & Containers,15837763584,2026-12-09,S&P 500
 IPAR,Consumer Defensive,Household & Personal Products,4480337920,2026-12-09,S&P 600
 IPGP,Technology,Semiconductor Equipment & Materials,2724346624,2026-12-09,S&P 400
 IPI,Basic Materials,Agricultural Inputs,404275200,2026-12-13,
+IPSC,Healthcare,Biotechnology,325058624,2026-12-12,
+IPX,Basic Materials,Other Industrial Metals & Mining,404622272,2026-12-12,
+IQ,Communication Services,Entertainment,581234368,2026-12-12,
+IQMX,Technology,Computer Hardware,4438623232,2026-12-12,
 IQV,Healthcare,Diagnostics & Research,43464351744,2026-12-08,S&P 500
 IR,Industrials,Specialty Industrial Machinery,33413562368,2026-12-09,S&P 500
 IRD,Healthcare,Biotechnology,490037504,2026-12-13,
@@ -1309,6 +1526,7 @@ IRLA,Healthcare,Biotechnology,525919680,2026-12-13,
 IRM,Real Estate,REIT - Specialty,31543578624,2026-12-09,S&P 500
 IRMD,Healthcare,Medical Devices,1035200960,2026-12-13,
 IRON,Healthcare,Biotechnology,3765316608,2026-12-13,
+IRS,Real Estate,Real Estate Services,961050240,2026-12-12,
 IRT,Real Estate,REIT - Residential,3576390144,2026-12-09,S&P 400
 IRTC,Healthcare,Medical Devices,3804901632,2026-12-13,
 IRWD,Healthcare,Drug Manufacturers - Specialty & Generic,968471872,2026-12-13,
@@ -1319,13 +1537,16 @@ IT,Technology,Information Technology Services,11985457152,2026-12-09,S&P 500
 ITG,Industrials,Engineering & Construction,1279089664,2026-12-13,
 ITGR,Healthcare,Medical Devices,4316641792,2026-12-09,S&P 600
 ITIC,Financial Services,Insurance - Specialty,431534976,2026-12-13,
+ITRG,Basic Materials,Gold,312819296,2026-12-12,
 ITRI,Technology,Scientific & Technical Instruments,4481658368,2026-12-09,S&P 600
 ITRN,Technology,Scientific & Technical Instruments,994357632,2026-12-13,
 ITT,Industrials,Specialty Industrial Machinery,20356777984,2026-12-09,S&P 400
+ITUB,Financial Services,Banks - Regional,74178232320,2026-12-12,
 ITW,Industrials,Specialty Industrial Machinery,79959670784,2026-12-09,S&P 500
 IVR,Real Estate,REIT - Mortgage,607707520,2026-12-13,
 IVT,Real Estate,REIT - Retail,2414602240,2026-12-09,S&P 600
 IVZ,Financial Services,Asset Management,12416692224,2026-12-09,S&P 500
+IX,Financial Services,Financial Conglomerates,34340198400,2026-12-12,
 J,Industrials,Engineering & Construction,17790961664,2026-12-09,S&P 500
 JAKK,Consumer Cyclical,Leisure,387620832,2026-12-13,
 JAN,Real Estate,REIT - Residential,11862285312,2026-12-13,
@@ -1333,6 +1554,7 @@ JANX,Healthcare,Biotechnology,624682688,2026-12-13,
 JAZZ,Healthcare,Biotechnology,16448926720,2026-12-09,S&P 400
 JBGS,Real Estate,REIT - Diversified,953730176,2026-12-09,S&P 600
 JBHT,Industrials,Integrated Freight & Logistics,21537253376,2026-12-09,S&P 500
+JBI,Industrials,Building Products & Equipment,469516736,2026-12-12,
 JBIO,Healthcare,Biotechnology,1211507200,2026-12-13,
 JBL,Technology,Electronic Components,23933294592,2026-12-09,S&P 500
 JBLU,Industrials,Airlines,1282958464,2026-12-09,S&P 600
@@ -1341,16 +1563,22 @@ JBSS,Consumer Defensive,Packaged Foods,681355200,2026-12-09,S&P 600
 JBTM,Industrials,Specialty Industrial Machinery,6212602368,2026-12-09,S&P 600
 JCAP,Financial Services,Credit Services,1074488064,2026-12-13,
 JCI,Industrials,Building Products & Equipment,81324064768,2026-12-09,S&P 500
+JD,Consumer Cyclical,Internet Retail,36801122304,2026-12-12,
 JEF,Financial Services,Capital Markets,9600190464,2026-12-08,S&P 400
 JHX,Basic Materials,Building Materials,15622652928,2026-12-09,S&P 400
 JJSF,Consumer Defensive,Packaged Foods,1709172736,2026-12-09,S&P 600
 JKHY,Technology,Information Technology Services,12087897088,2026-12-08,S&P 500
+JKS,Technology,Solar,359783200,2026-12-12,
 JLL,Real Estate,Real Estate Services,16847447040,2026-12-09,S&P 400
+JMIA,Consumer Cyclical,Internet Retail,563900992,2026-12-12,
 JMKE,Consumer Cyclical,Restaurants,6098667520,2026-12-13,
 JNJ,Healthcare,Drug Manufacturers - General,648168275968,2026-12-09,S&P 500
+JOBY,Industrials,Airports & Air Services,3731077120,2026-12-12,
 JOE,Real Estate,Real Estate - Diversified,3615329536,2026-12-09,S&P 600
 JOUT,Consumer Cyclical,Leisure,318319968,2026-12-13,
+JOYY,Communication Services,Internet Content & Information,3996094464,2026-12-12,
 JPM,Financial Services,Banks - Diversified,835932782592,2026-12-08,S&P 500
+JXG,Consumer Cyclical,Apparel Manufacturing,339454560,2026-12-12,
 JXN,Financial Services,Insurance - Life,7980278784,2026-12-09,S&P 600
 KAI,Industrials,Specialty Industrial Machinery,3271420928,2026-12-09,S&P 600
 KALU,Basic Materials,Aluminum,1644307968,2026-12-09,S&P 600
@@ -1359,10 +1587,14 @@ KARO,Technology,Software - Application,1822086784,2026-12-13,
 KBDC,Financial Services,Asset Management,775835776,2026-12-13,
 KBH,Consumer Cyclical,Residential Construction,2740399360,2026-12-09,S&P 400
 KBR,Industrials,Engineering & Construction,4880417792,2026-12-09,S&P 400
+KC,Technology,Software - Application,2192168448,2026-12-12,
 KD,Technology,Information Technology Services,3820706304,2026-12-09,S&P 400
 KDP,Consumer Defensive,Beverages - Non-Alcoholic,49702412288,2026-12-09,S&P 500
 KE,Industrials,Electrical Equipment & Parts,421502304,2026-12-13,
+KEEL,Technology,Information Technology Services,772354880,2026-12-12,
 KELYA,Industrials,Staffing & Employment Services,402415680,2026-12-13,
+KELYB,Industrials,Staffing & Employment Services,809012288,2026-12-12,
+KEN,Utilities,Utilities - Independent Power Producers,3317220608,2026-12-12,
 KEP,Utilities,Utilities - Regulated Electric,12813602816,2026-12-13,
 KEX,Industrials,Marine Shipping,6857760256,2026-12-09,S&P 400
 KEY,Financial Services,Banks - Regional,20058337280,2026-12-09,S&P 500
@@ -1380,6 +1612,7 @@ KLAR,Financial Services,Credit Services,5849785344,2026-12-13,
 KLIC,Technology,Semiconductor Equipment & Materials,3117434880,2026-12-09,S&P 600
 KLRA,Healthcare,Biotechnology,1701041280,2026-12-13,
 KMB,Consumer Defensive,Household & Personal Products,67034824704,2026-12-09,S&P 500
+KMDA,Healthcare,Drug Manufacturers - Specialty & Generic,493608608,2026-12-12,
 KMI,Energy,Oil & Gas Midstream,74182918144,2026-12-09,S&P 500
 KMPR,Financial Services,Insurance - Property & Casualty,1787753984,2026-12-08,S&P 600
 KMT,Industrials,Tools & Accessories,1665530880,2026-12-09,S&P 600
@@ -1387,6 +1620,7 @@ KMTS,Healthcare,Medical Instruments & Supplies,1620080896,2026-12-13,
 KMX,Consumer Cyclical,Auto & Truck Dealerships,7251147776,2026-12-09,S&P 600
 KN,Technology,Electronic Components,2728439808,2026-12-09,S&P 600
 KNF,Basic Materials,Building Materials,2925945088,2026-12-09,S&P 400
+KNOP,Energy,Oil & Gas Midstream,328599264,2026-12-12,
 KNSA,Healthcare,Drug Manufacturers - Specialty & Generic,8096814592,2026-12-13,
 KNSL,Financial Services,Insurance - Property & Casualty,9138362368,2026-12-09,S&P 400
 KNTK,Energy,Oil & Gas Midstream,10166813696,2026-12-09,S&P 600
@@ -1394,7 +1628,10 @@ KNX,Industrials,Trucking,10028690432,2026-12-08,S&P 400
 KO,Consumer Defensive,Beverages - Non-Alcoholic,415090966528,2026-12-09,S&P 500
 KOD,Healthcare,Biotechnology,7759182336,2026-12-13,
 KODK,Industrials,Specialty Business Services,807362944,2026-12-13,
+KOF,Consumer Defensive,Beverages - Non-Alcoholic,23464196096,2026-12-12,
 KOP,Basic Materials,Specialty Chemicals,598759680,2026-12-09,S&P 600
+KOPN,Industrials,Aerospace & Defense,496635008,2026-12-12,
+KOS,Energy,Oil & Gas E&P,845683008,2026-12-12,
 KPLT,Technology,Software - Infrastructure,780611328,2026-12-13,
 KR,Consumer Defensive,Grocery Stores,40766275584,2026-12-09,S&P 500
 KRC,Real Estate,REIT - Office,3988936192,2026-12-09,S&P 400
@@ -1403,6 +1640,7 @@ KRMN,Industrials,Aerospace & Defense,3949504512,2026-12-08,S&P 600
 KRNT,Industrials,Specialty Industrial Machinery,589501312,2026-12-13,
 KRNY,Financial Services,Banks - Regional,501361920,2026-12-13,
 KRO,Basic Materials,Specialty Chemicals,774606336,2026-12-13,
+KRP,Energy,Oil & Gas E&P,1976649984,2026-12-12,
 KRSA,Healthcare,Biotechnology,1921389952,2026-12-13,
 KRT,Consumer Cyclical,Packaging & Containers,748558144,2026-12-13,
 KRYS,Healthcare,Biotechnology,10482248704,2026-12-09,S&P 400
@@ -1417,9 +1655,12 @@ KWR,Basic Materials,Specialty Chemicals,2547504384,2026-12-09,S&P 600
 KYIV,Communication Services,Telecom Services,2655161600,2026-12-13,
 KYMR,Healthcare,Biotechnology,15114467328,2026-12-13,
 L,Financial Services,Insurance - Property & Casualty,22097149952,2026-12-09,S&P 500
+LAC,Basic Materials,Other Industrial Metals & Mining,422614912,2026-12-12,
 LAD,Consumer Cyclical,Auto & Truck Dealerships,6143839744,2026-12-09,S&P 400
 LADR,Real Estate,REIT - Mortgage,1082271360,2026-12-13,
+LAES,Technology,Semiconductors,761824192,2026-12-12,
 LAMR,Real Estate,REIT - Specialty,15808949248,2026-12-09,S&P 400
+LAR,Basic Materials,Other Industrial Metals & Mining,550070016,2026-12-12,
 LASR,Technology,Semiconductors,2294423808,2026-12-13,
 LAUR,Consumer Defensive,Education & Training Services,4622147584,2026-12-09,S&P 600
 LAW,Technology,Software - Application,379020512,2026-12-13,
@@ -1428,13 +1669,17 @@ LB,Energy,Oil & Gas E&P,5573402624,2026-12-13,
 LBRT,Energy,Oil & Gas Equipment & Services,2039076864,2026-12-09,S&P 600
 LBRX,Healthcare,Biotechnology,1355040512,2026-12-13,
 LBTYA,Communication Services,Telecom Services,3849095936,2026-12-13,
+LBTYB,Communication Services,Telecom Services,4221374720,2026-12-12,
 LBTYK,Communication Services,Telecom Services,3815856640,2026-12-13,
+LCID,Consumer Cyclical,Auto Manufacturers,1180833408,2026-12-12,
 LCII,Consumer Cyclical,Recreational Vehicles,2448469248,2026-12-09,S&P 600
 LCLN,Financial Services,Capital Markets,2842241024,2026-12-13,
 LDOS,Technology,Information Technology Services,16816969728,2026-12-08,S&P 500
 LEA,Consumer Cyclical,Auto Parts,4843299840,2026-12-09,S&P 400
 LECO,Industrials,Tools & Accessories,14181542912,2026-12-08,S&P 400
 LEGH,Consumer Cyclical,Residential Construction,687567616,2026-12-13,
+LEGN,Healthcare,Biotechnology,3256740096,2026-12-12,
+LEGO,Financial Services,Shell Companies,313604672,2026-12-12,
 LEN,Consumer Cyclical,Residential Construction,18127996928,2026-12-09,S&P 500
 LEN.B,Consumer Cyclical,Residential Construction,17464256512,2026-12-13,
 LEU,Energy,Uranium,1492672640,2026-12-09,S&P 600
@@ -1447,6 +1692,7 @@ LGN,Industrials,Engineering & Construction,5167849984,2026-12-13,
 LGND,Healthcare,Biotechnology,5808866816,2026-12-09,S&P 600
 LH,Healthcare,Diagnostics & Research,30964807680,2026-12-09,S&P 500
 LHX,Industrials,Aerospace & Defense,48855351296,2026-12-09,S&P 500
+LI,Consumer Cyclical,Auto Manufacturers,11228883968,2026-12-12,
 LIF,Technology,Software - Application,3120600320,2026-12-09,S&P 600
 LIFE,Financial Services,Insurance Brokers,2491382528,2026-12-13,
 LII,Industrials,Building Products & Equipment,12259960832,2026-12-09,S&P 500
@@ -1461,6 +1707,7 @@ LION,,,4125325568,2026-12-13,
 LITE,Technology,Communication Equipment,49918873600,2026-12-09,S&P 500
 LIVN,Healthcare,Medical Devices,5396303872,2026-12-09,S&P 400
 LKFN,Financial Services,Banks - Regional,1374495488,2026-12-09,S&P 600
+LKFT,Healthcare,Biotechnology,2248893952,2026-12-12,
 LKQ,Consumer Cyclical,Auto Parts,4776633344,2026-12-09,S&P 600
 LLY,Healthcare,Drug Manufacturers - General,1276526854144,2026-12-09,S&P 500
 LLYVA,Communication Services,Entertainment,10399367168,2026-12-13,
@@ -1495,18 +1742,25 @@ LSTR,Industrials,Integrated Freight & Logistics,5276124160,2026-12-09,S&P 400
 LTC,Real Estate,REIT - Healthcare Facilities,2430289664,2026-12-09,S&P 600
 LTGO,Healthcare,Biotechnology,778354304,2026-12-13,
 LTH,Consumer Cyclical,Leisure,10621500416,2026-12-09,S&P 600
+LTM,Industrials,Airlines,15279970304,2026-12-12,
+LU,Financial Services,Credit Services,726289600,2026-12-12,
+LUCK,Consumer Cyclical,Leisure,505773920,2026-12-12,
 LULU,Consumer Cyclical,Apparel Retail,11222379520,2026-12-08,S&P 500
 LUMN,Communication Services,Telecom Services,3917962240,2026-12-09,S&P 600
 LUNR,Industrials,Aerospace & Defense,1669283200,2026-12-13,
 LUV,Industrials,Airlines,21672249344,2026-12-09,S&P 500
+LUXE,Consumer Cyclical,Luxury Goods,1475230208,2026-12-12,
 LVS,Consumer Cyclical,Resorts & Casinos,23035619328,2026-12-09,S&P 500
 LW,Consumer Defensive,Packaged Foods,7198339584,2026-12-09,S&P 600
+LWLG,Basic Materials,Specialty Chemicals,458991648,2026-12-12,
 LXP,Real Estate,REIT - Industrial,3607254016,2026-12-09,S&P 600
+LXRX,Healthcare,Biotechnology,819231616,2026-12-12,
 LXU,Basic Materials,Chemicals,678265152,2026-12-13,
 LYB,Basic Materials,Specialty Chemicals,17139934208,2026-12-09,S&P 500
 LYCA,Healthcare,Biotechnology,2492224000,2026-12-13,
 LYEL,Healthcare,Biotechnology,498164544,2026-12-13,
 LYFT,Technology,Software - Application,5744023040,2026-12-09,S&P 600
+LYG,Financial Services,Banks - Regional,66365304832,2026-12-12,
 LYNX,Industrials,Aerospace & Defense,1601261056,2026-12-13,
 LYTS,Industrials,Business Equipment & Supplies,525864800,2026-12-13,
 LYV,Communication Services,Entertainment,45544820736,2026-12-09,S&P 500
@@ -1539,6 +1793,7 @@ MAZE,Healthcare,Biotechnology,1795254272,2026-12-13,
 MBC,Consumer Cyclical,"Furnishings, Fixtures & Appliances",1328143872,2026-12-09,S&P 600
 MBGL,Technology,Software - Infrastructure,7371026944,2026-12-08,S&P 600
 MBIN,Financial Services,Banks - Regional,2140132224,2026-12-09,S&P 600
+MBLY,Consumer Cyclical,Auto Parts,3915041280,2026-12-12,
 MBUU,Consumer Cyclical,Recreational Vehicles,381667328,2026-12-13,
 MBWM,Financial Services,Banks - Regional,921472000,2026-12-13,
 MBX,Healthcare,Biotechnology,3918375936,2026-12-13,
@@ -1562,14 +1817,17 @@ MDLN,Healthcare,Medical Instruments & Supplies,52646580224,2026-12-13,
 MDLZ,Consumer Defensive,Confectioners,84051664896,2026-12-08,S&P 500
 MDT,Healthcare,Medical Devices,116158038016,2026-12-09,S&P 500
 MDU,Utilities,Utilities - Regulated Gas,4046212864,2026-12-08,S&P 600
+MDXG,Healthcare,Biotechnology,417347168,2026-12-12,
 MEDP,Healthcare,Diagnostics & Research,17690693632,2026-12-09,S&P 400
 MELI,Consumer Cyclical,Internet Retail,73828229120,2026-12-13,
 MEOH,Basic Materials,Chemicals,4438387712,2026-12-13,
+MESO,Healthcare,Biotechnology,1354182784,2026-12-12,
 MET,Financial Services,Insurance - Life,61914116096,2026-12-09,S&P 500
 META,Communication Services,Internet Content & Information,1685866676224,2026-12-09,S&P 500
 METC,Basic Materials,Coking Coal,353441504,2026-12-13,
 MFA,Real Estate,REIT - Mortgage,662889280,2026-12-13,
 MFC,Financial Services,Insurance - Life,65070776320,2026-12-13,
+MFI,Technology,Software - Application,393915488,2026-12-12,
 MFP,Industrials,Specialty Industrial Machinery,2093687680,2026-12-08,S&P 600
 MG,Industrials,Security & Protection Services,646264256,2026-12-13,
 MGA,Consumer Cyclical,Auto Parts,16763921408,2026-12-13,
@@ -1577,6 +1835,7 @@ MGEE,Utilities,Utilities - Regulated Electric,3004321792,2026-12-09,S&P 600
 MGM,Consumer Cyclical,Resorts & Casinos,8321516544,2026-12-09,S&P 500
 MGNI,Communication Services,Advertising Agencies,4471877632,2026-12-13,
 MGRC,Industrials,Rental & Leasing Services,3005829120,2026-12-13,
+MGRT,Technology,Information Technology Services,2345887488,2026-12-12,
 MGTX,Healthcare,Biotechnology,873711040,2026-12-13,
 MGY,Energy,Oil & Gas E&P,6199185920,2026-12-09,S&P 600
 MH,Consumer Defensive,Education & Training Services,2437477888,2026-12-13,
@@ -1589,10 +1848,13 @@ MIR,Industrials,Specialty Industrial Machinery,4610468352,2026-12-09,S&P 600
 MIRM,Healthcare,Biotechnology,7091588096,2026-12-13,
 MITK,Technology,Software - Application,761648704,2026-12-13,
 MKC,Consumer Defensive,Packaged Foods,13165325312,2026-12-09,S&P 500
+MKC.V,Consumer Defensive,Packaged Foods,13133037568,2026-12-12,
 MKL,Financial Services,Insurance - Property & Casualty,22464487424,2026-12-13,
 MKSI,Technology,Scientific & Technical Instruments,13522065408,2026-12-09,S&P 400
+MKTW,Financial Services,Financial Data & Stock Exchanges,53606916,2026-12-12,
 MKTX,Financial Services,Capital Markets,5840807936,2026-12-09,S&P 600
 MLAB,Technology,Scientific & Technical Instruments,847686848,2026-12-13,
+MLCO,Consumer Cyclical,Resorts & Casinos,1524720384,2026-12-12,
 MLI,Industrials,Metal Fabrication,11348836352,2026-12-09,S&P 400
 MLKN,Consumer Cyclical,"Furnishings, Fixtures & Appliances",1329211904,2026-12-09,S&P 600
 MLM,Basic Materials,Building Materials,37815119872,2026-12-09,S&P 500
@@ -1606,14 +1868,19 @@ MMS,Industrials,Specialty Business Services,3384167424,2026-12-09,S&P 400
 MMSI,Healthcare,Medical Instruments & Supplies,5403138560,2026-12-09,S&P 600
 MMYT,Consumer Cyclical,Travel Services,5662331392,2026-12-13,
 MNDY,Technology,Software - Application,2680601856,2026-12-13,
+MNKD,Healthcare,Biotechnology,1299426048,2026-12-12,
 MNPR,Healthcare,Biotechnology,534280768,2026-12-13,
+MNR,Energy,Oil & Gas E&P,1264336768,2026-12-12,
+MNSO,Consumer Cyclical,Specialty Retail,2923034880,2026-12-12,
 MNST,Consumer Defensive,Beverages - Non-Alcoholic,87796957184,2026-12-09,S&P 500
 MNTN,Technology,Software - Application,438064544,2026-12-13,
 MO,Consumer Defensive,Tobacco,131735887872,2026-12-09,S&P 500
 MOBI,Healthcare,Medical Devices,575906368,2026-12-13,
 MOD,Industrials,Building Products & Equipment,13460141056,2026-12-13,
 MOG.A,Industrials,Aerospace & Defense,10564765696,2026-12-09,S&P 400
+MOG.B,Industrials,Aerospace & Defense,10557518848,2026-12-12,
 MOH,Healthcare,Healthcare Plans,11073708032,2026-12-08,S&P 400
+MOMO,Communication Services,Internet Content & Information,568538944,2026-12-12,
 MORN,Financial Services,Financial Data & Stock Exchanges,9016718336,2026-12-09,S&P 400
 MOS,Basic Materials,Agricultural Inputs,6393042432,2026-12-09,S&P 500
 MOV,Consumer Cyclical,Luxury Goods,615434816,2026-12-13,
@@ -1621,6 +1888,7 @@ MP,Basic Materials,Other Industrial Metals & Mining,6367732224,2026-12-09,S&P 40
 MPB,Financial Services,Banks - Regional,776003776,2026-12-13,
 MPC,Energy,Oil & Gas Refining & Marketing,98724102144,2026-12-09,S&P 500
 MPLT,Healthcare,Biotechnology,367911264,2026-12-13,
+MPLX,Energy,Oil & Gas Midstream,58016055296,2026-12-12,
 MPT,Real Estate,REIT - Healthcare Facilities,1125505664,2026-12-09,S&P 600
 MPWR,Technology,Semiconductors,63660773376,2026-12-09,S&P 500
 MQ,Technology,Software - Infrastructure,1696269184,2026-12-13,
@@ -1643,23 +1911,29 @@ MSGE,Communication Services,Entertainment,4172077824,2026-12-13,
 MSGK,Communication Services,Entertainment,8010779648,2026-12-09,S&P 600
 MSGR,Communication Services,Entertainment,2904340736,2026-12-13,
 MSI,Technology,Communication Equipment,92045533184,2026-12-09,S&P 500
+MSIF,Financial Services,Asset Management,517891744,2026-12-12,
 MSM,Industrials,Industrial Distribution,6519217152,2026-12-09,S&P 400
 MSTR,Technology,Software - Application,25873874944,2026-12-13,
 MTA,Basic Materials,Other Precious Metals & Mining,640779904,2026-12-13,
+MTAL,Financial Services,Shell Companies,309120000,2026-12-12,
 MTB,Financial Services,Banks - Regional,28942917632,2026-12-09,S&P 500
+MTC,Financial Services,Capital Markets,484992608,2026-12-12,
 MTCH,Communication Services,Internet Content & Information,9631323136,2026-12-09,S&P 600
 MTD,Healthcare,Diagnostics & Research,33892452352,2026-12-08,S&P 500
 MTDR,Energy,Oil & Gas E&P,5962167808,2026-12-09,S&P 400
 MTG,Financial Services,Insurance - Specialty,5249276928,2026-12-09,S&P 400
 MTH,Consumer Cyclical,Residential Construction,3947211008,2026-12-09,S&P 600
+MTLS,Technology,Software - Application,341950528,2026-12-12,
 MTN,Consumer Cyclical,Resorts & Casinos,4964739584,2026-12-09,S&P 400
 MTRI,Healthcare,Biotechnology,1020164864,2026-12-13,
 MTRN,Basic Materials,Other Industrial Metals & Mining,4142689792,2026-12-09,S&P 600
 MTSI,Technology,Semiconductors,16879441920,2026-12-09,S&P 400
 MTUS,Basic Materials,Steel,692324288,2026-12-09,S&P 600
+MTW,Industrials,Farm & Heavy Construction Machinery,827571904,2026-12-12,
 MTX,Basic Materials,Specialty Chemicals,1760016256,2026-12-09,S&P 600
 MTZ,Industrials,Engineering & Construction,13510904832,2026-12-09,S&P 400
 MU,Technology,Semiconductors,769621622784,2026-12-08,S&P 500
+MUFG,Financial Services,Banks - Diversified,213830434816,2026-12-12,
 MUR,Energy,Oil & Gas E&P,4497865728,2026-12-09,S&P 400
 MUSA,Consumer Cyclical,Specialty Retail,9121451008,2026-12-09,S&P 400
 MUX,Basic Materials,Other Precious Metals & Mining,603074752,2026-12-13,
@@ -1672,10 +1946,12 @@ MYRG,Industrials,Engineering & Construction,4244851456,2026-12-09,S&P 600
 MZTI,Consumer Defensive,Packaged Foods,3132285184,2026-12-09,S&P 400
 NABL,Technology,Information Technology Services,987862144,2026-12-08,S&P 600
 NAMS,Healthcare,Biotechnology,2758390016,2026-12-13,
+NANO,Technology,Semiconductor Equipment & Materials,938109952,2026-12-12,
 NAT,Energy,Oil & Gas Midstream,1386966784,2026-12-13,
 NATL,Technology,Software - Application,3670375680,2026-12-09,S&P 600
 NAVI,Financial Services,Credit Services,502293856,2026-12-09,S&P 600
 NAVN,Technology,Software - Application,8509022208,2026-12-13,
+NB,Basic Materials,Other Industrial Metals & Mining,326634304,2026-12-12,
 NBBK,Financial Services,Banks - Regional,883818880,2026-12-13,
 NBHC,Financial Services,Banks - Regional,1381515648,2026-12-09,S&P 600
 NBIS,Communication Services,Internet Content & Information,24688744448,2026-12-13,
@@ -1697,11 +1973,16 @@ NEOG,Healthcare,Medical Devices,2377352704,2026-12-09,S&P 600
 NESR,Energy,Oil & Gas Equipment & Services,1858641920,2026-12-13,
 NET,Technology,Software - Infrastructure,110897315840,2026-12-13,
 NEU,Basic Materials,Specialty Chemicals,6405188096,2026-12-09,S&P 400
+NEWP,Basic Materials,Silver,793609600,2026-12-12,
 NEXA,Basic Materials,Other Industrial Metals & Mining,1349549312,2026-12-13,
 NEXN,Communication Services,Advertising Agencies,551053184,2026-12-13,
 NEXT,Energy,Oil & Gas Equipment & Services,1537548928,2026-12-13,
 NFG,Energy,Oil & Gas Integrated,7047547904,2026-12-09,S&P 400
+NFGC,Basic Materials,Gold,501709952,2026-12-12,
 NFLX,Communication Services,Entertainment,242191106048,2026-12-08,S&P 500
+NG,Basic Materials,Gold,2176527360,2026-12-12,
+NGG,Utilities,Utilities - Regulated Electric,80914317312,2026-12-12,
+NGL,Energy,Oil & Gas Midstream,1664064000,2026-12-12,
 NGNE,Healthcare,Biotechnology,442171328,2026-12-13,
 NGS,Energy,Oil & Gas Equipment & Services,376454848,2026-12-13,
 NGVC,Consumer Defensive,Grocery Stores,633793792,2026-12-13,
@@ -1711,21 +1992,31 @@ NHI,Real Estate,REIT - Healthcare Facilities,3032569088,2026-12-09,S&P 600
 NHP,Real Estate,REIT - Healthcare Facilities,1135292800,2026-12-13,
 NI,Utilities,Utilities - Regulated Gas,21338058752,2026-12-09,S&P 500
 NIC,Financial Services,Banks - Regional,3290284032,2026-12-09,S&P 600
+NICE,Technology,Software - Application,4872176128,2026-12-12,
+NIO,Consumer Cyclical,Auto Manufacturers,6589904896,2026-12-12,
 NIQ,,,4858203648,2026-12-13,
 NJR,Utilities,Utilities - Regulated Gas,5664802816,2026-12-08,S&P 400
 NKE,Consumer Cyclical,Footwear & Accessories,50582192128,2026-12-09,S&P 500
 NKTR,Healthcare,Biotechnology,929612992,2026-12-13,
+NL,Industrials,Security & Protection Services,371630400,2026-12-12,
+NLST,Technology,Electronics & Computer Distribution,1866480128,2026-12-12,
 NLY,Real Estate,REIT - Mortgage,13468596224,2026-12-09,S&P 400
 NMAX,Communication Services,Broadcasting,843679424,2026-12-13,
 NMFC,Financial Services,Asset Management,594105536,2026-12-13,
 NMIH,Financial Services,Insurance - Specialty,2797429504,2026-12-09,S&P 600
+NMM,Industrials,Marine Shipping,2434394624,2026-12-12,
+NMR,Financial Services,Capital Markets,24549763072,2026-12-12,
 NMRK,Real Estate,Real Estate Services,2559470080,2026-12-13,
 NN,Technology,Software - Infrastructure,1487336064,2026-12-13,
+NNBR,Industrials,Conglomerates,316855552,2026-12-12,
 NNE,Industrials,Specialty Industrial Machinery,373549952,2026-12-13,
 NNI,Financial Services,Credit Services,4010519552,2026-12-13,
 NNN,Real Estate,REIT - Retail,7814243328,2026-12-09,S&P 400
+NNNN,Healthcare,Medical Instruments & Supplies,181270656,2026-12-12,
+NOAH,Financial Services,Asset Management,341169408,2026-12-12,
 NOC,Industrials,Aerospace & Defense,81605394432,2026-12-09,S&P 500
 NOG,Energy,Oil & Gas E&P,2362566656,2026-12-09,S&P 600
+NOK,Technology,Communication Equipment,42272247808,2026-12-12,
 NOMD,Consumer Defensive,Packaged Foods,1633186176,2026-12-13,
 NOV,Energy,Oil & Gas Equipment & Services,6324531200,2026-12-09,S&P 400
 NOVT,Technology,Scientific & Technical Instruments,4628828672,2026-12-09,S&P 400
@@ -1739,6 +2030,7 @@ NPO,Industrials,Specialty Industrial Machinery,5618158080,2026-12-09,S&P 600
 NRC,Healthcare,Health Information Services,548364544,2026-12-13,
 NRDS,Communication Services,Internet Content & Information,488155136,2026-12-13,
 NRG,Utilities,Utilities - Independent Power Producers,20431394816,2026-12-09,S&P 500
+NRGV,Industrials,Electrical Equipment & Parts,529315680,2026-12-12,
 NRIM,Financial Services,Banks - Regional,463136032,2026-12-13,
 NRIX,Healthcare,Biotechnology,1708667136,2026-12-13,
 NRP,Energy,Thermal Coal,1556525952,2026-12-13,
@@ -1749,6 +2041,7 @@ NSSC,Industrials,Security & Protection Services,1115975168,2026-12-09,S&P 600
 NTAP,Technology,Software - Infrastructure,34207197184,2026-12-09,S&P 500
 NTB,Financial Services,Banks - Diversified,2033097856,2026-12-13,
 NTCT,Technology,Software - Infrastructure,2656506368,2026-12-09,S&P 600
+NTES,Communication Services,Electronic Gaming & Multimedia,70577315840,2026-12-12,
 NTGR,Technology,Communication Equipment,535830176,2026-12-13,
 NTLA,Healthcare,Biotechnology,1396567168,2026-12-13,
 NTNX,Technology,Software - Infrastructure,13014840320,2026-12-09,S&P 400
@@ -1758,6 +2051,7 @@ NTRS,Financial Services,Asset Management,30471260160,2026-12-09,S&P 500
 NTSK,Technology,Software - Infrastructure,13959550976,2026-12-13,
 NTST,Real Estate,REIT - Retail,2365688832,2026-12-09,S&P 600
 NU,Financial Services,Banks - Regional,61062299648,2026-12-13,
+NUAI,Technology,Software - Infrastructure,594608896,2026-12-12,
 NUE,Basic Materials,Steel,58694680576,2026-12-09,S&P 500
 NUTX,Healthcare,Medical Care Facilities,1061913664,2026-12-13,
 NUVB,Healthcare,Biotechnology,1909825280,2026-12-13,
@@ -1776,13 +2070,16 @@ NVST,Healthcare,Medical Instruments & Supplies,3833046016,2026-12-09,S&P 400
 NVT,Industrials,Electrical Equipment & Parts,17358864384,2026-12-09,S&P 400
 NVTS,Technology,Semiconductors,1875772288,2026-12-13,
 NWBI,Financial Services,Banks - Regional,1979580672,2026-12-09,S&P 600
+NWCL,Industrials,Specialty Industrial Machinery,639593984,2026-12-12,
 NWFL,Financial Services,Banks - Regional,338919424,2026-12-13,
+NWG,Financial Services,Banks - Regional,58708480000,2026-12-12,
 NWL,Consumer Defensive,Household & Personal Products,2698710016,2026-12-09,S&P 600
 NWN,Utilities,Utilities - Regulated Gas,2167338752,2026-12-09,S&P 600
 NWPX,Basic Materials,Steel,826639360,2026-12-13,
 NWS,Communication Services,Entertainment,16283756544,2026-12-09,S&P 500
 NWSA,Communication Services,Entertainment,14445268992,2026-12-09,S&P 500
 NX,Industrials,Building Products & Equipment,801958656,2026-12-09,S&P 600
+NXDR,Communication Services,Internet Content & Information,889606720,2026-12-12,
 NXE,Energy,Uranium,4912567808,2026-12-13,
 NXPI,Technology,Semiconductors,65095208960,2026-12-08,S&P 500
 NXRT,Real Estate,REIT - Residential,737160256,2026-12-09,S&P 600
@@ -1791,6 +2088,7 @@ NXT,Technology,Solar,10965151744,2026-12-08,S&P 400
 NYAX,Technology,Software - Infrastructure,1880849664,2026-12-13,
 NYT,Communication Services,Publishing,11618722816,2026-12-09,S&P 400
 O,Real Estate,REIT - Retail,56720048128,2026-12-09,S&P 500
+OABI,Healthcare,Biotechnology,660747264,2026-12-12,
 OBDC,Financial Services,Asset Management,4998302208,2026-12-13,
 OBE,Energy,Oil & Gas E&P,524386144,2026-12-13,
 OBIO,Healthcare,Biotechnology,668992128,2026-12-13,
@@ -1799,6 +2097,7 @@ OBT,Financial Services,Banks - Regional,472206688,2026-12-13,
 OBX,Healthcare,Biotechnology,1021742784,2026-12-13,
 OC,Industrials,Building Products & Equipment,9126160384,2026-12-09,S&P 400
 OCFC,Financial Services,Banks - Regional,1556224256,2026-12-13,
+OCGN,Healthcare,Biotechnology,332282944,2026-12-12,
 OCS,Healthcare,Biotechnology,449066976,2026-12-13,
 OCTV,Technology,Software - Application,5414390272,2026-12-13,
 OCUL,Healthcare,Biotechnology,1179322496,2026-12-13,
@@ -1810,34 +2109,45 @@ OFG,Financial Services,Banks - Regional,1917197440,2026-12-09,S&P 600
 OFRM,Consumer Defensive,Packaged Foods,482949024,2026-12-13,
 OGC,Basic Materials,Gold,5445540352,2026-12-13,
 OGE,Utilities,Utilities - Regulated Electric,10648454144,2026-12-09,S&P 400
+OGG,Basic Materials,Gold,638040064,2026-12-12,
 OGN,Healthcare,Drug Manufacturers - General,3662257920,2026-12-09,S&P 600
 OGS,Utilities,Utilities - Regulated Gas,5358258176,2026-12-09,S&P 400
 OHI,Real Estate,REIT - Healthcare Facilities,15526522880,2026-12-09,S&P 400
 OI,Consumer Cyclical,Packaging & Containers,662108160,2026-12-09,S&P 600
 OIG,Financial Services,Insurance - Property & Casualty,979685568,2026-12-13,
 OII,Energy,Oil & Gas Equipment & Services,3363604224,2026-12-09,S&P 600
+OIO,Industrials,Waste Management,622681152,2026-12-12,
 OIS,Energy,Oil & Gas Equipment & Services,388154944,2026-12-13,
 OKE,Energy,Oil & Gas Midstream,58212638720,2026-12-09,S&P 500
 OKLO,Utilities,Utilities - Independent Power Producers,3540600320,2026-12-13,
 OKTA,Technology,Software - Infrastructure,36522139648,2026-12-08,S&P 500
 OLED,Technology,Electronic Components,3472461312,2026-12-09,S&P 400
 OLLI,Consumer Defensive,Discount Stores,5494425600,2026-12-09,S&P 400
+OLMA,Healthcare,Biotechnology,708734720,2026-12-12,
 OLN,Basic Materials,Chemicals,1609760896,2026-12-13,
 OLP,Real Estate,REIT - Diversified,455248160,2026-12-13,
+OMAB,Industrials,Airports & Air Services,4833392640,2026-12-12,
 OMC,Communication Services,Advertising Agencies,25711779840,2026-12-09,S&P 500
 OMCL,Healthcare,Health Information Services,1572110208,2026-12-08,S&P 600
+OMDA,Healthcare,Health Information Services,696063296,2026-12-12,
+OMER,Healthcare,Biotechnology,1101316224,2026-12-12,
 OMF,Financial Services,Credit Services,6084780544,2026-12-13,
 ON,Technology,Semiconductors,24353638400,2026-12-09,S&P 500
 ONB,Financial Services,Banks - Regional,8488109568,2026-12-08,S&P 400
+ONC,Healthcare,Biotechnology,50921984000,2026-12-12,
+ONDS,Technology,Communication Equipment,2393044736,2026-12-12,
 ONON,Consumer Cyclical,Footwear & Accessories,9855096832,2026-12-13,
 ONT,Industrials,Waste Management,842891904,2026-12-13,
 ONTO,Technology,Semiconductor Equipment & Materials,8720567296,2026-12-09,S&P 400
 OOMA,Technology,Software - Application,610210048,2026-12-13,
 OPCH,Healthcare,Medical Care Facilities,4722436096,2026-12-09,S&P 400
+OPEN,Real Estate,Real Estate Services,944192512,2026-12-12,
 OPFI,Financial Services,Credit Services,878844480,2026-12-13,
+OPK,Healthcare,Diagnostics & Research,1306811392,2026-12-12,
 OPLN,Consumer Cyclical,Auto & Truck Dealerships,4290778880,2026-12-09,S&P 600
 OPRA,Communication Services,Internet Content & Information,1152964736,2026-12-13,
 OPRT,Financial Services,Credit Services,484759712,2026-12-13,
+OPTU,Communication Services,Telecom Services,202158704,2026-12-12,
 OPY,Financial Services,Capital Markets,873284544,2026-12-13,
 OR,Basic Materials,Gold,6565243904,2026-12-13,
 ORA,Utilities,Utilities - Renewable,5564175872,2026-12-09,S&P 400
@@ -1857,16 +2167,20 @@ OSW,Consumer Cyclical,Leisure,3271428608,2026-12-09,S&P 600
 OTEX,Technology,Software - Application,5062675968,2026-12-13,
 OTF,Financial Services,Asset Management,3810993920,2026-12-13,
 OTIS,Industrials,Specialty Industrial Machinery,28385775616,2026-12-09,S&P 500
+OTLY,Consumer Defensive,Packaged Foods,393482048,2026-12-12,
 OTTR,Industrials,Conglomerates,3175159552,2026-12-09,S&P 600
 OUST,Technology,Electronic Components,2032241152,2026-12-13,
 OUT,Real Estate,REIT - Specialty,5841707008,2026-12-09,S&P 600
+OVID,Healthcare,Biotechnology,475604448,2026-12-12,
 OVV,Energy,Oil & Gas E&P,16395222016,2026-12-09,S&P 400
 OWL,Financial Services,Asset Management,14058161152,2026-12-13,
 OXM,Consumer Cyclical,Apparel Manufacturing,367243680,2026-12-13,
 OXY,Energy,Oil & Gas E&P,54204391424,2026-12-09,S&P 500
 OZK,Financial Services,Banks - Regional,4878036992,2026-12-09,S&P 400
 P,Technology,Computer Hardware,36618342400,2026-12-09,S&P 500
+PAA,Energy,Oil & Gas Midstream,16643608576,2026-12-12,
 PAAS,Basic Materials,Gold,14274594816,2026-12-13,
+PACB,Healthcare,Medical Devices,441226656,2026-12-12,
 PACS,Healthcare,Medical Care Facilities,7544129536,2026-12-13,
 PAG,Consumer Cyclical,Auto & Truck Dealerships,14010243072,2026-12-09,S&P 400
 PAGP,Energy,Oil & Gas Midstream,5874246656,2026-12-13,
@@ -1889,6 +2203,7 @@ PB,Financial Services,Banks - Regional,8006757376,2026-12-09,S&P 400
 PBA,Energy,Oil & Gas Midstream,28893341696,2026-12-13,
 PBAM,Financial Services,Banks - Regional,433997312,2026-12-13,
 PBF,Energy,Oil & Gas Refining & Marketing,7078715392,2026-12-09,S&P 400
+PBFS,Financial Services,Banks - Regional,431670112,2026-12-12,
 PBH,Healthcare,Drug Manufacturers - Specialty & Generic,2268425472,2026-12-09,S&P 600
 PBI,Industrials,Integrated Freight & Logistics,2042129152,2026-12-09,S&P 600
 PBLS,Healthcare,Biotechnology,4198642432,2026-12-13,
@@ -1899,9 +2214,11 @@ PCB,Financial Services,Banks - Regional,364778656,2026-12-13,
 PCG,Utilities,Utilities - Regulated Electric,31560816640,2026-12-09,S&P 500
 PCOR,Technology,Software - Application,11266282496,2026-12-13,
 PCRX,Healthcare,Drug Manufacturers - Specialty & Generic,1455997952,2026-12-09,S&P 600
+PCT,Industrials,Pollution & Treatment Controls,393964096,2026-12-12,
 PCTY,Technology,Software - Application,9697392640,2026-12-08,S&P 400
 PCVX,Healthcare,Biotechnology,7517666304,2026-12-13,
 PD,Technology,Software - Application,1276187648,2026-12-13,
+PDD,Consumer Cyclical,Internet Retail,130269241344,2026-12-12,
 PDFS,Technology,Software - Application,1434224768,2026-12-09,S&P 600
 PDLB,Financial Services,Banks - Regional,488849568,2026-12-13,
 PDM,Real Estate,REIT - Office,1162713728,2026-12-13,
@@ -1915,6 +2232,7 @@ PEN,Healthcare,Medical Devices,12708773888,2026-12-09,S&P 400
 PENG,Technology,Information Technology Services,2425265664,2026-12-09,S&P 600
 PENN,Consumer Cyclical,Resorts & Casinos,2472954880,2026-12-08,S&P 600
 PEP,Consumer Defensive,Beverages - Non-Alcoholic,186913570816,2026-12-09,S&P 500
+PEPG,Healthcare,Biotechnology,447741088,2026-12-12,
 PERI,Communication Services,Advertising Agencies,367963584,2026-12-13,
 PFBC,Financial Services,Banks - Regional,1073340864,2026-12-09,S&P 600
 PFE,Healthcare,Drug Manufacturers - General,165067767808,2026-12-09,S&P 500
@@ -1926,13 +2244,16 @@ PFS,Financial Services,Banks - Regional,2661856256,2026-12-09,S&P 600
 PFSI,Financial Services,Mortgage Finance,3186074624,2026-12-13,
 PG,Consumer Defensive,Household & Personal Products,410108526592,2026-12-09,S&P 500
 PGC,Financial Services,Banks - Regional,688533440,2026-12-13,
+PGEN,Healthcare,Biotechnology,1595547392,2026-12-12,
 PGNY,Healthcare,Healthcare Plans,2779450624,2026-12-09,S&P 600
 PGR,Financial Services,Insurance - Property & Casualty,132119977984,2026-12-09,S&P 500
 PGY,Technology,Software - Infrastructure,1245290240,2026-12-13,
 PH,Industrials,Specialty Industrial Machinery,119479238656,2026-12-09,S&P 500
+PHAR,Healthcare,Biotechnology,752017600,2026-12-12,
 PHAT,Healthcare,Biotechnology,437348384,2026-12-13,
 PHIN,Consumer Cyclical,Auto Parts,2494523136,2026-12-09,S&P 600
 PHM,Consumer Cyclical,Residential Construction,22812030976,2026-12-09,S&P 500
+PHOE,Industrials,Engineering & Construction,374772960,2026-12-12,
 PHR,Healthcare,Health Information Services,692812864,2026-12-13,
 PHVS,Healthcare,Biotechnology,2218619136,2026-12-13,
 PI,Technology,Semiconductors,5617523712,2026-12-09,S&P 600
@@ -1946,6 +2267,7 @@ PKBK,Financial Services,Banks - Regional,336270784,2026-12-13,
 PKE,Industrials,Aerospace & Defense,556288704,2026-12-13,
 PKG,Consumer Cyclical,Packaging & Containers,21641093120,2026-12-09,S&P 500
 PKOH,Industrials,Specialty Industrial Machinery,617270080,2026-12-13,
+PKX,Basic Materials,Steel,15647451136,2026-12-12,
 PL,Industrials,Aerospace & Defense,4350181376,2026-12-13,
 PLAB,Technology,Semiconductor Equipment & Materials,1506787712,2026-12-09,S&P 600
 PLBC,Financial Services,Banks - Regional,385426720,2026-12-13,
@@ -1957,10 +2279,13 @@ PLNT,Consumer Cyclical,Leisure,4242954240,2026-12-08,S&P 400
 PLOW,Consumer Cyclical,Auto Parts,865850752,2026-12-13,
 PLPC,Industrials,Electrical Equipment & Parts,1303339776,2026-12-13,
 PLSE,Healthcare,Medical Instruments & Supplies,3668620544,2026-12-13,
+PLTK,Communication Services,Electronic Gaming & Multimedia,784483392,2026-12-12,
 PLTR,Technology,Software - Infrastructure,442255835136,2026-12-09,S&P 500
+PLUG,Industrials,Electrical Equipment & Parts,1496792960,2026-12-12,
 PLUS,Technology,Software - Application,2620719872,2026-12-09,S&P 600
 PLXS,Technology,Electronic Components,5105443328,2026-12-09,S&P 600
 PM,Consumer Defensive,Tobacco,293526175744,2026-12-09,S&P 500
+PMA,Industrials,Engineering & Construction,322429248,2026-12-12,
 PMT,Real Estate,REIT - Mortgage,644861440,2026-12-09,S&P 600
 PMTS,Financial Services,Credit Services,314886144,2026-12-13,
 PNC,Financial Services,Banks - Regional,82631008256,2026-12-09,S&P 500
@@ -1970,11 +2295,14 @@ PNRG,Energy,Oil & Gas E&P,365945280,2026-12-13,
 PNTG,Healthcare,Medical Care Facilities,1231038080,2026-12-13,
 PNW,Utilities,Utilities - Regulated Electric,12384339968,2026-12-09,S&P 500
 PODD,Healthcare,Medical Devices,9491346432,2026-12-09,S&P 500
+POET,Technology,Semiconductors,680313216,2026-12-12,
+PONY,Technology,Information Technology Services,1331724928,2026-12-12,
 POOL,Industrials,Industrial Distribution,7619166720,2026-12-09,S&P 600
 POR,Utilities,Utilities - Regulated Electric,5464404480,2026-12-09,S&P 400
 POST,Consumer Defensive,Packaged Foods,3393600512,2026-12-09,S&P 400
 POWI,Technology,Semiconductors,2282222592,2026-12-09,S&P 600
 POWL,Industrials,Electrical Equipment & Parts,5911740928,2026-12-09,S&P 600
+POWW,Industrials,Aerospace & Defense,318551072,2026-12-12,
 PPC,Consumer Defensive,Packaged Foods,7032638464,2026-12-09,S&P 400
 PPG,Basic Materials,Specialty Chemicals,26961948672,2026-12-09,S&P 500
 PPHC,Industrials,Consulting Services,309306176,2026-12-13,
@@ -1997,6 +2325,8 @@ PRKS,Consumer Cyclical,Leisure,1628924032,2026-12-09,S&P 600
 PRLB,Industrials,Metal Fabrication,1601086720,2026-12-08,S&P 600
 PRM,Basic Materials,Specialty Chemicals,4627969024,2026-12-13,
 PRMB,Consumer Defensive,Beverages - Non-Alcoholic,8416839168,2026-12-13,
+PRME,Healthcare,Biotechnology,934339968,2026-12-12,
+PROK,Healthcare,Biotechnology,473101312,2026-12-12,
 PRSU,Consumer Cyclical,Travel Services,1315158144,2026-12-09,S&P 600
 PRTA,Healthcare,Biotechnology,426203328,2026-12-13,
 PRTH,Technology,Software - Infrastructure,654834496,2026-12-13,
@@ -2008,6 +2338,7 @@ PSIX,Industrials,Specialty Industrial Machinery,749396480,2026-12-13,
 PSMT,Consumer Defensive,Discount Stores,5341304832,2026-12-09,S&P 600
 PSN,Technology,Information Technology Services,6255289344,2026-12-09,S&P 400
 PSO,Communication Services,Publishing,9942310912,2026-12-13,
+PSQL,Technology,Computer Hardware,1021132672,2026-12-12,
 PSTL,Real Estate,REIT - Office,948079936,2026-12-13,
 PSX,Energy,Oil & Gas Refining & Marketing,96180142080,2026-12-09,S&P 500
 PTC,Technology,Software - Application,21476970496,2026-12-09,S&P 500
@@ -2021,6 +2352,7 @@ PUBM,Technology,Software - Application,1043289984,2026-12-13,
 PUK,Financial Services,Insurance - Life,28853446656,2026-12-13,
 PUMP,Energy,Oil & Gas Equipment & Services,713830144,2026-12-13,
 PURR,Financial Services,Capital Markets,1939060992,2026-12-13,
+PUSA,Industrials,Aerospace & Defense,317759968,2026-12-12,
 PVH,Consumer Cyclical,Apparel Manufacturing,4118072064,2026-12-09,S&P 400
 PVLA,Healthcare,Biotechnology,2387924992,2026-12-13,
 PWP,Financial Services,Capital Markets,1052812992,2026-12-13,
@@ -2034,12 +2366,16 @@ QBTS,Technology,Computer Hardware,3283744512,2026-12-13,
 QCOM,Technology,Semiconductors,166845087744,2026-12-08,S&P 500
 QCRH,Financial Services,Banks - Regional,1447383296,2026-12-13,
 QDEL,Healthcare,Medical Devices,619914752,2026-12-09,S&P 600
+QFIN,Financial Services,Credit Services,734945344,2026-12-12,
 QGEN,Healthcare,Diagnostics & Research,10043991040,2026-12-13,
 QLYS,Technology,Software - Infrastructure,8108060672,2026-12-08,S&P 400
 QMCO,Technology,Computer Hardware,598898944,2026-12-13,
+QNC,Technology,Software - Infrastructure,337500288,2026-12-12,
 QNST,Communication Services,Advertising Agencies,1195130624,2026-12-09,S&P 600
 QNT,Technology,Software - Application,13560805376,2026-12-13,
 QRVO,Technology,Semiconductors,10071849984,2026-12-09,S&P 600
+QS,Consumer Cyclical,Auto Parts,1698220544,2026-12-12,
+QSPC,Industrials,Aerospace & Defense,382557312,2026-12-12,
 QSR,Consumer Cyclical,Restaurants,36538482688,2026-12-13,
 QTTB,Healthcare,Biotechnology,310310656,2026-12-13,
 QTWO,Technology,Software - Application,3849608192,2026-12-09,S&P 600
@@ -2061,6 +2397,7 @@ RBC,Industrials,Tools & Accessories,15662187520,2026-12-09,S&P 400
 RBCAA,Financial Services,Banks - Regional,1557192064,2026-12-13,
 RBLX,Communication Services,Electronic Gaming & Multimedia,51230760960,2026-12-13,
 RBRK,Technology,Software - Infrastructure,21806364672,2026-12-13,
+RCAT,Industrials,Aerospace & Defense,319680032,2026-12-12,
 RCBC,Financial Services,Banks - Regional,772721984,2026-12-13,
 RCEL,Healthcare,Medical Devices,540909888,2026-12-13,
 RCI,Communication Services,Telecom Services,19604774912,2026-12-13,
@@ -2079,9 +2416,11 @@ REAX,Real Estate,Real Estate Services,363804256,2026-12-13,
 REF,Consumer Cyclical,Apparel Retail,1067563264,2026-12-13,
 REG,Real Estate,REIT - Retail,14012896256,2026-12-09,S&P 500
 REGN,Healthcare,Biotechnology,108122660864,2026-12-09,S&P 500
+RELX,Industrials,Specialty Business Services,72395309056,2026-12-12,
 RELY,Technology,Software - Infrastructure,5271129600,2026-12-08,S&P 600
 REPL,Healthcare,Biotechnology,2279001600,2026-12-13,
 REPX,Energy,Oil & Gas E&P,779782656,2026-12-13,
+RERE,Consumer Cyclical,Internet Retail,899252864,2026-12-12,
 RES,Energy,Oil & Gas Equipment & Services,1208683648,2026-12-09,S&P 600
 REX,Basic Materials,Chemicals,1110886272,2026-12-09,S&P 600
 REXR,Real Estate,REIT - Industrial,7937395712,2026-12-09,S&P 400
@@ -2089,6 +2428,7 @@ REYN,Consumer Cyclical,Packaging & Containers,5501833728,2026-12-08,S&P 600
 REZI,Industrials,Industrial Distribution,3183348992,2026-12-09,S&P 600
 RF,Financial Services,Banks - Regional,21908750336,2026-12-09,S&P 500
 RGA,Financial Services,Insurance - Reinsurance,17508925440,2026-12-09,S&P 400
+RGC,Healthcare,Drug Manufacturers - Specialty & Generic,2201726720,2026-12-12,
 RGEN,Healthcare,Medical Instruments & Supplies,11306830848,2026-12-09,S&P 400
 RGLD,Basic Materials,Gold,22166824960,2026-12-09,S&P 400
 RGNX,Healthcare,Biotechnology,484678656,2026-12-13,
@@ -2112,10 +2452,14 @@ RL,Consumer Cyclical,Apparel Manufacturing,22794938368,2026-12-09,S&P 500
 RLAY,Healthcare,Biotechnology,4264517632,2026-12-13,
 RLGT,Industrials,Integrated Freight & Logistics,445366816,2026-12-13,
 RLI,Financial Services,Insurance - Property & Casualty,6068991488,2026-12-09,S&P 400
+RLJ,Real Estate,REIT - Hotel & Motel,1988867712,2026-12-12,
+RLMD,Healthcare,Biotechnology,339289632,2026-12-12,
+RLX,Consumer Defensive,Tobacco,2065610368,2026-12-12,
 RMBS,Technology,Semiconductors,8473969664,2026-12-09,S&P 400
 RMD,Healthcare,Medical Instruments & Supplies,33588910080,2026-12-09,S&P 500
 RMIX,Basic Materials,Building Materials,467353856,2026-12-13,
 RMNI,Technology,Software - Application,470895680,2026-12-13,
+RMR,Real Estate,Real Estate Services,281472576,2026-12-12,
 RNG,Technology,Software - Application,6444341248,2026-12-09,S&P 600
 RNR,Financial Services,Insurance - Reinsurance,13404953600,2026-12-09,S&P 400
 RNST,Financial Services,Banks - Regional,3327697152,2026-12-09,S&P 600
@@ -2128,10 +2472,12 @@ ROL,Consumer Cyclical,Personal Services,18223085568,2026-12-09,S&P 500
 ROOT,Financial Services,Insurance - Property & Casualty,571988224,2026-12-13,
 ROP,Technology,Software - Application,48916074496,2026-12-09,S&P 500
 ROST,Consumer Cyclical,Apparel Retail,62123249664,2026-12-09,S&P 500
+RPAY,Technology,Software - Infrastructure,334466272,2026-12-12,
 RPC,Financial Services,Asset Management,1170164224,2026-12-13,
 RPD,Technology,Software - Infrastructure,1178815232,2026-12-13,
 RPM,Basic Materials,Specialty Chemicals,13343849472,2026-12-09,S&P 400
 RPRX,Healthcare,Biotechnology,39783538688,2026-12-13,
+RR,Industrials,Specialty Industrial Machinery,126057088,2026-12-12,
 RRBI,Financial Services,Banks - Regional,614560448,2026-12-13,
 RRC,Energy,Oil & Gas E&P,11553673216,2026-12-09,S&P 400
 RRR,Consumer Cyclical,Resorts & Casinos,4708054528,2026-12-09,S&P 600
@@ -2140,21 +2486,30 @@ RS,Basic Materials,Steel,21185722368,2026-12-09,S&P 400
 RSG,Industrials,Waste Management,76423430144,2026-12-09,S&P 500
 RSI,Consumer Cyclical,Gambling,3028576000,2026-12-09,S&P 600
 RSKD,Technology,Software - Application,1344083200,2026-12-13,
+RSVR,Communication Services,Entertainment,735366208,2026-12-12,
+RTO,Industrials,Specialty Business Services,12255426560,2026-12-12,
 RTX,Industrials,Aerospace & Defense,273241456640,2026-12-09,S&P 500
+RUM,Communication Services,Internet Content & Information,1606726784,2026-12-12,
 RUN,Technology,Solar,1623918976,2026-12-09,S&P 600
 RUSHA,Consumer Cyclical,Auto & Truck Dealerships,5526740992,2026-12-09,S&P 600
 RUSHB,Consumer Cyclical,Auto & Truck Dealerships,6331876864,2026-12-13,
 RVLV,Consumer Cyclical,Internet Retail,1456038784,2026-12-13,
 RVMD,Healthcare,Biotechnology,38688206848,2026-12-13,
 RVTY,Healthcare,Diagnostics & Research,17229768704,2026-12-09,S&P 500
+RWT,Real Estate,REIT - Mortgage,321456832,2026-12-12,
 RXO,Industrials,Trucking,4866056192,2026-12-09,S&P 600
+RXRX,Healthcare,Biotechnology,1739196288,2026-12-12,
 RXST,Healthcare,Medical Devices,327047968,2026-12-13,
+RXT,Technology,Software - Infrastructure,399834272,2026-12-12,
 RY,Financial Services,Banks - Diversified,250700333056,2026-12-13,
+RYAAY,Industrials,Airlines,30837190656,2026-12-12,
 RYAM,Basic Materials,Chemicals,338221056,2026-12-13,
 RYAN,Financial Services,Insurance Brokers,12530906112,2026-12-09,S&P 400
 RYN,Real Estate,REIT - Specialty,6140244992,2026-12-09,S&P 400
 RYTM,Healthcare,Biotechnology,8712814592,2026-12-13,
 RYZ,Industrials,Metal Fabrication,1372375168,2026-12-13,
+RZLT,Healthcare,Biotechnology,498833504,2026-12-12,
+RZLV,Technology,Software - Infrastructure,462724480,2026-12-12,
 S,Technology,Software - Infrastructure,10778698752,2026-12-13,
 SA,Basic Materials,Gold,2326959360,2026-12-13,
 SABR,Technology,Software - Infrastructure,705580480,2026-12-09,S&P 600
@@ -2165,16 +2520,21 @@ SAIA,Industrials,Trucking,8734885888,2026-12-08,S&P 400
 SAIC,Technology,Information Technology Services,7063218688,2026-12-09,S&P 400
 SAIL,Technology,Software - Infrastructure,14158666752,2026-12-13,
 SAM,Consumer Defensive,Beverages - Brewers,2254124800,2026-12-13,
+SANA,Healthcare,Biotechnology,737101952,2026-12-12,
 SANM,Technology,Electronic Components,7939574272,2026-12-09,S&P 400
 SARO,Industrials,Aerospace & Defense,9467835392,2026-12-09,S&P 400
+SATL,Industrials,Aerospace & Defense,382150080,2026-12-12,
 SB,Industrials,Marine Shipping,899325696,2026-12-13,
 SBAC,Real Estate,REIT - Specialty,18645096448,2026-12-09,S&P 500
+SBC,Industrials,Consulting Services,658544000,2026-12-12,
 SBCF,Financial Services,Banks - Regional,2836573184,2026-12-09,S&P 600
+SBET,Financial Services,Capital Markets,899892928,2026-12-12,
 SBGI,Communication Services,Broadcasting,1205939328,2026-12-13,
 SBH,Consumer Cyclical,Specialty Retail,1647202048,2026-12-09,S&P 600
 SBLK,Industrials,Marine Shipping,3146695168,2026-12-13,
 SBR,Energy,Oil & Gas Midstream,860181376,2026-12-13,
 SBRA,Real Estate,REIT - Healthcare Facilities,5784109056,2026-12-09,S&P 400
+SBS,Utilities,Utilities - Regulated Water,16785985536,2026-12-12,
 SBSI,Financial Services,Banks - Regional,918456320,2026-12-09,S&P 600
 SBUX,Consumer Cyclical,Restaurants,123119394816,2026-12-09,S&P 500
 SCCO,Basic Materials,Copper,122660913152,2026-12-13,
@@ -2186,12 +2546,16 @@ SCSC,Technology,Electronics & Computer Distribution,900196480,2026-12-09,S&P 600
 SCZM,Basic Materials,Other Industrial Metals & Mining,699319296,2026-12-13,
 SD,Energy,Oil & Gas E&P,408921792,2026-12-13,
 SDGR,Healthcare,Health Information Services,1821394688,2026-12-09,S&P 600
+SDHC,Real Estate,Real Estate - Development,378012704,2026-12-12,
 SDRL,Energy,Oil & Gas Drilling,2558318848,2026-12-13,
+SE,Consumer Cyclical,Internet Retail,44895117312,2026-12-12,
 SEB,Industrials,Conglomerates,3233611776,2026-12-13,
+SECZ,Technology,Software - Application,798056576,2026-12-12,
 SEDG,Technology,Solar,1266149504,2026-12-09,S&P 600
 SEI,Energy,Oil & Gas Equipment & Services,6537899520,2026-12-08,S&P 600
 SEIC,Financial Services,Asset Management,12634351616,2026-12-09,S&P 400
 SENEA,Consumer Defensive,Packaged Foods,1208124416,2026-12-13,
+SENEB,Consumer Defensive,Packaged Foods,1223357184,2026-12-12,
 SENS,Healthcare,Medical Devices,593272896,2026-12-13,
 SEPN,Healthcare,Biotechnology,2298529536,2026-12-13,
 SEZL,Financial Services,Credit Services,4950957568,2026-12-09,S&P 600
@@ -2206,14 +2570,18 @@ SG,Consumer Cyclical,Restaurants,1567631616,2026-12-13,
 SGHC,Consumer Cyclical,Gambling,5661348352,2026-12-13,
 SGHT,Healthcare,Medical Devices,727528832,2026-12-13,
 SGI,Consumer Cyclical,"Furnishings, Fixtures & Appliances",14678433792,2026-12-09,S&P 400
+SGML,Basic Materials,Other Industrial Metals & Mining,423152128,2026-12-12,
 SGMT,Healthcare,Biotechnology,716533504,2026-12-13,
 SGP,Healthcare,Biotechnology,1045001088,2026-12-13,
 SGRY,Healthcare,Medical Care Facilities,3371500288,2026-12-13,
+SGU,Energy,Oil & Gas Refining & Marketing,421154752,2026-12-12,
 SHAK,Consumer Cyclical,Restaurants,3029064448,2026-12-09,S&P 600
 SHAZ,Technology,Information Technology Services,968114752,2026-12-13,
 SHBI,Financial Services,Banks - Regional,659314240,2026-12-13,
 SHC,Healthcare,Diagnostics & Research,4782888960,2026-12-09,S&P 400
+SHEL,Energy,Oil & Gas Integrated,259847847936,2026-12-12,
 SHEN,Communication Services,Telecom Services,543413824,2026-12-09,S&P 600
+SHG,Financial Services,Banks - Regional,29459701760,2026-12-12,
 SHIP,Industrials,Marine Shipping,339316160,2026-12-13,
 SHLS,Technology,Solar,1140554752,2026-12-13,
 SHO,Real Estate,REIT - Hotel & Motel,2386412032,2026-12-09,S&P 600
@@ -2222,15 +2590,19 @@ SHOP,Technology,Software - Application,207490269184,2026-12-13,
 SHW,Basic Materials,Specialty Chemicals,85129592832,2026-12-09,S&P 500
 SI,,,503606688,2026-12-13,
 SIBN,Healthcare,Medical Devices,1126924928,2026-12-13,
+SID,Basic Materials,Steel,637983808,2026-12-12,
 SIG,Consumer Cyclical,Luxury Goods,3763212544,2026-12-09,S&P 600
 SIGI,Financial Services,Insurance - Property & Casualty,6139737600,2026-12-09,S&P 400
 SII,Financial Services,Asset Management,2570734080,2026-12-13,
+SIM,Basic Materials,Steel,3612509184,2026-12-12,
+SIMO,Technology,Semiconductors,5064195072,2026-12-12,
 SIND,Basic Materials,Other Precious Metals & Mining,1422766336,2026-12-13,
 SIRI,Communication Services,Entertainment,11137710080,2026-12-08,S&P 400
 SITE,Industrials,Industrial Distribution,5022282752,2026-12-13,
 SITM,Technology,Semiconductors,11873783808,2026-12-09,S&P 400
 SJM,Consumer Defensive,Packaged Foods,14455544832,2026-12-08,S&P 500
 SKE,Basic Materials,Other Industrial Metals & Mining,3608496896,2026-12-13,
+SKHY,Technology,Semiconductors,908615811072,2026-12-12,
 SKM,Communication Services,Telecom Services,11724002304,2026-12-13,
 SKT,Real Estate,REIT - Retail,4483880448,2026-12-09,S&P 600
 SKWD,Financial Services,Insurance - Property & Casualty,2663918592,2026-12-13,
@@ -2242,6 +2614,7 @@ SLAB,Technology,Semiconductors,7417980416,2026-12-09,S&P 400
 SLB,Energy,Oil & Gas Equipment & Services,70561595392,2026-12-09,S&P 500
 SLDB,Healthcare,Biotechnology,726584576,2026-12-13,
 SLDE,Financial Services,Insurance - Property & Casualty,2839762432,2026-12-13,
+SLDP,Consumer Cyclical,Auto Parts,350658144,2026-12-12,
 SLF,Financial Services,Insurance - Diversified,37193084928,2026-12-13,
 SLG,Real Estate,REIT - Office,3741058048,2026-12-09,S&P 600
 SLGL,Healthcare,Biotechnology,727179776,2026-12-13,
@@ -2257,10 +2630,14 @@ SMBC,Financial Services,Banks - Regional,662650048,2026-12-13,
 SMBK,Financial Services,Banks - Regional,691202944,2026-12-13,
 SMC,Energy,Oil & Gas Midstream,685023104,2026-12-13,
 SMCI,Technology,Computer Hardware,14298575872,2026-12-09,S&P 500
+SMDS,Consumer Cyclical,Packaging & Containers,2316600064,2026-12-12,
+SMFG,Financial Services,Banks - Diversified,137262637056,2026-12-12,
 SMG,Basic Materials,Agricultural Inputs,3428815872,2026-12-09,S&P 400
 SMMT,Healthcare,Biotechnology,19162343424,2026-12-13,
 SMP,Consumer Cyclical,Auto Parts,990189120,2026-12-09,S&P 600
 SMPL,Consumer Defensive,Packaged Foods,1120953728,2026-12-09,S&P 600
+SMR,Industrials,Specialty Industrial Machinery,1124956928,2026-12-12,
+SMRT,Technology,Software - Application,316992352,2026-12-12,
 SMTC,Technology,Semiconductors,9366760448,2026-12-09,S&P 400
 SMTI,Healthcare,Medical Instruments & Supplies,303676000,2026-12-13,
 SMWB,Technology,Software - Application,674949440,2026-12-13,
@@ -2269,6 +2646,7 @@ SNA,Industrials,Tools & Accessories,18311854080,2026-12-09,S&P 500
 SNAP,Communication Services,Internet Content & Information,9340780544,2026-12-13,
 SNDA,Healthcare,Medical Care Facilities,1843773440,2026-12-13,
 SNDK,Technology,Computer Hardware,99283714048,2026-12-09,S&P 500
+SNDL,Consumer Defensive,Beverages - Wineries & Distilleries,321765248,2026-12-12,
 SNDR,Industrials,Trucking,4934144512,2026-12-09,S&P 600
 SNDX,Healthcare,Biotechnology,817456576,2026-12-13,
 SNEX,Financial Services,Capital Markets,4497907200,2026-12-09,S&P 600
@@ -2276,14 +2654,18 @@ SNN,Healthcare,Medical Devices,13205230592,2026-12-13,
 SNOW,Technology,Software - Application,94392999936,2026-12-13,
 SNPS,Technology,Software - Infrastructure,78578688000,2026-12-09,S&P 500
 SNX,Technology,Electronics & Computer Distribution,18386323456,2026-12-09,S&P 400
+SNY,Healthcare,Drug Manufacturers - General,126856069120,2026-12-12,
 SO,Utilities,Utilities - Regulated Electric,110814363648,2026-12-09,S&P 500
 SOBO,Energy,Oil & Gas Midstream,7096628736,2026-12-13,
 SOFI,Financial Services,Credit Services,16534486016,2026-12-13,
+SOHU,Communication Services,Electronic Gaming & Multimedia,367098528,2026-12-12,
 SOLS,Basic Materials,Specialty Chemicals,11103029248,2026-12-09,S&P 400
 SOLV,Healthcare,Medical Instruments & Supplies,14976602112,2026-12-09,S&P 500
 SON,Consumer Cyclical,Packaging & Containers,4698080768,2026-12-09,S&P 400
 SONO,Technology,Consumer Electronics,2283990272,2026-12-09,S&P 600
+SONY,Technology,Consumer Electronics,147645104128,2026-12-12,
 SOPH,Healthcare,Health Information Services,536221088,2026-12-13,
+SOUN,Technology,Software - Application,1264938880,2026-12-12,
 SPB,Consumer Defensive,Household & Personal Products,1714593536,2026-12-13,
 SPCX,Industrials,Aerospace & Defense,1965994803200,2026-12-13,
 SPFI,Financial Services,Banks - Regional,703202944,2026-12-13,
@@ -2293,6 +2675,7 @@ SPH,Utilities,Utilities - Regulated Gas,1141184768,2026-12-13,
 SPHR,Communication Services,Entertainment,5120146944,2026-12-09,S&P 600
 SPNT,Financial Services,Insurance - Reinsurance,3090911744,2026-12-09,S&P 600
 SPOT,Communication Services,Internet Content & Information,130292867072,2026-12-13,
+SPRY,Healthcare,Biotechnology,354865248,2026-12-12,
 SPSC,Technology,Software - Application,2848564480,2026-12-09,S&P 600
 SPT,Technology,Software - Application,602223936,2026-12-13,
 SPTX,Healthcare,Biotechnology,1065793280,2026-12-13,
@@ -2304,11 +2687,14 @@ SRCE,Financial Services,Banks - Regional,1955936384,2026-12-13,
 SRE,Utilities,Utilities - Diversified,53019664384,2026-12-09,S&P 500
 SRPT,Healthcare,Biotechnology,1622478336,2026-12-09,S&P 600
 SRRK,Healthcare,Biotechnology,5826933760,2026-12-13,
+SRTA,Healthcare,Medical Care Facilities,428735328,2026-12-12,
 SRZN,Healthcare,Biotechnology,651928768,2026-12-13,
 SSB,Financial Services,Banks - Regional,9047384064,2026-12-09,S&P 400
 SSD,Basic Materials,Lumber & Wood Production,7891192832,2026-12-09,S&P 400
+SSL,Basic Materials,Specialty Chemicals,6788589056,2026-12-12,
 SSMR,Basic Materials,Other Industrial Metals & Mining,1760394496,2026-12-13,
 SSNC,Technology,Software - Application,17770870784,2026-12-13,
+SSP,Communication Services,Broadcasting,357190912,2026-12-12,
 SSRM,Basic Materials,Gold,5080900096,2026-12-13,
 SSYS,Technology,Computer Hardware,445740448,2026-12-13,
 ST,Technology,Scientific & Technical Instruments,5583045632,2026-12-09,S&P 400
@@ -2320,6 +2706,7 @@ STDN,Basic Materials,Specialty Chemicals,1025896320,2026-12-13,
 STE,Healthcare,Medical Devices,25125955584,2026-12-09,S&P 500
 STEP,Financial Services,Asset Management,5880180736,2026-12-09,S&P 600
 STGW,Communication Services,Advertising Agencies,2697949696,2026-12-13,
+STLA,Consumer Cyclical,Auto Manufacturers,9701352448,2026-12-12,
 STLD,Basic Materials,Steel,31422953472,2026-12-09,S&P 500
 STM,Technology,Semiconductors,36835864576,2026-12-13,
 STN,Industrials,Engineering & Construction,9902224384,2026-12-13,
@@ -2330,6 +2717,7 @@ STRA,Consumer Defensive,Education & Training Services,1104172160,2026-12-09,S&P 
 STRL,Industrials,Engineering & Construction,8614526976,2026-12-08,S&P 400
 STRZ,Communication Services,Entertainment,420591328,2026-12-13,
 STT,Financial Services,Asset Management,44095692800,2026-12-09,S&P 500
+STTK,Healthcare,Biotechnology,437923008,2026-12-12,
 STUB,Communication Services,Internet Content & Information,1952939136,2026-12-13,
 STVN,Healthcare,Medical Instruments & Supplies,3960365824,2026-12-13,
 STWD,Real Estate,REIT - Mortgage,4064822272,2026-12-09,S&P 400
@@ -2339,13 +2727,18 @@ SU,Energy,Oil & Gas Integrated,73874055168,2026-12-13,
 SUI,Real Estate,REIT - Residential,14770117632,2026-12-09,S&P 400
 SUNB,Industrials,Rental & Leasing Services,32125569024,2026-12-13,
 SUPN,Healthcare,Drug Manufacturers - Specialty & Generic,6277422080,2026-12-09,S&P 600
+SUPV,Financial Services,Banks - Regional,472541056,2026-12-12,
+SUZ,Basic Materials,Paper & Paper Products,10802127872,2026-12-12,
+SVC,Real Estate,REIT - Hotel & Motel,632193728,2026-12-12,
 SVM,Basic Materials,Silver,1610943104,2026-12-13,
+SVRA,Healthcare,Biotechnology,869256640,2026-12-12,
 SVV,Consumer Cyclical,Specialty Retail,1459355776,2026-12-13,
 SW,Consumer Cyclical,Packaging & Containers,20891910144,2026-12-09,S&P 500
 SWBI,Industrials,Aerospace & Defense,872459520,2026-12-13,
 SWIM,Industrials,Building Products & Equipment,1103322752,2026-12-13,
 SWK,Industrials,Tools & Accessories,15971462144,2026-12-09,S&P 500
 SWKS,Technology,Semiconductors,18365630464,2026-12-08,S&P 500
+SWRD,Financial Services,Credit Services,624804864,2026-12-12,
 SWX,Utilities,Utilities - Regulated Gas,6345335808,2026-12-09,S&P 400
 SXC,Basic Materials,Coking Coal,813101056,2026-12-13,
 SXI,Industrials,Specialty Industrial Machinery,2656280320,2026-12-08,S&P 600
@@ -2359,6 +2752,9 @@ SYRE,Healthcare,Biotechnology,9508315136,2026-12-13,
 SYY,Consumer Defensive,Food Distribution,40656637952,2026-12-09,S&P 500
 T,Communication Services,Telecom Services,150998056960,2026-12-09,S&P 500
 TAC,Utilities,Utilities - Independent Power Producers,4472482304,2026-12-13,
+TACO,Financial Services,Shell Companies,396385600,2026-12-12,
+TAK,Healthcare,Drug Manufacturers - Specialty & Generic,70064111616,2026-12-12,
+TAL,Consumer Defensive,Education & Training Services,5497089536,2026-12-12,
 TALO,Energy,Oil & Gas E&P,2409783040,2026-12-09,S&P 600
 TAP,Consumer Defensive,Beverages - Brewers,6998951424,2026-12-13,
 TARS,Healthcare,Biotechnology,3701860864,2026-12-13,
@@ -2367,10 +2763,13 @@ TATT,Industrials,Aerospace & Defense,543842048,2026-12-13,
 TBBB,Consumer Defensive,Discount Stores,8039126016,2026-12-13,
 TBBK,Financial Services,Banks - Regional,1828812288,2026-12-09,S&P 600
 TBI,Industrials,Staffing & Employment Services,331060320,2026-12-13,
+TBLA,Communication Services,Internet Content & Information,513907456,2026-12-12,
 TBN,Energy,Oil & Gas E&P,720875392,2026-12-13,
 TCBK,Financial Services,Banks - Regional,1436260736,2026-12-13,
 TCBX,Financial Services,Banks - Regional,566376512,2026-12-13,
+TCI,Real Estate,Real Estate Services,412551840,2026-12-12,
 TCMD,Healthcare,Medical Devices,629030528,2026-12-13,
+TCOM,Consumer Cyclical,Travel Services,27870752768,2026-12-12,
 TD,Financial Services,Banks - Diversified,176231301120,2026-12-13,
 TDAY,Communication Services,Publishing,952076224,2026-12-13,
 TDC,Technology,Software - Infrastructure,3285830144,2026-12-09,S&P 600
@@ -2379,6 +2778,7 @@ TDOC,Healthcare,Health Information Services,1389077760,2026-12-13,
 TDS,Communication Services,Telecom Services,3788408576,2026-12-09,S&P 600
 TDW,Energy,Oil & Gas Equipment & Services,3874325760,2026-12-09,S&P 600
 TDY,Technology,Scientific & Technical Instruments,30119786496,2026-12-09,S&P 500
+TE,Industrials,Electrical Equipment & Parts,326057600,2026-12-12,
 TEAM,Technology,Software - Application,30783989760,2026-12-13,
 TECK,Basic Materials,Copper,26508167168,2026-12-13,
 TECX,Healthcare,Biotechnology,396367488,2026-12-13,
@@ -2404,23 +2804,31 @@ TH,Industrials,Specialty Business Services,1091934336,2026-12-13,
 THC,Healthcare,Medical Care Facilities,21924505600,2026-12-09,S&P 400
 THFF,Financial Services,Banks - Regional,796281344,2026-12-13,
 THG,Financial Services,Insurance - Property & Casualty,8290517504,2026-12-09,S&P 400
+THM,Basic Materials,Gold,319574336,2026-12-12,
 THO,Consumer Cyclical,Recreational Vehicles,3386294272,2026-12-09,S&P 400
 THRM,Consumer Cyclical,Auto Parts,1409483648,2026-12-09,S&P 600
 TIC,Industrials,Specialty Business Services,2195374848,2026-12-13,
 TIGO,Communication Services,Telecom Services,13701906432,2026-12-13,
+TIGR,Financial Services,Capital Markets,805165952,2026-12-12,
 TILE,Consumer Cyclical,"Furnishings, Fixtures & Appliances",1771295104,2026-12-09,S&P 600
+TIMB,Communication Services,Telecom Services,8822677504,2026-12-12,
 TIPT,Financial Services,Asset Management,613037760,2026-12-13,
 TITN,Industrials,Industrial Distribution,467617344,2026-12-13,
 TJGC,Communication Services,Advertising Agencies,322089728,2026-12-13,
 TJX,Consumer Cyclical,Apparel Retail,150225846272,2026-12-09,S&P 500
 TK,Energy,Oil & Gas Midstream,1161033728,2026-12-13,
+TKC,Communication Services,Telecom Services,3377838848,2026-12-12,
 TKNO,Healthcare,Drug Manufacturers - Specialty & Generic,474289568,2026-12-13,
 TKO,Communication Services,Entertainment,40101773312,2026-12-09,S&P 500
 TKR,Industrials,Tools & Accessories,7248418304,2026-12-09,S&P 400
 TLN,Utilities,Utilities - Independent Power Producers,15825927168,2026-12-09,S&P 400
 TLS,Technology,Software - Infrastructure,736800384,2026-12-13,
+TLWR,Healthcare,Biotechnology,329791680,2026-12-12,
+TLX,Healthcare,Biotechnology,2774584064,2026-12-12,
 TM,Consumer Cyclical,Auto Manufacturers,245733801984,2026-12-13,
+TMC,Basic Materials,Other Industrial Metals & Mining,1098026368,2026-12-12,
 TMDX,Healthcare,Medical Devices,3225735936,2026-12-09,S&P 600
+TME,Communication Services,Internet Content & Information,17259212800,2026-12-12,
 TMO,Healthcare,Diagnostics & Research,262966214656,2026-12-09,S&P 500
 TMP,Financial Services,Banks - Regional,1303020800,2026-12-09,S&P 600
 TMUS,Communication Services,Telecom Services,174885912576,2026-12-09,S&P 500
@@ -2455,7 +2863,9 @@ TRMK,Financial Services,Banks - Regional,2375796992,2026-12-09,S&P 600
 TRN,Industrials,Railroads,2350273536,2026-12-09,S&P 600
 TRNO,Real Estate,REIT - Industrial,7058926080,2026-12-08,S&P 600
 TRNS,Industrials,Specialty Business Services,1000487488,2026-12-13,
+TRON,Consumer Cyclical,Leisure,778068608,2026-12-12,
 TROW,Financial Services,Asset Management,21617383424,2026-12-09,S&P 500
+TROX,Basic Materials,Chemicals,289065408,2026-12-12,
 TRP,Energy,Oil & Gas Midstream,66829348864,2026-12-13,
 TRS,Consumer Cyclical,Packaging & Containers,1327777024,2026-12-13,
 TRST,Financial Services,Banks - Regional,877003200,2026-12-09,S&P 600
@@ -2463,12 +2873,15 @@ TRTX,Real Estate,REIT - Mortgage,483017664,2026-12-13,
 TRU,Financial Services,Financial Data & Stock Exchanges,14792598528,2026-12-09,S&P 400
 TRUP,Financial Services,Insurance - Property & Casualty,1663142400,2026-12-09,S&P 600
 TRV,Financial Services,Insurance - Property & Casualty,83137511424,2026-12-09,S&P 500
+TRVG,Communication Services,Internet Content & Information,386052512,2026-12-12,
 TRVI,Healthcare,Biotechnology,2034322560,2026-12-13,
 TRXB,Healthcare,Biotechnology,527120224,2026-12-13,
+TS,Energy,Oil & Gas Equipment & Services,28603092992,2026-12-12,
 TSAT,Technology,Communication Equipment,2353359104,2026-12-13,
 TSBK,Financial Services,Banks - Regional,323060384,2026-12-13,
 TSCO,Consumer Cyclical,Specialty Retail,18463815680,2026-12-09,S&P 500
 TSEM,Technology,Semiconductors,14626751488,2026-12-13,
+TSHA,Healthcare,Biotechnology,1268317184,2026-12-12,
 TSLA,Consumer Cyclical,Auto Manufacturers,1455089254400,2026-12-08,S&P 500
 TSLX,Financial Services,Asset Management,1581181440,2026-12-13,
 TSM,Technology,Semiconductors,1716567015424,2026-12-13,
@@ -2484,16 +2897,21 @@ TTI,Energy,Oil & Gas Equipment & Services,748087104,2026-12-13,
 TTMI,Technology,Electronic Components,6300823552,2026-12-09,S&P 400
 TTWO,Communication Services,Electronic Gaming & Multimedia,43939004416,2026-12-09,S&P 500
 TU,Communication Services,Telecom Services,15597900800,2026-12-13,
+TUYA,Technology,Software - Infrastructure,907615488,2026-12-12,
+TV,Communication Services,Telecom Services,973321472,2026-12-12,
+TVGN,Healthcare,Biotechnology,285016800,2026-12-12,
 TVTX,Healthcare,Biotechnology,5324684800,2026-12-13,
 TW,Financial Services,Capital Markets,27199326208,2026-12-13,
 TWFG,Financial Services,Insurance Brokers,304882944,2026-12-13,
 TWIN,Industrials,Specialty Industrial Machinery,331051136,2026-12-13,
 TWLO,Technology,Software - Infrastructure,28642816000,2026-12-09,S&P 500
 TWST,Healthcare,Biotechnology,6711510016,2026-12-13,
+TX,Basic Materials,Steel,10058806272,2026-12-12,
 TXCP,Financial Services,Banks - Regional,3790524672,2026-12-09,S&P 400
 TXG,Healthcare,Medical Devices,7886790144,2026-12-13,
 TXN,Technology,Semiconductors,250656325632,2026-12-08,S&P 500
 TXNM,Utilities,Utilities - Regulated Electric,6516141056,2026-12-09,S&P 400
+TXO,Energy,Oil & Gas E&P,666465856,2026-12-12,
 TXR,Basic Materials,Gold,4429455360,2026-12-13,
 TXRH,Consumer Cyclical,Restaurants,12478009344,2026-12-09,S&P 400
 TXT,Industrials,Aerospace & Defense,13704459264,2026-12-09,S&P 500
@@ -2503,6 +2921,8 @@ U,Technology,Software - Application,23385333760,2026-12-13,
 UA,Consumer Cyclical,Apparel Manufacturing,1860146944,2026-12-09,S&P 600
 UAA,Consumer Cyclical,Apparel Manufacturing,1929733248,2026-12-09,S&P 600
 UAL,Industrials,Airlines,32560914432,2026-12-09,S&P 500
+UAMY,Basic Materials,Other Industrial Metals & Mining,301645472,2026-12-12,
+UAN,Basic Materials,Agricultural Inputs,1032230912,2026-12-12,
 UBER,Technology,Software - Application,126434328576,2026-12-09,S&P 500
 UBS,Financial Services,Banks - Diversified,130088886272,2026-12-13,
 UBSI,Financial Services,Banks - Regional,5911613440,2026-12-08,S&P 400
@@ -2515,11 +2935,13 @@ UFCS,Financial Services,Insurance - Property & Casualty,1258175744,2026-12-09,S&
 UFPI,Basic Materials,Lumber & Wood Production,4323950592,2026-12-09,S&P 400
 UFPT,Healthcare,Medical Devices,2365387008,2026-12-09,S&P 600
 UGI,Utilities,Utilities - Regulated Gas,7099932160,2026-12-09,S&P 400
+UGP,Energy,Oil & Gas Refining & Marketing,5684765184,2026-12-12,
 UHAL,Industrials,Rental & Leasing Services,10540010496,2026-12-13,
 UHAL.B,Industrials,Rental & Leasing Services,9368251392,2026-12-13,
 UHS,Healthcare,Medical Care Facilities,10023397376,2026-12-09,S&P 500
 UHT,Real Estate,REIT - Healthcare Facilities,526242240,2026-12-13,
 UI,Technology,Communication Equipment,44111314944,2026-12-13,
+UL,Consumer Defensive,Household & Personal Products,141217857536,2026-12-12,
 ULCC,Industrials,Airlines,2112929024,2026-12-13,
 ULH,Industrials,Trucking,635393664,2026-12-13,
 ULS,Industrials,Specialty Business Services,16562098176,2026-12-09,S&P 400
@@ -2542,7 +2964,9 @@ UPWK,Communication Services,Internet Content & Information,1012619200,2026-12-09
 URBN,Consumer Cyclical,Apparel Retail,6012549120,2026-12-09,S&P 600
 URGN,Healthcare,Biotechnology,1381186688,2026-12-13,
 URI,Industrials,Rental & Leasing Services,69731696640,2026-12-09,S&P 500
+UROY,Energy,Uranium,727844992,2026-12-12,
 USAR,Basic Materials,Other Industrial Metals & Mining,2394541312,2026-12-13,
+USAS,Basic Materials,Other Industrial Metals & Mining,652970048,2026-12-12,
 USB,Financial Services,Banks - Regional,86496165888,2026-12-09,S&P 500
 USCB,Financial Services,Banks - Regional,320102464,2026-12-13,
 USFD,Consumer Defensive,Food Distribution,24056211456,2026-12-09,S&P 400
@@ -2556,31 +2980,44 @@ UUUU,Energy,Uranium,1406236288,2026-12-13,
 UVE,Financial Services,Insurance - Property & Casualty,1232707712,2026-12-13,
 UVSP,Financial Services,Banks - Regional,966594176,2026-12-13,
 UVV,Consumer Defensive,Tobacco,861601984,2026-12-09,S&P 600
+UWMC,Financial Services,Mortgage Finance,2030983168,2026-12-12,
 V,Financial Services,Credit Services,808936275968,2026-12-08,S&P 500
 VAC,Consumer Cyclical,Resorts & Casinos,3773350400,2026-12-08,S&P 600
 VAL,Energy,Oil & Gas Drilling,5426280448,2026-12-08,
+VALE,Basic Materials,Other Industrial Metals & Mining,42898096128,2026-12-12,
+VALN,Healthcare,Biotechnology,462795552,2026-12-12,
+VALU,Financial Services,Financial Data & Stock Exchanges,361210784,2026-12-12,
 VC,Consumer Cyclical,Auto Parts,2157990912,2026-12-09,S&P 400
 VCEL,Healthcare,Biotechnology,3194846208,2026-12-09,S&P 600
+VCRE,Healthcare,Biotechnology,301077984,2026-12-12,
 VCTR,Financial Services,Asset Management,7916350464,2026-12-09,S&P 600
 VCYT,Healthcare,Diagnostics & Research,2398269696,2026-12-09,S&P 600
 VECO,Technology,Semiconductor Equipment & Materials,2348393472,2026-12-09,S&P 600
 VEEV,Healthcare,Health Information Services,45179777024,2026-12-09,S&P 500
 VEL,Financial Services,Mortgage Finance,584020736,2026-12-13,
+VEON,Communication Services,Telecom Services,5217612288,2026-12-12,
 VERA,Healthcare,Biotechnology,2106786048,2026-12-13,
 VERX,Technology,Software - Application,2842931456,2026-12-13,
 VET,Energy,Oil & Gas E&P,1500374016,2026-12-13,
 VFC,Consumer Cyclical,Apparel Manufacturing,7296100352,2026-12-09,S&P 400
+VFS,Consumer Cyclical,Auto Manufacturers,6971817472,2026-12-12,
 VG,Energy,Oil & Gas Midstream,26812962816,2026-12-13,
 VGNT,Consumer Cyclical,Auto Parts,3089889792,2026-12-09,S&P 600
+VGZ,Basic Materials,Gold,338653504,2026-12-12,
+VHI,Basic Materials,Chemicals,518561024,2026-12-12,
 VIA,Technology,Software - Application,3365738240,2026-12-13,
 VIAV,Technology,Communication Equipment,7453899776,2026-12-09,S&P 400
 VICI,Real Estate,REIT - Diversified,26662787072,2026-12-09,S&P 500
 VICR,Technology,Electronic Components,6088384512,2026-12-09,S&P 400
 VIK,Consumer Cyclical,Travel Services,44817362944,2026-12-13,
 VINP,Financial Services,Asset Management,577242368,2026-12-13,
+VIPS,Consumer Cyclical,Internet Retail,5851039744,2026-12-12,
 VIR,Healthcare,Biotechnology,1983783552,2026-12-09,S&P 600
 VIRT,Financial Services,Capital Markets,12939740160,2026-12-09,S&P 600
+VISN,Technology,Communication Equipment,816374080,2026-12-12,
+VIST,Energy,Oil & Gas E&P,5420900352,2026-12-12,
 VITL,Consumer Defensive,Farm Products,386853440,2026-12-13,
+VIV,Communication Services,Telecom Services,19301462016,2026-12-12,
 VKTX,Healthcare,Biotechnology,4864971776,2026-12-13,
 VLGEA,Consumer Defensive,Grocery Stores,491551456,2026-12-13,
 VLO,Energy,Oil & Gas Refining & Marketing,96008749056,2026-12-09,S&P 500
@@ -2703,6 +3140,7 @@ WTTR,Energy,Oil & Gas Equipment & Services,2232289536,2026-12-13,
 WTW,Financial Services,Insurance Brokers,32940560384,2026-12-09,S&P 500
 WU,Financial Services,Credit Services,1933185152,2026-12-09,S&P 600
 WULF,Financial Services,Capital Markets,4634059264,2026-12-13,
+WVE,Healthcare,Biotechnology,532518208,2026-12-12,
 WWB,Healthcare,Biotechnology,1604268544,2026-12-13,
 WWD,Industrials,Aerospace & Defense,20580456448,2026-12-09,S&P 400
 WWW,Consumer Cyclical,Footwear & Accessories,2032880384,2026-12-09,S&P 600
@@ -2714,22 +3152,34 @@ XEL,Utilities,Utilities - Regulated Electric,51356372992,2026-12-09,S&P 500
 XENE,Healthcare,Biotechnology,4061125376,2026-12-13,
 XERS,Healthcare,Drug Manufacturers - Specialty & Generic,3325140736,2026-12-13,
 XHR,Real Estate,REIT - Hotel & Motel,2211011328,2026-12-09,S&P 600
+XIFR,Utilities,Utilities - Renewable,510015776,2026-12-12,
+XMAX,Technology,Software - Infrastructure,434017920,2026-12-12,
+XMTR,Industrials,Industrial Distribution,5940739584,2026-12-12,
 XNCR,Healthcare,Biotechnology,2824118528,2026-12-09,S&P 600
 XOM,Energy,Oil & Gas Integrated,661445935104,2026-12-08,S&P 500
+XP,Financial Services,Capital Markets,7362312704,2026-12-12,
 XPEL,Consumer Cyclical,Auto Parts,1034222592,2026-12-09,S&P 600
+XPEV,Consumer Cyclical,Auto Manufacturers,8535572480,2026-12-12,
 XPO,Industrials,Trucking,22821763072,2026-12-09,S&P 400
 XPRO,Energy,Oil & Gas Equipment & Services,1263261952,2026-12-13,
 XRAY,Healthcare,Medical Instruments & Supplies,1666274432,2026-12-09,S&P 400
 XRN,Real Estate,REIT - Healthcare Facilities,508417920,2026-12-13,
+XTND,Technology,Computer Hardware,723920384,2026-12-12,
+XXI,Consumer Defensive,Education & Training Services,2430104320,2026-12-12,
 XYL,Industrials,Specialty Industrial Machinery,22738524160,2026-12-09,S&P 500
 XYZ,Technology,Software - Infrastructure,46264066048,2026-12-09,S&P 500
 XZO,Financial Services,Insurance - Diversified,1247949184,2026-12-13,
+YALA,Technology,Software - Application,882126464,2026-12-12,
+YB,Technology,Software - Application,551580032,2026-12-12,
 YDES,Healthcare,Biotechnology,415779968,2026-12-13,
 YELP,Communication Services,Internet Content & Information,1064791232,2026-12-09,S&P 600
 YETI,Consumer Cyclical,Leisure,2640510208,2026-12-09,S&P 400
 YEXT,Technology,Software - Application,724295872,2026-12-13,
+YMM,Technology,Software - Application,9998748672,2026-12-12,
 YORW,Utilities,Utilities - Regulated Water,513224288,2026-12-13,
 YOU,Technology,Software - Application,8147271168,2026-12-09,S&P 600
+YPF,Energy,Oil & Gas Integrated,12967523328,2026-12-12,
+YSS,Industrials,Aerospace & Defense,502962464,2026-12-12,
 YSWY,Consumer Defensive,Grocery Stores,690448256,2026-12-13,
 YUM,Consumer Cyclical,Restaurants,44740177920,2026-12-09,S&P 500
 YUMC,Consumer Cyclical,Restaurants,17443401728,2026-12-13,
@@ -2744,8 +3194,13 @@ ZGN,Consumer Cyclical,Apparel Manufacturing,3371872768,2026-12-13,
 ZIM,Industrials,Marine Shipping,3860770304,2026-12-13,
 ZION,Financial Services,Banks - Regional,8490935296,2026-12-09,S&P 400
 ZIP,Communication Services,Internet Content & Information,556168448,2026-12-13,
+ZJYL,Healthcare,Medical Instruments & Supplies,636778112,2026-12-12,
+ZKH,Consumer Cyclical,Internet Retail,353734880,2026-12-12,
+ZLAB,Healthcare,Biotechnology,3013716224,2026-12-12,
 ZM,Technology,Software - Application,25260709888,2026-12-13,
+ZOAR,Healthcare,Drug Manufacturers - Specialty & Generic,489600000,2026-12-12,
 ZS,Technology,Software - Infrastructure,42341924864,2026-12-13,
+ZTO,Industrials,Integrated Freight & Logistics,15701342208,2026-12-12,
 ZTS,Healthcare,Drug Manufacturers - Specialty & Generic,34012725248,2026-12-09,S&P 500
 ZVRA,Healthcare,Biotechnology,548037568,2026-12-13,
 ZWS,Industrials,Pollution & Treatment Controls,7545904640,2026-12-09,S&P 600
