@@ -199,3 +199,9 @@
 - 프로필: 위 종목과 검색 데이터는 있으나 프로필이 없던 종목의 업종·산업·시가총액을 `ticker_profiles.csv`에 추가했다 (`build_ticker_profiles.py`가 이제 이 둘도 유니버스에 포함한다). 새 종목의 `index`는 비어 있다.
 - 수집: 같은 방식(`python -u collect_trends.py --batched`, 45~90초 간격, 429 시 5분~1시간 백오프)을 윈도우 작업 스케줄러 `stock-trend-trends-collector`로 실행한다 (지금 + 로그온 시, 재개 가능). 진행: `refresh-data/trends_staging/status.json`, 로그 `collector.log`. 사전 선별의 기준 종목 ARW는 v5 열로 `ARW.csv`를 만들어 두었다.
 - 수집이 끝난 뒤 합치기·급증 계산·뉴스 조사는 별도 단계다.
+
+### v6: 수집한 검색량 합치기 + 급증 주 + 뉴스 (2026-12-16, 일부)
+
+- 수집(`refresh-data/trends_staging/`, 읽기만 함) 1,058종목 중 5년 평균 5 미만 560종목을 제외(`data/trends_v6_excluded.csv`)하고 498종목을 `data/weekly_us_stock_search_v6.csv`, `ticker_groups_v6.csv`에 합쳤다 (ARW는 v5에 이미 있어 건너뜀). 급증 주 5,086건(485종목): `data/new_spikes_v6.csv` (v5와 같은 기본 급증 기준, 끝난 주만).
+- 뉴스: 1,646건 조사(원인 1,595·뉴스 없음 51), 3,440건은 Google이 이 PC를 막아 **대기**(분류 파일에 넣지 않음). 헤드라인은 v5와 달리 사람 선별 없이 규칙만 써서 확신도 '낮음'. 새 종목 실적 이력 498종목을 `earnings_results.py`로 받았다. 상세 `docs/NEWS_V6.md`.
+- 이후 한 번에 이어가기: `python update_v6.py` (새 수집 CSV 합치기 → 새 종목 실적 → 급증 → 대기 뉴스 조회 → 분류 추가; 모두 멱등·재개 가능. 네트워크 없이 합치기만: `--no-news`).
