@@ -1,27 +1,76 @@
 {
-  "locked_on": "2026-12-16",
-  "note": "Written and committed BEFORE any regime backtest was run. backtest_regime.py refuses to run if these values differ. The holdout is opened exactly once (the script records the time in results_regime.json and refuses a second opening). Holdout data is never used to choose, tune or filter variants.",
-  "split": {"dev_end": "2021-12-31", "holdout_start": "2022-01-01"},
-  "primary_cost_bps_per_side": {"us": 5, "crypto": 15},
-  "cost_levels_bps": [0, 5, 10, 15, 25],
-  "short_holding_cost_per_year": {"us": 0.01, "crypto": 0.05},
-  "execution": "signal from bar t close -> fill at bar t+1 open -> held open(t+1) to open(t+2); cash earns 0",
-  "classifiers": ["adx", "ma200", "er", "chop", "bbw", "vote_strict", "vote_major"],
-  "oscillators": ["rsi", "stoch", "pctb", "willr", "cci"],
-  "oscillator_modes": ["long", "longshort"],
-  "trend_engines": ["macross", "donchian", "macd"],
-  "down_modes": ["cash", "short"],
-  "hysteresis": {"confirm_bars": 3, "min_hold_bars": 5, "unclear_enters_immediately": true},
-  "families": ["us_etf", "us_stock", "crypto_1d", "crypto_4h", "crypto_1h"],
-  "test_statistic": "alpha of basket strategy net return regressed on basket buy-and-hold return, Newey-West t-stat, one-sided; Holm within family and Bonferroni over every variant of every family",
-  "finalists_per_family": "top 3 by dev alpha t-stat + top 3 by dev Calmar among variants with dev CAGR >= 50% of buy-and-hold (chosen on dev only)",
-  "survival_rule": {
-    "dev_holm_adjusted_p_below": 0.05,
-    "holdout_alpha_positive": true,
-    "holdout_p_below": 0.05,
-    "holdout_p_correction": "Holm over the finalists of the family",
-    "min_trades_dev": 30
-  },
-  "risk_rule": "a variant 'reduces losses' if holdout max drawdown is at least 10 percentage points shallower than buy-and-hold",
-  "opened": null
+ "locked_on": "2026-12-16",
+ "note": "Written and committed BEFORE any regime backtest was run. backtest_regime.py refuses to run if these values differ. The holdout is opened exactly once (the script records the time in results_regime.json and refuses a second opening). Holdout data is never used to choose, tune or filter variants.",
+ "split": {
+  "dev_end": "2021-12-31",
+  "holdout_start": "2022-01-01"
+ },
+ "primary_cost_bps_per_side": {
+  "us": 5,
+  "crypto": 15
+ },
+ "cost_levels_bps": [
+  0,
+  5,
+  10,
+  15,
+  25
+ ],
+ "short_holding_cost_per_year": {
+  "us": 0.01,
+  "crypto": 0.05
+ },
+ "execution": "signal from bar t close -> fill at bar t+1 open -> held open(t+1) to open(t+2); cash earns 0",
+ "classifiers": [
+  "adx",
+  "ma200",
+  "er",
+  "chop",
+  "bbw",
+  "vote_strict",
+  "vote_major"
+ ],
+ "oscillators": [
+  "rsi",
+  "stoch",
+  "pctb",
+  "willr",
+  "cci"
+ ],
+ "oscillator_modes": [
+  "long",
+  "longshort"
+ ],
+ "trend_engines": [
+  "macross",
+  "donchian",
+  "macd"
+ ],
+ "down_modes": [
+  "cash",
+  "short"
+ ],
+ "hysteresis": {
+  "confirm_bars": 3,
+  "min_hold_bars": 5,
+  "unclear_enters_immediately": true
+ },
+ "families": [
+  "us_etf",
+  "us_stock",
+  "crypto_1d",
+  "crypto_4h",
+  "crypto_1h"
+ ],
+ "test_statistic": "alpha of basket strategy net return regressed on basket buy-and-hold return, Newey-West t-stat, one-sided; Holm within family and Bonferroni over every variant of every family",
+ "finalists_per_family": "top 3 by dev alpha t-stat + top 3 by dev Calmar among variants with dev CAGR >= 50% of buy-and-hold (chosen on dev only)",
+ "survival_rule": {
+  "dev_holm_adjusted_p_below": 0.05,
+  "holdout_alpha_positive": true,
+  "holdout_p_below": 0.05,
+  "holdout_p_correction": "Holm over the finalists of the family",
+  "min_trades_dev": 30
+ },
+ "risk_rule": "a variant 'reduces losses' if holdout max drawdown is at least 10 percentage points shallower than buy-and-hold",
+ "opened": "2026-12-16 13:56:15"
 }
