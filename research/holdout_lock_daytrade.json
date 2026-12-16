@@ -1,0 +1,16 @@
+{
+  "locked_on": "2026-12-16",
+  "note": "Written and committed BEFORE any daytrade backtest was run. The script refuses to run if these values differ. Holdout data is not used for choosing, tuning or filtering variants.",
+  "us_daily": {"train_end": "2014-12-31", "holdout_start": "2015-01-01"},
+  "crypto": {"train_end": "2022-12-31", "holdout_start": "2023-01-01"},
+  "intraday_us": {"rule": "first 70% of sessions = train, last 30% = holdout (by session count)", "train_fraction": 0.7},
+  "survival_rule": {
+    "primary_cost_bps_per_side": {"us": 10, "crypto": 12},
+    "train_adjusted_p_below": 0.05,
+    "holdout_p_below": 0.05,
+    "holdout_net_must_be_positive": true,
+    "min_trades_train": 30,
+    "test_statistic": "mean of (net daily return - mean_position * buy_and_hold daily return), HAC t-stat, one-sided",
+    "multiple_comparison": "Bonferroni and Holm over EVERY variant tried (all asset x parameter combos)"
+  }
+}
