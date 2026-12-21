@@ -1,1 +1,10 @@
 ﻿symbol,reason
+AAC,ValueError: 실적 데이터 없음
+CUB,ValueError: 실적 데이터 없음
+EGG,ValueError: 실적 데이터 없음
+FOIL,ValueError: 실적 데이터 없음
+FSCO,ValueError: 실적 데이터 없음
+IPX,ValueError: 실적 데이터 없음
+LEGO,ValueError: 실적 데이터 없음
+MFI,ValueError: 실적 데이터 없음
+NANO,ValueError: 실적 데이터 없음
