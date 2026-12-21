@@ -1,0 +1,25 @@
+{
+ "locked_on": "2026-12-21",
+ "note": "Written and committed BEFORE any 40-week-MA backtest was run. backtest_ma40w.py refuses to run if these values differ. Holdout data is never used to pick or tune a variant; the only choice (the dev-best variant per series) uses data up to dev_end. Honest caveat: the author knows the broad shape of 2015+ market history, so this is a procedural lock, not a blind one.",
+ "split": {
+  "default": {"dev_end": "2014-12-31", "holdout_start": "2015-01-01"},
+  "BTC": {"dev_end": "2019-12-31", "holdout_start": "2020-01-01", "why": "BTC-USD data starts 2014-09, so a 2015 split would leave no development sample"}
+ },
+ "variants": {
+  "sma40w": "weekly close > 40-week SMA -> hold",
+  "sma40w_b1": "40-week SMA with 1% band (enter above +1%, exit below -1%, otherwise keep state)",
+  "sma40w_b3": "40-week SMA with 3% band",
+  "ema40w": "40-week EMA (span 40, adjust=False)",
+  "sma200d": "daily close > 200-day SMA, checked every day (reference)",
+  "sma10m": "month-end close > 10-month SMA (reference)"
+ },
+ "primary_variant": "sma40w",
+ "execution": ["next_open", "same_close"],
+ "headline_execution": "next_open",
+ "cost_levels_bps_per_side": [0, 5, 10, 25],
+ "headline_cost_bps_per_side": {"equity": 10, "BTC": 25},
+ "dev_selection_rule": "per series: variant with the highest development-period Sharpe at headline execution and headline cost",
+ "whipsaw_definition": "round trip (buy then sell) with net loss and holding time <= 56 calendar days",
+ "multiple_comparison": "stationary bootstrap (mean block 10 weeks, 2000 draws, seed 20261221) of the Sharpe difference vs buy-and-hold, one-sided; Holm and Bonferroni across all series x variants (7 x 6 = 42)",
+ "tax": "US ETFs (SPY, QQQ): 22% on realised gains above 2.5M KRW per calendar year, losses net within the year with no carry-forward, start 100M KRW, FX ignored (check needed)"
+}
