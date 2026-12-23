@@ -14,6 +14,7 @@ v6 는 사람 선별 없이 규칙(fill_news_build.headline_cause 의 JUNK_TITLE
 """
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -38,6 +39,8 @@ nv.EVIDENCE = DATA / "news_v6_evidence.jsonl"
 nv.GNEWS = DATA / "news_v6_gnews.jsonl"
 nv.TIMING = DATA / "news_v6_timing.json"
 GDELT = DATA / "news_v6_gdelt.jsonl"
+RETRY = DATA / "news_v6_gnews_retry.jsonl"   # 2차: 첫 조회에서 원인 헤드라인이 없던 주를 다른 질의 형태(티커·전체 회사명)로 다시 조회한 결과
+RETRY_WIDEN = 3            # 일 (질의 날짜 범위만 넓힌다. 채택은 항상 원래 창 안의 기사만)
 GDELT_GAP = 5.0            # 초 (GDELT 에 5초에 1건)
 GDELT_STOP_AFTER = 3       # 연달아 이만큼 실패하면 멈춘다 (오래 기다리지 않고 나머지는 대기로 두었다가 다음 실행에서)
 DOC = Path(__file__).parent / "docs" / "NEWS_V6.md"
@@ -64,6 +67,10 @@ def done_news_keys():
     return {(r["종목"], r["주"]) for p in (nv.GNEWS, GDELT) for r in _read_jsonl(p)}
 
 
+def retry_done_keys():
+    return {(r["종목"], r["주"]) for r in _read_jsonl(RETRY)}
+
+
 def pending(rec, done_gnews):
     """Google News 단계가 아직 안 끝난 주 (실적·SEC 원인이 없고 뉴스 조회가 필요한데 결과가 없다)."""
     return bool(nv.gnews_name(rec)) and not nv.sec_candidates(rec) and (rec["종목"], rec["주"]) not in done_gnews
@@ -74,7 +81,7 @@ def read_jsonl(path):
     rows = _read_jsonl(path)
     if Path(path) == nv.GNEWS:               # Google News + GDELT 헤드라인을 같은 규칙으로 함께 본다
         merged = {}
-        for p in (nv.GNEWS, GDELT):
+        for p in (nv.GNEWS, GDELT, RETRY):
             for r in _read_jsonl(p):
                 m = merged.setdefault((r["종목"], r["주"]), {**r, "증거": []})
                 m["증거"] = m["증거"] + r["증거"]
@@ -140,6 +147,84 @@ def collect_gdelt(limit=None):
         fmn.fetch = real_fetch
 
 
+def retry_queries(rec, name, start, end):
+    """(질의, 제목 검사 함수) 목록. 티커 형태와 전체 회사명 형태. 질의 범위는 앞뒤로 넓히되 채택은 원래 창 안의 기사만."""
+    from urllib.parse import quote
+    tk = rec["종목"]
+    a, b = start - pd.Timedelta(days=RETRY_WIDEN), end + pd.Timedelta(days=RETRY_WIDEN + 1)
+    rng = f" after:{a:%Y-%m-%d} before:{b:%Y-%m-%d}"
+    tick_re = re.compile(rf"(?<![A-Za-z0-9]){re.escape(tk)}(?![A-Za-z0-9])") if len(tk) >= 3 else None
+
+    def named(t):
+        return name.lower() in t.lower() or bool(tick_re and tick_re.search(t))
+    out = [(quote(f'"{tk}" stock "{name}"' + rng), named)]
+    full_long = re.sub(r"[,.]", "", re.sub(r"[/\\].*$", "", rec.get("회사", "")).strip()).title()
+    if full_long and full_long.lower() != name.lower() and len(full_long) >= 4:
+        out.append((quote(f'"{full_long}"' + rng), lambda t, fl=full_long: fl.lower() in t.lower() or name.lower() in t.lower()))
+    return out
+
+
+def retry_evidence(rec, name):
+    """실패(None)가 하나라도 있으면 None. 원래 창 밖 날짜나 이름 없는 제목은 버린다."""
+    from email.utils import parsedate_to_datetime
+    from xml.etree import ElementTree as ET
+    start, end = pd.Timestamp(rec["창"][0]), pd.Timestamp(rec["창"][1])
+    out, seen = [], set()
+    for q, ok in retry_queries(rec, name, start, end):
+        raw = nv.fmn.fetch(f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en", kind="gnews")
+        if raw is None:
+            return None
+        try:
+            items = ET.fromstring(raw).findall(".//item")
+        except ET.ParseError:
+            return None
+        for it in items:
+            t = (it.findtext("title") or "").strip()
+            src = it.findtext("source") or ""
+            if src and t.endswith(" - " + src):
+                t = t[: -len(src) - 3]
+            if not ok(t) or t.lower() in seen or not it.findtext("pubDate"):
+                continue
+            d = parsedate_to_datetime(it.findtext("pubDate")).date()
+            if not (start.date() <= d <= end.date()):
+                continue
+            seen.add(t.lower())
+            out.append({"src": "Google News(재조회)", "date": str(d), "head": t, "url": it.findtext("link"), "domain": src})
+    return out[:6]
+
+
+def retry_targets():
+    """첫 조회가 끝났지만 원인으로 채택할 헤드라인이 없던 주 (실적·SEC 원인도 없음). 이미 2차를 한 주는 뺀다."""
+    gn = {(r["종목"], r["주"]): r for r in read_jsonl(nv.GNEWS)}
+    done = retry_done_keys()
+    ev = _read_jsonl(nv.EVIDENCE)
+    return [r for r in ev if (r["종목"], r["주"]) in gn and (r["종목"], r["주"]) not in done and nv.gnews_name(r)
+            and not nv.sec_candidates(r) and not headline_candidates((r["종목"], r["주"]), gn)]
+
+
+def collect_retry(limit=None):
+    """2차 조회 (Google News 다른 질의 형태). 연달아 실패하면 멈추고 다음 실행에서 이어간다."""
+    todo = retry_targets()
+    if limit:
+        todo = todo[:limit]
+    print(f"2차 재조회 {len(todo)}개 남음", flush=True)
+    fails = 0
+    for i, rec in enumerate(todo, 1):
+        res = retry_evidence(rec, nv.gnews_name(rec))
+        if res is None:
+            fails += 1
+            print(f"재조회 실패 {fails}/{GDELT_STOP_AFTER}: {rec['종목']} {rec['주']}", flush=True)
+            if fails >= GDELT_STOP_AFTER:
+                print("연속 실패, 중단 (나머지는 다음 실행에서)", flush=True)
+                return
+            continue
+        fails = 0
+        with open(RETRY, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"종목": rec["종목"], "주": rec["주"], "name": nv.gnews_name(rec), "증거": res}, ensure_ascii=False) + "\n")
+        if i % 20 == 0:
+            print(f"{i}/{len(todo)} {rec['종목']} {rec['주']} 헤드라인 {len(res)}건", flush=True)
+
+
 def write_doc():
     cls = pd.read_csv(nv.fnb.CLASS_FILE, encoding="utf-8-sig")
     sent = pd.read_csv(nv.fnb.SENT_FILE, encoding="utf-8-sig")
@@ -201,4 +286,4 @@ def build():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "collect"
     lim = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else None
-    {"targets": make_targets, "collect": lambda: nv.collect(lim), "gnews": lambda: nv.collect_gnews(lim), "gdelt": lambda: collect_gdelt(lim), "build": build, "doc": write_doc}[cmd]()
+    {"targets": make_targets, "collect": lambda: nv.collect(lim), "gnews": lambda: nv.collect_gnews(lim), "gdelt": lambda: collect_gdelt(lim), "retry": lambda: collect_retry(lim), "build": build, "doc": write_doc}[cmd]()
