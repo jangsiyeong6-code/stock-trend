@@ -7,7 +7,8 @@ Steps (each skips what is already done, so it is safe to run again and again, al
   2. earnings_results.py     earnings history for the newly added tickers (Yahoo Finance)
   3. news_v6 targets/collect/gdelt/build   news cause + mood for the new spike weeks only (earnings, SEC EDGAR, GDELT headlines;
      Google News RSS only with --gnews). Weeks whose headlines could not be fetched stay pending (not 'no news') until a later run.
-Options: --no-news  stop after step 1 (offline); --no-earnings  skip step 2.
+Options: --retry  also re-query weeks whose first headline search found no cause (ticker / full-name query forms, in-window matches only);
+  --no-news  stop after step 1 (offline); --no-earnings  skip step 2.
 """
 import sys
 
@@ -40,6 +41,8 @@ def main(argv):
     if "--gnews" in argv:
         n6.nv.collect_gnews()
     n6.collect_gdelt()
+    if "--retry" in argv:
+        n6.collect_retry()
     n6.build()
 
 
