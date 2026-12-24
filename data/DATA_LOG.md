@@ -213,3 +213,6 @@
 
 ## 공매도 · 내부자 거래 · 13F (2026-12-24)
 - FINRA 격주 공매도 잔고(2017-12-29~)·일별 Reg SHO 공매도 거래량(2018-07~), SEC Form 4 내부자 거래(2006~, 분기 일괄), SEC 13F(2013-06~), SEC 발행주식수(XBRL frames). 수집기 `collect_short_insider_13f.py`, 설명·결과 `docs/NEW_DATA_SHORT_INSIDER_13F.md`. 원본은 `research/cache/b/`(git 제외).
+
+## SEC 공시 사건 · 실적/재무 · 시장 포지셔닝 (2026-12-24)
+- SEC `submissions` 일괄 zip → `filings_events_weekly.csv.gz`(NT 10-K/10-Q·8-K 항목 4.01/4.02/5.02/3.01/1.03/2.06/2.02·S-3·424B 의 주별 건수, 2016~), SEC `companyfacts` 일괄 zip → `fundamentals_quarterly.csv.gz`(분기 EPS·매출·이익·자산·부채 등, 처음 공시된 접수일 기준, 2012~), CBOE VIX9D/VIX/VIX3M/VIX6M·풋/콜(2019-10 까지)·CFTC 선물 포지션 → `market_positioning_weekly.csv.gz`. 수집기 `collect_filings_earnings.py`, 설명·결과 `docs/NEW_DATA_FILINGS_EARNINGS.md`. 원본 zip(약 3GB)은 `research/cache/c/`(git 제외).
