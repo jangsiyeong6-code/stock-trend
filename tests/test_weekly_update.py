@@ -174,3 +174,46 @@ class ExtendPricesTest(unittest.TestCase):
             bwp.download = real
         self.assertEqual(list(new["session"]), ["2026-12-11", "2026-12-18"])
         self.assertEqual(failed, [])
+
+
+class NewDataStepsTest(unittest.TestCase):
+    def fake_ctx(self, tmp, rcs):
+        ctx = wu.Ctx(Path(tmp), True)
+        calls = []
+
+        def run(args, timeout, name):
+            calls.append((name, args[1:]))
+            return rcs.pop(0), False
+        ctx.run = run
+        ctx.calls = calls
+        return ctx
+
+    def test_wikipedia_skips_without_map_and_never_calls_network(self):
+        with tempfile.TemporaryDirectory() as d:
+            ctx = self.fake_ctx(d, [])
+            r = wu.step_wikipedia(ctx)
+            self.assertEqual(r["status"], "skipped")
+            self.assertEqual(ctx.calls, [])
+
+    def test_wikipedia_update_then_spikes_and_failure_is_skipped_not_fatal(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "data").mkdir()
+            (Path(d) / "data" / "wikipedia_map.csv").write_text("x")
+            (Path(d) / "data" / "wikipedia_pageviews_weekly.csv.gz").write_text("x")
+            ctx = self.fake_ctx(d, [0, 0])
+            self.assertEqual(wu.step_wikipedia(ctx)["status"], "ok")
+            self.assertEqual([c[1] for c in ctx.calls], [["collect_wikipedia.py", "update"], ["collect_wikipedia.py", "spikes"]])
+            ctx = self.fake_ctx(d, [1])
+            r = wu.step_wikipedia(ctx)
+            self.assertEqual(r["status"], "skipped")
+            self.assertEqual(len(ctx.calls), 1)                                  # 실패하면 급증 주를 다시 뽑지 않는다
+
+    def test_macro_step_skips_on_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(wu.step_macro(self.fake_ctx(d, [0]))["status"], "ok")
+            self.assertEqual(wu.step_macro(self.fake_ctx(d, [1]))["status"], "skipped")
+
+    def test_steps_registered_in_order_and_isolated(self):
+        names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
+        self.assertEqual(names[-2:], ["wikipedia", "macro"])
+        self.assertIn("paper", names)

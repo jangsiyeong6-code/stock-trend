@@ -1,5 +1,6 @@
 from concurrent.futures import Future
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from functools import partial
 from io import BytesIO
 import json
@@ -144,8 +145,9 @@ class TickerNewsAppTests(TestCase):
         pending = Future()
         feed = ISSUER_FEEDS["AMD"][1]
         link = "https://ir.amd.com/news-events/press-releases/detail/1/amd-update"
+        recent = format_datetime(datetime.now(timezone.utc) - timedelta(days=1))      # 고정 날짜를 쓰면 14일이 지난 뒤 이 시험이 깨진다
         fixture = f"""<rss><channel><item><title>AMD update</title><link>{link}</link>
-                      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate></item></channel></rss>"""
+                      <pubDate>{recent}</pubDate></item></channel></rss>"""
         mirrored = Article("AMD update", "Example News", "https://example.net/amd", CHECKED)
         with (
             patch("equity_search_view.find_listings", return_value=[AMD]),

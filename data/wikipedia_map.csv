@@ -1,0 +1,1545 @@
+﻿symbol,title,qid,wd_name,cik,wd_exchange,candidates,tier,name_score,quality
+A,Agilent Technologies,Q393762,Agilent Technologies,0001090872,NYSE,1,0,1.0,ok
+AA,Alcoa,Q135325,Alcoa,0001675149,NYSE,1,0,1.0,ok
+AAL,American Airlines Group,Q4742937,American Airlines Group,0000006201,NASDAQ,3,0,1.0,ok
+AAON,AAON,Q286214,AAON,0000824142,NASDAQ,1,0,1.0,ok
+AAP,Advance Auto Parts,Q4686051,Advance Auto Parts,0001158449,NYSE,1,0,1.0,ok
+AAPL,Apple Inc.,Q312,Apple Inc.,0000320193,NASDAQ,1,0,1.0,ok
+ABBV,AbbVie,Q14662364,AbbVie,0001551152,NYSE,1,0,1.0,ok
+ABCB,Ameris Bancorp,Q27150140,Ameris Bancorp,0000351569,NASDAQ,1,1,1.0,ok
+ABG,Asbury Automotive Group,Q4803735,Asbury Automotive Group,0001144980,NYSE,1,0,1.0,ok
+ABM,ABM Industries,Q4650338,ABM Industries,0000771497,NYSE,1,0,1.0,ok
+ABNB,Airbnb,Q63327,Airbnb,0001559720,NASDAQ,1,0,1.0,ok
+ABT,Abbott Laboratories,Q306764,Abbott Laboratories,0000001800,NYSE,1,0,1.0,ok
+ACAD,Acadia Pharmaceuticals,Q4671580,Acadia Pharmaceuticals,0001070494,NASDAQ,1,0,1.0,ok
+ACGL,Arch Capital Group,Q28155430,Arch Capital Group,0000947484,NASDAQ,1,0,1.0,ok
+ACHC,Acadia Healthcare,Q28407181,Acadia Healthcare,,NASDAQ,1,0,1.0,ok
+ACI,Albertsons,Q2831861,Albertsons,0001646972,NYSE,1,0,1.0,ok
+ACIW,ACI Worldwide,Q4650685,ACI Worldwide,0000935036,NASDAQ,1,0,1.0,ok
+ACLS,Axcelis Technologies,Q4830196,Axcelis Technologies,0001113232,NASDAQ,1,0,1.0,ok
+ACM,AECOM,Q2825507,AECOM,0000868857,NYSE,1,0,1.0,ok
+ACN,Accenture,Q338825,Accenture,0001467373,NYSE,1,0,1.0,ok
+ACT,Actavis,Q343204,Actavis,0000884629,NYSE,1,1,0.0,weak
+ADBE,Adobe Inc.,Q11463,Adobe,0000796343,NASDAQ,1,0,1.0,ok
+ADI,Analog Devices,Q484930,Analog Devices,0000006281,NASDAQ,1,0,1.0,ok
+ADM,Archer Daniels Midland,Q632694,Archer Daniels Midland,0000007084,NYSE,1,0,1.0,ok
+ADNT,Adient,Q26832896,Adient,0001670541,NYSE,1,0,1.0,ok
+ADP,ADP (company),Q489080,ADP,0000008670,NASDAQ,1,0,0.0,weak
+ADSK,Autodesk,Q628051,Autodesk,,NASDAQ,1,0,1.0,ok
+ADT,ADT Inc.,Q290680,ADT Inc.,0001703056,NYSE,1,0,1.0,ok
+ADTN,Adtran,Q4651203,Adtran,0000926282,NASDAQ,1,0,1.0,ok
+AEE,Ameren,Q462984,Ameren,0001002910,NYSE,1,0,1.0,ok
+AEIS,Advanced Energy,Q4686194,Advanced Energy,,NASDAQ,1,0,1.0,ok
+AEM,Agnico Eagle,Q38676,Agnico Eagle Mines,,NYSE,1,0,1.0,ok
+AEO,American Eagle Outfitters,Q2842931,American Eagle Outfitters,0000919012,NYSE,1,0,1.0,ok
+AEP,American Electric Power,Q464092,American Electric Power,0000004904,NYSE,1,1,1.0,ok
+AER,AerCap,Q4687934,AerCap,,NYSE,1,0,1.0,ok
+AEVA,Aeva,Q128050179,"Aeva, Inc",,NYSE,1,1,1.0,ok
+AFG,American Financial Group,Q4743779,American Financial Group,0001042046,NYSE,1,0,1.0,ok
+AFL,Aflac,Q26311,Aflac,0000004977,NYSE,1,0,1.0,ok
+AFRM,Affirm Holdings,Q65085822,Affirm,0001714052,NASDAQ,2,0,1.0,ok
+AG,First Majestic Silver,Q5453243,First Majestic Silver,,NYSE,1,0,1.0,ok
+AGCO,AGCO,Q292292,AGCO,,NYSE,1,0,1.0,ok
+AGEN,Agenus,Q4692116,Agenus,0001098972,NASDAQ,1,0,1.0,ok
+AGI,Alamos Gold,Q105760370,Alamos Gold,0001178819,NYSE,1,0,1.0,ok
+AGIO,Agios Pharmaceuticals,Q16824426,Agios Pharmaceuticals,0001439222,NASDAQ,1,0,1.0,ok
+AGM,Federal Agricultural Mortgage Corporation,Q5439999,Federal Agricultural Mortgage Corporation,0000845877,NYSE,1,0,1.0,ok
+AGYS,Agilysys,Q17510106,Agilysys,0000078749,NASDAQ,1,0,1.0,ok
+AIG,American International Group,Q212235,American International Group,0000005272,NYSE,1,0,1.0,ok
+AIN,Albany International,Q23018189,Albany International,,NYSE,1,0,1.0,ok
+AIR,AAR Corp.,Q4649932,AAR Corp,0000001750,NYSE,1,0,1.0,ok
+AIT,Applied Industrial Technologies,Q4781544,Applied Industrial Technologies,0000109563,NYSE,1,0,1.0,ok
+AIZ,Assurant,Q4810399,Assurant,0001267238,NYSE,1,0,1.0,ok
+AJG,Arthur J. Gallagher & Co.,Q4799191,Arthur J. Gallagher & Co.,0000354190,NYSE,1,0,1.0,ok
+AKAM,Akamai Technologies,Q415598,Akamai Technologies,0001086222,NASDAQ,1,0,1.0,ok
+ALAB,Astera Labs,Q125028873,Astera Labs,,NASDAQ,1,0,1.0,ok
+ALB,Albemarle Corporation,Q127074,Albemarle Corporation,0000915913,NYSE,1,0,1.0,ok
+ALC,Alcon,Q684825,Alcon,0001167379,NYSE,1,0,1.0,ok
+ALGN,Align Technology,Q30272258,Align Technology,0001097149,NASDAQ,1,0,1.0,ok
+ALGT,Allegiant Air,Q1319601,Allegiant Air,,NASDAQ,1,0,0.5,ok
+ALK,Alaska Air Group,Q4033665,Alaska Air Group,0000766421,NYSE,2,0,1.0,ok
+ALKS,Alkermes plc,Q4727688,Alkermes,0000874663,NASDAQ,1,0,1.0,ok
+ALL,Allstate,Q2645636,Allstate,0000899051,NYSE,1,0,1.0,ok
+ALLE,Allegion,Q16738121,Allegion,0001579241,NYSE,1,0,1.0,ok
+ALLT,Allot Ltd.,Q4733161,Allot Ltd,,NASDAQ,1,0,1.0,ok
+ALLY,Ally Financial,Q2032800,Ally Financial,0000040729,NYSE,1,0,1.0,ok
+ALNY,Alnylam Pharmaceuticals,Q16974682,Alnylam Pharmaceuticals,0001178670,NASDAQ,1,0,1.0,ok
+ALRM,Alarm.com,Q4708382,"Alarm.com, Inc.",,NASDAQ,1,0,1.0,ok
+ALSN,Allison Transmission,Q2036530,Allison Transmission,,NYSE,1,0,1.0,ok
+ALV,Autoliv,Q787044,Autoliv,0001034670,NYSE,1,0,1.0,ok
+ALX,Alexander's,Q4718099,Alexander's,0000003499,NYSE,1,0,1.0,ok
+AM,American Greetings,Q464767,American Greetings,,NYSE,1,2,0.0,weak
+AMAT,Applied Materials,Q621610,Applied Materials,0000006951,NASDAQ,2,0,1.0,ok
+AMBA,Ambarella Inc.,Q4741030,Ambarella Inc.,,NASDAQ,1,0,1.0,ok
+AMCR,Amcor,Q460307,Amcor,0001748790,NYSE,1,0,1.0,ok
+AMCX,AMC Global Media,Q4652575,AMC Global Media,,NASDAQ,1,0,1.0,ok
+AMD,AMD,Q128896,AMD,0000002488,NASDAQ,1,0,0.0,weak
+AME,Ametek,Q470317,Ametek,0001037868,NYSE,1,0,1.0,ok
+AMG,Affiliated Managers Group,Q25775,Affiliated Managers Group,0001004434,NYSE,1,0,1.0,ok
+AMGN,Amgen,Q470517,Amgen,0000318154,NASDAQ,1,0,1.0,ok
+AMKR,Amkor Technology,Q472536,Amkor Technology,0001047127,NASDAQ,1,0,1.0,ok
+AMLX,Amylyx Pharmaceuticals,Q115225388,Amylyx Pharmaceuticals,,NASDAQ,1,0,1.0,ok
+AMP,Ameriprise Financial,Q2843129,Ameriprise Financial,0000820027,NYSE,1,0,1.0,ok
+AMR,Alpha Metallurgical Resources,Q96375437,Contura Energy,0001704715,NYSE,2,0,1.0,ok
+AMRX,Amneal Pharmaceuticals,Q16996714,"Amneal Pharmaceuticals, Inc.",0001723128,NYSE,1,1,1.0,ok
+AMSC,American Superconductor,Q2843029,American Superconductor,,NASDAQ,1,0,1.0,ok
+AMT,American Tower,Q4745263,American Tower Corporation,0001053507,NYSE,1,0,1.0,ok
+AMZN,Amazon (company),Q3884,Amazon,0001018724,NASDAQ,1,0,1.0,ok
+AN,AutoNation,Q784804,AutoNation,0000350698,NYSE,1,0,1.0,ok
+ANDE,The Andersons,Q7713699,The Andersons,,NASDAQ,1,0,1.0,ok
+ANET,Arista Networks,Q2861324,Arista Networks,0001596532,NYSE,1,0,1.0,ok
+ANF,Abercrombie & Fitch,Q319344,Abercrombie & Fitch,0001018840,NYSE,1,0,1.0,ok
+ANT,Anthropic,Q116758847,Anthropic,0002130357,NASDAQ,1,0,1.0,ok
+AON,Aon plc,Q739518,Aon plc,0000315293,NYSE,1,0,1.0,ok
+AORT,Artivion,Q5190505,CryoLife,0000784199,NYSE,1,0,1.0,ok
+AOS,A. O. Smith,Q4648219,A. O. Smith,0000091142,NYSE,1,0,1.0,ok
+APA,APA Corporation,Q119991,APA Corporation,0000006769,NYSE,1,1,1.0,ok
+APAM,Artisan Partners,Q41590812,Artisan Partners,0001517302,NYSE,1,0,1.0,ok
+APC,Anadarko Petroleum,Q483637,Anadarko Petroleum,,NYSE,1,2,0.5,ok
+APD,Air Products,Q407744,Air Products & Chemicals,0000002969,NYSE,1,0,1.0,ok
+APH,Amphenol,Q474621,Amphenol,0000820313,NYSE,1,0,1.0,ok
+APO,Apollo Global Management,Q619121,Apollo Global Management,0001411494,NYSE,2,0,1.0,ok
+APP,AppLovin,Q27150212,AppLovin,,NASDAQ,1,0,1.0,ok
+APPF,AppFolio,Q25831370,AppFolio,0001433195,NASDAQ,1,0,1.0,ok
+APPN,Appian Corporation,Q56273983,Appian Corporation,0001441683,NASDAQ,1,0,1.0,ok
+APTV,Aptiv,Q643626,Aptiv,0001521332,NYSE,1,0,1.0,ok
+AR,Antero Resources,Q39046155,Antero Resources,0001433270,NYSE,1,0,1.0,ok
+ARCO,Arcos Dorados Holdings,Q15727302,Arcos Dorados Holdings,,NYSE,1,0,1.0,ok
+ARE,Alexandria Real Estate Equities,Q48739877,Alexandria Real Estate Equities,0001035443,NYSE,1,0,1.0,ok
+ARES,Ares Management,Q4789079,Ares Management,0001259314,NYSE,1,0,1.0,ok
+ARLO,Arlo Technologies,Q60740820,"Arlo Technologies, Inc.",0001736946,NYSE,1,0,1.0,ok
+ARMK,Aramark,Q625708,Aramark,0001584509,NYSE,1,0,1.0,ok
+ARW,Arrow Electronics,Q2059537,Arrow Electronics,0000007536,NYSE,1,0,1.0,ok
+ARWR,Arrowhead Pharmaceuticals,Q22121863,Arrowhead Research,,NASDAQ,1,0,1.0,ok
+ARX,Aeroflex,Q4688254,Aeroflex,0000002601,NYSE,1,0,0.0,weak
+AS,Amer Sports,Q152695,Amer Sports,,NYSE,1,0,1.0,ok
+ASAN,"Asana, Inc.",Q111411592,Asana Inc.,,NYSE,1,0,1.0,ok
+ASB,Associated Banc-Corp,Q4809155,Associated Banc-Corp,0000007789,NYSE,1,0,1.0,ok
+ASH,Ashland Global,Q725634,Ashland Inc.,0001674862,NYSE,1,0,1.0,ok
+ASML,ASML,Q297879,ASML Holding,0000937966,NASDAQ,1,0,1.0,ok
+ASR,Grupo Aeroportuario del Sureste,Q1407601,Grupo Aeroportuario del Sureste,,NYSE,1,0,1.0,ok
+ASTS,AST SpaceMobile,Q112659289,AST SpaceMobile,,NASDAQ,1,0,1.0,ok
+ASUR,Asure Software,Q4811929,Asure Software,0000884144,NASDAQ,1,0,1.0,ok
+ATEN,A10 Networks,Q16157155,A10 Networks,0001580808,NYSE,1,0,1.0,ok
+ATI,Allegheny Technologies,Q1361648,Allegheny Technologies,0001018963,NYSE,1,0,0.0,weak
+ATNI,ATN International,Q4816569,Atlantic Tele-Network,0000879585,NASDAQ,1,0,1.0,ok
+ATO,Atmos Energy,Q4817084,Atmos Energy,0000731802,NYSE,1,0,1.0,ok
+ATR,AptarGroup,Q30273389,Aptar,0000896622,NYSE,1,0,1.0,ok
+ATRO,Astronics,Q27963459,Q27963459,,NASDAQ,1,0,1.0,ok
+ATTO,Atento,Q8208082,Atento,,NYSE,1,1,0.0,weak
+AU,AngloGold Ashanti,Q541076,AngloGold Ashanti,,NYSE,1,0,1.0,ok
+AUB,Atlantic Union Bank,Q5453249,Atlantic Union Bank,,NYSE,1,0,0.67,ok
+AVA,Avista,Q4828988,Avista,0000104918,NYSE,2,0,1.0,ok
+AVAV,AeroVironment,Q919300,AeroVironment,0001368622,NASDAQ,1,0,1.0,ok
+AVGO,Broadcom,Q790060,Broadcom,0001730168,NASDAQ,2,0,1.0,ok
+AVNT,Avient Corporation,Q7226106,Avient Corporation,,NYSE,1,0,1.0,ok
+AVT,Avnet,Q4829076,Avnet,0000008858,NASDAQ,1,0,1.0,ok
+AVTR,Avantor,Q104842834,Avantor,0001722482,NYSE,1,0,1.0,ok
+AVY,Avery Dennison,Q790650,Avery Dennison,0000008818,NYSE,1,0,1.0,ok
+AWI,Armstrong World Industries,Q689446,Armstrong World Industries,0000007431,NYSE,1,0,1.0,ok
+AWK,American Water Works,Q467238,American Water Works,0001410636,NYSE,1,0,1.0,ok
+AWR,American States Water,Q16974884,American States Water,,NYSE,1,0,1.0,ok
+AX,Axos Financial,Q4937270,Axos Financial,0001299709,NYSE,1,0,1.0,ok
+AXON,Axon Enterprise,Q690604,Axon Enterprise,,NASDAQ,1,0,1.0,ok
+AXP,American Express,Q194360,American Express,0000004962,NYSE,1,0,1.0,ok
+AXS,AXIS Capital,Q16836218,AXIS Capital,0001633217,NYSE,1,0,1.0,ok
+AXTA,Axalta,Q26215536,Axalta Coating Systems,0001616862,NYSE,1,0,1.0,ok
+AYI,Acuity Brands,Q4677870,Acuity Brands,0001144215,NYSE,1,0,1.0,ok
+AZN,AstraZeneca,Q731938,AstraZeneca,0000901832,NYSE,1,0,1.0,ok
+AZO,AutoZone,Q4826087,AutoZone,0000866787,NYSE,1,0,1.0,ok
+AZTA,Azenta,Q117169721,Azenta Life Sciences,0000933974,NASDAQ,1,0,1.0,ok
+B,Barnes Group,Q4861529,Barnes Group,0000009984,NYSE,1,0,0.0,weak
+BA,Boeing,Q66,Boeing,0000012927,NYSE,1,0,1.0,ok
+BAC,Bank of America,Q487907,Bank of America,0000070858,NYSE,1,0,1.0,ok
+BAH,Booz Allen Hamilton,Q893221,Booz Allen Hamilton,0000013222,NYSE,1,0,1.0,ok
+BALL,Ball Corporation,Q4034815,Ball Corporation,0000009389,NYSE,1,0,1.0,ok
+BALY,Bally's Corporation,Q65062134,Bally's Corporation,0001747079,NYSE,1,0,1.0,ok
+BAM,Brookfield Corporation,Q908324,Brookfield Corporation,0001001085,NYSE,1,0,1.0,ok
+BAND,Bandwidth Inc.,Q4854759,Bandwidth.com,0001514416,NASDAQ,1,0,1.0,ok
+BANF,BancFirst,Q4854030,BancFirst,0000760498,NASDAQ,2,0,1.0,ok
+BAX,Baxter International,Q761965,Baxter International,0000010456,NYSE,1,0,1.0,ok
+BB,BlackBerry Limited,Q502121,BlackBerry,,NYSE,1,0,1.0,ok
+BBT,Truist,Q795486,Truist Financial,0000092230,NYSE,1,2,0.5,ok
+BBUC,Brookfield Business Corporation,Q24705550,Brookfield Business Corporation,,NYSE,1,0,1.0,ok
+BBVA,BBVA,Q806189,Banco Bilbao Vizcaya Argentaria,0000842180,NYSE,1,0,1.0,ok
+BBWI,Bath & Body Works,Q810773,Bath & Body Works,0000701985,NYSE,1,0,1.0,ok
+BBY,Best Buy,Q533415,Best Buy,0000764478,NYSE,1,0,1.0,ok
+BC,Brunswick Corporation,Q994153,Brunswick Corporation,0000014930,NYSE,1,0,1.0,ok
+BCC,Boise Cascade,Q2909088,Boise Cascade,0001009881,NYSE,1,0,1.0,ok
+BCE,BCE Inc.,Q24525746,BCE Inc.,0000718940,NYSE,1,0,1.0,ok
+BCO,Brink's,Q2902305,Brink's,0000078890,NYSE,1,0,0.0,weak
+BCRX,BioCryst Pharmaceuticals,Q4914611,BioCryst Pharmaceuticals,0000882796,NASDAQ,1,0,1.0,ok
+BCS,Barclays,Q245343,Barclays,,NYSE,1,0,1.0,ok
+BDC,Belden Incorporated,Q815327,Belden Incorporated,0000913142,NYSE,1,0,1.0,ok
+BDX,BD (company),Q813780,Becton Dickinson,0000010795,NYSE,1,0,0.67,ok
+BE,Bloom Energy,Q29526078,Bloom Energy,0001461886,NYSE,1,0,1.0,ok
+BEAM,Beam Therapeutics,Q107457363,Beam Therapeutics,,NASDAQ,1,0,1.0,ok
+BEN,Franklin Templeton,Q744683,Franklin Templeton Investments,0000038777,NYSE,1,0,1.0,ok
+BEPC,Brookfield Renewable Partners,Q4974587,Brookfield Renewable,0001791863,NYSE,1,0,0.67,ok
+BF.B,Brown-Forman,Q392221,Brown-Forman,0000014693,NYSE,1,0,1.0,ok
+BFAM,Bright Horizons,Q4967421,Bright Horizons,0001025702,NYSE,2,0,1.0,ok
+BG,Bunge Global,Q1009458,Bunge Limited,0001144519,NYSE,1,0,1.0,ok
+BH,Biglari Holdings,Q4906978,Biglari Holdings Inc.,0001726173,NYSE,1,0,1.0,ok
+BHC,Bausch Health,Q1700871,Bausch Health,,NYSE,1,0,1.0,ok
+BHE,Benchmark Electronics,Q4886950,Benchmark Electronics,0000863436,NYSE,1,0,1.0,ok
+BHF,Brighthouse Financial,Q39052929,Brighthouse Financial,0001685040,NASDAQ,1,0,1.0,ok
+BIIB,Biogen,Q864338,Biogen,0000875045,NASDAQ,1,0,1.0,ok
+BILL,Bill.com,Q18205529,"Bill.com, LLC",0001786352,NYSE,2,0,1.0,ok
+BIO,Bio-Rad Laboratories,Q2904022,Bio-Rad Laboratories,0000012208,NYSE,1,0,1.0,ok
+BIP,Brookfield Infrastructure Partners,Q13529408,Brookfield Infrastructure Partners,,NYSE,1,0,1.0,ok
+BIRK,Birkenstock,Q648458,Birkenstock,,NYSE,1,0,1.0,ok
+BJ,BJ's Wholesale Club,Q4835754,BJ's Wholesale Club,0001037461,NYSE,1,0,1.0,ok
+BJRI,BJ's Restaurants,Q4835755,BJ's Restaurant & Brewery,0001013488,NASDAQ,1,0,1.0,ok
+BKD,Brookdale Senior Living,Q4974387,Brookdale Senior Living,,NYSE,1,0,1.0,ok
+BKE,Buckle (clothing retailer),Q4983306,Buckle,0000885245,NYSE,1,0,1.0,ok
+BKNG,Booking Holdings,Q18674747,Booking Holdings,0001075531,NASDAQ,2,0,1.0,ok
+BKR,Baker Hughes,Q804353,Baker Hughes,0001701605,NYSE,1,1,1.0,ok
+BKSY,BlackSky Technology Inc.,Q56314218,BlackSky,,NYSE,1,0,1.0,ok
+BKU,BankUnited,Q4855887,BankUnited,0001504008,NYSE,1,0,1.0,ok
+BL,BlackLine Systems,Q28222794,BlackLine,0001666134,NASDAQ,1,0,1.0,ok
+BLCO,Bausch & Lomb,Q811857,Bausch & Lomb,0000010427,NYSE,1,0,1.0,ok
+BLDR,Builders FirstSource,Q27686100,Builders FirstSource,0001316835,NYSE,1,0,1.0,ok
+BLK,BlackRock,Q219635,BlackRock,0001364742,NYSE,1,0,1.0,ok
+BLKB,Blackbaud,Q4922539,Blackbaud,0001280058,NASDAQ,1,0,1.0,ok
+BLMN,Bloomin' Brands,Q4928282,Bloomin' Brands,0001546417,NASDAQ,1,0,1.0,ok
+BLX,Banco Latinoamericano de Comercio Exterior,Q25104482,Banco Latinoamericano de Comercio Exterior,0000890541,NYSE,1,0,0.0,weak
+BLZE,Backblaze,Q4839566,Backblaze,,NASDAQ,1,0,1.0,ok
+BMBL,Bumble,Q21233433,Bumble,0001830043,NASDAQ,1,0,1.0,ok
+BMO,Bank of Montreal,Q806693,Bank of Montreal,0000927971,NYSE,1,0,1.0,ok
+BMRN,BioMarin Pharmaceutical,Q4914632,BioMarin Pharmaceutical,0001048477,NASDAQ,1,0,1.0,ok
+BMY,Bristol Myers Squibb,Q266423,Bristol-Myers Squibb,0000014272,NYSE,1,0,1.0,ok
+BNED,BNED,Q4861508,Barnes & Noble College Booksellers,,NYSE,1,0,0.67,ok
+BNS,Scotiabank,Q451476,Scotiabank,0000814020,NYSE,1,0,0.0,weak
+BNY,BNY,Q589288,The Bank of New York Mellon,0001390777,NYSE,1,0,1.0,ok
+BOH,Bank of Hawaii,Q4856124,Bank of Hawaii,0000046195,NYSE,2,0,1.0,ok
+BOKF,BOK Financial Corporation,Q2162158,BOK Financial Corporation,0000875357,NASDAQ,1,0,1.0,ok
+BOX,"Box, Inc.",Q4951483,Box,0001372612,NYSE,1,0,1.0,ok
+BP,BP,Q152057,BP,0000313807,NYSE,1,0,1.0,ok
+BPOP,"Popular, Inc.",Q7229656,"Popular, Inc.",0000763901,NASDAQ,2,0,1.0,ok
+BR,Broadridge Financial Solutions,Q4972280,Broadridge Financial Solutions,0001383312,NYSE,1,0,1.0,ok
+BRC,Brady Corporation,Q897097,Brady Corporation,0000746598,NYSE,1,0,1.0,ok
+BRK.A,Berkshire Hathaway,Q217583,Berkshire Hathaway,0001067983,NYSE,1,0,1.0,ok
+BRK.B,Berkshire Hathaway,Q217583,Berkshire Hathaway,0001067983,NYSE,1,0,1.0,ok
+BRKR,Bruker,Q431454,Bruker,,NASDAQ,1,0,1.0,ok
+BRO,Brown & Brown,Q4976010,Brown & Brown,0000079282,NYSE,1,0,1.0,ok
+BROS,Dutch Bros Coffee,Q5317253,Dutch Bros. Coffee,0001866581,NYSE,1,0,1.0,ok
+BRX,Brixmor Property Group,Q17512182,Brixmor Property Group,,NYSE,1,0,1.0,ok
+BSP,Bending Spoons,Q96314827,Q96314827,0002004711,NASDAQ,1,0,1.0,ok
+BSX,Boston Scientific,Q894585,Boston Scientific,0000885725,NYSE,1,0,1.0,ok
+BSY,Bentley Systems,Q818314,Bentley Systems,,NASDAQ,1,0,1.0,ok
+BTU,Peabody Energy,Q1785549,Peabody Energy,,NYSE,1,0,1.0,ok
+BURL,Burlington Stores (off-price retailer),Q4999220,Burlington,,NYSE,1,0,1.0,ok
+BUSE,Busey Bank,Q5001347,Busey Bank,,NASDAQ,1,0,0.5,ok
+BWA,BorgWarner,Q825943,BorgWarner,0000908255,NYSE,1,0,1.0,ok
+BWXT,BWX Technologies,Q4836852,BWX Technologies,0001486957,NYSE,1,0,1.0,ok
+BX,Blackstone Inc.,Q880942,Blackstone Inc.,0001393818,NYSE,1,0,1.0,ok
+BXC,BlueLinx,Q4928758,BlueLinx,,NYSE,1,0,1.0,ok
+BXP,"BXP, Inc.",Q4844439,Boston Properties,0001037540,NYSE,1,0,1.0,ok
+BY,Byline Bank,Q6824994,Byline Bank,,NYSE,1,0,0.5,ok
+BYD,Boyd Gaming,Q2923022,Boyd Gaming,,NYSE,1,0,1.0,ok
+C,Citigroup,Q219508,Citigroup,0000831001,NYSE,1,0,1.0,ok
+CACC,Credit Acceptance,Q15845093,Credit Acceptance,0000885550,NASDAQ,1,0,1.0,ok
+CACI,CACI,Q1022711,CACI,0000016058,NYSE,1,0,1.0,ok
+CAE,CAE Inc.,Q180922,CAE Inc.,,NYSE,1,1,1.0,ok
+CAG,Conagra Brands,Q1123399,"Conagra Brands, Inc.",0000023217,NYSE,1,0,1.0,ok
+CAH,Cardinal Health,Q902397,Cardinal Health,0000721371,NYSE,1,0,1.0,ok
+CAKE,The Cheesecake Factory,Q1045842,The Cheesecake Factory,,NASDAQ,1,0,1.0,ok
+CAL,Caleres,Q4112833,Caleres,0000014707,NYSE,1,0,1.0,ok
+CALM,Cal-Maine,Q5018092,Cal-Maine,0000016160,NASDAQ,1,0,1.0,ok
+CALX,"Calix, Inc.",Q5021439,Calix,,NYSE,1,0,1.0,ok
+CAR,Avis Budget Group,Q2874395,Avis Budget Group,0000723612,NASDAQ,1,0,1.0,ok
+CARG,CarGurus,Q17050423,CarGurus,0001494259,NASDAQ,1,0,1.0,ok
+CARR,Carrier Global,Q731912,Carrier Corporation,0001783180,NYSE,1,0,1.0,ok
+CARS,Cars.com,Q5046846,cars.com,,NYSE,1,0,1.0,ok
+CART,Instacart,Q22909236,Instacart,0001579091,NASDAQ,1,0,0.0,weak
+CASH,Pathward,Q6822267,Pathward,,NASDAQ,1,0,1.0,ok
+CASY,Casey's,Q2940968,Casey's General Stores,0000726958,NASDAQ,1,0,0.67,ok
+CAT,Caterpillar Inc.,Q459965,Caterpillar Inc.,0000018230,NYSE,1,0,1.0,ok
+CATY,Cathay Bank,Q4189507,Cathay Bank,,NASDAQ,1,0,0.5,ok
+CAVA,Cava Group,Q85751038,Cava Group,,NYSE,1,0,1.0,ok
+CB,Chubb Limited,Q1089060,Chubb Corp.,0000896159,NYSE,1,0,1.0,ok
+CBL,CBL Properties,Q5009135,CBL Properties,0000910612,NYSE,1,0,1.0,ok
+CBRE,CBRE Group,Q1023013,CBRE Group,0001138118,NYSE,1,0,1.0,ok
+CBRL,Cracker Barrel,Q4492609,Cracker Barrel,0001067294,NASDAQ,1,0,1.0,ok
+CBRS,Cerebras Systems,Q66604886,Cerebras,,NASDAQ,1,0,1.0,ok
+CBSH,Commerce Bancshares,Q5152411,Commerce Bancshares,,NASDAQ,1,0,1.0,ok
+CBT,Cabot Corporation,Q750124,Cabot Corporation,0000016040,NYSE,1,0,1.0,ok
+CBU,"Community Bank, N.A.",Q5154635,"Community Bank, N.A.",0001257282,NYSE,2,0,0.5,ok
+CC,Chemours,Q20630716,Chemours,,NYSE,1,0,1.0,ok
+CCC,Calgon Carbon,Q5019738,Calgon Carbon,,NYSE,1,1,0.0,weak
+CCI,Crown Castle,Q5189320,Crown Castle International Corp.,0001051470,NYSE,1,0,1.0,ok
+CCJ,Cameco,Q1028449,Cameco,,NYSE,1,0,1.0,ok
+CCK,Crown Holdings,Q5189378,Crown Holdings,0001219601,NYSE,1,0,1.0,ok
+CCL,Carnival Corporation,Q1044059,Carnival Corporation,0000815097,NYSE,1,0,1.0,ok
+CCU,Compañía de las Cervecerías Unidas,Q2990393,CCU,,NYSE,1,0,0.33,weak
+CDE,Coeur Mining,Q386193,Coeur Mining,0000215466,NYSE,1,0,1.0,ok
+CDNS,Cadence Design Systems,Q608776,Cadence Design Systems,0000813672,NASDAQ,1,0,1.0,ok
+CDW,CDW,Q1023155,CDW,0001402057,NASDAQ,1,0,1.0,ok
+CE,Celanese,Q547450,Celanese Corporation,0001306830,NYSE,1,0,1.0,ok
+CECO,CECO Environmental,Q16986439,CECO Environmental,,NASDAQ,2,1,1.0,ok
+CEG,Constellation Energy,Q259195,Constellation Energy,,NASDAQ,1,0,1.0,ok
+CENX,Century Aluminum,Q18619982,Century Aluminum,,NASDAQ,1,0,1.0,ok
+CF,CF Industries,Q905806,CF Industries,0001324404,NYSE,1,0,1.0,ok
+CFFN,Capitol Federal Savings Bank,Q5035870,Capitol Federal Savings Bank,,NASDAQ,1,0,0.67,ok
+CFG,Citizens Financial Group,Q5122694,Citizens Financial Group,0000759944,NYSE,1,0,1.0,ok
+CFR,Frost Bank,Q5506152,Frost Bank,,NYSE,1,1,0.5,ok
+CG,The Carlyle Group,Q926806,The Carlyle Group,0001527166,NASDAQ,1,0,1.0,ok
+CGAU,Centerra Gold,Q3742240,Centerra Gold,,NYSE,1,0,1.0,ok
+CGNX,Cognex Corporation,Q2981857,Cognex Corporation,0000851205,NASDAQ,1,0,1.0,ok
+CHD,Church & Dwight,Q5116536,Church & Dwight,0000313927,NYSE,1,0,1.0,ok
+CHDN,Churchill Downs Incorporated,Q5118174,Churchill Downs Incorporated,,NASDAQ,1,0,1.0,ok
+CHH,Choice Hotels,Q1075788,Choice Hotels,,NYSE,1,0,1.0,ok
+CHKP,Check Point,Q176587,Check Point,0001015922,NASDAQ,1,0,1.0,ok
+CHRD,Chord Energy,Q20486933,Chord Energy Corporation,,NASDAQ,1,0,1.0,ok
+CHRW,C. H. Robinson,Q931200,C. H. Robinson Worldwide,0001043277,NASDAQ,1,0,1.0,ok
+CHTR,Charter Communications,Q2961234,Charter Communications,0001091667,NASDAQ,1,0,1.0,ok
+CHWY,Chewy (company),Q28130158,Chewy,0001766502,NYSE,1,0,1.0,ok
+CI,The Cigna Group,Q642271,The Cigna Group,0001739940,NYSE,1,0,1.0,ok
+CIEN,Ciena,Q1091783,Ciena,,NYSE,1,0,1.0,ok
+CIGI,Colliers International,Q5147194,Colliers International,0000913353,NASDAQ,1,0,1.0,ok
+CINF,Cincinnati Financial,Q5120253,Cincinnati Financial,0000020286,NASDAQ,1,0,1.0,ok
+CL,Colgate-Palmolive,Q609466,Colgate-Palmolive Company,0000021665,NYSE,1,0,1.0,ok
+CLB,Core Laboratories,Q5170174,Core Laboratories,,NYSE,1,0,1.0,ok
+CLF,Cleveland-Cliffs,Q5133094,Cleveland-Cliffs,0000764065,NYSE,1,0,1.0,ok
+CLH,Clean Harbors,Q5130494,Clean Harbors,0000822818,NYSE,1,0,1.0,ok
+CLMT,"Calumet, Inc.",Q5024089,Calumet Lubricants,,NASDAQ,1,0,1.0,ok
+CLS,Celestica,Q225440,Celestica,0001030894,NYSE,1,0,1.0,ok
+CLX,Clorox,Q910368,Clorox,0000021076,NYSE,1,0,1.0,ok
+CM,Canadian Imperial Bank of Commerce,Q666694,Canadian Imperial Bank of Commerce,0000016847,NYSE,1,0,1.0,ok
+CMBT,CMB.TECH,Q2188613,CMB.TECH,,NYSE,1,0,1.0,ok
+CMC,Commercial Metals Company,Q5152510,Commercial Metals Company,,NYSE,1,0,1.0,ok
+CMCSA,Comcast,Q1113804,Comcast,0001166691,NASDAQ,1,0,1.0,ok
+CME,CME Group,Q1023876,CME Group,0001156375,NASDAQ,1,0,1.0,ok
+CMG,Chipotle Mexican Grill,Q465751,Chipotle Mexican Grill,0001058090,NYSE,1,0,1.0,ok
+CMI,Cummins,Q173476,Cummins,0000026172,NYSE,1,0,1.0,ok
+CMP,Compass Minerals,Q5156101,Compass Minerals,,NYSE,1,0,1.0,ok
+CMPR,Cimpress,Q22121865,Cimpress,0001262976,NASDAQ,1,0,1.0,ok
+CMPS,Compass Pathways,Q56481140,Compass Pathways,0001816590,NASDAQ,1,0,1.0,ok
+CMRE,Costamare,Q1136433,Costamare,,NYSE,1,0,1.0,ok
+CMS,CMS Energy,Q5013012,CMS Energy,0000811156,NYSE,1,0,1.0,ok
+CNA,CNA Financial,Q5013072,CNA Financial,0000021175,NYSE,1,0,1.0,ok
+CNC,Centene Corporation,Q5059102,Centene Corporation,0001071739,NYSE,1,0,1.0,ok
+CNI,Canadian National Railway,Q624798,Canadian National Railway,0000016868,NYSE,1,0,1.0,ok
+CNK,Cinemark Theatres,Q707530,Cinemark,,NYSE,1,0,1.0,ok
+CNL,Cleco Holdings,Q5012733,CLECO,,NYSE,1,1,0.0,weak
+CNM,Core & Main,Q65066106,Core & Main,0001856525,NYSE,1,0,1.0,ok
+CNMD,CONMED Corporation,Q118905009,CONMED Corporation,,NASDAQ,1,1,1.0,ok
+CNO,CNO Financial Group,Q5162777,CNO Financial Group,0001224608,NYSE,1,0,1.0,ok
+CNP,CenterPoint Energy,Q1053560,CenterPoint Energy,0001130310,NYSE,2,0,1.0,ok
+CNQ,Canadian Natural Resources,Q1032229,Canadian Natural Resources,,NYSE,1,0,1.0,ok
+CNS,Cohen & Steers,Q115056594,Cohen & Steers,0001284812,NYSE,1,0,1.0,ok
+CNX,CNX Resources,Q65066950,CNX Resources,,NYSE,1,0,1.0,ok
+CNXN,PC Connection,Q7118693,PC Connection,0001050377,NASDAQ,1,0,1.0,ok
+COF,Capital One,Q1034654,Capital One,0000927628,NYSE,1,0,1.0,ok
+COHR,"Coherent, Inc.",Q1107088,"Coherent, Inc.",0000021510,NASDAQ,2,1,1.0,ok
+COIN,Coinbase,Q16972754,Coinbase,0001679788,NASDAQ,1,0,1.0,ok
+COKE,Coca-Cola Consolidated,Q5139058,"Coca-Cola Consolidated, Inc.",,NASDAQ,1,0,1.0,ok
+COLD,Americold,Q24197334,Americold,,NYSE,1,0,1.0,ok
+COLM,Columbia Sportswear,Q1112588,Columbia Sportswear Company,0001050797,NASDAQ,1,0,1.0,ok
+COMP,"Compass, Inc.",Q48740858,Compass RE,,NYSE,1,0,1.0,ok
+COO,The Cooper Companies,Q1129792,The Cooper Companies,0000711404,NYSE,1,1,1.0,ok
+COP,ConocoPhillips,Q214763,ConocoPhillips,0001163165,NYSE,1,0,1.0,ok
+COR,Cencora,Q470156,Cencora,0001140859,NYSE,1,0,1.0,ok
+CORT,Corcept Therapeutics,Q15734041,Corcept Therapeutics,0001088856,NASDAQ,1,0,1.0,ok
+COST,Costco,Q715583,Costco,0000909832,NASDAQ,1,0,1.0,ok
+CP,Canadian Pacific Kansas City,Q117706368,Canadian Pacific Kansas City,0000016875,NYSE,1,0,1.0,ok
+CPA,Copa Airlines,Q849404,Copa Airlines,,NYSE,2,0,1.0,ok
+CPAY,Corpay,Q16838618,Corpay,0001175454,NYSE,1,0,1.0,ok
+CPB,Campbell's,Q1030544,Campbell's,0000016732,NYSE,1,1,1.0,ok
+CPF,Central Pacific Bank,Q5061578,Central Pacific Bank,0000701347,NYSE,1,0,0.67,ok
+CPK,Chesapeake Utilities,Q5092882,Chesapeake Utilities,,NYSE,1,0,1.0,ok
+CPNG,Coupang,Q12620655,Coupang,0001834584,NYSE,1,0,1.0,ok
+CPRI,Capri Holdings,Q19572998,Capri Holdings,,NYSE,1,0,1.0,ok
+CPRT,Copart,Q16951448,Copart,0000900075,NASDAQ,1,0,1.0,ok
+CPS,Cooper-Standard Automotive,Q5167736,Cooper-Standard Automotive,,NYSE,1,0,1.0,ok
+CPT,Camden Property Trust,Q5025803,Camden Property Trust,0000906345,NYSE,1,0,1.0,ok
+CR,Crane Co.,Q5182000,Crane Co.,,NYSE,1,0,1.0,ok
+CRAI,CRA International,Q5013834,CRA International,0001053706,NASDAQ,1,0,1.0,ok
+CRBG,Corebridge Financial,Q115803672,Corebridge Financial,0001889539,NYSE,1,0,1.0,ok
+CRC,California Resources Corporation,Q60742531,California Resources Corporation,0001609253,NYSE,1,0,1.0,ok
+CRCT,Cricut,Q5185100,Cricut,,NASDAQ,1,0,1.0,ok
+CRH,CRH plc,Q1053299,CRH,0000849395,NYSE,1,0,1.0,ok
+CRI,Carter's,Q5047083,Carter's,0001060822,NYSE,1,0,1.0,ok
+CRL,Charles River Laboratories,Q5082076,Charles River Laboratories,0001097797,NYSE,2,0,1.0,ok
+CRM,Salesforce,Q941127,Salesforce,0001108524,NYSE,1,0,1.0,ok
+CRNC,Cerence,Q111387693,Cerence Inc.,0001768267,NASDAQ,1,0,1.0,ok
+CROX,Crocs,Q926699,"Crocs, Inc.",0001334036,NASDAQ,1,0,1.0,ok
+CRS,Carpenter Technology Corporation,Q5045738,Carpenter Technology Corporation,0000017843,NYSE,1,0,1.0,ok
+CRSP,CRISPR Therapeutics,Q104480207,CRISPR Therapeutics,0001674416,NASDAQ,1,0,1.0,ok
+CRTO,Criteo,Q2814507,Criteo,0001576427,NASDAQ,1,0,1.0,ok
+CRUS,Cirrus Logic,Q1067998,Cirrus Logic,0000772406,NASDAQ,1,0,1.0,ok
+CRVL,CorVel Corporation,Q5169368,CorVel Corporation,0000874866,NASDAQ,1,0,1.0,ok
+CRWD,CrowdStrike,Q24890758,CrowdStrike,0001535527,NASDAQ,2,0,1.0,ok
+CSCO,Cisco,Q173395,Cisco,0000858877,NASDAQ,1,0,1.0,ok
+CSGP,CoStar Group,Q16988748,CoStar Group,0001057352,NASDAQ,1,0,1.0,ok
+CSL,Carlisle Companies,Q5041354,Carlisle Companies,0000790051,NYSE,1,0,1.0,ok
+CSTM,Constellium,Q2995071,Constellium,,NYSE,1,0,1.0,ok
+CSX,CSX Corporation,Q1024454,CSX Corporation,0000277948,NASDAQ,1,0,1.0,ok
+CTAS,Cintas,Q1092571,Cintas,0000723254,NASDAQ,1,0,1.0,ok
+CTRN,Citi Trends,Q5122438,Citi Trends,0001318484,NASDAQ,1,0,1.0,ok
+CTSH,Cognizant,Q1107035,Cognizant Technology Solutions,0001058290,NASDAQ,1,0,1.0,ok
+CTVA,Corteva,Q63197674,Corteva,0001755672,NYSE,1,0,1.0,ok
+CUBE,CubeSmart,Q5192200,CubeSmart,0001298675,NYSE,1,0,1.0,ok
+CUZ,Cousins Properties,Q5178840,Cousins Properties,0000025232,NYSE,1,0,1.0,ok
+CVE,Cenovus Energy,Q1053422,Cenovus Energy,,NYSE,1,0,1.0,ok
+CVEO,Civeo Corporation,Q17153461,Civeo Corporation,0001590584,NYSE,1,0,1.0,ok
+CVLT,Commvault,Q5152058,CommVault Systems,0001169561,NASDAQ,1,0,1.0,ok
+CVNA,Carvana,Q16247191,Carvana,,NYSE,1,0,1.0,ok
+CVS,CVS Health,Q624375,CVS Health,0000064803,NYSE,1,0,1.0,ok
+CVX,Chevron Corporation,Q319642,Chevron Corporation,0000093410,NYSE,1,0,1.0,ok
+CW,Curtiss-Wright,Q1138291,Curtiss-Wright,,NYSE,1,0,1.0,ok
+CWBC,Community West Bancshares,Q16950619,Community West Bancshares,,NASDAQ,1,0,1.0,ok
+CWK,Cushman & Wakefield,Q1146061,Cushman & Wakefield,0001214554,NYSE,1,0,1.0,ok
+CWST,Casella Waste Systems,Q5048400,Casella Waste Systems,0000911177,NASDAQ,1,0,1.0,ok
+CWT,California Water Service Group,Q104845916,California Water Service Group,,NYSE,1,0,0.0,weak
+CXM,Sprinklr,Q18636409,Sprinklr,0001569345,NYSE,1,0,1.0,ok
+CXW,CoreCivic,Q1135278,CoreCivic,0001070985,NYSE,1,0,1.0,ok
+CYD,China Yuchai International,Q16957733,China Yuchai International,,NYSE,2,0,1.0,ok
+CYRX,Cyrix,Q747489,Cyrix,,NASDAQ,1,2,0.0,weak
+CYTK,Cytokinetics,Q30283314,Cytokinetics,0001061983,NASDAQ,1,0,1.0,ok
+CZR,Caesars Entertainment,Q18636524,Caesars Entertainment,0001590895,NASDAQ,1,0,1.0,ok
+D,Dominion Energy,Q677464,Dominion Energy,0000715957,NYSE,1,0,1.0,ok
+DAKT,Daktronics,Q1157767,Daktronics,,NASDAQ,1,0,1.0,ok
+DAL,Delta Air Lines,Q188920,Delta Air Lines,0000027904,NYSE,1,0,1.0,ok
+DAN,Dana Incorporated,Q5214701,Dana Corporation,0000026780,NYSE,1,0,1.0,ok
+DASH,DoorDash,Q20714323,DoorDash,0001792789,NASDAQ,1,0,1.0,ok
+DAVE,Famous Dave's,Q5433448,Famous Dave's,,NASDAQ,1,0,1.0,ok
+DB,Deutsche Bank,Q66048,Deutsche Bank,0001022437,NYSE,1,0,1.0,ok
+DBD,Diebold Nixdorf,Q1220078,Diebold Nixdorf,,NYSE,1,0,1.0,ok
+DCI,Donaldson Company,Q5295362,Donaldson Company,,NYSE,1,0,1.0,ok
+DCO,Ducommun,Q5311573,Ducommun,,NYSE,1,0,1.0,ok
+DCOM,Dime Community Bank,Q5277215,Dime Community Bank,0001731026,NASDAQ,1,1,0.33,weak
+DD,DuPont,Q221062,DuPont,0001666700,NYSE,1,0,1.0,ok
+DDOG,Datadog,Q16248637,Datadog,0001561550,NASDAQ,1,0,1.0,ok
+DDS,Dillard's,Q844805,Dillard's,0000028917,NYSE,1,1,1.0,ok
+DE,John Deere,Q496302,Deere & Company,0000315189,NYSE,1,0,1.0,ok
+DECK,Deckers Brands,Q1181953,Deckers Outdoor Corporation,0000910521,NYSE,1,0,1.0,ok
+DELL,Dell Technologies,Q27500963,Dell Technologies,0001571996,NYSE,2,0,1.0,ok
+DEO,Diageo,Q161140,Diageo,0000835403,NYSE,1,0,1.0,ok
+DFIN,Donnelley Financial Solutions,Q65086808,Donnelley Financial Solutions,0001669811,NYSE,1,0,1.0,ok
+DG,Dollar General,Q145168,Dollar General,0000029534,NYSE,1,0,1.0,ok
+DGII,Digi International,Q5275716,Digi International,0000854775,NASDAQ,2,0,1.0,ok
+DGX,Quest Diagnostics,Q7271456,Quest Diagnostics,0001022079,NYSE,1,0,1.0,ok
+DHI,D. R. Horton,Q5203782,D. R. Horton,0000882184,NYSE,1,0,1.0,ok
+DHR,Danaher Corporation,Q1159256,Danaher Corporation,0000313616,NYSE,1,0,1.0,ok
+DIN,Dine Brands,Q5278020,Dine Brands Global,0000049754,NYSE,1,0,1.0,ok
+DIOD,Diodes Incorporated,Q5279096,Diodes Incorporated,,NASDAQ,1,0,1.0,ok
+DIS,The Walt Disney Company,Q7414,The Walt Disney Company,0001744489,NYSE,1,0,1.0,ok
+DJCO,Daily Journal Corporation,Q5209286,Daily Journal Corporation,0000783412,NASDAQ,1,0,1.0,ok
+DK,Delek US,Q104664954,Delek US,,NYSE,1,0,1.0,ok
+DKNG,DraftKings,Q21189310,DraftKings,0001575033,NASDAQ,1,0,1.0,ok
+DKS,Dick's Sporting Goods,Q5272601,Dick's Sporting Goods,0001089063,NYSE,1,0,1.0,ok
+DLB,Dolby,Q261288,Dolby,0001308547,NYSE,1,0,1.0,ok
+DLR,Digital Realty,Q5275969,Digital Realty Trust,0001297996,NYSE,1,0,1.0,ok
+DLTR,Dollar Tree,Q5289230,Dollar Tree,0000935703,NASDAQ,1,0,1.0,ok
+DLX,Deluxe Corporation,Q5254919,Deluxe Corporation,0000027996,NYSE,1,0,1.0,ok
+DNA,Ginkgo Bioworks,Q29026065,Ginkgo Bioworks,0001648827,NYSE,2,0,1.0,ok
+DOC,Healthpeak Properties,Q16975567,Healthpeak Properties,0000765880,NYSE,1,0,1.0,ok
+DOCN,DigitalOcean,Q17052116,DigitalOcean,,NYSE,1,0,1.0,ok
+DOCS,Doximity,Q5303699,Doximity,0001516513,NYSE,1,0,1.0,ok
+DOCU,Docusign,Q5287613,Docusign,0001261333,NASDAQ,1,0,1.0,ok
+DOLE,Dole plc,Q492747,Dole plc,0001857475,NYSE,1,0,1.0,ok
+DOV,Dover Corporation,Q16974527,Dover Corporation,0000029905,NYSE,1,0,1.0,ok
+DOW,Dow Inc.,Q62739842,Dow Inc.,0001751788,NYSE,2,0,1.0,ok
+DOX,Amdocs,Q460446,Amdocs,0001062579,NASDAQ,1,0,1.0,ok
+DPZ,Domino's,Q839466,Domino's Pizza,0001286681,NYSE,1,1,1.0,ok
+DRI,Darden Restaurants,Q742196,Darden Restaurants,0000940944,NYSE,1,0,1.0,ok
+DRS,Leonardo DRS,Q112038007,Leonardo DRS,,NASDAQ,1,0,1.0,ok
+DSGX,Descartes Systems Group,Q28155261,Descartes Systems Group,,NASDAQ,1,0,1.0,ok
+DT,Dynatrace,Q25048844,Dynatrace,0001773383,NYSE,1,0,1.0,ok
+DTE,DTE Energy,Q5206232,DTE Energy,0000936340,NYSE,1,0,1.0,ok
+DUK,Duke Energy,Q1264404,Duke Energy,0001326160,NYSE,1,0,1.0,ok
+DVA,DaVita,Q5207184,DaVita,0000927066,NYSE,1,0,1.0,ok
+DVN,Devon Energy,Q1206980,Devon Energy,0001090012,NYSE,1,0,1.0,ok
+DXC,DXC Technology,Q28782856,DXC Technology,0001688568,NYSE,1,0,1.0,ok
+DXCM,Dexcom,Q15109865,Dexcom,0001093557,NASDAQ,1,0,1.0,ok
+DYN,Dynegy,Q1269170,Dynegy,0000879215,NYSE,1,1,0.0,weak
+E,Eni,Q565594,Eni,,NYSE,1,0,1.0,ok
+EAT,Brinker International,Q917487,Brinker International,0000703351,NYSE,1,0,1.0,ok
+EBAY,EBay,Q58024,eBay,0001065088,NASDAQ,1,0,1.0,ok
+EBC,Eastern Bank,Q5330003,Eastern Bank,0001126395,NASDAQ,1,0,0.5,ok
+ECHO,EchoStar,Q1280748,Q1280748,,NASDAQ,1,0,1.0,ok
+ECL,Ecolab,Q1282031,Ecolab,0000031462,NYSE,1,0,1.0,ok
+ECPG,Encore Capital Group,Q5375543,Encore Capital Group,0001084961,NASDAQ,1,0,1.0,ok
+ED,Consolidated Edison,Q1127536,Consolidated Edison,0001047862,NYSE,1,0,1.0,ok
+EE,El Paso Electric,Q5351770,El Paso Electric,,NYSE,1,0,0.0,weak
+EEFT,Euronet Worldwide,Q5412010,Euronet Worldwide,0001029199,NASDAQ,1,0,1.0,ok
+EGBN,EagleBank,Q5324991,EagleBank,0001050441,NASDAQ,1,0,0.0,weak
+EGO,Eldorado Gold,Q1232862,Eldorado Gold,,NYSE,1,0,1.0,ok
+EHC,Encompass Health,Q5690400,Encompass Health,,NYSE,1,0,1.0,ok
+EIX,Edison International,Q662095,Edison International,0000827052,NYSE,1,0,1.0,ok
+EL,Estée Lauder Companies,Q1260606,Estée Lauder Companies,0001001250,NYSE,1,0,0.67,ok
+ELAN,Elanco,Q30280160,Elanco,,NYSE,1,0,1.0,ok
+ELF,E.l.f.,Q5422801,e.l.f. Cosmetics,,NYSE,1,0,0.0,weak
+ELV,Elevance Health,Q677488,"Elevance Health, Inc.",0001156039,NYSE,1,0,1.0,ok
+EME,Emcor,Q5370289,EMCOR,,NYSE,1,0,1.0,ok
+EMN,Eastman Chemical Company,Q899022,Eastman Chemical Company,0000915389,NYSE,1,0,1.0,ok
+EMR,Emerson Electric,Q1335585,Emerson Electric,0000032604,NYSE,1,0,1.0,ok
+ENB,Enbridge,Q1339966,Enbridge,0000895728,NYSE,1,0,1.0,ok
+ENOV,Enovis,Q2579502,Colfax Corporation,,NYSE,1,0,1.0,ok
+ENPH,Enphase Energy,Q17012234,Enphase Energy,0001463101,NASDAQ,1,0,1.0,ok
+ENR,Energizer,Q1200840,"Energizer Holdings, Inc.",0001632790,NYSE,1,0,1.0,ok
+ENS,EnerSys,Q1341588,EnerSys,0001289308,NYSE,1,0,1.0,ok
+ENTG,Entegris,Q5380128,Entegris,0001101302,NASDAQ,1,0,1.0,ok
+EOG,EOG Resources,Q1275577,EOG Resources,0000821189,NYSE,1,0,1.0,ok
+EPAC,Enerpac Tool Group,Q4677840,Actuant,,NYSE,1,0,1.0,ok
+EPC,Edgewell Personal Care,Q5337641,Edgewell Personal Care,,NYSE,1,0,1.0,ok
+EPD,Enterprise Products,Q5380346,Enterprise Products,0001061219,NYSE,1,0,1.0,ok
+EPR,EPR Properties,Q48977470,EPR Properties,0001045450,NYSE,1,0,1.0,ok
+EQH,Equitable Holdings,Q4655171,Equitable Holdings,0001333986,NYSE,1,0,1.0,ok
+EQIX,Equinix,Q851641,Equinix,0001101239,NASDAQ,1,0,1.0,ok
+EQT,EQT Corporation,Q5323987,EQT,,NYSE,1,0,1.0,ok
+ERIE,Erie Insurance Group,Q5388314,Erie Insurance Group,,NASDAQ,1,0,0.5,ok
+ERII,Energy Recovery,Q5376971,Energy Recovery Inc.,,NASDAQ,1,0,1.0,ok
+ES,Eversource Energy,Q3344199,Eversource Energy,0000072741,NYSE,1,0,1.0,ok
+ESAB,ESAB,Q2494842,ESAB,,NYSE,1,0,1.0,ok
+ESEA,Euroseas (company),Q16975402,Euroseas,,NASDAQ,1,0,1.0,ok
+ESI,Element Solutions,Q18228597,Element Solutions,0001590714,NYSE,2,0,1.0,ok
+ESLT,Elbit Systems,Q1325369,Elbit Systems Ltd.,,NASDAQ,1,0,1.0,ok
+ESS,Essex Property Trust,Q27964091,"Essex Property Trust, Inc.",0000920522,NYSE,1,0,1.0,ok
+ESTC,Elastic (company),Q22074922,Elastic,0001707753,NYSE,1,0,1.0,ok
+ETD,Ethan Allen (company),Q5402870,Ethan Allen,,NYSE,1,0,1.0,ok
+ETN,Eaton Corporation,Q48872,Eaton Corporation,0001551182,NYSE,1,0,1.0,ok
+ETOR,EToro,Q5324516,eToro,,NASDAQ,1,0,1.0,ok
+ETR,Entergy,Q1344587,Entergy,0000065984,NYSE,1,0,1.0,ok
+ETSY,Etsy,Q1353939,Q1353939,0001370637,NYSE,1,0,1.0,ok
+EVC,Entravision Communications,Q5380687,Entravision Communications,,NYSE,1,0,1.0,ok
+EVER,EverQuote,Q28405655,EverQuote,0001640428,NASDAQ,1,0,1.0,ok
+EVR,Evercore,Q5416929,Evercore Partners,,NYSE,1,0,1.0,ok
+EVRG,Evergy,Q7987107,Evergy,0001711269,NYSE,1,1,1.0,ok
+EW,Edwards Lifesciences,Q16966841,Edwards Lifesciences,0001099800,NYSE,1,0,1.0,ok
+EWBC,East West Bancorp,Q5329659,East West Bancorp,0001069157,NASDAQ,2,0,1.0,ok
+EXC,Exelon,Q1383669,Exelon,0001109357,NYSE,1,1,1.0,ok
+EXE,Expand Energy,Q2962826,Expand Energy,0000895126,NASDAQ,1,0,1.0,ok
+EXEL,Exelixis,Q5419989,Exelixis,0000939767,NASDAQ,1,0,1.0,ok
+EXLS,EXL Service,Q5324689,EXL,,NASDAQ,1,0,0.0,weak
+EXP,Eagle Materials,Q16249409,Eagle Materials,0000918646,NYSE,1,0,1.0,ok
+EXPD,Expeditors International,Q1384324,Expeditors International,0000746515,NASDAQ,1,1,1.0,ok
+EXPE,Expedia Group,Q8085893,Expedia Group,0001324424,NASDAQ,1,0,1.0,ok
+EXPO,"Exponent, Inc.",Q5421507,Exponent,0000851520,NASDAQ,1,0,1.0,ok
+EXR,Extra Space Storage,Q5422162,Extra Space Storage,0001289490,NYSE,1,0,1.0,ok
+EXTR,Extreme Networks,Q2034659,Extreme Networks,0001078271,NASDAQ,1,0,1.0,ok
+EZPW,EZCorp,Q5324749,EZCorp,0000876523,NASDAQ,1,0,1.0,ok
+F,Ford Motor Company,Q44294,Ford Motor Company,0000037996,NYSE,1,0,1.0,ok
+FANG,Diamondback Energy,Q65091423,Diamondback Energy,0001539838,NASDAQ,1,0,1.0,ok
+FAST,Fastenal,Q3067119,Fastenal,0000815556,NASDAQ,1,0,1.0,ok
+FBNC,First Bancorp,Q5452332,First Bancorp,0000811589,NASDAQ,1,0,1.0,ok
+FBP,First BanCorp,Q5452333,First BanCorp,,NYSE,1,0,1.0,ok
+FCBC,First Community Bancshares,Q5452775,First Community Bancshares,0001495855,NASDAQ,1,0,0.67,ok
+FCEL,FuelCell Energy,Q16993862,FuelCell Energy,0000886128,NASDAQ,1,0,1.0,ok
+FCF,First Commonwealth Bank,Q5452773,First Commonwealth Bank,0001362556,NYSE,1,0,0.67,ok
+FCFS,FirstCash,Q5048636,FirstCash,0000807884,NYSE,1,1,1.0,ok
+FCN,FTI Consulting,Q5427196,FTI Consulting,0000887936,NYSE,1,0,1.0,ok
+FCNCA,First Citizens Bank,Q5452733,First Citizens BancShares,,NASDAQ,1,0,1.0,ok
+FCX,Freeport-McMoRan,Q1453620,Freeport-McMoRan,0000831259,NYSE,1,0,1.0,ok
+FDS,FactSet,Q1885491,FactSet,0001013237,NYSE,1,0,1.0,ok
+FDX,FedEx,Q459477,FedEx,0001048911,NYSE,1,0,1.0,ok
+FE,FirstEnergy,Q1419248,FirstEnergy,0001031296,NYSE,1,0,1.0,ok
+FERG,Ferguson Enterprises,Q5444235,Ferguson Enterprises,,NYSE,1,0,1.0,ok
+FET,Forum Energy Technologies,Q20708639,Forum Energy Technologies,0001401257,NYSE,1,0,1.0,ok
+FFBC,First Financial Bancorp,Q127690442,First Financial Bancorp,,NASDAQ,1,0,1.0,ok
+FFIV,"F5, Inc.",Q3029296,"F5, Inc.",0001048695,NASDAQ,1,0,1.0,ok
+FHI,Federated Hermes,Q5440684,Federated Hermes,0001056288,NYSE,1,0,1.0,ok
+FHN,First Horizon Corporation,Q1419446,First Horizon National Corporation,0000036966,NYSE,2,0,1.0,ok
+FICO,FICO,Q1392999,FICO,,NYSE,1,0,0.0,weak
+FIGS,Figs (company),Q55611365,FIGS,0001846576,NYSE,1,0,1.0,ok
+FIS,FIS (company),Q1411295,Fidelity National Information Services,0001136893,NYSE,1,0,1.0,ok
+FISV,Fiserv,Q1420513,Fiserv,0000798354,NASDAQ,1,0,1.0,ok
+FIVE,Five Below,Q5455836,Five Below,0001177609,NASDAQ,1,0,1.0,ok
+FIX,Comfort Systems USA,Q5151691,Comfort Systems USA,0001035983,NYSE,1,0,1.0,ok
+FIZZ,National Beverage,Q15109910,National Beverage,,NASDAQ,1,0,1.0,ok
+FLEX,Flex Ltd.,Q1140680,Flex Ltd.,0000866374,NASDAQ,1,0,1.0,ok
+FLG,Flagstar Bank,Q6517792,Flagstar Financial,0000910073,NYSE,2,0,1.0,ok
+FLR,Fluor Corporation,Q653581,Fluor Corporation,0001124198,NYSE,1,0,1.0,ok
+FLS,Flowserve,Q1430331,Flowserve,0000030625,NYSE,1,0,1.0,ok
+FLUT,Flutter Entertainment,Q23022611,Flutter Entertainment,,NYSE,1,0,1.0,ok
+FLY,FLY Leasing,Q5426582,FLY Leasing,,NYSE,1,1,0.0,weak
+FMX,FEMSA,Q1435628,FEMSA,,NYSE,1,0,0.0,weak
+FNB,FNB Corporation,Q5426765,FNB Corporation,,NYSE,1,0,0.0,weak
+FND,Floor & Decor,Q56280964,Floor & Decor,,NYSE,1,0,1.0,ok
+FNF,Fidelity National Financial,Q5446791,Fidelity National Financial,0001331875,NYSE,1,0,1.0,ok
+FNKO,Funko,Q5509271,Funko,0001704711,NASDAQ,1,0,1.0,ok
+FNV,Franco-Nevada,Q5484477,Franco-Nevada,0001456346,NYSE,1,0,1.0,ok
+FOR,Forestar Group,Q5469210,Forestar Group,,NYSE,1,0,1.0,ok
+FOSL,Fossil Group,Q356212,Fossil,0000883569,NASDAQ,1,0,1.0,ok
+FOX,Fox Corporation,Q60238941,Fox Corporation,0001754301,NASDAQ,1,0,1.0,ok
+FOXA,Fox Corporation,Q60238941,Fox Corporation,0001754301,NASDAQ,1,0,1.0,ok
+FOXF,Fox Factory,Q282997,Fox Factory,,NASDAQ,1,0,1.0,ok
+FRBT,Forbright Bank,Q137583844,Forbright Bank,,NASDAQ,1,0,1.0,ok
+FRHC,Freedom Holding,Q21843099,Freedom Holding,,NASDAQ,1,0,1.0,ok
+FRME,First Merchants Corporation,Q5453261,First Merchants Corporation,0000712534,NASDAQ,1,0,1.0,ok
+FRO,Frontline Ltd.,Q529157,Frontline,,NYSE,1,0,1.0,ok
+FRPH,Patriot Transportation,Q18636301,Patriot Transportation,,NASDAQ,1,0,0.0,weak
+FRPT,Freshpet,Q5503081,Freshpet,0001611647,NASDAQ,1,0,1.0,ok
+FRSH,Papa Murphy's,Q7132349,Papa Murphy's,0001592379,NASDAQ,1,2,0.0,weak
+FRT,Federal Realty Investment Trust,Q27988152,Federal Realty Investment Trust,0000034903,NYSE,1,0,1.0,ok
+FSLR,First Solar,Q1138888,First Solar,0001274494,NASDAQ,1,0,1.0,ok
+FSLY,Fastly,Q34045622,Fastly,0001517413,NASDAQ,1,0,1.0,ok
+FSS,Federal Signal Corporation,Q1400073,Federal Signal Corporation,0000277509,NYSE,1,0,1.0,ok
+FTI,TechnipFMC,Q30324333,TechnipFMC,0001681459,NYSE,3,0,1.0,ok
+FTNT,Fortinet,Q2749364,Fortinet,0001262039,NASDAQ,1,0,1.0,ok
+FTV,Fortive,Q27919383,Fortive,0001659166,NYSE,1,0,1.0,ok
+FUL,H.B. Fuller,Q20486915,H.B. Fuller,,NYSE,1,0,1.0,ok
+FULT,Fulton Financial Corporation,Q5508431,Fulton Financial Corporation,0000700564,NASDAQ,1,0,1.0,ok
+FUN,Six Flags,Q127324768,Six Flags,0001999001,NYSE,1,0,1.0,ok
+G,Genpact,Q1007000,Genpact,,NYSE,1,0,1.0,ok
+GAP,Gap Inc.,Q420822,Gap Inc.,0000039911,NYSE,1,0,1.0,ok
+GATX,GATX,Q940421,General American Transportation Corporation,,NYSE,1,0,1.0,ok
+GBCI,Glacier Bancorp,Q17183462,"Glacier Bancorp, Inc",0000868671,NASDAQ,1,1,1.0,ok
+GBX,The Greenbrier Companies,Q7738224,The Greenbrier Companies,,NYSE,1,0,1.0,ok
+GD,General Dynamics,Q502940,General Dynamics,0000040533,NYSE,1,0,1.0,ok
+GDDY,GoDaddy,Q1416215,GoDaddy,,NYSE,1,0,1.0,ok
+GDOT,Green Dot Corporation,Q16975278,Green Dot Corporation,0001386278,NYSE,1,0,1.0,ok
+GE,GE Aerospace,Q1485061,GE Aerospace,0000040545,NYSE,1,0,1.0,ok
+GEF,"Greif, Inc.",Q20486914,"Greif, Inc.",0000043920,NYSE,1,0,1.0,ok
+GEHC,GE HealthCare,Q1152374,GE HealthCare,,NASDAQ,1,0,1.0,ok
+GEN,Gen Digital,Q677085,Q677085,0000849399,NASDAQ,1,0,1.0,ok
+GEO,GEO Group,Q1502794,GEO Group,0000923796,NYSE,1,0,1.0,ok
+GEV,GE Vernova,Q118957699,GE Vernova,,NYSE,1,0,1.0,ok
+GFF,Griffon Corporation,Q16840288,Griffon Corporation,0000050725,NYSE,1,0,1.0,ok
+GFS,GlobalFoundries,Q691592,GlobalFoundries,0001709048,NASDAQ,1,0,1.0,ok
+GGG,Graco Inc.,Q5591659,Graco,0000042888,NYSE,1,0,1.0,ok
+GH,Guardant Health,Q53308751,Guardant Health,,NASDAQ,1,0,1.0,ok
+GIB,CGI Inc.,Q1798370,CGI Group,0001061574,NYSE,1,0,1.0,ok
+GIC,Global Industrial Company,Q7663801,Global Industrial Company,,NYSE,1,0,1.0,ok
+GIL,Gildan,Q1524197,Gildan Activewear,0001061894,NYSE,1,0,1.0,ok
+GILD,Gilead Sciences,Q663596,Gilead Sciences,0000882095,NASDAQ,1,0,1.0,ok
+GIS,General Mills,Q629998,General Mills,0000040704,NYSE,1,0,1.0,ok
+GL,Globe Life,Q7825574,Globe Life,0000320335,NYSE,2,0,1.0,ok
+GLIBA,GCI Communication,Q5512990,GCI,0000075679,NASDAQ,1,0,0.0,weak
+GLNG,Golar LNG,Q5578424,Golar LNG,0001207179,NASDAQ,1,0,1.0,ok
+GLOB,Globant,Q5570946,Globant,,NYSE,1,0,1.0,ok
+GLPI,Gaming and Leisure Properties,Q16251015,Gaming and Leisure Properties,,NASDAQ,1,0,1.0,ok
+GLW,Corning Inc.,Q5842736,Corning Inc.,0000024741,NYSE,1,0,1.0,ok
+GM,General Motors,Q81965,General Motors,0001467858,NYSE,1,1,1.0,ok
+GME,GameStop,Q202210,GameStop,0001360557,NYSE,1,0,1.0,ok
+GMED,Globus Medical,Q18344949,Globus Medical,0001237831,NYSE,1,0,1.0,ok
+GNE,Genie Energy,Q5533183,Genie Energy,,NYSE,1,0,1.0,ok
+GNRC,Generac,Q5531627,Generac Holdings Inc.,0001474735,NYSE,1,0,1.0,ok
+GNTX,Gentex (automotive supplier),Q5533602,Gentex,,NASDAQ,1,0,1.0,ok
+GNW,Genworth Financial,Q1502712,Genworth Financial,0001276520,NYSE,1,0,1.0,ok
+GO,Grocery Outlet,Q5609934,Grocery Outlet,,NASDAQ,1,0,1.0,ok
+GOLD,Barrick Mining,Q808908,Barrick Mining Corporation,0001249224,NYSE,1,0,0.0,weak
+GOLF,Acushnet Company,Q344839,Acushnet Company,,NYSE,1,0,1.0,ok
+GOOG,Alphabet Inc.,Q20800404,Alphabet Inc.,0001652044,NASDAQ,1,0,1.0,ok
+GOOGL,Alphabet Inc.,Q20800404,Alphabet Inc.,0001652044,NASDAQ,1,0,1.0,ok
+GPC,Genuine Parts Company,Q5533818,Genuine Parts Company,0000040987,NYSE,1,0,1.0,ok
+GPI,Group 1 Automotive,Q5611081,Group 1 Automotive,0001031203,NYSE,1,0,1.0,ok
+GPK,Graphic Packaging,Q5597139,Graphic Packaging,0001408075,NYSE,1,0,1.0,ok
+GPN,Global Payments,Q5570544,Global Payments,0001123360,NYSE,1,0,1.0,ok
+GPRE,Green Plains,Q5603070,Green Plains Renewable Energy,0001301332,NASDAQ,2,0,1.0,ok
+GRAL,"Grail, Inc.",Q104875961,GRAIL,0001699031,NASDAQ,1,0,1.0,ok
+GRC,Gorman-Rupp Company,Q5586622,Gorman-Rupp Company,0000042682,NYSE,1,0,1.0,ok
+GRMN,Garmin,Q658789,Garmin Group,,NYSE,1,0,1.0,ok
+GRPN,Groupon,Q852787,Groupon,0001490281,NASDAQ,1,0,1.0,ok
+GS,Goldman Sachs,Q193326,Goldman Sachs,0000886982,NYSE,1,0,1.0,ok
+GTES,Gates Corporation,Q5527100,Gates Corporation,0001516658,NYSE,1,0,1.0,ok
+GTLB,GitLab Inc.,Q55589254,GitLab Inc.,,NASDAQ,1,0,1.0,ok
+GTN,Gray Media,Q5598232,Gray Media,0000043196,NYSE,1,0,1.0,ok
+GVA,Granite Construction,Q5595849,Granite Construction,0000861459,NYSE,1,0,1.0,ok
+GWRE,Guidewire Software,Q5615528,Guidewire Software,0001528396,NYSE,1,0,1.0,ok
+GWW,W. W. Grainger,Q1627894,W. W. Grainger,0000277135,NYSE,1,0,1.0,ok
+GXO,GXO Logistics,Q116550003,"GXO, Inc.",,NYSE,1,0,1.0,ok
+H,Hyatt,Q1425063,Hyatt Hotels Corporation,0001468174,NYSE,1,0,1.0,ok
+HAE,Haemonetics,Q16980281,Haemonetics,0000313143,NYSE,1,0,1.0,ok
+HAFC,Hanmi Bank,Q5648633,Hanmi Bank,,NASDAQ,1,0,0.5,ok
+HAL,Halliburton,Q656165,Halliburton,0000045012,NYSE,1,0,1.0,ok
+HALO,Halozyme,Q30591272,"Halozyme, Inc.",,NASDAQ,1,0,1.0,ok
+HAPN,Happen Bank,Q6522340,Happen Bank,0001409970,NASDAQ,1,0,1.0,ok
+HAS,Hasbro,Q501476,Hasbro,0000046080,NASDAQ,1,0,1.0,ok
+HBAN,Huntington Bancshares,Q798819,Huntington Bancshares,0000049196,NASDAQ,1,0,1.0,ok
+HBB,Hamilton Beach Brands,Q5644848,Hamilton Beach Brands,,NYSE,1,0,1.0,ok
+HBM,Hudbay,Q5928181,HudBay Minerals,,NYSE,1,0,1.0,ok
+HCA,HCA Healthcare,Q1630431,HCA Healthcare,0000860730,NYSE,1,0,1.0,ok
+HCC,HCC Insurance Holdings,Q5629085,HCC Insurance Holdings,,NYSE,1,0,0.0,weak
+HD,Home Depot,Q864407,The Home Depot,0000354950,NYSE,1,0,1.0,ok
+HDB,HDFC Bank,Q631047,HDFC Bank,0001144967,NYSE,1,0,1.0,ok
+HE,Hawaiian Electric Industries,Q5684524,Hawaiian Electric Industries,0000354707,NYSE,1,0,1.0,ok
+HEI,HEICO,Q5629432,HEICO,,NYSE,1,0,1.0,ok
+HELE,Helen of Troy Limited,Q5703474,Helen of Troy Limited,0000916789,NASDAQ,1,0,1.0,ok
+HGTY,Hagerty (insurance),Q16994702,Hagerty Insurance Agency,,NYSE,1,0,1.0,ok
+HGV,Hilton Grand Vacations,Q13636126,Hilton Grand Vacations,,NYSE,1,0,1.0,ok
+HHH,Howard Hughes Holdings,Q12521253,The Howard Hughes Corporation,,NYSE,1,0,1.0,ok
+HIG,The Hartford,Q444110,Q444110,0000874766,NYSE,1,0,0.5,ok
+HII,Huntington Ingalls Industries,Q7257522,Huntington Ingalls Industries,0001501585,NYSE,1,0,1.0,ok
+HIMS,Hims & Hers Health,Q64363662,Hims & Hers Health,0001773751,NYSE,1,0,1.0,ok
+HL,Hecla Mining,Q5696498,Hecla Mining,0000719413,NYSE,1,0,1.0,ok
+HLF,Herbalife,Q572948,Herbalife,0001180262,NYSE,1,0,1.0,ok
+HLI,Houlihan Lokey,Q1410137,Houlihan Lokey,0001302215,NYSE,1,0,1.0,ok
+HLIT,Harmonic Inc.,Q15109880,Harmonic Inc.,,NASDAQ,1,0,1.0,ok
+HLNE,Hamilton Lane,Q119844805,Hamilton Lane,0001433642,NASDAQ,1,0,1.0,ok
+HLT,Hilton Worldwide,Q1057464,Hilton Worldwide,0001585689,NYSE,1,1,1.0,ok
+HMC,Honda,Q9584,Honda,,NYSE,1,0,1.0,ok
+HNI,HNI Corporation,Q5635303,HNI Corporation,0000048287,NYSE,1,0,1.0,ok
+HOG,Harley-Davidson,Q192814,Harley-Davidson,,NYSE,1,0,1.0,ok
+HOMB,Home BancShares,Q28402394,Home BancShares,0001331520,NYSE,1,0,1.0,ok
+HON,Honeywell,Q898208,Honeywell,0000773840,NYSE,1,1,1.0,ok
+HONA,Honeywell Aerospace,Q5893992,Q5893992,,NASDAQ,1,0,1.0,ok
+HOOD,Robinhood (company),Q18155123,Robinhood,0001783879,NASDAQ,1,0,1.0,ok
+HOS,Hornbeck Offshore Services,Q16980395,Hornbeck Offshore Services,0000354359,NYSE,1,2,1.0,ok
+HOV,Hovnanian Enterprises,Q16980428,K. Hovnanian Homes,0000357294,NYSE,1,0,1.0,ok
+HP,Helmerich & Payne,Q19604418,Helmerich & Payne,0000046765,NYSE,1,0,1.0,ok
+HPE,Hewlett Packard Enterprise,Q19923099,Hewlett Packard Enterprise,0001645590,NYSE,1,0,1.0,ok
+HPP,Hudson Pacific Properties,Q55614037,Hudson Pacific Properties,0001482512,NYSE,1,0,1.0,ok
+HPQ,HP Inc.,Q21404084,HP Inc.,0000047217,NYSE,2,0,1.0,ok
+HRB,H&R Block,Q5627799,H&R Block,0000012659,NYSE,1,0,1.0,ok
+HRL,Hormel Foods,Q1454852,Hormel,0000048465,NYSE,1,0,1.0,ok
+HROW,"Harrow, Inc.",Q22079529,Harrow Health,0001360214,NASDAQ,1,0,1.0,ok
+HSBC,HSBC,Q190464,HSBC,0001089113,NYSE,1,0,1.0,ok
+HSIC,Henry Schein,Q905086,Henry Schein,0001000228,NASDAQ,1,0,1.0,ok
+HST,Host Hotels & Resorts,Q1630559,Host Hotels & Resorts,0001070750,NYSE,1,1,1.0,ok
+HSY,The Hershey Company,Q1056637,The Hershey Company,0000047111,NYSE,1,0,1.0,ok
+HUBB,Hubbell Incorporated,Q21036456,Hubbell Incorporated,0000048898,NYSE,1,0,1.0,ok
+HUBS,HubSpot,Q5926631,HubSpot,0001404655,NYSE,1,0,1.0,ok
+HUM,Humana,Q910866,Humana,0000049071,NYSE,1,0,1.0,ok
+HUN,Huntsman Corporation,Q851361,Huntsman Corporation,0001307954,NYSE,1,0,1.0,ok
+HURN,Huron Consulting Group,Q17086972,Huron Consulting Group,0001289848,NASDAQ,1,0,1.0,ok
+HVT,Havertys,Q5683881,Havertys,,NYSE,1,0,0.0,weak
+HWC,Hancock Whitney,Q5647025,Hancock Whitney,0000750577,NASDAQ,1,0,1.0,ok
+HWM,Howmet Aerospace,Q25104597,Howmet Aerospace,0000004281,NYSE,1,0,1.0,ok
+HXL,Hexcel,Q5748967,Hexcel,,NYSE,1,0,1.0,ok
+HY,Hyster-Yale Materials Handling,Q19876423,Hyster-Yale Materials Handling,0001173514,NYSE,1,0,1.0,ok
+IAG,Iamgold,Q1655409,Iamgold,,NYSE,1,0,1.0,ok
+IBCP,Independent Bank (Michigan),Q6016398,Independent Financial,,NASDAQ,1,0,1.0,ok
+IBKR,Interactive Brokers Group,Q3901581,Interactive Brokers LLC - ATS,,NASDAQ,1,2,1.0,ok
+IBM,IBM,Q37156,IBM,0000051143,NYSE,1,0,0.0,weak
+IBN,ICICI Bank,Q1653258,ICICI Bank,0001103838,NYSE,1,0,1.0,ok
+IBOC,International Bancshares Corporation,Q6048685,International Bancshares Corporation,0000315709,NASDAQ,2,1,1.0,ok
+IBTA,Ibotta,Q28133993,Ibotta,0001538379,NYSE,1,0,1.0,ok
+ICE,Intercontinental Exchange,Q841458,Intercontinental Exchange,0001571949,NYSE,1,0,1.0,ok
+ICFI,ICF International,Q5969562,ICF International,0001362004,NASDAQ,1,0,1.0,ok
+ICLR,Icon plc,Q78151302,ICON plc,,NASDAQ,1,0,1.0,ok
+ICUI,ICU Medical,Q5969799,ICU Medical,,NASDAQ,1,0,1.0,ok
+IDA,Idacorp,Q5987232,Idacorp,0001057877,NYSE,1,0,1.0,ok
+IDCC,InterDigital,Q6044894,InterDigital,0001405495,NASDAQ,1,0,1.0,ok
+IDT,IDT Corporation,Q1925384,IDT Corporation,0001005731,NYSE,1,0,1.0,ok
+IDXX,Idexx Laboratories,Q1758392,"IDEXX Laboratories, Inc.",0000874716,NASDAQ,1,0,1.0,ok
+IESC,Integrated Electrical Services,Q6042841,Integrated Electrical Services,0001048268,NASDAQ,1,0,0.0,weak
+IEX,IDEX Corporation,Q5970002,IDEX Corporation,0000832101,NYSE,1,0,1.0,ok
+IFF,International Flavors & Fragrances,Q1666568,International Flavors & Fragrances,0000051253,NYSE,1,0,1.0,ok
+ILMN,"Illumina, Inc.",Q2068984,Illumina,0001110803,NASDAQ,1,0,1.0,ok
+IMAX,IMAX Corporation,Q1654103,IMAX Corporation,0000921582,NYSE,1,0,1.0,ok
+IMKTA,Ingles,Q6032595,Ingles,,NASDAQ,1,0,1.0,ok
+INCY,Incyte,Q6015591,Incyte,0000879169,NASDAQ,1,0,1.0,ok
+INDB,Rockland Trust,Q7355463,Rockland Trust,,NASDAQ,1,0,0.0,weak
+ING,ING Group,Q645708,ING Group,0001039765,NYSE,1,0,1.0,ok
+INGM,Ingram Micro,Q324616,Ingram Micro,0001018003,NYSE,1,0,1.0,ok
+INGR,Ingredion,Q8273105,Ingredion,0001046257,NYSE,1,0,1.0,ok
+INOD,Innodata,Q6036100,Innodata,0000903651,NASDAQ,1,0,1.0,ok
+INTC,Intel,Q248,Intel,0000050863,NASDAQ,1,0,1.0,ok
+INTU,Intuit,Q1318848,Intuit,0000896878,NASDAQ,1,0,1.0,ok
+INVH,Invitation Homes,Q85769855,Invitation Homes,0001579471,NYSE,1,0,1.0,ok
+IONQ,IonQ,Q47462183,IONQ,0001824920,NYSE,1,0,1.0,ok
+IOSP,Innospec,Q15109891,Innospec,,NASDAQ,1,0,1.0,ok
+IOT,Samsara (company),Q79543668,Samsara,0001642896,NYSE,1,0,1.0,ok
+IOVA,Iovance Biotherapeutics,Q85769888,Iovance Biotherapeutics,0001425205,NASDAQ,1,0,1.0,ok
+IP,International Paper,Q202972,International Paper,0000051434,NYSE,1,0,1.0,ok
+IPGP,IPG Photonics,Q5973024,IPG Photonics,0001111928,NASDAQ,1,0,1.0,ok
+IPI,Intrepid Potash,Q6058618,Intrepid Potash,0001421461,NYSE,1,0,1.0,ok
+IQV,IQVIA,Q305473,"IQVIA Holdings, Inc.",0001478242,NYSE,1,0,1.0,ok
+IR,Ingersoll Rand,Q55453962,Ingersoll Rand,,NYSE,1,0,1.0,ok
+IRDM,Iridium Communications,Q154387,Iridium Communications,0001418819,NASDAQ,1,2,1.0,ok
+IREN,IREN,Q138585043,IREN,,NASDAQ,1,0,1.0,ok
+IRM,Iron Mountain (company),Q1673079,Iron Mountain Incorporated,0001020569,NYSE,1,0,1.0,ok
+IRWD,Ironwood Pharmaceuticals,Q16997309,Ironwood Pharmaceuticals,0001446847,NASDAQ,1,0,1.0,ok
+ISRG,Intuitive Surgical,Q2743863,Intuitive Surgical,0001035267,NASDAQ,1,0,1.0,ok
+IT,Gartner,Q174198,Gartner,0000749251,NYSE,1,0,1.0,ok
+ITG,Investment Technology Group,Q6060808,Investment Technology Group,0000920424,NYSE,1,1,0.0,weak
+ITRI,Itron,Q5923178,Itron,0000780571,NASDAQ,1,0,1.0,ok
+ITRN,Ituran,Q13576574,Ituran,,NASDAQ,2,0,1.0,ok
+ITT,ITT Inc.,Q582418,ITT Corporation,0000216228,NYSE,1,0,1.0,ok
+ITW,Illinois Tool Works,Q1510378,Illinois Tool Works,0000049826,NYSE,1,0,1.0,ok
+IVZ,Invesco,Q522617,Invesco,0000914208,NYSE,1,0,1.0,ok
+J,Jacobs Solutions,Q3157622,Jacobs Engineering Group,0000052988,NYSE,1,0,1.0,ok
+JAKK,Jakks Pacific,Q4474231,Jakks Pacific,0001009829,NASDAQ,1,0,1.0,ok
+JAZZ,Jazz Pharmaceuticals,Q16255113,Jazz Pharmaceuticals,0001232524,NASDAQ,1,0,1.0,ok
+JBGS,JBG Smith,Q17109683,JBG Smith,,NYSE,1,0,1.0,ok
+JBHT,J. B. Hunt,Q4041705,J. B. Hunt,0000728535,NASDAQ,1,0,1.0,ok
+JBL,Jabil,Q2171646,Jabil,0000898293,NYSE,1,0,1.0,ok
+JBTM,JBT Corporation,Q3156864,JBT Marel,,NYSE,1,0,1.0,ok
+JCI,Johnson Controls,Q667865,Johnson Controls,0000833444,NYSE,1,0,1.0,ok
+JEF,Jefferies Group,Q325789,Jefferies & Company,0000200403,NYSE,2,0,1.0,ok
+JHX,James Hardie Industries,Q6135535,James Hardie,,NYSE,1,0,1.0,ok
+JJSF,J&J Snack Foods,Q6109309,J & J Snack Foods,0000785956,NASDAQ,1,0,1.0,ok
+JKHY,Jack Henry & Associates,Q6113060,Jack Henry & Associates,0000779152,NASDAQ,1,0,1.0,ok
+JLL,JLL (company),Q1703389,Jones Lang LaSalle,0001037976,NYSE,1,0,0.75,ok
+JNJ,Johnson & Johnson,Q333718,Johnson & Johnson,0000200406,NYSE,1,0,1.0,ok
+JOE,St. Joe Company,Q7588561,St. Joe Company,,NYSE,1,0,1.0,ok
+JOUT,Johnson Outdoors,Q19654979,Johnson Outdoors,0000788329,NASDAQ,1,0,1.0,ok
+JPM,JPMorgan Chase,Q192314,JPMorgan Chase,0000019617,NYSE,1,0,0.5,ok
+KAI,Kadant,Q16980871,Kadant,0000886346,NYSE,1,0,1.0,ok
+KALU,Kaiser Aluminum,Q6348410,Kaiser Aluminum,0000811596,NASDAQ,1,0,1.0,ok
+KBH,KB Home,Q6326486,KB Home,0000795266,NYSE,1,0,1.0,ok
+KBR,"KBR, Inc.",Q596499,"KBR, Inc.",0001357615,NYSE,1,0,1.0,ok
+KD,Kyndryl,Q106581385,Kyndryl,,NYSE,1,0,1.0,ok
+KDP,Keurig Dr Pepper,Q3116111,Keurig Dr Pepper,,NASDAQ,1,0,1.0,ok
+KELYA,Kelly Services,Q1538585,Kelly Services,0000055135,NASDAQ,1,0,1.0,ok
+KEP,Korea Electric Power Corporation,Q486737,Korea Electric Power Corporation,0000887225,NYSE,1,0,1.0,ok
+KEX,Kirby Corporation,Q18151094,Kirby Corporation,0000056047,NYSE,1,0,1.0,ok
+KEY,KeyBank,Q1740314,KeyBank,0000091576,NYSE,1,0,0.0,weak
+KEYS,Keysight,Q17551096,Keysight Technologies,0001601046,NYSE,1,0,1.0,ok
+KFY,Korn Ferry,Q1728446,Korn Ferry,0000056679,NYSE,1,0,1.0,ok
+KGC,Kinross Gold,Q546880,Kinross Gold,0000701818,NYSE,1,0,1.0,ok
+KHC,Kraft Heinz,Q19681433,Kraft Heinz,0001637459,NASDAQ,1,1,1.0,ok
+KIM,Kimco Realty,Q6410043,Kimco Realty,0000879101,NYSE,1,0,1.0,ok
+KKR,KKR & Co.,Q1570773,Kohlberg Kravis Roberts,0001404912,NYSE,1,0,1.0,ok
+KLAC,KLA Corporation,Q624649,KLA Corporation,0000319201,NASDAQ,1,0,1.0,ok
+KMB,Kimberly-Clark,Q1741634,Kimberly-Clark,0000055785,NYSE,1,1,1.0,ok
+KMI,Kinder Morgan,Q931032,Kinder Morgan,0001506307,NYSE,1,0,1.0,ok
+KMPR,Kemper Corporation,Q6387063,Kemper Corporation,0000860748,NYSE,1,0,1.0,ok
+KMT,Kennametal,Q6389509,Kennametal,0000055242,NYSE,1,0,1.0,ok
+KMX,CarMax,Q5037190,CarMax,0001170010,NYSE,1,0,1.0,ok
+KNX,Knight-Swift,Q6422289,Knight-Swift Transportation,0001492691,NYSE,1,0,1.0,ok
+KO,The Coca-Cola Company,Q3295867,The Coca-Cola Company,0000021344,NYSE,1,0,1.0,ok
+KODK,Kodak,Q486269,Eastman Kodak,,NYSE,1,0,1.0,ok
+KOP,Koppers,Q1784126,Koppers,0000916075,NYSE,1,0,1.0,ok
+KR,Kroger,Q153417,Kroger,0000056873,NYSE,1,0,1.0,ok
+KRNT,Kornit Digital,Q6432445,Kornit Digital,0001625791,NASDAQ,1,0,1.0,ok
+KSPI,Kaspi.kz,Q106219885,Kaspi.kz Joint Stock Company,,NASDAQ,1,0,1.0,ok
+KSS,Kohl's,Q967265,Kohl's,,NYSE,1,0,1.0,ok
+KT,KT Corporation,Q485908,KT Corporation,0000892450,NYSE,1,0,1.0,ok
+KTB,Kontoor Brands,Q96386259,Kontoor Brands,0001760965,NYSE,1,0,1.0,ok
+KTOS,Kratos Defense & Security Solutions,Q16858667,Kratos Defense & Security Solutions,0001069258,NASDAQ,1,0,1.0,ok
+KVYO,Klaviyo,Q106631196,Klaviyo,0001835830,NYSE,1,0,1.0,ok
+KWR,Quaker Houghton,Q16983837,Quaker Chemical Corporation,0000081362,NYSE,1,0,1.0,ok
+L,Loews Corporation,Q826526,Loews Corporation,0000060086,NYSE,1,0,1.0,ok
+LAD,Lithia Motors,Q6647881,Lithia Motors,0001023128,NYSE,1,0,1.0,ok
+LAMR,Lamar Advertising Company,Q3216588,Lamar Advertising Company,0001090425,NASDAQ,1,0,1.0,ok
+LAUR,Laureate Education,Q689475,Laureate Education,0000912766,NASDAQ,1,0,1.0,ok
+LAZ,Lazard,Q637440,Lazard,,NYSE,1,0,1.0,ok
+LB,"Bath & Body Works, Inc.",Q931354,"Bath & Body Works, Inc.",0000701985,NYSE,1,0,0.0,weak
+LDOS,Leidos,Q502132,Leidos,0001336920,NYSE,1,0,1.0,ok
+LEA,Lear Corporation,Q502344,Lear Corporation,0000842162,NYSE,1,0,1.0,ok
+LECO,Lincoln Electric,Q6550657,Lincoln Electric,0000059527,NASDAQ,1,0,1.0,ok
+LEN,Lennar,Q16981175,Lennar Corporation,0000920760,NYSE,1,0,1.0,ok
+LEVI,Levi Strauss & Co.,Q127962,Levi Strauss & Co.,,NYSE,1,0,1.0,ok
+LFUS,Littelfuse,Q6648755,Littelfuse,,NASDAQ,1,0,1.0,ok
+LGIH,LGI Homes,Q6458324,LGI Homes,0001580670,NASDAQ,1,0,1.0,ok
+LH,Labcorp,Q6466630,LabCorp,0000920148,NYSE,1,0,1.0,ok
+LHX,L3Harris,Q30291091,L3Harris Technologies,0000202058,NYSE,1,0,1.0,ok
+LIFE,Life Technologies,Q1824441,Life Technologies,,NASDAQ,1,2,0.5,ok
+LII,Lennox International,Q224751,Lennox International,0001069202,NYSE,1,0,1.0,ok
+LIN,Linde plc,Q682759,Linde Group,0001707925,NASDAQ,1,0,1.0,ok
+LINC,Lincoln Tech,Q6550684,Lincoln Group of Schools,,NASDAQ,1,0,0.33,weak
+LIND,Lindblad Expeditions,Q91387266,Lindblad Expeditions Holdings Inc.,0001512499,NASDAQ,1,0,1.0,ok
+LION,Lionsgate Studios,Q126193019,Lionsgate Studios,,NYSE,1,0,1.0,ok
+LKQ,LKQ Corporation,Q20711490,LKQ Corporation,0001065696,NASDAQ,1,0,1.0,ok
+LLY,Eli Lilly and Company,Q632240,Eli Lilly and Company,0000059478,NYSE,1,0,1.0,ok
+LMND,"Lemonade, Inc.",Q37019245,Lemonade,0001691421,NYSE,1,0,1.0,ok
+LMT,Lockheed Martin,Q7240,Lockheed Martin,0000936468,NYSE,1,0,1.0,ok
+LNC,Lincoln National Corporation,Q1825763,Lincoln National Corporation,0000059558,NYSE,1,0,1.0,ok
+LNN,Lindsay Corporation,Q6552749,Lindsay Manufacturing,,NYSE,1,0,1.0,ok
+LNT,Alliant Energy,Q4732492,Alliant Energy,0000352541,NASDAQ,1,0,1.0,ok
+LOB,Live Oak Bank,Q20708193,Live Oak Bank,0001462120,NASDAQ,2,1,0.67,ok
+LOCO,El Pollo Loco (United States),Q65090628,El Pollo Loco,,NASDAQ,2,0,1.0,ok
+LOGI,Logitech,Q223127,Logitech,,NASDAQ,1,0,1.0,ok
+LOPE,Grand Canyon Education,Q33129672,Grand Canyon Education,,NASDAQ,1,0,1.0,ok
+LOW,Lowe's,Q1373493,Lowe's,0000060667,NYSE,1,0,1.0,ok
+LPLA,LPL Financial,Q6459734,LPL Financial,0001397911,NASDAQ,1,0,1.0,ok
+LPX,Louisiana-Pacific,Q1872227,Louisiana-Pacific,,NYSE,1,0,1.0,ok
+LRCX,Lam Research,Q1342041,Lam Research,0000707549,NASDAQ,1,0,1.0,ok
+LRN,"Stride, Inc.",Q6324302,"Stride, Inc.",0001157408,NYSE,1,0,1.0,ok
+LSCC,Lattice Semiconductor,Q747207,Lattice Semiconductor,0000855658,NASDAQ,1,0,1.0,ok
+LSPD,Lightspeed Commerce,Q18635265,Lightspeed,,NYSE,1,0,1.0,ok
+LSTR,Landstar System,Q6485221,Landstar System,0000853816,NASDAQ,1,0,1.0,ok
+LULU,Lululemon,Q6702957,Lululemon Athletica,,NASDAQ,1,0,1.0,ok
+LUNR,Intuitive Machines,Q60760151,Intuitive Machines,,NASDAQ,1,0,1.0,ok
+LUV,Southwest Airlines,Q503308,Southwest Airlines,0000092380,NYSE,1,0,1.0,ok
+LVS,Las Vegas Sands,Q1506045,Las Vegas Sands,0001300514,NYSE,1,0,1.0,ok
+LW,Lamb Weston,Q3216600,Lamb Weston,0001679273,NYSE,1,0,1.0,ok
+LYB,LyondellBasell,Q899255,LyondellBasell,0001489393,NYSE,1,0,1.0,ok
+LYFT,Lyft,Q17077936,Lyft,0001759509,NASDAQ,1,0,1.0,ok
+LYV,Live Nation Entertainment,Q1061903,Live Nation Entertainment,0001335258,NYSE,1,0,1.0,ok
+LZB,La-Z-Boy,Q6391583,La-Z-Boy,0000057131,NYSE,1,0,1.0,ok
+M,"Macy's, Inc.",Q5479360,"Macy's, Inc.",0000794367,NYSE,1,0,1.0,ok
+MA,Mastercard,Q489921,Mastercard,0001141391,NYSE,1,0,1.0,ok
+MAA,Mid-America Apartment Communities,Q27988239,MAA,0000912595,NYSE,1,0,1.0,ok
+MAC,Macerich,Q6723256,Macerich,,NYSE,1,0,1.0,ok
+MAKO,MAKO Surgical Corp.,Q17107854,MAKO Surgical Corp.,0001324691,NASDAQ,2,0,0.5,ok
+MAN,ManpowerGroup,Q1472539,ManpowerGroup,,NYSE,1,0,1.0,ok
+MAR,Marriott International,Q1141173,Marriott International,0001048286,NASDAQ,1,0,1.0,ok
+MAS,Masco,Q6782872,Masco,0000062996,NYSE,1,0,1.0,ok
+MAT,Mattel,Q596139,Mattel,0000063276,NASDAQ,2,0,1.0,ok
+MATX,"Matson, Inc.",Q6787989,"Matson, Inc.",0000003453,NYSE,1,0,1.0,ok
+MBUU,Malibu Boats,Q6743395,Malibu Boats,,NASDAQ,1,0,1.0,ok
+MC,Moelis & Company,Q16953039,Moelis & Company,0001596967,NYSE,1,0,1.0,ok
+MCBS,Metro City Bank,Q54622171,Metro City Bank,,NASDAQ,1,0,0.0,weak
+MCD,McDonald's,Q38076,McDonald's,0000063908,NYSE,1,0,1.0,ok
+MCHP,Microchip Technology,Q1545076,Microchip Technology,0000827054,NASDAQ,1,0,1.0,ok
+MCK,McKesson,Q570473,McKesson Corporation,0000927653,NYSE,1,0,1.0,ok
+MCO,Moody's Corporation,Q675585,Moody's Corporation,0001059556,NYSE,1,0,1.0,ok
+MCRI,Atlantis Casino Resort Spa,Q4816705,Atlantis Casino Resort Spa,0000907242,NASDAQ,1,0,0.67,ok
+MCS,Marcus Corporation,Q6758107,Marcus Corporation,0000062234,NYSE,1,0,1.0,ok
+MCY,Mercury General,Q16981897,Mercury Insurance Group,0000064996,NYSE,1,0,1.0,ok
+MDB,MongoDB Inc.,Q4546965,MongoDB Inc.,0001441816,NASDAQ,1,0,1.0,ok
+MDLZ,Mondelez International,Q12857502,Mondelez International,0001103982,NASDAQ,1,0,1.0,ok
+MDT,Medtronic,Q642189,Medtronic plc,0001613103,NYSE,1,0,1.0,ok
+MDU,MDU Resources,Q6715200,MDU Resources,,NYSE,1,0,1.0,ok
+MEDP,Medpace,Q17108701,Medpace,,NASDAQ,1,0,1.0,ok
+MELI,MercadoLibre,Q950419,Mercado Libre,0001099590,NASDAQ,1,0,1.0,ok
+MEOH,Methanex,Q13529431,Methanex,,NASDAQ,1,0,1.0,ok
+MET,MetLife,Q607131,MetLife,0001099219,NYSE,1,0,1.0,ok
+META,Meta Platforms,Q380,Meta Platforms,0001326801,NASDAQ,1,0,1.0,ok
+MFC,Manulife,Q1652574,Manulife Financial,,NYSE,1,0,1.0,ok
+MGA,Magna International,Q697311,Magna International,0000749098,NYSE,1,0,1.0,ok
+MGEE,MGE Energy,Q6715705,"MGE Energy, Inc.",0001161728,NASDAQ,1,0,1.0,ok
+MGM,MGM Resorts International,Q568532,MGM Resorts International,0000789570,NYSE,1,0,1.0,ok
+MHK,Mohawk Industries,Q6893780,Mohawk Industries,0000851968,NYSE,1,0,1.0,ok
+MICC,The Magnum Ice Cream Company,Q136341037,The Magnum Ice Cream Company,,NYSE,1,0,1.0,ok
+MIDD,Middleby,Q17108492,Middleby Corporation,0000769520,NASDAQ,1,0,1.0,ok
+MKC,McCormick & Company,Q1915049,McCormick & Company,0000063754,NYSE,1,0,1.0,ok
+MKL,Markel Group,Q6770621,Markel Corporation,0001096343,NYSE,1,0,1.0,ok
+MKTX,MarketAxess,Q55622230,MarketAxess,0001278021,NASDAQ,1,0,1.0,ok
+MLI,Mueller Industries,Q16885315,Mueller Industries,,NYSE,1,0,1.0,ok
+MLKN,"Knoll, Inc.",Q1624295,Knoll,0001011570,NYSE,1,1,0.0,weak
+MLM,Martin Marietta Materials,Q6776123,Martin Marietta Materials,0000916076,NYSE,1,0,1.0,ok
+MLR,Miller Industries,Q96418958,Miller Industries,0000066388,NYSE,1,0,1.0,ok
+MMI,Marcus & Millichap,Q6757974,Marcus & Millichap,0001578732,NYSE,2,0,1.0,ok
+MMM,3M,Q159433,3M,0000066740,NYSE,1,0,1.0,ok
+MMS,Maximus Inc.,Q6795931,Maximus Inc.,0001032220,NYSE,1,0,1.0,ok
+MMYT,MakeMyTrip,Q3630923,MakeMyTrip,,NASDAQ,1,0,1.0,ok
+MNST,Monster Beverage,Q1945295,Monster Beverage,0000865752,NASDAQ,1,0,1.0,ok
+MO,Altria,Q445007,Altria,0000764180,NYSE,1,0,1.0,ok
+MOH,Molina Healthcare,Q6896175,Molina Healthcare,0001179929,NYSE,1,0,1.0,ok
+MORN,"Morningstar, Inc.",Q1389504,"Morningstar, Inc.",0001289419,NASDAQ,1,0,1.0,ok
+MOS,The Mosaic Company,Q7752327,The Mosaic Company,0001285785,NYSE,1,0,1.0,ok
+MOV,Movado,Q939816,Movado,,NYSE,1,0,1.0,ok
+MP,MP Materials,Q105563992,MP Materials,,NYSE,1,0,1.0,ok
+MPC,Marathon Petroleum,Q458363,Marathon Petroleum,0001510295,NYSE,1,0,1.0,ok
+MPWR,Monolithic Power Systems,Q22058448,Monolithic Power Systems,0001280452,NASDAQ,1,0,1.0,ok
+MRK,Merck & Co.,Q247489,Merck & Co.,0000310158,NYSE,1,0,1.0,ok
+MRNA,Moderna,Q17081612,Moderna,0001682852,NASDAQ,1,0,1.0,ok
+MRTN,Marten Transport,Q137009694,Marten Transport,,NASDAQ,1,0,1.0,ok
+MRVL,Marvell Technology,Q1347782,Marvell Technology,,NASDAQ,1,0,1.0,ok
+MRX,Medicis Pharmaceutical,Q6806775,Medicis Pharmaceutical,,NYSE,1,1,0.0,weak
+MS,Morgan Stanley,Q334204,Morgan Stanley,0000895421,NYSE,1,0,1.0,ok
+MSA,MSA Safety,Q3009498,MSA Safety,0000066570,NYSE,1,0,1.0,ok
+MSCI,MSCI,Q768773,MSCI,0001408198,NYSE,1,0,1.0,ok
+MSEX,Middlesex Water Company,Q17113791,Middlesex Water Company,0000066004,NASDAQ,1,0,1.0,ok
+MSFT,Microsoft,Q2283,Microsoft,0000789019,NASDAQ,1,0,1.0,ok
+MSI,Motorola Solutions,Q634815,Motorola Solutions,0000068505,NYSE,1,0,1.0,ok
+MSM,MSC Industrial Direct,Q6717732,MSC Industrial Direct,,NYSE,1,0,1.0,ok
+MSTR,MicroStrategy,Q1192211,Strategy,0001050446,NASDAQ,1,0,1.0,ok
+MTB,M&T Bank,Q3272257,M&T Bank,0000036270,NYSE,1,0,1.0,ok
+MTCH,Match Group,Q23133268,Match Group,0000891103,NASDAQ,1,0,1.0,ok
+MTD,Mettler Toledo,Q680186,Mettler Toledo,0001037646,NYSE,1,0,1.0,ok
+MTG,MGIC Investment Corporation,Q6914636,Mortgage Guaranty Insurance Corporation,,NYSE,1,0,1.0,ok
+MTH,Meritage Homes Corporation,Q6819538,Meritage Homes Corporation,0000833079,NYSE,1,0,1.0,ok
+MTN,Vail Resorts,Q16986288,Vail Resorts,0000812011,NYSE,1,0,1.0,ok
+MTRN,Materion,Q4979671,Materion,,NYSE,1,0,1.0,ok
+MTSI,MACOM Technology Solutions,Q17109447,M/A-COM Technology Solutions,0001493594,NASDAQ,1,0,1.0,ok
+MU,Micron Technology,Q1197548,Micron Technology,0000723125,NASDAQ,1,0,1.0,ok
+MWA,Mueller Water Products,Q16982326,Mueller Water Products,0001350593,NYSE,2,0,1.0,ok
+MXL,MaxLinear,Q6794502,MaxLinear,0001288469,NYSE,1,1,1.0,ok
+MYGN,Myriad Genetics,Q3331496,Myriad Genetics,0000899923,NASDAQ,1,0,1.0,ok
+NAVI,Navient,Q19903490,Navient,0001593538,NASDAQ,1,0,1.0,ok
+NAVN,"Navan, Inc.",Q39055049,"Navan, Inc.",0001639723,NASDAQ,1,0,1.0,ok
+NBIS,Nebius Group,Q47120756,Nebius Group,0001513845,NASDAQ,1,0,1.0,ok
+NBIX,Neurocrine Biosciences,Q7002174,Neurocrine Biosciences,0000914475,NASDAQ,1,0,1.0,ok
+NBN,Northeast Bank,Q7057831,Northeast Bank,,NASDAQ,1,0,1.0,ok
+NBR,Nabors Industries,Q1962059,Nabors Industries,0000798943,NYSE,1,0,1.0,ok
+NBTB,NBT Bank,Q6952868,NBT Bank,0000790359,NASDAQ,1,0,0.5,ok
+NCLH,Norwegian Cruise Line Holdings,Q60767471,Norwegian Cruise Line Holdings Ltd.,0001513761,NYSE,1,0,1.0,ok
+NDAQ,"Nasdaq, Inc.",Q1472929,"Nasdaq, Inc.",0001120193,NASDAQ,1,0,1.0,ok
+NDSN,Nordson Corporation,Q1998662,Nordson Corporation,0000072331,NASDAQ,1,0,1.0,ok
+NE,Noble Corporation,Q7045708,Noble Corporation,0001458891,NYSE,1,0,1.0,ok
+NEE,NextEra Energy,Q967868,NextEra Energy,0000753308,NYSE,1,0,1.0,ok
+NEM,Newmont,Q1785405,Newmont Mining Corporation,0001164727,NYSE,1,0,1.0,ok
+NEO,NeoGenomics,Q48976818,NeoGenomics,0001077183,NASDAQ,1,0,1.0,ok
+NEOG,Neogen,Q17114199,Neogen Corporation,,NASDAQ,1,0,1.0,ok
+NET,Cloudflare,Q4778915,Cloudflare,0001477333,NYSE,1,0,1.0,ok
+NEU,NewMarket Corporation,Q17562023,NewMarket Corporation,0001282637,NYSE,1,0,1.0,ok
+NFG,National Fuel Gas,Q12859164,National Fuel Gas,,NYSE,1,0,1.0,ok
+NFLX,"Netflix, Inc.",Q116452644,"Netflix, Inc.",0001065280,NASDAQ,1,0,1.0,ok
+NGVC,Vitamin Cottage Natural Grocers,Q17146520,Natural Grocers,0001547459,NYSE,1,0,1.0,ok
+NI,NiSource,Q1984481,NiSource,0001111711,NYSE,1,0,1.0,ok
+NIC,Nicolet Bankshares,Q24960003,Nicolet Bankshares,0001174850,NYSE,1,0,1.0,ok
+NJR,New Jersey Resources,Q7009312,New Jersey Resources,,NYSE,1,0,0.5,ok
+NKE,"Nike, Inc.",Q483915,Nike,0000320187,NYSE,1,0,1.0,ok
+NKTR,Nektar Therapeutics,Q17114308,Nektar Therapeutics,0000906709,NASDAQ,1,0,1.0,ok
+NLY,Annaly Capital Management,Q16828730,Annaly Capital Management,0001043219,NYSE,1,0,1.0,ok
+NMAX,Newsmax Media,Q11991273,Newsmax Media,,NYSE,1,0,1.0,ok
+NMRK,Newmark Group,Q7018524,Newmark Group,0001690680,NASDAQ,1,0,1.0,ok
+NNI,Nelnet,Q6990264,Nelnet,0001258602,NYSE,1,0,1.0,ok
+NNN,NNN Reit,Q6978096,National Retail Properties,0000751364,NYSE,1,0,1.0,ok
+NOC,Northrop Grumman,Q329953,Northrop Grumman Corporation,0001133421,NYSE,1,0,1.0,ok
+NOV,NOV Inc.,Q1817417,National Oilwell Varco,0001021860,NYSE,1,0,1.0,ok
+NOW,ServiceNow,Q7455653,ServiceNow,0001373715,NYSE,1,0,1.0,ok
+NPK,National Presto Industries,Q6975043,National Presto Industries,0000080172,NYSE,1,0,1.0,ok
+NPO,Enpro Industries,Q16013760,Enpro Industries,0001164863,NYSE,1,0,1.0,ok
+NRG,NRG Energy,Q6955139,NRG Energy,0001013871,NYSE,1,0,1.0,ok
+NSC,Norfolk Southern Railway,Q1321054,Norfolk Southern Railway,,NYSE,2,0,1.0,ok
+NSIT,Insight Enterprises,Q6038080,Insight Enterprises,0000932696,NASDAQ,1,0,1.0,ok
+NSP,Insperity,Q16980616,Insperity,0001000753,NYSE,1,0,1.0,ok
+NTAP,NetApp,Q727883,NetApp,0001002047,NASDAQ,1,0,1.0,ok
+NTB,Butterfield Bank,Q5002877,Butterfield Bank,,NYSE,1,0,1.0,ok
+NTCT,NetScout Systems,Q6998317,NetScout Systems,0001078075,NASDAQ,1,0,1.0,ok
+NTGR,Netgear,Q979690,Netgear,0001122904,NASDAQ,1,0,1.0,ok
+NTLA,Intellia Therapeutics,Q54621387,Intellia Therapeutics,0001652130,NASDAQ,1,0,1.0,ok
+NTNX,Nutanix,Q16959629,Nutanix,0001618732,NASDAQ,1,0,1.0,ok
+NTR,Nutrien,Q48742870,Nutrien,,NYSE,1,0,1.0,ok
+NTRA,Natera,Q6968762,Natera,0001604821,NASDAQ,1,0,1.0,ok
+NTRS,Northern Trust,Q970695,Northern Trust,0000073124,NASDAQ,1,0,1.0,ok
+NU,Nubank,Q25422888,Nubank,,NYSE,1,0,0.0,weak
+NUE,Nucor,Q1645081,Nucor,0000073309,NYSE,1,0,1.0,ok
+NVAX,Novavax,Q17072200,Novavax,0001000694,NASDAQ,1,0,1.0,ok
+NVDA,Nvidia,Q182477,Nvidia,0001045810,NASDAQ,1,0,1.0,ok
+NVMI,Nova Ltd.,Q7064069,Nova Ltd.,,NASDAQ,1,0,1.0,ok
+NVO,Novo (company),Q818846,Novo,,NYSE,1,0,1.0,ok
+NVR,"NVR, Inc.",Q6955706,"NVR, Inc.",0000906163,NYSE,1,0,1.0,ok
+NVS,Novartis,Q507154,Novartis,0001030617,NYSE,2,0,1.0,ok
+NWBI,Northwest Bank,Q7060191,Northwest Bank,,NASDAQ,1,0,0.5,ok
+NWL,Newell Brands,Q667599,Newell Brands,0000814453,NYSE,1,1,1.0,ok
+NWN,NW Natural,Q6955989,NW Natural,,NYSE,1,0,0.5,ok
+NWS,News Corp,Q14289857,News Corp,0001564708,NASDAQ,1,0,1.0,ok
+NWSA,News Corp,Q14289857,News Corp,0001564708,NASDAQ,1,0,1.0,ok
+NXPI,NXP Semiconductors,Q1155668,NXP Semiconductors,0001413447,NASDAQ,1,0,1.0,ok
+NXST,Nexstar Media Group,Q7020906,Nexstar Media Group,0001142417,NASDAQ,1,0,1.0,ok
+NYT,The New York Times Company,Q2529982,The New York Times Company,,NYSE,1,0,1.0,ok
+O,Realty Income,Q7301386,Realty Income Corporation,0000726728,NYSE,1,0,1.0,ok
+OBE,Obsidian Energy,Q764321,Obsidian Energy,,NYSE,1,1,1.0,ok
+OC,Owens Corning,Q7114736,Owens Corning,0001370946,NYSE,1,0,1.0,ok
+OCFC,OceanFirst Bank,Q85846831,OceanFirst Bank,,NASDAQ,1,0,0.5,ok
+ODFL,Old Dominion Freight Line,Q7083862,Old Dominion Freight Line,0000878927,NASDAQ,1,0,1.0,ok
+OFG,OFG Bancorp,Q7102329,OFG Bancorp,0001030469,NYSE,1,0,1.0,ok
+OGE,Oklahoma Gas & Electric,Q2007484,Oklahoma Gas & Electric,,NYSE,1,0,0.0,weak
+OGN,Organon & Co.,Q903372,Organon & Co.,0001821825,NYSE,1,0,1.0,ok
+OGS,One Gas,Q16983192,ONE Gas,0001587732,NYSE,1,0,1.0,ok
+OIS,Oil States International,Q17182243,Oil States International,0001121484,NYSE,1,0,1.0,ok
+OKE,Oneok,Q11074156,ONEOK,0001039684,NYSE,1,0,1.0,ok
+OKLO,Oklo Inc.,Q110706493,Oklo,,NYSE,1,0,1.0,ok
+OKTA,"Okta, Inc.",Q55627388,Okta,0001660134,NASDAQ,1,0,1.0,ok
+OLED,Universal Display Corporation,Q3116307,Universal Display Corporation,0001005284,NASDAQ,1,0,1.0,ok
+OLLI,Ollie's Bargain Outlet,Q7088304,Ollie's Bargain Outlet,,NASDAQ,1,0,1.0,ok
+OLN,Olin Corporation,Q7086908,Olin Corporation,0000074303,NYSE,1,0,1.0,ok
+OMC,Omnicom,Q1519267,Omnicom Group,0000029989,NYSE,1,0,1.0,ok
+OMF,OneMain Financial,Q28444592,OneMain Financial,0001606835,NYSE,1,0,1.0,ok
+ONTO,Onto Innovation,Q7377461,Onto Innovation,,NYSE,1,0,1.0,ok
+OOMA,Ooma,Q7095328,Ooma,0001327688,NYSE,1,0,1.0,ok
+OPRA,Opera (company),Q215639,Opera,,NASDAQ,1,0,1.0,ok
+OPY,Oppenheimer Holdings,Q7098552,Oppenheimer Holdings,0000791963,NYSE,1,0,1.0,ok
+OR,OR Royalties,Q96419113,OR Royalties,,NYSE,1,0,1.0,ok
+ORA,Ormat Technologies,Q1549511,Ormat Technologies,0000749037,NYSE,1,0,1.0,ok
+ORCL,Oracle Corporation,Q19900,Oracle Corporation,0001341439,NYSE,1,0,1.0,ok
+ORI,Old Republic International,Q7084833,Old Republic International,0000074260,NYSE,1,0,1.0,ok
+ORLY,O'Reilly Auto Parts,Q7071951,O'Reilly Auto Parts,0000898173,NASDAQ,1,0,0.5,ok
+OSCR,Oscar Health,Q24204297,Oscar Health,0001568651,NYSE,1,0,1.0,ok
+OSIS,OSI Systems,Q7073021,OSI Systems,0001039065,NASDAQ,2,0,1.0,ok
+OSK,Oshkosh Corporation,Q1969091,Oshkosh Corporation,0000775158,NYSE,1,0,1.0,ok
+OSPN,OneSpan,Q3552887,OneSpan,,NASDAQ,1,0,1.0,ok
+OTEX,OpenText,Q2025791,Open Text Corporation,0001002638,NASDAQ,2,0,1.0,ok
+OTIS,Otis Worldwide,Q1134069,Otis Worldwide Corporation,0001781335,NYSE,1,0,1.0,ok
+OTTR,Otter Tail Corporation,Q7109415,Otter Tail Corporation,0001466593,NASDAQ,1,0,1.0,ok
+OUST,Ouster (company),Q97574745,Ouster,,NYSE,1,1,1.0,ok
+OUT,Outfront Media,Q23090931,Outfront Media,0001579877,NYSE,1,0,1.0,ok
+OVV,Ovintiv,Q136374867,Ovintiv,,NYSE,1,0,1.0,ok
+OWL,Blue Owl Capital,Q114795591,Blue Owl Capital,0001823945,NYSE,1,0,1.0,ok
+OXM,Oxford Industries,Q7115371,Oxford Industries,0000075288,NYSE,1,0,1.0,ok
+OXY,Occidental Petroleum,Q2013357,Occidental Petroleum,0000797468,NYSE,1,0,1.0,ok
+OZK,Bank OZK,Q20708654,Bank OZK,0001569650,NASDAQ,1,0,1.0,ok
+P,Pandora (service),Q1196431,Pandora,,NYSE,1,2,0.0,weak
+PAAS,Pan American Silver,Q7129613,Pan American Silver,,NASDAQ,1,1,1.0,ok
+PAG,Penske Automotive Group,Q1975799,Penske Automotive Group,0001019849,NYSE,1,0,1.0,ok
+PAGS,PagBank,Q7124128,PagBank,,NYSE,1,0,0.0,weak
+PANW,Palo Alto Networks,Q7128508,Palo Alto Networks,0001327567,NASDAQ,1,0,1.0,ok
+PATH,UiPath,Q55080120,UiPath,0001734722,NYSE,1,0,1.0,ok
+PAY,Verifone,Q2912154,VeriFone,0000820580,NASDAQ,1,1,0.0,weak
+PAYC,Paycom,Q17084959,Paycom,0001590955,NYSE,1,0,1.0,ok
+PAYX,Paychex,Q946080,Paychex,0000723531,NASDAQ,1,0,1.0,ok
+PB,Prosperity Bancshares,Q7250893,Prosperity Bancshares,0001068851,NYSE,1,0,1.0,ok
+PBA,Pembina Pipeline,Q7161915,Pembina Pipeline,0001546066,NYSE,1,0,1.0,ok
+PBF,PBF Energy,Q16979157,PBF Energy,0001534504,NYSE,1,0,1.0,ok
+PBH,Prestige Consumer Healthcare,Q7241774,Prestige Brands,0001293894,NYSE,2,0,1.0,ok
+PBI,Pitney Bowes,Q428977,Pitney Bowes,,NYSE,1,0,1.0,ok
+PBT,Permian Basin Royalty Trust,Q7169321,Permian Basin Royalty Trust,0000319654,NYSE,1,0,0.0,weak
+PBYI,Puma Biotechnology,Q28877490,Puma Biotechnology,0001401667,NASDAQ,1,0,1.0,ok
+PCAR,Paccar,Q1477661,PACCAR,0000075362,NASDAQ,1,0,1.0,ok
+PCG,Pacific Gas and Electric Company,Q1815011,Pacific Gas and Electric Company,,NYSE,1,0,1.0,ok
+PCOR,Procore,Q25831309,Procore,,NYSE,1,0,1.0,ok
+PCTY,Paylocity,Q7156760,Paylocity Corporation,0001436440,NASDAQ,2,0,1.0,ok
+PD,PagerDuty,Q48989804,PagerDuty,0001568100,NYSE,1,0,1.0,ok
+PDFS,PDF Solutions,Q7118809,PDF Solutions,0001120914,NASDAQ,1,0,1.0,ok
+PDS,Precision Drilling,Q2108251,Precision Drilling,0001518023,NYSE,1,0,1.0,ok
+PEG,Public Service Enterprise Group,Q930919,Public Service Enterprise Group,0000788784,NYSE,1,0,1.0,ok
+PEGA,Pegasystems,Q7160600,Pegasystems,0001013857,NASDAQ,1,0,1.0,ok
+PENN,Penn Entertainment,Q7163201,Penn Entertainment,0000921738,NASDAQ,1,0,1.0,ok
+PEP,PepsiCo,Q334800,PepsiCo,0000077476,NYSE,1,1,1.0,ok
+PERI,Perion Network,Q121002697,Perion Network Ltd.,0001338940,NASDAQ,1,0,1.0,ok
+PFE,Pfizer,Q206921,Pfizer,0000078003,NYSE,1,0,1.0,ok
+PFG,Principal Financial Group,Q3403513,Principal Financial Group,0001126328,NASDAQ,1,0,1.0,ok
+PFGC,Performance Food Group,Q2070689,Performance Food Group,,NYSE,1,0,1.0,ok
+PFS,Provident Bank of New Jersey,Q7252517,Provident Bank of New Jersey,,NYSE,1,0,0.33,weak
+PG,Procter & Gamble,Q212405,Procter & Gamble,0000080424,NYSE,1,0,1.0,ok
+PGNY,Progyny,Q125862778,"Progyny, Inc.",,NASDAQ,1,0,1.0,ok
+PGR,Progressive Corporation,Q7248721,Progressive Corporation,0000080661,NYSE,1,0,1.0,ok
+PGY,Pagaya Technologies,Q108837504,Pagaya technologies,,NASDAQ,1,0,1.0,ok
+PH,Parker Hannifin,Q1470619,Parker Hannifin,0000076334,NYSE,1,0,1.0,ok
+PHM,PulteGroup,Q7259716,PulteGroup,0000822416,NYSE,1,0,1.0,ok
+PHR,Phreesia,Q7188106,Phreesia Inc.,0001412408,NYSE,1,0,1.0,ok
+PI,Impinj,Q4041316,Impinj,0001114995,NASDAQ,1,0,1.0,ok
+PII,Polaris Inc.,Q1850587,Polaris,,NYSE,1,0,1.0,ok
+PIPR,Piper Sandler Companies,Q3389022,Piper Sandler Companies,0001230245,NYSE,1,0,1.0,ok
+PJT,PJT Partners,Q23680081,PJT Partners,0001626115,NYSE,1,0,1.0,ok
+PK,Park Hotels & Resorts,Q55075186,Park Hotels & Resorts,,NYSE,1,0,1.0,ok
+PKE,Park Aerospace Corp,Q16983368,Park Electrochemical Corp,0000076267,NYSE,1,0,1.0,ok
+PKG,Packaging Corporation of America,Q16983334,Packaging Corporation of America,0000075677,NYSE,1,0,1.0,ok
+PL,Planet Labs,Q17085620,Planet Labs,0001836833,NYSE,1,0,1.0,ok
+PLAB,Photronics,Q7187948,Photronics Inc,,NASDAQ,1,0,1.0,ok
+PLD,Prologis,Q16983765,Prologis,0001045609,NYSE,1,0,1.0,ok
+PLNT,Planet Fitness,Q7201095,Planet Fitness,0001637207,NYSE,1,0,1.0,ok
+PLTR,Palantir,Q2047336,Palantir Technologies,0001321655,NYSE,1,1,1.0,ok
+PLUS,EPlus,Q16992684,EPlus Inc,0001022408,NASDAQ,1,0,1.0,ok
+PM,Philip Morris International,Q1852556,Philip Morris International,0001413329,NYSE,1,0,1.0,ok
+PNC,PNC Financial Services,Q38928,PNC Financial Services,0000713676,NYSE,1,0,1.0,ok
+PNFP,Pinnacle Financial Partners,Q7196294,Pinnacle Financial Partners,0001115055,NASDAQ,1,1,1.0,ok
+PNR,Pentair,Q7165001,Pentair,0000077360,NYSE,1,0,1.0,ok
+PNW,Pinnacle West Capital,Q26110522,Pinnacle West Capital Corporation,0000764622,NYSE,1,0,1.0,ok
+POOL,Pool Corporation,Q101209811,Pool Corporation,0000945841,NYSE,1,1,1.0,ok
+POR,Portland General Electric,Q7231939,Portland General Electric,,NYSE,1,0,1.0,ok
+POST,Post Holdings,Q27988145,Post Holdings,0001530950,NYSE,1,0,1.0,ok
+POWL,Powell Industries,Q7236078,Powell Industries,0000080420,NASDAQ,1,0,1.0,ok
+PPC,Pilgrim's Pride,Q3388421,Pilgrim's Corp,0000802481,NASDAQ,1,0,1.0,ok
+PPG,PPG Industries,Q48754,PPG Industries,0000079879,NYSE,1,0,1.0,ok
+PPL,PPL Corporation,Q2044512,PPL,0000922224,NYSE,1,0,1.0,ok
+PRAA,PRA Group,Q19868026,PRA Group,0001185348,NASDAQ,1,0,1.0,ok
+PRGO,Perrigo,Q2916497,Perrigo Company Plc,0001585364,NYSE,1,0,1.0,ok
+PRGS,Progress Software,Q741046,Progress Software,,NASDAQ,1,0,1.0,ok
+PRI,Primerica,Q7243481,Primerica,0001475922,NYSE,1,0,1.0,ok
+PRIM,Primoris Services Corporation,Q20714950,Primoris Services Corporation,0001361538,NASDAQ,1,1,1.0,ok
+PRKS,United Parks & Resorts,Q828545,United Parks & Resorts,0001816564,NYSE,1,0,1.0,ok
+PRLB,Protolabs,Q17152492,Proto Labs,0001443669,NYSE,1,0,1.0,ok
+PRU,Prudential Financial,Q2114414,Prudential Financial,0001137774,NYSE,1,0,1.0,ok
+PS,Pluralsight,Q19757566,Pluralsight,0001725579,NASDAQ,1,1,0.0,weak
+PSA,Public Storage,Q1156045,Public Storage,0001393311,NYSE,1,0,1.0,ok
+PSMT,PriceSmart,Q7242563,PriceSmart,0001041803,NASDAQ,1,0,1.0,ok
+PSN,Parsons Corporation,Q3896512,Parsons Corporation,0000275880,NYSE,1,0,1.0,ok
+PSO,Pearson plc,Q1916402,Pearson plc,0000938323,NYSE,1,0,1.0,ok
+PSX,Phillips 66,Q1656230,Phillips 66,0001534701,NYSE,1,0,1.0,ok
+PTC,PTC Inc.,Q1760641,Parametric Technology Corporation,0000857005,NASDAQ,1,0,1.0,ok
+PTCT,PTC Therapeutics,Q7120959,PTC Therapeutics,0001070081,NASDAQ,1,0,1.0,ok
+PTEN,Patterson-UTI,Q3370152,"Patterson-UTI Energy, Inc",0000889900,NASDAQ,1,0,1.0,ok
+PTLO,Portillo's Restaurants,Q3399307,Portillo's Restaurants,,NASDAQ,1,0,1.0,ok
+PTON,Peloton Interactive,Q56276186,Peloton,0001639825,NASDAQ,1,0,1.0,ok
+PUK,Prudential plc,Q1374135,Prudential plc,0000898419,NYSE,2,0,1.0,ok
+PVH,PVH Corp.,Q1132272,PVH Corp.,0000078239,NYSE,1,0,1.0,ok
+PWR,Quanta Services,Q7268886,Quanta Services,0001050915,NYSE,1,0,1.0,ok
+PXED,University of Phoenix,Q1889100,University of Phoenix,,NYSE,1,0,0.33,weak
+PZZA,Papa John's,Q2759586,Papa John's,0000901491,NASDAQ,1,0,1.0,ok
+Q,Qnity Electronics,Q138685636,Qnity,,NYSE,1,0,1.0,ok
+QCOM,Qualcomm,Q544847,Qualcomm,0000804328,NASDAQ,1,0,1.0,ok
+QCRH,QCR Holdings,Q7265394,QCR Holdings,0000906465,NASDAQ,1,0,1.0,ok
+QDEL,QuidelOrtho,Q15917582,Quidel,,NASDAQ,1,0,1.0,ok
+QGEN,Qiagen,Q315287,Qiagen,0001015820,NYSE,1,0,1.0,ok
+QLYS,Qualys,Q7268802,Qualys,0001107843,NASDAQ,1,0,1.0,ok
+QMCO,Quantum Corporation,Q1413997,Quantum Corporation,,NASDAQ,1,0,1.0,ok
+QNST,QuinStreet,Q7272057,QuinStreet,,NASDAQ,1,0,1.0,ok
+QSR,Restaurant Brands International,Q18619470,Restaurant Brands International,,NYSE,1,0,1.0,ok
+QUAD,Quad (company),Q7268255,Quad,0001481792,NYSE,1,0,1.0,ok
+R,Ryder,Q2178198,Ryder,0000085961,NYSE,1,0,1.0,ok
+RBA,RB Global,Q7336661,Ritchie Bros. Auctioneers,,NYSE,1,0,1.0,ok
+RBCAA,Republic Bank & Trust Company,Q7314387,Republic Bank & Trust Company,,NASDAQ,1,0,0.5,ok
+RBLX,Roblox Corporation,Q67186598,Q67186598,0001315098,NYSE,1,0,1.0,ok
+RBRK,Rubrik,Q55632076,Rubrik,,NYSE,1,0,1.0,ok
+RCI,Rogers Communications,Q165684,Rogers Communications,0000733099,NYSE,1,0,0.5,ok
+RCKY,Rocky Brands,Q7355744,Rocky Brands,0000895456,NASDAQ,1,0,1.0,ok
+RCL,Royal Caribbean Group,Q427881,Royal Caribbean Group,0000884887,NYSE,1,0,1.0,ok
+RDN,Radian Group,Q7280290,Radian Group,0000890926,NYSE,1,0,1.0,ok
+RDW,Redwire,Q106432676,Redwire,,NYSE,1,0,1.0,ok
+RDWR,Radware,Q2907743,Radware,0001094366,NASDAQ,1,0,1.0,ok
+RDY,Dr. Reddy's Laboratories,Q908961,Dr. Reddy's Laboratories,0001135951,NYSE,1,0,1.0,ok
+REAL,The RealReal,Q65090792,The RealReal,0001573221,NASDAQ,1,0,1.0,ok
+REG,Regency Centers,Q7308000,Regency Centers,0000910606,NYSE,1,1,1.0,ok
+REGN,Regeneron Pharmaceuticals,Q7308054,Regeneron Pharmaceuticals,0000872589,NASDAQ,1,0,1.0,ok
+REX,REX American Resources,Q17143142,REX American Resources,,NYSE,1,0,1.0,ok
+REZI,Resideo,Q110443096,Resideo,,NYSE,1,0,1.0,ok
+RF,Regions Financial Corporation,Q917131,Regions Financial Corporation,0001281761,NYSE,1,0,1.0,ok
+RGA,Reinsurance Group of America,Q1793182,Reinsurance Group of America,0000898174,NYSE,1,0,1.0,ok
+RGEN,Repligen,Q17078090,Repligen,,NASDAQ,1,0,1.0,ok
+RGLD,Royal Gold,Q7374224,Royal Gold,0000085535,NASDAQ,1,0,1.0,ok
+RGR,"Sturm, Ruger & Co.",Q1508526,"Sturm, Ruger & Co.",0000095029,NYSE,1,0,1.0,ok
+RH,RH (company),Q7316207,Restoration Hardware,0000863821,NYSE,1,0,1.0,ok
+RHI,Robert Half,Q2157448,Robert Half,0000315213,NYSE,1,0,1.0,ok
+RHP,Ryman Hospitality Properties,Q7385192,Ryman Hospitality Properties,0001040829,NYSE,1,0,1.0,ok
+RIO,Rio Tinto Group,Q821293,Rio Tinto Group,,NYSE,1,0,1.0,ok
+RITM,Rithm Capital,Q124054377,Rithm Capital,0001556593,NYSE,1,0,1.0,ok
+RIVN,Rivian,Q7338847,Rivian Automotive,,NASDAQ,1,0,1.0,ok
+RJET,Republic Airways Holdings,Q1536457,Republic Airways Holdings,0001159154,NASDAQ,1,0,1.0,ok
+RJF,Raymond James Financial,Q7298901,Raymond James Financial,0000720005,NYSE,1,0,1.0,ok
+RKT,Rocket Companies,Q105887484,Rocket Companies,0001805284,NYSE,1,0,1.0,ok
+RL,Ralph Lauren Corporation,Q1641437,Ralph Lauren Corporation,0001037038,NYSE,1,0,1.0,ok
+RLI,RLI Corp.,Q7276947,RLI Corp.,0000084246,NYSE,1,0,1.0,ok
+RMBS,Rambus,Q1196745,Rambus,0000917273,NASDAQ,1,0,1.0,ok
+RMD,ResMed,Q7314903,ResMed,0000943819,NYSE,1,0,1.0,ok
+RNG,RingCentral,Q7334682,RingCentral,0001384905,NYSE,1,0,1.0,ok
+RNR,RenaissanceRe,Q16984071,RenaissanceRe,,NYSE,1,0,1.0,ok
+RNST,Renasant Bank,Q28446528,Renasant Bank,0000715072,NASDAQ,2,1,1.0,ok
+ROAD,Caliber System,Q7339697,Caliber System,0000701708,NASDAQ,1,2,0.0,weak
+ROG,Rogers Corporation,Q16984188,Rogers Corporation,0000084748,NYSE,1,0,1.0,ok
+ROIV,Roivant Sciences,Q53308720,Roivant,,NASDAQ,1,0,1.0,ok
+ROK,Rockwell Automation,Q1529234,Rockwell Automation,0001024478,NYSE,1,0,1.0,ok
+ROL,"Rollins, Inc.",Q7361273,Rollins Inc.,0000084839,NYSE,1,0,1.0,ok
+ROP,Roper Technologies,Q16932392,Roper Technologies,0000882835,NYSE,1,1,1.0,ok
+ROST,Ross Stores,Q3442791,Ross Dress for Less,0000745732,NASDAQ,1,0,1.0,ok
+RPM,RPM International,Q48755,RPM International,,NYSE,1,0,1.0,ok
+RRC,Range Resources,Q4048013,Range Resources,,NYSE,1,0,1.0,ok
+RRX,Regal Rexnord,Q7307899,Regal Rexnord,0000082811,NYSE,1,0,1.0,ok
+RS,"Reliance, Inc.",Q7311031,"Reliance, Inc.",,NYSE,1,0,1.0,ok
+RSG,Republic Services,Q7314415,Republic Services,0001060391,NYSE,1,0,1.0,ok
+RSKD,Riskified,Q22908338,Riskified,,NYSE,1,0,1.0,ok
+RTX,RTX Corporation,Q89368734,RTX,0000101829,NYSE,1,0,1.0,ok
+RUN,Sunrun,Q7638158,Sunrun,0001469367,NASDAQ,1,0,1.0,ok
+RUSHA,Rush Enterprises,Q25245312,Rush Enterprises,,NASDAQ,1,0,1.0,ok
+RVTY,Revvity,Q120467527,Revvity Inc.,0000031791,NYSE,1,0,1.0,ok
+RY,Royal Bank of Canada,Q735261,Royal Bank of Canada,0001000275,NYSE,1,0,1.0,ok
+RYAM,Rayonier Advanced Materials,Q18619467,Rayonier Advanced Materials,,NYSE,1,0,1.0,ok
+RYN,Rayonier,Q7299366,Rayonier,0000052827,NYSE,1,0,1.0,ok
+S,SentinelOne,Q104844406,SentinelOne,0001583708,NYSE,2,0,1.0,ok
+SAH,Sonic Automotive,Q7561788,Sonic Automotive,0001043509,NYSE,1,0,1.0,ok
+SAIA,Saia,Q7399844,Saia,0001177702,NASDAQ,1,0,1.0,ok
+SAIC,Science Applications International Corporation,Q14993631,Science Applications International Corporation,0001571123,NYSE,1,1,1.0,ok
+SAM,Boston Beer Company,Q894558,Boston Beer Company,,NYSE,1,0,1.0,ok
+SANM,Sanmina Corporation,Q426583,Sanmina Corporation,0000897723,NASDAQ,1,0,1.0,ok
+SBAC,SBA Communications,Q7388926,SBA Communications,0001034054,NASDAQ,1,0,1.0,ok
+SBGI,Sinclair Broadcast Group,Q2288792,Sinclair Broadcast Group,0000912752,NASDAQ,1,0,1.0,ok
+SBH,Sally Beauty Holdings,Q7405065,Sally Beauty Holdings,0001368458,NYSE,1,0,1.0,ok
+SBUX,Starbucks,Q37158,Starbucks,0000829224,NASDAQ,1,0,1.0,ok
+SCCO,Southern Copper Corporation,Q7569806,Southern Copper Corporation,,NYSE,1,0,1.0,ok
+SCHL,Scholastic Corporation,Q1155729,Scholastic Corporation,0000866729,NASDAQ,1,0,1.0,ok
+SCHW,Charles Schwab Corporation,Q1066028,Charles Schwab Corporation,0000316709,NYSE,1,0,1.0,ok
+SCI,Service Corporation International,Q11306218,Service Corporation International,0000089089,NYSE,1,0,1.0,ok
+SCL,Stepan Company,Q3208192,Stepan Company,,NYSE,1,0,1.0,ok
+SD,SandRidge Energy,Q7415751,SandRidge Energy,0001349436,NYSE,1,0,1.0,ok
+SDGR,"Schrödinger, Inc.",Q7432923,Schrödinger,,NASDAQ,1,0,0.0,weak
+SDRL,Seadrill,Q1477156,Seadrill,0001737706,NYSE,1,0,1.0,ok
+SEDG,SolarEdge,Q187212,SolarEdge,0001419612,NASDAQ,1,0,1.0,ok
+SEIC,SEI Investments Company,Q7389686,SEI Investments Company,0000350894,NASDAQ,1,0,1.0,ok
+SENEA,Seneca Foods,Q7450295,Seneca Foods,,NASDAQ,1,0,1.0,ok
+SEZL,Sezzle,Q85800542,Sezzle,0001662991,NASDAQ,1,0,1.0,ok
+SF,Stifel,Q7616390,Stifel,0000720672,NYSE,1,0,1.0,ok
+SFM,Sprouts Farmers Market,Q7581369,Sprouts Farmers Market,0001575515,NASDAQ,1,0,1.0,ok
+SFNC,Simmons Bank,Q28402389,Simmons Bank,0001674486,NASDAQ,1,0,0.5,ok
+SG,Sweetgreen,Q18636413,Sweetgreen,0001477815,NYSE,1,0,1.0,ok
+SGI,Silicon Graphics International,Q17080768,Silicon Graphics International,,NASDAQ,1,1,0.5,ok
+SHAK,Shake Shack,Q1058722,Shake Shack,,NYSE,1,0,1.0,ok
+SHOP,Shopify,Q7501150,Shopify,0001594805,NYSE,1,1,1.0,ok
+SHW,Sherwin-Williams,Q48881,Sherwin-Williams,0000089800,NYSE,1,0,1.0,ok
+SI,Siemens Mexico,Q16984598,Siemens Mexico,,NYSE,1,0,0.0,weak
+SIG,Signet Jewelers,Q7512923,Signet Jewelers Limited,0000832988,NYSE,1,0,1.0,ok
+SIRI,SiriusXM,Q3277465,Sirius XM,0000908937,NASDAQ,1,0,1.0,ok
+SITM,SiTime,Q55360040,SiTime,0001451809,NASDAQ,1,0,1.0,ok
+SJM,The J.M. Smucker Company,Q7742790,The J.M. Smucker Company,0000091419,NYSE,1,0,1.0,ok
+SKM,SK Telecom,Q493145,SK Telecom,0001015650,NYSE,1,0,1.0,ok
+SKT,Tanger Inc.,Q7682888,Tanger Inc.,0000899715,NYSE,1,0,1.0,ok
+SKYD,Skydance,Q141613344,Skydance Corporation,,NYSE,1,0,1.0,ok
+SKYW,"SkyWest, Inc.",Q7537214,"SkyWest, Inc.",0000793733,NASDAQ,1,0,1.0,ok
+SLAB,Silicon Labs,Q2286044,Silicon Laboratories,0001038074,NASDAQ,1,0,1.0,ok
+SLB,SLB,Q1425316,SLB,0000087347,NYSE,1,0,1.0,ok
+SLF,Sun Life Financial,Q835456,Q835456,0001097362,NYSE,1,0,1.0,ok
+SLG,SL Green Realty,Q7391016,SL Green Realty,0001040971,NYSE,1,0,1.0,ok
+SLGN,Silgan Holdings,Q17080741,Silgan Holdings,0000849869,NASDAQ,1,1,1.0,ok
+SLS,Sellas Life Sciences Group,Q140787386,SELLAS Life Sciences,,NASDAQ,1,0,1.0,ok
+SM,SM Energy,Q16984687,SM Energy,0000893538,NYSE,1,0,1.0,ok
+SMCI,Supermicro,Q1817174,Supermicro,,NASDAQ,1,0,0.0,weak
+SMG,Scotts Miracle-Gro Company,Q2414097,The Scotts Miracle-Gro Company,,NYSE,1,0,1.0,ok
+SMTC,Semtech,Q3459777,Semtech Corporation,0000088941,NASDAQ,1,0,1.0,ok
+SMWB,Similarweb,Q17538813,Similarweb,,NYSE,1,0,1.0,ok
+SNA,Snap-on,Q1631922,Snap-on,0000091440,NYSE,1,0,1.0,ok
+SNAP,Snap Inc.,Q27022329,Snap Inc.,0001564408,NYSE,1,0,1.0,ok
+SNDA,Sonida Senior Living,Q5035662,Sonida Senior Living,0001043000,NYSE,1,0,1.0,ok
+SNDK,Sandisk,Q260833,Q260833,0001000180,NASDAQ,1,0,1.0,ok
+SNDR,Schneider National,Q7431894,Schneider National,0001692063,NYSE,1,0,1.0,ok
+SNEX,StoneX Group Inc.,Q1666331,StoneX,,NASDAQ,1,0,1.0,ok
+SNN,Smith & Nephew,Q502509,Smith & Nephew,0001090875,NYSE,1,0,1.0,ok
+SNOW,Snowflake Inc.,Q22078063,Snowflake Inc.,0001640147,NYSE,1,0,1.0,ok
+SNPS,Synopsys,Q2303478,Synopsys,0000883241,NASDAQ,1,0,1.0,ok
+SNX,TD Synnex,Q109539474,TD SYNNEX,,NYSE,2,0,1.0,ok
+SO,Southern Company,Q2304693,Southern Company,0000092122,NYSE,1,0,1.0,ok
+SOFI,SoFi,Q17020720,SoFi,0001532099,NYSE,1,1,1.0,ok
+SOLV,Solventum,Q124795355,Solventum,0001964738,NYSE,1,0,1.0,ok
+SON,Sonoco,Q7562151,Sonoco,,NYSE,1,0,1.0,ok
+SONO,Sonos,Q3492619,Sonos,0001314727,NASDAQ,1,0,1.0,ok
+SOPH,Sophia Genetics,Q79583223,Sophia Genetics,,NASDAQ,1,0,1.0,ok
+SPB,Spectrum Brands,Q771865,Spectrum Brands,0001028985,NYSE,1,0,1.0,ok
+SPCX,SpaceX,Q193701,SpaceX,0001181412,NASDAQ,1,0,0.0,weak
+SPG,Simon Property Group,Q2287759,Simon Property Group,0001063761,NYSE,1,0,1.0,ok
+SPGI,S&P Global,Q868587,S&P Global,0000064040,NYSE,1,0,1.0,ok
+SPSC,SPS Commerce,Q17082992,SPS Commerce,0001092699,NASDAQ,1,0,1.0,ok
+SPXC,SPX Technologies,Q2207629,SPX Technologies,0000088205,NYSE,1,0,1.0,ok
+SQM,Sociedad Química y Minera,Q3067064,Sociedad Química y Minera de Chile,,NYSE,1,0,0.67,ok
+SR,Spire Inc.,Q6468754,Spire Inc.,0001126956,NYSE,1,0,1.0,ok
+SRE,Sempra,Q7449804,Sempra,0001032208,NYSE,1,0,1.0,ok
+SRPT,Sarepta Therapeutics,Q15109846,Sarepta Therapeutics,0000873303,NASDAQ,1,0,1.0,ok
+SSB,SouthState Bank,Q55633597,SouthState Bank,0001542445,NASDAQ,1,1,1.0,ok
+SSD,Simpson Manufacturing Company,Q29469208,Simpson Manufacturing Company,,NYSE,1,0,1.0,ok
+SSNC,SS&C Technologies,Q7392916,SS&C Technologies,0001011661,NASDAQ,2,0,1.0,ok
+SSRM,SSR Mining,Q7516369,SSR Mining,0000921638,NASDAQ,1,0,1.0,ok
+SSYS,Stratasys,Q3975878,Stratasys,0000915735,NASDAQ,4,0,1.0,ok
+STC,Stewart Information Services Corporation,Q7615829,Stewart Information Services Corporation,0000094344,NYSE,1,0,1.0,ok
+STE,Steris,Q80947821,Steris,0001757898,NYSE,1,0,1.0,ok
+STLD,Steel Dynamics,Q7605667,Steel Dynamics,0001022671,NASDAQ,1,0,1.0,ok
+STM,STMicroelectronics,Q661845,STMicroelectronics,0000932787,NYSE,1,0,1.0,ok
+STN,Stantec,Q2331913,Stantec,0001131383,NYSE,1,0,1.0,ok
+STT,State Street Corporation,Q2037125,State Street Corporation,0000093751,NYSE,1,0,1.0,ok
+STVN,Stevanato Group,Q7611729,Stevanato Group,,NYSE,1,0,1.0,ok
+STX,Seagate Technology,Q705392,Seagate Technology,0001137789,NASDAQ,1,0,1.0,ok
+STZ,Constellation Brands,Q1128160,Constellation Brands,0000016918,NYSE,1,0,1.0,ok
+SU,Suncor Energy,Q1516410,Suncor Energy,0000311337,NYSE,2,0,1.0,ok
+SUI,Sun Communities,Q7638250,Sun Communities,0000912593,NYSE,1,0,1.0,ok
+SUNB,Sunbelt Rentals,Q4805956,Sunbelt Rentals,,NYSE,1,0,1.0,ok
+SVM,Silvercorp Metals,Q7516654,Silvercorp Metals,0001340677,NYSE,1,1,1.0,ok
+SW,Smurfit Westrock,Q1536176,Smurfit Westrock Group,,NYSE,1,0,1.0,ok
+SWK,Stanley Black & Decker,Q706094,Stanley Black & Decker,0000093556,NYSE,1,0,1.0,ok
+SWKS,Skyworks Solutions,Q7538146,Skyworks Solutions,0000004127,NASDAQ,1,0,1.0,ok
+SWX,Southwest Gas,Q7571280,Southwest Gas,0001692115,NYSE,1,0,1.0,ok
+SXI,Standex International,Q48743554,Standex International,,NYSE,1,0,1.0,ok
+SXT,Sensient Technologies,Q7451039,Sensient Technologies,,NYSE,1,0,1.0,ok
+SYF,Synchrony Financial,Q18387139,Synchrony Financial,0001601712,NYSE,1,0,1.0,ok
+SYK,Stryker Corporation,Q2357515,Stryker Corporation,0000310764,NYSE,1,0,1.0,ok
+SYM,Symbotic,Q112892574,Symbotic,,NASDAQ,1,0,1.0,ok
+SYNA,Synaptics,Q1571490,Synaptics,0000817720,NASDAQ,1,0,1.0,ok
+SYY,Sysco,Q2376711,Sysco,0000096021,NYSE,1,0,1.0,ok
+T,AT&T,Q35476,AT&T,0000732717,NYSE,1,0,1.0,ok
+TAC,TransAlta,Q2448801,TransAlta Corporation,0001144800,NYSE,1,0,1.0,ok
+TALO,Talos Energy,Q39055285,Talos Energy,,NYSE,1,0,1.0,ok
+TAP,Molson Coors,Q3319685,Molson Coors Brewing Company,0000024545,NYSE,1,0,0.67,ok
+TATT,TAT Technologies,Q7669439,Tat Technologies Ltd,0000808439,NASDAQ,1,0,1.0,ok
+TCBK,Tri Counties Bank,Q108888216,Tri Counties Bank,,NASDAQ,1,0,0.0,weak
+TD,Toronto-Dominion Bank,Q1194832,Toronto-Dominion Bank,0000947263,NYSE,1,0,1.0,ok
+TDC,Teradata,Q430745,Teradata,0000816761,NYSE,1,0,1.0,ok
+TDG,TransDigm Group,Q7833612,TransDigm Group Inc.,0001260221,NYSE,1,0,1.0,ok
+TDOC,Teladoc Health,Q20715093,Teladoc,0001362953,NYSE,2,0,1.0,ok
+TDS,Telephone and Data Systems,Q7696488,Telephone and Data Systems,,NYSE,1,0,1.0,ok
+TDW,Tidewater (marine services),Q7800873,Tidewater,0000098222,NYSE,1,0,1.0,ok
+TDY,Teledyne Technologies,Q7696127,Teledyne Technologies,0001094285,NYSE,1,0,1.0,ok
+TEAM,Atlassian,Q757307,Atlassian,0001650372,NASDAQ,1,0,1.0,ok
+TECK,Teck Resources,Q688725,Teck Resources,,NYSE,1,0,1.0,ok
+TEL,TE Connectivity,Q663452,TE Connectivity,0001385157,NYSE,1,0,1.0,ok
+TEM,Tempus AI,Q127040202,Tempus AI,,NASDAQ,1,0,1.0,ok
+TEN,Tenneco,Q1509038,Tenneco,0001024725,NYSE,1,0,0.0,weak
+TENB,"Tenable, Inc.",Q55948312,Tenable Network Security,0001218416,NASDAQ,2,0,1.0,ok
+TER,Teradyne,Q2404292,Teradyne,0000097210,NASDAQ,1,0,1.0,ok
+TEVA,Teva Pharmaceuticals,Q898750,Teva Pharmaceutical Industries Ltd.,0000818686,NYSE,1,0,1.0,ok
+TEX,Terex,Q1937503,Terex,0000097216,NYSE,1,0,1.0,ok
+TFC,Truist,Q795486,Truist Financial,0000092230,NYSE,1,0,1.0,ok
+TFII,TFI International,Q7833614,TFI International,,NYSE,1,0,1.0,ok
+TFX,Teleflex,Q7696143,Teleflex,0000096943,NYSE,1,0,1.0,ok
+TGS,Transportadora de Gas del Sur,Q2449642,Transportadora de Gas del Sur,,NYSE,1,0,1.0,ok
+TGT,Target Corporation,Q1046951,Target Corporation,0000027419,NYSE,1,0,1.0,ok
+THC,Tenet Healthcare,Q3518066,Tenet Healthcare,,NYSE,1,0,1.0,ok
+THFF,First Financial Bank,Q5453008,First Financial Bank,0000714562,NASDAQ,1,0,1.0,ok
+THG,Hanover Insurance,Q5649395,Hanover Insurance,,NYSE,1,0,1.0,ok
+THO,Thor Industries,Q7796068,Thor Industries,0000730263,NYSE,1,0,1.0,ok
+THRM,Gentherm Incorporated,Q16994021,Gentherm Incorporated,,NASDAQ,1,0,1.0,ok
+TIGO,Millicom,Q276345,Millicom,,NASDAQ,1,0,1.0,ok
+TILE,"Interface, Inc.",Q1666040,"Interface, Inc.",0000715787,NASDAQ,1,0,1.0,ok
+TITN,Titan Machinery,Q7809764,Titan Machinery,0001224389,NASDAQ,1,0,1.0,ok
+TJX,TJX,Q1285819,TJX Companies,0000109198,NYSE,1,0,1.0,ok
+TKO,TKO Group Holdings,Q120435068,TKO Group Holdings,,NYSE,2,0,1.0,ok
+TKR,Timken Company,Q469553,Timken Company,0000098362,NYSE,1,0,1.0,ok
+TLN,Talen Energy,Q20687182,Talen Energy,,NYSE,1,1,1.0,ok
+TLS,Telos Corporation,Q7697828,Telos,,NASDAQ,1,0,1.0,ok
+TM,Toyota,Q53268,Toyota,0001094517,NYSE,1,0,1.0,ok
+TMO,Thermo Fisher Scientific,Q643674,Q643674,0000097745,NYSE,1,0,1.0,ok
+TMUS,T-Mobile US,Q3511885,T-Mobile US,0001283699,NASDAQ,1,0,1.0,ok
+TNC,Tennant Company,Q19884156,Tennant Company,,NYSE,1,0,1.0,ok
+TNDM,Tandem Diabetes Care,Q22121872,"Tandem Diabetes Care, Inc.",0001438133,NASDAQ,1,0,1.0,ok
+TNET,TriNet,Q7839814,TriNet HR Services,,NYSE,1,0,1.0,ok
+TOL,Toll Brothers,Q7814310,Toll Brothers,0000794170,NYSE,1,0,1.0,ok
+TOST,"Toast, Inc.",Q25025312,"Toast, Inc.",0001650164,NYSE,1,0,1.0,ok
+TOWN,TowneBank,Q117461845,TowneBank,,NASDAQ,1,0,0.0,weak
+TPC,Tutor Perini,Q7856971,Tutor Perini,0000077543,NYSE,1,0,1.0,ok
+TPL,Texas Pacific Land Corporation,Q7707900,Texas Pacific Land Trust,0000097517,NYSE,1,0,1.0,ok
+TPR,"Tapestry, Inc.",Q56273715,"Tapestry, Inc.",0001116132,NYSE,1,0,1.0,ok
+TR,Tootsie Roll Industries,Q7824332,Tootsie Roll Industries,0000098677,NYSE,1,0,1.0,ok
+TRC,Tejon Ranch,Q7695260,Tejon Ranch,,NYSE,1,0,1.0,ok
+TREE,LendingTree,Q6522339,LendingTree,0001096479,NASDAQ,2,0,1.0,ok
+TREX,"Trex Company, Inc.",Q16985774,"Trex Company, Inc.",,NYSE,1,0,1.0,ok
+TRGP,Targa Resources,Q7685824,Targa Resources,0001389168,NYSE,1,0,1.0,ok
+TRI,Thomson Reuters,Q1141267,Thomson Reuters,0001075124,NYSE,1,1,1.0,ok
+TRIP,Tripadvisor,Q1770710,Tripadvisor,0001526520,NASDAQ,1,0,1.0,ok
+TRMB,Trimble Inc.,Q2297063,Trimble,0000864749,NASDAQ,1,0,1.0,ok
+TRMD,Dampskibsselskabet Torm,Q694872,TORM,,NASDAQ,1,0,1.0,ok
+TRN,Trinity Industries,Q7842860,Trinity Industries,0000099780,NYSE,1,0,1.0,ok
+TROW,T. Rowe Price,Q3511946,T. Rowe Price,0001113169,NASDAQ,1,0,1.0,ok
+TRP,TC Energy,Q1516108,TC Energy,,NYSE,1,0,1.0,ok
+TRST,Trustco Bank,Q7848087,TrustCo Bank,0001213066,NASDAQ,1,0,1.0,ok
+TRU,TransUnion,Q7833641,TransUnion,0001552033,NYSE,1,0,1.0,ok
+TRUP,Trupanion,Q7848008,Trupanion,0001371285,NASDAQ,1,0,1.0,ok
+TRV,The Travelers Companies,Q942471,Q942471,0000086312,NYSE,1,0,1.0,ok
+TSCO,Tractor Supply Company,Q15109925,Tractor Supply Company,0000916365,NASDAQ,1,0,1.0,ok
+TSEM,Tower Semiconductor,Q7829730,Tower Semiconductor Ltd.,0000928876,NASDAQ,1,0,1.0,ok
+TSLA,"Tesla, Inc.",Q478214,Tesla,0001318605,NASDAQ,1,0,1.0,ok
+TSM,TSMC,Q713418,TSMC,0001046179,NYSE,1,0,0.0,weak
+TSN,Tyson Foods,Q1325987,Tyson Foods,0000100493,NYSE,1,0,1.0,ok
+TTC,The Toro Company,Q935059,Toro,0000737758,NYSE,1,0,1.0,ok
+TTD,The Trade Desk,Q60744565,Trade Desk,0001671933,NASDAQ,1,0,1.0,ok
+TTE,TotalEnergies,Q154037,TotalEnergies,,NYSE,1,0,1.0,ok
+TTEK,Tetra Tech,Q7706196,Tetra Tech,0000831641,NASDAQ,1,0,1.0,ok
+TTMI,TTM Technologies,Q123269714,TTM Technologies,,NASDAQ,1,0,1.0,ok
+TTWO,Take-Two Interactive,Q94933,Take-Two Interactive,0000946581,NASDAQ,1,0,1.0,ok
+TU,Telus Communications,Q165858,Telus Communications,0000868675,NYSE,1,0,1.0,ok
+TW,Tradeweb,Q18754966,Tradeweb Llc,,NASDAQ,1,0,1.0,ok
+TWIN,Twin Disc,Q7858146,Twin Disc,0000100378,NASDAQ,1,0,1.0,ok
+TWLO,Twilio,Q7858039,Twilio,0001447669,NYSE,1,0,1.0,ok
+TWST,Twist Bioscience,Q43303430,Twist Bioscience,,NASDAQ,1,0,1.0,ok
+TXG,10x Genomics,Q56585268,10X Genomics,,NASDAQ,1,0,1.0,ok
+TXN,Texas Instruments,Q193412,Texas Instruments,0000097476,NASDAQ,1,0,1.0,ok
+TXRH,Texas Roadhouse,Q7707945,Texas Roadhouse,0001289460,NASDAQ,1,0,1.0,ok
+TXT,Textron,Q2140315,Textron,0000217346,NYSE,1,0,1.0,ok
+TYL,Tyler Technologies,Q48802335,Tyler Technologies,0000860731,NYSE,1,0,1.0,ok
+U,Unity Technologies,Q7893816,Unity Technologies,,NYSE,1,0,0.5,ok
+UAL,United Airlines,Q174769,United Airlines,0000319687,NASDAQ,1,0,1.0,ok
+UBER,Uber,Q780442,Uber,0001543151,NYSE,1,0,1.0,ok
+UBS,UBS,Q193199,UBS,0001610520,NYSE,1,0,1.0,ok
+UBSI,United Bank (West Virginia),Q16920636,United Bank,0001286478,NASDAQ,2,0,0.5,ok
+UDR,"UDR, Inc.",Q27988153,UDR,0000074208,NYSE,1,0,1.0,ok
+UFPI,UFP Industries,Q7893954,Universal Forest Products,0000912767,NASDAQ,1,0,1.0,ok
+UFPT,UFP Technologies,Q17145997,UFP Technologies,0000914156,NASDAQ,1,0,1.0,ok
+UGI,UGI Corporation,Q2852632,UGI Corporation,,NYSE,1,0,1.0,ok
+UHS,Universal Health Services,Q7893967,Universal Health Services,0000352915,NYSE,1,0,1.0,ok
+UI,Ubiquiti,Q7876533,Ubiquiti,0001511737,NYSE,1,0,1.0,ok
+ULCC,Frontier Airlines,Q1139541,Frontier Airlines,,NASDAQ,1,0,1.0,ok
+ULTA,Ulta Beauty,Q7880076,Ulta Beauty,0001403568,NASDAQ,1,0,1.0,ok
+UMBF,UMB Financial Corporation,Q7865088,UMB Financial Corporation,0000101382,NASDAQ,1,0,1.0,ok
+UMC,United Microelectronics Corporation,Q143616,United Microelectronics Corporation,0001033767,NYSE,1,0,1.0,ok
+UMH,UMH Properties,Q25103752,UMH Properties,0000752642,NYSE,1,0,1.0,ok
+UNF,UniFirst,Q7884645,UniFirst,,NYSE,1,0,1.0,ok
+UNFI,United Natural Foods,Q7888979,United Natural Foods,0001020859,NYSE,1,0,1.0,ok
+UNH,UnitedHealth Group,Q2103926,UnitedHealth Group,0000731766,NYSE,1,0,1.0,ok
+UNM,Unum,Q143435,Unum,0000005513,NYSE,1,0,1.0,ok
+UNP,Union Pacific Corporation,Q20183163,Union Pacific Corporation,0000100885,NYSE,1,0,1.0,ok
+UPS,United Parcel Service,Q155026,United Parcel Service,0001090727,NYSE,1,0,1.0,ok
+UPST,Upstart Holdings,Q7899307,Upstart Holdings,0001647639,NASDAQ,1,0,1.0,ok
+UPWK,Upwork,Q3344170,Upwork,0001627475,NASDAQ,1,0,1.0,ok
+URBN,Urban Outfitters,Q3552193,Urban Outfitters,0000912615,NASDAQ,1,0,1.0,ok
+URI,United Rentals,Q7889101,United Rentals,0001067701,NYSE,1,0,1.0,ok
+USAR,USA Rare Earth,Q136659556,USA Rare Earth,,NASDAQ,1,0,1.0,ok
+USB,U.S. Bancorp,Q739084,U.S. Bancorp,0000036104,NYSE,1,0,1.0,ok
+USCB,U.S. Century Bank,Q7863116,U.S. Century Bank,,NASDAQ,1,0,0.0,weak
+USFD,US Foods,Q1668265,US Foods,0001561951,NYSE,1,0,1.0,ok
+USNA,USANA Health Sciences,Q2502355,USANA Health Sciences,0000896264,NYSE,1,0,1.0,ok
+UTI,Universal Technical Institute,Q7894082,Universal Technical Institute,0001261654,NYSE,1,0,1.0,ok
+UTL,Unitil Corporation,Q17144598,Unitil Corporation,0000755001,NYSE,1,0,1.0,ok
+UVV,Universal Corporation,Q7893929,Universal Corporation,,NYSE,1,0,1.0,ok
+V,Visa Inc.,Q328840,Visa Inc.,0001403161,NYSE,1,0,1.0,ok
+VAC,Marriott Vacations Worldwide,Q6772994,Marriott Vacations Worldwide Corporation,0001524358,NYSE,1,0,1.0,ok
+VC,Visteon,Q637474,Visteon,,NASDAQ,1,0,1.0,ok
+VCEL,Vericel,Q19604609,Vericel,,NASDAQ,1,0,1.0,ok
+VCTR,Victory Capital,Q121816947,Victory Capital,0001570827,NASDAQ,1,0,1.0,ok
+VECO,Veeco,Q1665653,Veeco,,NASDAQ,1,0,1.0,ok
+VEEV,Veeva Systems,Q24204493,Veeva Systems,0001393052,NYSE,1,0,1.0,ok
+VET,Vermilion Energy,Q7921589,Vermilion Energy,,NYSE,1,0,1.0,ok
+VFC,VF Corporation,Q457960,VF Corporation,0000103379,NYSE,1,0,0.0,weak
+VIA,Via Transportation,Q25339988,Via,0001603015,NYSE,1,0,1.0,ok
+VIAV,Viavi Solutions,Q28222763,VIAVI Solutions,,NASDAQ,1,0,1.0,ok
+VICI,Vici Properties,Q54263910,Vici Properties,,NYSE,1,0,1.0,ok
+VICR,Vicor Corporation,Q7925565,Vicor Corporation,0000751978,NASDAQ,1,0,1.0,ok
+VIRT,Virtu Financial,Q7934906,Virtu Financial,0001592386,NASDAQ,1,1,1.0,ok
+VITL,Vital Farms,Q126870010,Vital Farms,,NASDAQ,1,0,1.0,ok
+VLGEA,ShopRite,Q7501097,ShopRite,0000103595,NASDAQ,1,0,0.0,weak
+VLO,Valero Energy,Q1283291,Valero Energy,0001035002,NYSE,1,0,1.0,ok
+VLTO,Veralto,Q124721239,Veralto Corporation,,NYSE,1,0,1.0,ok
+VMC,Vulcan Materials Company,Q1685287,Vulcan Materials Company,0001396009,NYSE,1,0,1.0,ok
+VMI,Valmont Industries,Q7912506,Valmont Industries,0000102729,NYSE,1,0,1.0,ok
+VNO,Vornado Realty Trust,Q368181,Vornado Realty Trust,0000899689,NYSE,1,0,1.0,ok
+VNT,Vontier,Q101209850,Vontier,0001786842,NYSE,1,0,1.0,ok
+VOYA,Voya Financial,Q5972276,Voya Financial,0001535929,NYSE,1,0,1.0,ok
+VRNS,Varonis Systems,Q19903773,Varonis Systems,0001361113,NASDAQ,1,0,1.0,ok
+VRSK,Verisk Analytics,Q7921370,Verisk Analytics,0001442145,NASDAQ,1,0,1.0,ok
+VRSN,Verisign,Q734338,Verisign,0001014473,NASDAQ,1,0,1.0,ok
+VRT,Vertiv,Q5370909,Vertiv,,NYSE,1,0,1.0,ok
+VRTS,Virtus Investment Partners,Q7935247,Virtus Investment Partners,0000883237,NASDAQ,2,1,1.0,ok
+VRTX,Vertex Pharmaceuticals,Q2744099,Vertex Pharmaceuticals,0000875320,NASDAQ,1,0,1.0,ok
+VSAT,Viasat (American company),Q7924358,Viasat,0000797721,NASDAQ,1,0,1.0,ok
+VSEC,VSE Corporation,Q7907548,VSE Corporation,0000102752,NASDAQ,1,0,1.0,ok
+VSH,Vishay Intertechnology,Q2528284,Vishay Intertechnology,0000103730,NYSE,1,0,1.0,ok
+VSNT,Versant,Q135832869,Versant,,NASDAQ,1,0,1.0,ok
+VST,Vistra Corp.,Q104158381,Vistra,0001692819,NYSE,1,0,1.0,ok
+VSTM,Verastem Oncology,Q30289308,Verastem Oncology,,NASDAQ,1,0,1.0,ok
+VSXY,Victoria's Secret,Q332477,Victoria’s Secret,0001856437,NYSE,1,0,0.5,ok
+VTOL,Bristow Helicopters,Q4969137,Bristow Helicopters,0001419682,NYSE,1,0,1.0,ok
+VTR,Ventas (company),Q19865761,"Ventas, Inc.",0000740260,NYSE,1,0,1.0,ok
+VTRS,Viatris,Q101983981,Viatris,0001792044,NASDAQ,1,0,1.0,ok
+VVV,Valvoline,Q16531742,Valvoline,0001674910,NYSE,1,0,1.0,ok
+VYX,NCR Voyix,Q524989,NCR Corporation,0000070866,NYSE,1,0,1.0,ok
+VZ,Verizon,Q467752,Verizon,0000732712,NYSE,1,0,1.0,ok
+W,Wayfair,Q3540193,Wayfair,0001616707,NYSE,1,0,1.0,ok
+WAB,Wabtec,Q741707,Wabtec,0000943452,NYSE,1,0,0.0,weak
+WAFD,WaFd Bank,Q7971859,WaFd Bank,,NASDAQ,1,0,1.0,ok
+WAL,Western Alliance Bancorporation,Q106238038,Western Alliance Bancorporation,0001212545,NYSE,1,0,1.0,ok
+WAT,Waters Corporation,Q1322011,Waters Corporation,0001000697,NYSE,1,0,1.0,ok
+WCC,WESCO International,Q7949044,WESCO International,0000929008,NYSE,1,0,1.0,ok
+WDAY,"Workday, Inc.",Q8034666,"Workday, Inc.",0001327811,NASDAQ,1,0,1.0,ok
+WDC,Western Digital,Q738770,Western Digital,0000106040,NASDAQ,1,0,1.0,ok
+WDFC,WD-40 Company,Q21189117,WD-40 Company,,NASDAQ,1,0,1.0,ok
+WEC,WEC Energy Group,Q8027166,WEC Energy Group,0000783325,NYSE,1,0,1.0,ok
+WELL,Welltower,Q20486917,Welltower,0000766704,NYSE,1,0,1.0,ok
+WEN,The Wendy's Company,Q2559267,Wendy's Company,,NASDAQ,2,0,1.0,ok
+WERN,Werner Enterprises,Q7983382,Werner Enterprises,0000793074,NASDAQ,1,0,1.0,ok
+WEX,WEX Inc.,Q8038212,Wright Express,,NYSE,1,0,1.0,ok
+WFC,Wells Fargo,Q744149,Wells Fargo,0000072971,NYSE,1,0,1.0,ok
+WFG,West Fraser Timber,Q1765036,West Fraser Timber,,NYSE,1,0,1.0,ok
+WGO,Winnebago Industries,Q8025558,Winnebago Industries,0000107687,NYSE,1,0,1.0,ok
+WH,Wyndham Hotels & Resorts,Q8040120,Wyndham Hotels & Resorts,0001722684,NYSE,1,0,1.0,ok
+WHR,Whirlpool Corporation,Q1471346,Q1471346,0000106640,NYSE,1,0,1.0,ok
+WINA,Winmark,Q28048853,Winmark,0000908315,NASDAQ,2,0,1.0,ok
+WING,Wingstop,Q8025339,Wingstop,0001636222,NASDAQ,1,0,1.0,ok
+WIX,Wix.com,Q420506,Wix.com,,NASDAQ,1,0,1.0,ok
+WK,Workiva,Q18156998,Workiva,0001445305,NYSE,1,0,1.0,ok
+WLDN,Willdan Group,Q17087372,Willdan Group,0001370450,NASDAQ,1,0,1.0,ok
+WLK,Westlake Corporation,Q17326957,Westlake Corporation,0001262823,NYSE,1,0,1.0,ok
+WLTH,Wealthfront,Q18394708,Wealthfront,0001524566,NASDAQ,1,0,1.0,ok
+WLY,Wiley (publisher),Q1479654,Wiley,,NYSE,1,0,0.5,ok
+WM,"Waste Management, Inc.",Q2552219,"Waste Management, Inc",0000823768,NYSE,1,0,1.0,ok
+WMB,Williams Companies,Q930639,Williams Companies,0000107263,NYSE,1,0,1.0,ok
+WMG,Warner Music Group,Q21077,Warner Music Group,0001319161,NASDAQ,1,0,1.0,ok
+WMK,Weis Markets,Q7980370,Weis Markets,0000105418,NYSE,1,0,1.0,ok
+WMS,Advanced Drainage Systems,Q60745531,Advanced Drainage Systems,0001604028,NYSE,1,0,1.0,ok
+WMT,Walmart,Q483551,Q483551,0000104169,NASDAQ,1,0,1.0,ok
+WNC,Wabash National,Q7958645,Wabash National,,NYSE,1,0,1.0,ok
+WOLF,Wolfspeed,Q5183828,Wolfspeed,0000895419,NYSE,1,0,1.0,ok
+WOR,Worthington Enterprises,Q2594130,Worthington Industries,0000108516,NYSE,1,0,1.0,ok
+WPC,W. P. Carey,Q7945867,W. P. Carey & Co.,0001290943,NYSE,1,0,1.0,ok
+WRB,W. R. Berkley Corporation,Q1369955,W. R. Berkley,0000011544,NYSE,1,0,1.0,ok
+WRBY,Warby Parker,Q7968882,Warby Parker,0001504776,NYSE,1,0,1.0,ok
+WSBC,WesBanco,Q7983629,WesBanco,0000203596,NASDAQ,1,0,1.0,ok
+WSFS,WSFS Bank,Q7955609,WSFS Bank,,NASDAQ,1,0,0.5,ok
+WSM,"Williams-Sonoma, Inc.",Q2581220,"Williams-Sonoma, Inc.",,NYSE,1,0,1.0,ok
+WSO,Watsco,Q7974766,Watsco,0000105016,NYSE,1,0,1.0,ok
+WST,West Pharmaceutical Services,Q30338243,West Pharmaceutical Services (United States),,NYSE,1,0,1.0,ok
+WT,WisdomTree Investments,Q8027406,WisdomTree Investments,0000880631,NYSE,1,0,1.0,ok
+WTFC,Wintrust Financial,Q23680018,Wintrust Financial,0001015328,NASDAQ,1,0,1.0,ok
+WTM,White Mountains Insurance Group,Q7995089,White Mountains Insurance Group,0000776867,NYSE,1,0,1.0,ok
+WTRG,Essential Utilities,Q2894362,Essential Utilities,0000078128,NYSE,1,0,1.0,ok
+WTW,Willis Towers Watson,Q21189883,Willis Towers Watson,0001140536,NASDAQ,1,0,1.0,ok
+WU,Western Union,Q861042,Western Union,0001365135,NYSE,1,0,1.0,ok
+WWD,"Woodward, Inc.",Q8033550,Woodward,0000108312,NASDAQ,1,0,1.0,ok
+WWW,Wolverine World Wide,Q8030548,Wolverine World Wide,,NYSE,1,0,1.0,ok
+WY,Weyerhaeuser,Q1780382,Weyerhaeuser,0000106535,NYSE,1,0,1.0,ok
+WYNN,Wynn Resorts,Q2274089,Wynn Resorts,0001174922,NASDAQ,1,0,1.0,ok
+XEL,Xcel Energy,Q1486956,Xcel Energy,0000072903,NASDAQ,1,0,1.0,ok
+XHR,Xenia Hotels & Resorts,Q21021003,Xenia Hotels and Resorts,,NYSE,1,0,1.0,ok
+XOM,ExxonMobil,Q156238,ExxonMobil,0000034088,NYSE,1,0,1.0,ok
+XPO,"XPO, Inc.",Q8042415,"XPO, Inc.",0001166003,NYSE,1,0,1.0,ok
+XYL,Xylem Inc.,Q3146975,Xylem Inc.,0001524472,NYSE,1,0,1.0,ok
+XYZ,"Block, Inc.",Q110778747,"Block, Inc.",0001512673,NYSE,1,0,1.0,ok
+YELP,Yelp,Q2299611,Yelp,0001345016,NYSE,1,0,1.0,ok
+YETI,Yeti Holdings,Q22026369,YETI,0001670592,NYSE,1,0,1.0,ok
+YEXT,Yext,Q8053341,Yext,0001614178,NYSE,1,0,1.0,ok
+YORW,The York Water Company,Q7776719,The York Water Company,,NASDAQ,1,0,1.0,ok
+YOU,Clear Secure,Q25245477,Clear Secure,,NYSE,1,0,1.0,ok
+YUM,Yum! Brands,Q668737,Yum! Brands,0001041061,NYSE,1,0,1.0,ok
+YUMC,Yum China,Q30645592,Yum China,,NYSE,1,0,1.0,ok
+Z,Zillow,Q8071921,Zillow,0001334814,NASDAQ,2,0,1.0,ok
+ZBH,Zimmer Biomet,Q203552,Zimmer Biomet Holdings,0001136869,NYSE,1,0,1.0,ok
+ZBRA,Zebra Technologies,Q2443609,Zebra Technologies,0000877212,NASDAQ,1,0,1.0,ok
+ZD,Ziff Davis,Q199296,Ziff Davis,,NASDAQ,1,0,1.0,ok
+ZETA,Zeta Global,Q8069710,Q8069710,0001851003,NYSE,2,0,1.0,ok
+ZG,Zillow,Q8071921,Zillow,0001334814,NASDAQ,2,0,1.0,ok
+ZIM,ZIM (shipping company),Q203386,Zim Integrated Shipping Services Ltd,,NYSE,1,0,1.0,ok
+ZION,Zions Bancorporation,Q205378,Zions Bancorporation,0000109380,NASDAQ,3,0,1.0,ok
+ZIP,ZipRecruiter,Q8072594,ZipRecruiter,0001617553,NYSE,1,0,1.0,ok
+ZM,Zoom Communications,Q17460900,Zoom Communications,0001585521,NASDAQ,1,0,1.0,ok
+ZS,Zscaler,Q8074786,Zscaler,0001713683,NASDAQ,1,0,1.0,ok
+ZTS,Zoetis,Q8073337,Zoetis,0001555280,NYSE,1,0,1.0,ok
+ZYME,Zymeworks,Q16968498,Zymeworks,0001403752,NYSE,2,1,1.0,ok

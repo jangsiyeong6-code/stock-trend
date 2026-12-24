@@ -34,3 +34,6 @@ desktop.ini
 
 # 연구용 내려받은 원자료 캐시 (크다, 올리지 않는다)
 research/cache/
+
+# 위키백과 조회수 응답 캐시 (재개용, 올리지 않는다)
+/data/_cache_wiki/
