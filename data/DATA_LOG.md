@@ -213,3 +213,9 @@
 
 ## 공매도 · 내부자 거래 · 13F (2026-12-24)
 - FINRA 격주 공매도 잔고(2017-12-29~)·일별 Reg SHO 공매도 거래량(2018-07~), SEC Form 4 내부자 거래(2006~, 분기 일괄), SEC 13F(2013-06~), SEC 발행주식수(XBRL frames). 수집기 `collect_short_insider_13f.py`, 설명·결과 `docs/NEW_DATA_SHORT_INSIDER_13F.md`. 원본은 `research/cache/b/`(git 제외).
+
+## 새 자료 A: 위키백과 조회수 + FRED 거시지표 (2026-12-24)
+- 위키백과 주간 조회수(`collect_wikipedia.py`): 종목 2,690개 중 1,479개를 영어 위키백과 문서에 연결(시가총액 합계 88.8%), 2015-07-05~2026-12-13 598주. `data/wikipedia_map.csv`(연결·품질), `wikipedia_pageviews_weekly.csv.gz`(1.6MB), `wikipedia_spikes.csv`(급증 주 5,579건). 위키미디어 속도 제한(분당 10건 안팎) 때문에 처음 전체 받기에 약 3시간.
+- FRED 거시 주간 표(`collect_macro.py`): `data/macro_weekly.csv`, 12개 지표, 그 주 금요일까지 공개된 값만.
+- 예측 시험: `research/predict_wiki_macro.py` → `research/results_wiki_macro.json`. 결론: 도움이 안 됨(비교 164개, 본페로니·BH 통과 0). 자세히는 `docs/NEW_DATA_WIKI_MACRO.md`.
+
