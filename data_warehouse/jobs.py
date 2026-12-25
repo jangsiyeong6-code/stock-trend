@@ -1,0 +1,146 @@
+"""수집 작업 목록. 각 작업은 독립적이고 멱등(이어받기 가능)이며 한도 초과(StopStep) 시 정상적으로 멈춘다."""
+import os
+import time
+from pathlib import Path
+
+import pandas as pd
+
+from . import config
+from .config import log, root, StopStep, MissingUA
+
+
+def job_us_master(**_):
+    from .collectors import us_master
+    us_master.run(price_range=price_ranges("us_prices_daily"))
+
+
+def price_ranges(dataset):
+    import duckdb
+    d = root() / dataset
+    if not d.exists() or not list(d.rglob("*.parquet")):
+        return None
+    con = duckdb.connect()
+    r = con.execute(f"select ticker, min(date), max(date) from read_parquet('{d.as_posix()}/**/*.parquet') group by 1").fetchall()
+    return {t: (a, b) for t, a, b in r}
+
+
+def us_universe():
+    p = root() / "us_master" / "data.parquet"
+    if not p.exists():
+        job_us_master()
+    m = pd.read_parquet(p, columns=["yahoo_ticker", "status"])
+    return sorted(m["yahoo_ticker"].dropna().unique())
+
+
+def job_us_prices(incremental_days=None, deadline=None, **_):
+    from .collectors import yf_daily
+    tick = us_universe()
+    if incremental_days:
+        start = (pd.Timestamp.today() - pd.Timedelta(days=incremental_days)).strftime("%Y-%m-%d")
+        tag = f"_incr_{time.strftime('%Y%m%d')}"
+        yf_daily.collect("us_prices_daily", tick, start=start, tag=tag, deadline=deadline)
+    else:
+        yf_daily.collect("us_prices_daily", tick, deadline=deadline)
+    job_us_master()                                            # 첫·마지막 가격일 갱신
+
+
+def job_sec(refresh=False, **_):
+    from .collectors import sec_bulk
+    sec_bulk.run(refresh=refresh)
+
+
+def job_etf_index(incremental_days=None, deadline=None, **_):
+    from . import lists
+    from .collectors import yf_daily
+    tick = list(dict.fromkeys(lists.ETFS + lists.INDEXES + lists.FX + lists.FUTURES))
+    if incremental_days:
+        start = (pd.Timestamp.today() - pd.Timedelta(days=incremental_days)).strftime("%Y-%m-%d")
+        yf_daily.collect("etf_index_daily", tick, start=start, tag=f"_incr_{time.strftime('%Y%m%d')}", deadline=deadline)
+    else:
+        yf_daily.collect("etf_index_daily", tick, deadline=deadline)
+
+
+def job_korea(deadline=None, incremental_days=None, **_):
+    from .collectors import korea
+    return korea.run(deadline=deadline, incremental_days=incremental_days)
+
+
+def job_crypto(incremental_days=None, deadline=None, **_):
+    from .collectors import crypto
+    return crypto.incremental(incremental_days, deadline) if incremental_days else crypto.run()
+
+
+def job_fred(deadline=None, **_):
+    from .collectors import macro
+    return macro.fred(deadline=deadline)
+
+
+def job_treasury(**_):
+    from .collectors import macro
+    return macro.treasury()
+
+
+def job_french(**_):
+    from .collectors import macro
+    return macro.french()
+
+
+def job_cboe(**_):
+    from .collectors import macro
+    return macro.cboe()
+
+
+def job_imports(**_):
+    from .collectors import imports
+    return imports.run()
+
+
+JOBS = {"us_master": job_us_master, "us_prices": job_us_prices, "sec": job_sec, "etf_index": job_etf_index, "korea": job_korea,
+        "crypto": job_crypto, "fred": job_fred, "treasury": job_treasury, "french": job_french, "cboe": job_cboe, "imports": job_imports}
+
+
+def run_job(name, **kw):
+    try:
+        res = JOBS[name](**kw)
+        return dict(res) if isinstance(res, dict) else {"status": "ok"}
+    except MissingUA as e:
+        log(f"{name}: {e}")
+        return {"status": "skipped", "detail": str(e)}
+    except StopStep as e:
+        log(f"{name}: 멈춤 — {e}")
+        return {"status": "stopped", "detail": str(e)}
+
+
+SEC_REFRESH_DAYS = 100
+
+
+def weekly(minutes=40, today=None):
+    """주간 증분: 새 주의 자료만 덧붙인다. 작업마다 격리(하나가 실패해도 다음은 돈다), 전체 시간 제한, 창고가 없으면 건너뜀."""
+    if not (os.environ.get(config.ENV_DIR) or config.DEFAULT_DIR) or not Path(os.environ.get(config.ENV_DIR) or config.DEFAULT_DIR).exists():
+        return {"status": "skipped", "detail": "창고 폴더가 없음 (처음 한 번 python -m data_warehouse collect 로 받기)"}
+    t0 = time.monotonic()
+    end = t0 + minutes * 60
+    plan = [("imports", {}), ("us_master", {}), ("us_prices", {"incremental_days": 14}), ("etf_index", {"incremental_days": 14}),
+            ("korea", {"incremental_days": 14}), ("crypto", {"incremental_days": 10}), ("fred", {}), ("treasury", {}), ("cboe", {}), ("french", {})]
+    results = {}
+    from .collectors import sec_bulk
+    if sec_bulk.stale_days() > SEC_REFRESH_DAYS or config.load_state("build_sec").get("active"):
+        plan.append(("sec", {"refresh": True}))               # 분기에 한 번쯤 SEC 일괄 파일을 새로 받아 바꿔 끼운다
+    for name, kw in plan:
+        if time.monotonic() > end:
+            results[name] = {"status": "skipped", "detail": "시간 제한"}
+            continue
+        try:
+            results[name] = run_job(name, deadline=end, **kw)
+        except Exception as e:  # noqa: BLE001 - 격리가 목적
+            results[name] = {"status": "failed", "detail": f"{type(e).__name__}: {config.scrub(str(e))[:120]}"}
+    try:
+        from . import catalog, derive
+        derive.no_data_tickers()
+        catalog.build(write_repo=False, samples=False)
+        derive.build_duckdb()
+    except Exception as e:  # noqa: BLE001
+        results["catalog"] = {"status": "failed", "detail": f"{type(e).__name__}"}
+    bad = [n for n, r in results.items() if r.get("status") == "failed"]
+    log("주간 창고 갱신: " + ", ".join(f"{n}={r.get('status')}" for n, r in results.items()))
+    return {"status": "failed" if len(bad) == len(results) else "ok", "results": results, "failed": bad}
