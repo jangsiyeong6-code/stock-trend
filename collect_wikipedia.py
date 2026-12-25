@@ -174,6 +174,177 @@ def build_map(get=http_get, universe_path=UNIVERSE):
     return {"universe": int(len(uni)), "matched": int(len(m)), "ok": int((m["quality"] == "ok").sum()), "weak": int((m["quality"] == "weak").sum())}
 
 
+# ---------------------------------------------------------------- 1b) 연결 넓히기 (map-extra)
+SPARQL_TICKER_ANY = """SELECT ?item ?ticker ?exLabel ?title ?end ?itemLabel WHERE {
+ ?item p:P414 ?st. ?st pq:P249 ?ticker.
+ OPTIONAL{?st ps:P414 ?ex} OPTIONAL{?st pq:P582 ?end}
+ ?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title.
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}"""
+SPARQL_TICKER_MAIN = """SELECT ?item ?ticker ?title ?itemLabel WHERE {
+ ?item wdt:P249 ?ticker. ?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title.
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}"""
+SPARQL_CIK = """SELECT ?item ?cik ?title ?itemLabel WHERE {
+ ?item wdt:P5531 ?cik. ?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title.
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}"""
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+DELISTED = DATA / "delisted_coverage.csv"
+SEARCH_MIN_SCORE = 0.6                                  # 문서 제목과 회사명의 단어 겹침 (검색으로 찾은 것은 더 엄격하게)
+NAME_NOISE = re.compile(r"\b(common stock|common shares?|ordinary shares?|class [a-z]|american depositary (shares|receipts)|ads|adr|"
+                        r"units?|warrants?|preferred|depositary|shares?|new)\b", re.I)
+
+
+def _wd_frame(bindings, kind):
+    rows = []
+    for b in bindings:
+        g = lambda k: b.get(k, {}).get("value")
+        rows.append({"qid": (g("item") or "").rsplit("/", 1)[-1], "ticker": g("ticker"), "exchange": exchange_class(g("exLabel") or ""),
+                     "title": g("title"), "ended": bool(g("end")), "cik": g("cik"), "wd_name": g("itemLabel")})
+    return pd.DataFrame(rows, columns=["qid", "ticker", "exchange", "title", "ended", "cik", "wd_name"])
+
+
+def fetch_wikidata_extra(get=http_get):
+    """(티커 후보 = 거래소 무관 + 본문 P249, CIK 후보) 두 표."""
+    out = []
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    for i, q in enumerate((SPARQL_TICKER_ANY, SPARQL_TICKER_MAIN, SPARQL_CIK)):
+        cp = CACHE_DIR / f"wikidata_extra_{i}.json"
+        if cp.exists() and time.time() - cp.stat().st_mtime < 86400:      # 하루 안에 받은 것은 다시 받지 않는다
+            status, body = 200, cp.read_bytes()
+        else:
+            status, body = get(WDQS + "?format=json&query=" + urllib.parse.quote(q), accept="application/sparql-results+json", timeout=300)
+            if status != 200:
+                raise FetchError(f"위키데이터 응답 {status}")
+            cp.write_bytes(body)
+        out.append(_wd_frame(json.loads(body)["results"]["bindings"], q[:20]))
+    tick = pd.concat(out[:2]).drop_duplicates(["qid", "ticker"])
+    return tick, out[2].drop_duplicates("qid")
+
+
+def clean_company_name(n):
+    n = NAME_NOISE.sub(" ", str(n))
+    n = re.sub(r"[,.]", " ", n)
+    return re.sub(r"\s+", " ", n).strip()
+
+
+def ticker_in_wikitext(sym, text):
+    """문서 머리말(상자 포함)에 '거래소: 티커' 꼴로 이 티커가 나오는지. {{NASDAQ|AAOI}}, Nasdaq: AAOI, NYSE: AAT 등."""
+    ex = r"(?:nasdaq|nyse(?: american| arca| mkt)?|amex|otcqx|otcqb|otc(?: markets)?|tsx|lse|asx|cboe)"
+    sym_re = re.escape(sym)
+    pats = [rf"\{{\{{\s*{ex}\s*\|\s*{sym_re}\s*[|}}]", rf"{ex}\W{{0,6}}\s*{sym_re}(?![A-Za-z0-9])", rf"\|\s*(?:traded_as|ticker)[^\n]*?(?<![A-Za-z0-9]){sym_re}(?![A-Za-z0-9])"]
+    return any(re.search(p, text, re.I) for p in pats)
+
+
+def search_candidates(name, get=http_get, limit=4):
+    """위키백과 검색 -> [(제목, 머리말 위키텍스트)] (검색 순서). 한 번의 요청으로 머리말까지 받는다."""
+    url = (WIKI_API + "?action=query&format=json&generator=search&gsrlimit=%d&gsrnamespace=0&gsrsearch=%s"
+           "&prop=revisions&rvprop=content&rvslots=main&rvsection=0" % (limit, urllib.parse.quote(name)))
+    status, body = get(url)
+    if status != 200:
+        return []
+    pages = json.loads(body).get("query", {}).get("pages", {})
+    out = []
+    for pg in sorted(pages.values(), key=lambda x: x.get("index", 99)):
+        rev = (pg.get("revisions") or [{}])[0]
+        out.append((pg["title"], rev.get("slots", {}).get("main", {}).get("*", "") or rev.get("*", "")))
+    return out
+
+
+def match_by_search(sym, name, get=http_get):
+    """회사명 검색 결과 중 제목이 회사명과 비슷하고(>= SEARCH_MIN_SCORE) 머리말에 이 티커가 있는 것 -> 연결(ok).
+    티커는 못 찾았지만 제목이 회사명과 거의 같으면(1.0) weak (분석에서 뺀다)."""
+    clean = clean_company_name(name)
+    if len(clean) < 3:
+        return None
+    best = None
+    for title, text in search_candidates(clean, get):
+        sc = name_score(clean, title)
+        if sc < SEARCH_MIN_SCORE or re.search(r"\(disambiguation\)|^List of", title):
+            continue
+        if text.lstrip().lower().startswith("#redirect"):
+            continue
+        has = ticker_in_wikitext(sym, text)
+        cand = {"symbol": sym, "title": title, "qid": "", "wd_name": "", "cik": "", "wd_exchange": "", "candidates": 1, "tier": 4,
+                "name_score": round(sc, 2), "quality": "ok" if has else "weak"}
+        if has:
+            return cand
+        if _norm_name(clean) == _norm_name(title) and best is None:
+            best = cand
+    return best
+
+
+def build_map_extra(get_wd=http_get, get_api=http_get, universe_path=UNIVERSE, log=print, sec_tickers=None, search=True):
+    """이미 연결된 종목은 그대로 두고, 못 찾은 종목(현재 유니버스 + 상장폐지 목록)을 단계적으로 더 찾아 map 파일에 덧붙인다.
+    단계: (3-a) 위키데이터 티커(거래소 무관) -> (3-b) CIK (SEC 티커표로 현재 종목, 상장폐지 목록은 CIK 직접) -> (4) 위키백과 검색 + 머리말 티커 확인.
+    tier 열: 0~2 기존(거래소 일치 순), 1/2 거래소 무관은 같은 표기, 3 = CIK, 4 = 검색."""
+    base = pd.read_csv(MAP_FILE, encoding="utf-8-sig") if MAP_FILE.exists() else pd.DataFrame()
+    have = set(base["symbol"]) if len(base) else set()
+    uni = pd.read_csv(universe_path, encoding="utf-8-sig")[["symbol", "name", "exchange"]]
+    dl = pd.read_csv(DELISTED, encoding="utf-8-sig")[["ticker", "name", "cik"]].rename(columns={"ticker": "symbol"}) if DELISTED.exists() else pd.DataFrame(columns=["symbol", "name", "cik"])
+    dl = dl[~dl["symbol"].isin(set(uni["symbol"]))].drop_duplicates("symbol")
+    dl["exchange"] = ""
+    todo = pd.concat([uni.assign(cik=pd.NA), dl[["symbol", "name", "exchange", "cik"]]], ignore_index=True)
+    todo = todo[~todo["symbol"].isin(have) & todo["symbol"].notna()].drop_duplicates("symbol")
+    log(f"못 찾은 종목 {len(todo)} (현재 {int(todo['symbol'].isin(set(uni['symbol'])).sum())}, 상장폐지 {int(todo['symbol'].isin(set(dl['symbol'])).sum())})")
+    tick, cikt = fetch_wikidata_extra(get_wd)
+    new = []
+    m3 = match_universe(todo[["symbol", "name", "exchange"]], tick)
+    if len(m3):
+        new.append(m3)
+    got = set(m3["symbol"]) if len(m3) else set()
+    # CIK
+    cikmap = {}
+    for r in todo.itertuples(index=False):
+        if pd.notna(r.cik):
+            cikmap[r.symbol] = str(int(float(r.cik)))
+    if sec_tickers is not None:
+        for sym, c in sec_tickers.items():
+            if sym in set(todo["symbol"]) and sym not in cikmap:
+                cikmap[sym] = str(int(c))
+    ck = cikt.dropna(subset=["cik"])
+    ck = ck[ck["cik"].astype(str).str.fullmatch(r"\d+")]                  # 위키데이터의 '값 모름' 자리표시(genid)는 뺀다
+    cw_by = {str(int(c)): g for c, g in ck.groupby("cik")} if len(ck) else {}
+    rows = []
+    for r in todo.itertuples(index=False):
+        if r.symbol in got or r.symbol not in cikmap or cikmap[r.symbol] not in cw_by:
+            continue
+        g = cw_by[cikmap[r.symbol]]
+        g = g.assign(score=[name_score(r.name, a + " " + b) for a, b in zip(g["wd_name"].fillna(""), g["title"].fillna(""))]).sort_values("score", ascending=False)
+        b = g.iloc[0]
+        rows.append({"symbol": r.symbol, "title": b["title"], "qid": b["qid"], "wd_name": b["wd_name"], "cik": b["cik"], "wd_exchange": "",
+                     "candidates": int(len(g)), "tier": 3, "name_score": round(float(b["score"]), 2), "quality": "ok" if b["score"] >= 0.34 else "weak"})
+    if rows:
+        new.append(pd.DataFrame(rows))
+        got |= {r["symbol"] for r in rows}
+    log(f"위키데이터(티커·CIK)로 {len(got)}개 더 찾음")
+    if search:
+        left = todo[~todo["symbol"].isin(got)]
+        rows, n = [], 0
+        for r in left.itertuples(index=False):
+            n += 1
+            try:
+                c = match_by_search(r.symbol, r.name, get_api)
+            except FetchError:
+                c = None
+            if c:
+                rows.append(c)
+            if n % 100 == 0:
+                log(f"  검색 {n}/{len(left)} (찾음 {len(rows)})")
+        if rows:
+            new.append(pd.DataFrame(rows))
+    add = pd.concat(new, ignore_index=True) if new else pd.DataFrame()
+    if len(add):
+        add = add.drop_duplicates("symbol")
+        out = pd.concat([base, add], ignore_index=True)[list(base.columns) if len(base) else list(add.columns)]
+        out.to_csv(MAP_FILE, index=False, encoding="utf-8-sig")
+    else:
+        out = base
+    return {"before": int(len(base)), "after": int(len(out)), "added": int(len(add)), "ok_after": int((out["quality"] == "ok").sum()),
+            "weak_after": int((out["quality"] == "weak").sum())}
+
+
 # ---------------------------------------------------------------- 2) 조회수
 def week_start(d):
     """일요일 시작 주 (저장소의 주 기준: pandas W-SAT 기간의 시작일)."""
@@ -346,6 +517,41 @@ def run_update(log=print, get=http_get, today=None, overlap_weeks=2, mapping=Non
             "last_week": str(w.index.max().date())}
 
 
+def run_fill(log=print, get=http_get, today=None, mapping=None, budget_seconds=None, clock=time.monotonic):
+    """주간 파일에 아직 없는 연결 종목(ok)의 2015-07 부터 전체 이력을 받아 새 열로 붙인다 (재개 가능: 받은 열은 건너뛴다).
+    시가총액 큰 종목부터, 100개마다 저장. 자료 없음(404)이면 건너뛴다."""
+    old = read_weekly()
+    if old.empty:
+        raise FetchError("처음 받기(fetch)가 아직 안 됨")
+    m = mapping if mapping is not None else pd.read_csv(MAP_FILE, encoding="utf-8-sig")
+    m = m[(m["quality"] == "ok") & ~m["symbol"].isin(old.columns)]
+    m = m.assign(cap=m["symbol"].map(market_caps())).sort_values("cap", ascending=False, na_position="last")
+    last = last_complete_saturday(today)
+    first = pd.Timestamp("2015-07-05")
+    t0, done, nodata, w, batch = clock(), 0, 0, old.copy(), 0
+    for sym, title in zip(m["symbol"], m["title"]):
+        if budget_seconds and clock() - t0 > budget_seconds:
+            break
+        try:
+            d = fetch_article(title, first.strftime("%Y%m%d"), last.strftime("%Y%m%d"), get)
+        except FetchError:
+            continue
+        if d.empty:
+            nodata += 1
+            continue
+        wk = to_weekly(d, first, last)
+        w = w.reindex(w.index.union(wk.index))
+        w[sym] = wk.reindex(w.index).to_numpy()
+        done += 1
+        batch += 1
+        if batch >= 100:
+            w = save_weekly(w)
+            batch = 0
+            log(f"  {done}/{len(m)} (자료 없음 {nodata}, 재시도 {STATS['retries']}회)")
+    w = save_weekly(w)
+    return {"added_symbols": done, "no_data": nodata, "remaining": int(len(m)) - done - nodata, "symbols": int(w.shape[1]), "weeks": int(w.shape[0])}
+
+
 # ---------------------------------------------------------------- 3) 급증
 def scale_0_100(s):
     """구글 트렌드처럼 기간 안 최댓값을 100 으로 맞춘다 (급증 규칙의 '기준선 5' 가 같은 눈금에서 쓰이도록)."""
@@ -376,12 +582,24 @@ def run_spikes():
     return {"spike_weeks": int(len(sp)), "symbols": int(sp["종목"].nunique())}
 
 
+def map_extra_cli():
+    sec = None
+    try:
+        import fill_missing_news as fmn
+        raw = fmn.fetch("https://www.sec.gov/files/company_tickers.json")
+        if raw:
+            sec = {v["ticker"]: v["cik_str"] for v in json.loads(raw).values()}
+    except Exception:  # noqa: BLE001  (SEC 표가 없어도 위키데이터 티커·검색 단계는 돈다)
+        sec = None
+    return build_map_extra(sec_tickers=sec)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["map", "fetch", "update", "spikes"])
+    ap.add_argument("cmd", choices=["map", "map-extra", "fetch", "update", "spikes", "fill"])
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    fn = {"map": build_map, "fetch": run_fetch, "update": run_update, "spikes": run_spikes}[a.cmd]
+    fn = {"map": build_map, "map-extra": map_extra_cli, "fill": run_fill, "fetch": run_fetch, "update": run_update, "spikes": run_spikes}[a.cmd]
     print(json.dumps(fn(), ensure_ascii=False, indent=1))
     return 0
 

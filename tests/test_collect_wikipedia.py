@@ -196,3 +196,51 @@ class SpikeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExtraMappingTest(unittest.TestCase):
+    def test_ticker_in_wikitext(self):
+        self.assertTrue(cw.ticker_in_wikitext("AAOI", "| traded_as = {{NASDAQ|AAOI}}"))
+        self.assertTrue(cw.ticker_in_wikitext("AAT", "| traded_as = [[NYSE]]: AAT"))
+        self.assertTrue(cw.ticker_in_wikitext("ABC", "Nasdaq: ABC, S&P 500 component"))
+        self.assertFalse(cw.ticker_in_wikitext("AA", "{{NASDAQ|AAPL}}"))          # 앞부분만 같은 다른 티커는 안 됨
+        self.assertFalse(cw.ticker_in_wikitext("ZZ", "no listing here"))
+
+    def test_clean_company_name(self):
+        self.assertEqual(cw.clean_company_name("Applied Optoelectronics, Inc. Common Stock"), "Applied Optoelectronics Inc")
+
+    def _api(self, pages):
+        body = json.dumps({"query": {"pages": {str(i): {"title": t, "index": i + 1, "revisions": [{"slots": {"main": {"*": txt}}}]}
+                                               for i, (t, txt) in enumerate(pages)}}}).encode()
+        return lambda url, **k: (200, body)
+
+    def test_search_match_needs_name_and_ticker(self):
+        ok = cw.match_by_search("AAT", "American Assets Trust, Inc. Common Stock",
+                                self._api([("American Assets Trust", "{{Infobox company|traded_as={{NYSE|AAT}}}}")]))
+        self.assertEqual((ok["title"], ok["quality"], ok["tier"]), ("American Assets Trust", "ok", 4))
+        # 이름이 다른 문서는 티커가 있어도 채택하지 않는다
+        self.assertIsNone(cw.match_by_search("AAT", "American Assets Trust", self._api([("Fort Bend County", "NYSE: AAT")])))
+        # 이름은 같은데 머리말에 티커가 없으면 weak (분석에서 뺀다)
+        weak = cw.match_by_search("AAT", "American Assets Trust", self._api([("American Assets Trust", "A company.")]))
+        self.assertEqual(weak["quality"], "weak")
+        # 이름이 일부만 겹치고 티커도 없으면 연결 안 함
+        self.assertIsNone(cw.match_by_search("AAT", "American Assets Trust", self._api([("American Assets", "A company.")])))
+
+    def test_fill_adds_only_missing_symbols(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            weeks = pd.date_range("2015-07-05", periods=3, freq="7D")
+            old = pd.DataFrame({"OLD": [1, 2, 3]}, index=weeks)
+            old.index.name = "week"
+            old.to_csv(d / "w.csv.gz", compression="gzip")
+            mapping = pd.DataFrame({"symbol": ["OLD", "NEW", "BAD"], "title": ["Old", "New", "Bad"], "quality": ["ok", "ok", "weak"]})
+
+            def get(url, **k):
+                return 200, json.dumps({"items": [{"timestamp": (pd.Timestamp("2015-07-05") + pd.Timedelta(days=i)).strftime("%Y%m%d") + "00", "views": 10}
+                                                  for i in range(21)]}).encode()
+            with mock.patch.object(cw, "WEEKLY_FILE", d / "w.csv.gz"), mock.patch.object(cw, "CACHE_DIR", d / "cache"):
+                r = cw.run_fill(log=lambda *_: None, get=get, today="2015-07-27", mapping=mapping)
+                self.assertEqual(r["added_symbols"], 1)
+                w = cw.read_weekly()
+            self.assertEqual(list(w.columns), ["OLD", "NEW"])
+            self.assertEqual(w["NEW"].tolist(), [70, 70, 70])
