@@ -15,6 +15,7 @@
 홀드아웃(2022-01-01 이후)은 select 단계에서 읽지 않는다: 2022 전에 결과가 끝난 행만 쓴다.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -216,12 +217,13 @@ def metrics(y, p, w, weeks):
     rows, ece = bdr.deciles(p, y, w)
     ll = float(-(w * (y * np.log(np.clip(p, 1e-9, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-9, 1)))).sum() / w.sum())
     yrs = pd.DatetimeIndex(weeks).year
-    per = {}
+    per, years = {}, {}
     for yr in sorted(set(yrs)):
         s = yrs == yr
         if w[s].sum() > 200:
             per[int(yr)] = float(bdr.deciles(p[s], y[s], w[s])[1])
-    return {"n": float(w.sum()), "pred": float((w * p).sum() / w.sum()), "actual": float((w * y).sum() / w.sum()), "logloss": ll, "brier": dmz.brier(y, p, w),
+            years[int(yr)] = {"n": float(w[s].sum()), "pred": float((w[s] * p[s]).sum() / w[s].sum()), "actual": float((w[s] * y[s]).sum() / w[s].sum())}
+    return {"years": years, "n": float(w.sum()), "pred": float((w * p).sum() / w.sum()), "actual": float((w * y).sum() / w.sum()), "logloss": ll, "brier": dmz.brier(y, p, w),
             "auc": dmz.auc(y, p, w), "ece": ece, "year_ece": per, "worst_year_ece": max(per.values()) if per else float("nan"), "deciles": rows}
 
 
@@ -257,6 +259,44 @@ def select():
     print({h: v["chosen"] for h, v in lock["horizons"].items()})
 
 
+SHIP_HORIZONS = (12, 26)            # 홀드아웃에서 보정 오차(ECE)·최악 연도 ECE 가 둘 다 좋아진 목표 (docs/DROP_RECALIBRATION.md 의 2차 절)
+
+
+def ship():
+    """채택한 목표(12주·6개월)를 지금까지 끝난 모든 행으로 다시 맞춰 data/drop_model.json 에 넣고, 예측 성적(scorecard)의 해당 목표를 홀드아웃 기록으로 바꾼다."""
+    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    res = json.loads(RESULT.read_text(encoding="utf-8"))
+    panel = build_panel()
+    model = dm.load_model()
+    card = dm.load_scorecard()
+    for h in SHIP_HORIZONS:
+        df, wsyn = panel[h]
+        name = lock["horizons"][str(h)]["chosen"]
+        spec = CANDIDATES[name]
+        predict, info = fit_candidate(df, spec, wsyn)
+        sp = model["horizons"][str(h)]
+        sp.setdefault("part2_before_refit", sp["part2"])
+        sp.setdefault("recalibration_before_refit", sp["recalibration"])
+        sp["part2"] = {"full": info["model"], "no_credit": info["model"]}
+        sp["regime_features"] = list(spec["regime"])
+        sp["recalibration"] = {"a": info["a"], "b": 1.0, "fit_rows": int(len(df)), "fit": f"그때 종목 목록 재학습({name}) 후 절편만, 지금까지 끝난 모든 행"}
+        sp["n_stock_rows"] = int(len(df))
+        ho = res["horizons"][str(h)][name]["그때 목록"]
+        old = card["targets"][str(h)]
+        rows = [{"건수": int(round(x["건수"])), "예측 평균": x["예측 평균"], "실제 비율": x["실제 비율"]} for x in ho["deciles"]]
+        card["targets"][str(h)] = {"건수": int(sum(x["건수"] for x in rows)), "예측 평균": ho["pred"], "실제 비율": ho["actual"], "Brier": ho["brier"], "ECE": ho["ece"], "구간": rows,
+                                   "연도별": [{"연도": int(y), "건수": int(round(v["n"])), "예측 평균": v["pred"], "실제 비율": v["actual"]} for y, v in ho["years"].items()],
+                                   "종목 수": res["horizons"][str(h)][name]["tickers"], "끝": old["끝"]}
+        card["check"][str(h)]["재학습"] = {"채택": name, "이전 모델(PR #31)": {k: res["horizons"][str(h)]["SHIPREF"]["그때 목록"][k] for k in ("n", "pred", "actual", "brier", "auc", "ece", "worst_year_ece")},
+                                            "새 모델": {k: ho[k] for k in ("n", "pred", "actual", "brier", "auc", "ece", "worst_year_ece")}}
+        sp["base_rate"] = round(ho["pred"], 3)
+        if h in dm.RANGE_ONLY:
+            sp["range_half"] = round(math.ceil(max(0.04, ho["worst_year_ece"]) * 100) / 100, 2)
+    dm.MODEL_PATH.write_text(json.dumps(model, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+    dm.SCORECARD_PATH.write_text(json.dumps(card, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+    print("shipped", SHIP_HORIZONS)
+
+
 def evaluate():
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     panel = build_panel()
@@ -272,6 +312,7 @@ def evaluate():
             p = predict(df)
             y, pp, w, wk = pit_eval_arrays(df, p, wsyn, te)
             res[name] = {"그때 목록": metrics(y, pp, w, wk)}
+            res[name]["tickers"] = int(df.loc[te & df["inC"].to_numpy(), "ticker"].nunique())
             mA = te & df["inA"].to_numpy()
             yA, pA = df["y"].to_numpy(float)[mA], p[mA]
             res[name]["오늘 목록"] = metrics(yA, pA, np.ones(len(yA)), df["week"].to_numpy()[mA])
@@ -282,4 +323,4 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    {"select": select, "evaluate": evaluate, "panel": lambda: build_panel(True)}[sys.argv[1]]()
+    {"select": select, "evaluate": evaluate, "ship": ship, "panel": lambda: build_panel(True)}[sys.argv[1]]()

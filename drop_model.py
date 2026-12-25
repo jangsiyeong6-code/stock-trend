@@ -154,6 +154,8 @@ def drop_probabilities(model, market, stock):
         spec = model["horizons"][str(h)]
         p_mkt = float(predict_logit(spec["part1"][variant], [[market[c] for c in feats]])[0])
         X = stock_matrix([float(logit(p_mkt))], {k: [v] for k, v in stock.items()})
+        if spec.get("regime_features"):                                    # 그때 종목 목록으로 다시 맞춘 목표: 시장 국면 특성이 2단계에 직접 들어간다
+            X = np.column_stack([X, [[market[c] for c in spec["regime_features"]]]])
         p_raw = float(predict_logit(spec["part2"][variant], X)[0])
         p = recalibrate(p_raw, spec.get("recalibration"))
         out[h] = {"p": p, "p_raw": p_raw, "p_market": p_mkt, "average": spec["base_rate"], "drop": spec["drop"], "mkt_cut": spec["mkt_cut"],
@@ -233,7 +235,7 @@ ACCURACY_LINE = ("2017년 12월부터 '그때 시가총액 3억 달러 이상이
                  "1주·1개월·12주 확률은 실제와 평균 1–2%p 차이였고 하락장이던 2022년에는 실제보다 3–5%p 낮게 나왔습니다. "
                  "확률이 높다고 한 경우에는 실제가 더 높은 편이었습니다. 과거 통계일 뿐 앞으로를 약속하지 않습니다.")
 SMALL_NOTE = "작은 종목은 같은 방식으로 맞춰 본 오차가 더 클 수 있어 숫자를 더 느슨하게 보세요."
-RANGE_NOTE = "6개월 확률은 오차가 더 커서(평균 2–4%p, 하락장이던 2022년에는 10%p) 구간으로만 보여줍니다."
+RANGE_NOTE = "6개월 확률은 오차가 더 커서(평균 3%p, 하락장이던 2022년에는 8%p) 구간으로만 보여줍니다."
 
 
 def comparison_text(p, average):

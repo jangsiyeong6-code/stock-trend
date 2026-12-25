@@ -91,7 +91,8 @@ def test_stored_model_shape(model):
     assert set(model["horizons"]) == {"1", "4", "12", "26"}
     for spec in model["horizons"].values():
         assert len(spec["part1"]["full"]["w"]) == 1 + 5 and len(spec["part1"]["no_credit"]["w"]) == 1 + 4
-        assert len(spec["part2"]["full"]["w"]) == len(spec["part2"]["no_credit"]["w"]) == 1 + 9
+        extra = len(spec.get("regime_features", []))                      # 12주·6개월: 시장 국면 특성이 2단계에 직접 들어간다
+        assert len(spec["part2"]["full"]["w"]) == len(spec["part2"]["no_credit"]["w"]) == 1 + 9 + extra
         assert 0.05 < spec["base_rate"] < 0.4
 
 
@@ -122,7 +123,7 @@ def test_text_helpers():
 
 def test_stored_scorecard_is_point_in_time_holdout_build():
     card = dm.load_scorecard()
-    expected_ece = {"1": 0.0119, "4": 0.0216, "12": 0.0321, "26": 0.0427}       # 그때 시가총액 3억 달러 이상 종목(낙오·폐지 포함), 2022+ 바깥 표본, 보정 후
+    expected_ece = {"1": 0.0119, "4": 0.0216, "12": 0.0210, "26": 0.0301}       # 그때 시가총액 3억 달러 이상 종목(낙오·폐지 포함), 2022+ 바깥 표본, 보정 후
     for h, t in card["targets"].items():
         assert t["ECE"] == pytest.approx(expected_ece[h], abs=0.001)
         assert sum(r["건수"] for r in t["구간"]) == t["건수"]
@@ -197,3 +198,20 @@ def test_scorecard_page_loads_with_all_four_targets():
     assert not page.exception
     assert len(page.metric) == 12 and len(page.dataframe) == 8
     assert "상승" not in " ".join(m.value for m in page.markdown)
+
+
+def test_refit_horizons_use_regime_features(model):
+    for h in ("12", "26"):
+        assert model["horizons"][h]["regime_features"] == ["spy_tr", "spy_dd", "spy13", "vix_l"]
+        assert model["horizons"][h]["recalibration"]["b"] == 1.0 and "part2_before_refit" in model["horizons"][h]
+    for h in ("1", "4"):
+        assert "regime_features" not in model["horizons"][h]
+
+
+def test_regime_features_change_the_answer(model):
+    stock = {"lvol": -3.5, "ivol": -4.0, "beta": 1.0, "max4": 0.03, "low52": 0.4, "mom": 0.1}
+    calm = {"vix_l": np.log(13), "credit": None, "spy_tr": 0.05, "spy_dd": -0.01, "spy13": 0.06}
+    bear = {"vix_l": np.log(30), "credit": None, "spy_tr": -0.10, "spy_dd": -0.20, "spy13": -0.15}
+    a, b = dm.drop_probabilities(model, calm, stock), dm.drop_probabilities(model, bear, stock)
+    for h in (12, 26):
+        assert 0 < a[h]["p"] < b[h]["p"] < 1
