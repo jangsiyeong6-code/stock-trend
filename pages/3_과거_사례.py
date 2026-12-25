@@ -3,6 +3,7 @@ from datetime import date
 
 import pandas as pd
 import streamlit as st
+from md_text import no_strike
 
 from analysis import DATA_DIR, TICKERS, analyze, final_sessions, load_news_returns, load_prices
 
@@ -56,7 +57,7 @@ if not extra:
         with st.spinner('과거 주가를 확인하고 있습니다.'):
             returns, price_checked = historical_returns(start, tickers)
     except Exception as exc:
-        st.error(f'주가 또는 검색량 자료를 읽지 못했습니다. {exc}')
+        st.error(no_strike(f'주가 또는 검색량 자료를 읽지 못했습니다. {exc}'))
         st.stop()
     selected = selected.merge(returns, on=KEY, how='left', validate='one_to_one')
 matched = selected[selected['end_session'] < pd.Timestamp(cutoff)]

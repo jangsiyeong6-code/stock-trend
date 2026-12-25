@@ -178,7 +178,7 @@ def situation_summary(bars, current, brief, history=None):
         high, low = bars["High"].max(), bars["Low"].min()
         position = (last - low) / (high - low) if high > low else 0.5
         where = "고점권" if position >= 0.8 else "저점권" if position <= 0.2 else "중간 구간"
-        sections.append(("가격 흐름", ". ".join([", ".join(parts), f"조회 구간 고가 ${high:,.2f}~저가 ${low:,.2f} 중 {where}({position * 100:.0f}%)에 있습니다"]) + "."))
+        sections.append(("가격 흐름", ". ".join([", ".join(parts), f"조회 구간 고가 ${high:,.2f}, 저가 ${low:,.2f} 사이에서 {where}({position * 100:.0f}%)에 있습니다"]) + "."))
     if volume is not None and volume.notna().sum() >= 6:
         recent, base = volume.iloc[-1], volume.iloc[:-1].tail(20).mean()
         if base > 0:

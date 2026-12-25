@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 import analysis
+from md_text import no_strike
 from import_trends import snapshot_path
 from refresh_status import recent_refreshes
 from refresh_news import COMPANIES
@@ -26,12 +27,12 @@ root = snapshot_path()
 try:
     refresh_events = recent_refreshes(root)
 except (OSError, ValueError) as exc:
-    st.warning(f"갱신 기록을 읽지 못했습니다. {exc}")
+    st.warning(no_strike(f"갱신 기록을 읽지 못했습니다. {exc}"))
 else:
     if refresh_events:
         latest = refresh_events[0]
         if latest["status"] == "실패":
-            st.warning(f"최근 갱신 실패 · {latest['operation']} · {latest['ticker']} · {latest['detail']}")
+            st.warning(no_strike(f"최근 갱신 실패 · {latest['operation']} · {latest['ticker']} · {latest['detail']}"))
         with st.expander("최근 갱신 기록 (UTC)"):
             frame = pd.DataFrame(refresh_events).rename(columns={
                 "time_utc": "기록 시각", "operation": "자료", "ticker": "종목", "status": "상태", "detail": "상세",
@@ -43,7 +44,7 @@ for folder in (root / "trends").glob("*"):
     if folder.is_dir() and re.fullmatch(r"[A-Z][A-Z0-9.-]{0,9}", folder.name):
         missing = [name for name in ("provenance.json", "original.csv") if not (folder / name).is_file()]
         if missing:
-            st.warning(f"{folder.name} 가져온 자료의 파일 누락 · {', '.join(missing)}")
+            st.warning(no_strike(f"{folder.name} 가져온 자료의 파일 누락 · {', '.join(missing)}"))
         else:
             imports[folder.name] = folder
 options = ["가져온 Google Trends", "저장소의 기존 30종목"] if imports else ["저장소의 기존 30종목"]
@@ -63,7 +64,7 @@ try:
         downloaded = None
     weekly = observed_search(search, cutoff, downloaded)
 except (OSError, ValueError, KeyError) as exc:
-    st.error(f"검색량 자료를 읽지 못했습니다. {exc}")
+    st.error(no_strike(f"검색량 자료를 읽지 못했습니다. {exc}"))
     st.stop()
 eligible = weekly.dropna(subset=["search", "baseline"])
 if eligible.empty:
@@ -81,7 +82,7 @@ st.markdown("[출처: 미국 법무부 뉴스 API](https://www.justice.gov/devel
 try:
     feed, items = news_for_week(root, ticker, week, cutoff)
 except (OSError, ValueError, KeyError) as exc:
-    st.error(f"보도자료를 읽지 못했습니다. {exc}")
+    st.error(no_strike(f"보도자료를 읽지 못했습니다. {exc}"))
 else:
     if feed is None:
         if ticker in COMPANIES:
@@ -111,7 +112,7 @@ try:
         prices, price_checked = prices_for(ticker, events.index.min().date().isoformat(), exclusive.isoformat())
         results = analysis.next_week_performance(events.index, prices, ticker, as_of=as_of)
 except Exception as exc:
-    st.error(f"과거 종가를 확인하지 못했습니다. {exc}")
+    st.error(no_strike(f"과거 종가를 확인하지 못했습니다. {exc}"))
     st.stop()
 comparable = results.dropna(subset=["excess"])
 n = len(comparable)

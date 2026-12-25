@@ -113,11 +113,11 @@ def test_probabilities_sane_and_respond_to_stress(model):
 
 def test_text_helpers():
     assert dm.percent(0.123) == "12%"
-    assert dm.range_text(0.20, 0.07) == "15~25%" and dm.range_text(0.01, 0.07) == "0~10%"
+    assert dm.range_text(0.20, 0.07) == "15–25%" and dm.range_text(0.01, 0.07) == "0–10%"
     assert dm.comparison_text(0.30, 0.19) == "평균보다 높습니다" and dm.comparison_text(0.19, 0.19) == "평균과 비슷합니다"
     assert dm.comparison_text(0.10, 0.19) == "평균보다 낮습니다"
     assert "±3.5%" in dm.move_line(0.0345, 0.05) and "3% 미만" in dm.move_line(0.0345, 0.01)
-    assert "2~4%p" in dm.ACCURACY_LINE and "약속하지 않습니다" in dm.ACCURACY_LINE
+    assert "2–4%p" in dm.ACCURACY_LINE and "약속하지 않습니다" in dm.ACCURACY_LINE
 
 
 def test_stored_scorecard_matches_wide_universe_build():
@@ -139,7 +139,7 @@ def test_cards_show_four_targets_with_average_and_range_for_six_months():
     for h in dm.HORIZONS:
         assert dm.LABELS[h] + " 떨어질 확률" in html
     assert html.count("전체 평균 19%") == 4
-    assert "~" in html.split("6개월")[1] and "<div class=\"num\">10%</div>" not in html.split("6개월")[1]
+    assert "–" in html.split("6개월")[1] and "<div class=\"num\">10%</div>" not in html.split("6개월")[1]
     assert "상승" not in html
 
 

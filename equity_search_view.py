@@ -18,6 +18,7 @@ from equity_market import lookup_equity
 from equity_search import ListingUnavailable, company_key, find_listings, google_links
 from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, deduplicate, lookup_filings
 from official_news_view import news_table, recent_by_source, show_comparison
+from md_text import no_strike
 import ui_style
 
 
@@ -77,7 +78,7 @@ def render():
 
     with st.container(key="stock_search_results"):
         if "equity_error" in state:
-            st.error(state.equity_error)
+            st.error(no_strike(state.equity_error))
             return
 
         if len(candidates) > 1:
@@ -113,7 +114,7 @@ def show_equity(listing, result):
     show_header(listing, bars, price_error, stats)
 
     if price_error:
-        st.warning(f"Yahoo Finance 가격 조회 실패 ({price_error})")
+        st.warning(no_strike(f"Yahoo Finance 가격 조회 실패 ({price_error})"))
     elif bars.empty:
         st.info("조회 범위에 표시 가능한 정규장 일봉 종가가 없습니다.")
     else:
@@ -177,8 +178,8 @@ def price_text(value):
 
 
 def html_text(text):
-    # `$` is escaped too so a pair of prices is never read as inline math.
-    return html.escape(str(text)).replace("$", "&#36;")
+    # `$` and `~` are escaped too so prices are never read as inline math nor ranges as strikethrough.
+    return html.escape(str(text)).replace("$", "&#36;").replace("~", "&#126;")
 
 
 def summary_html(sections, news_count):
@@ -284,7 +285,7 @@ def show_drop_probability(symbol):
         st.subheader("크게 떨어질 확률")
         result, reason = drop_result(symbol)
         if result is None:
-            st.info(f"지금 계산할 수 없어요 ({reason}). 잠시 뒤 다시 검색해 주세요.")
+            st.info(no_strike(f"지금 계산할 수 없어요 ({reason}). 잠시 뒤 다시 검색해 주세요."))
             return
         st.markdown(drop_cards_html(result), unsafe_allow_html=True)
         st.markdown(drop_model.move_line(result["usual_move"], result["week_move"]))
@@ -436,8 +437,8 @@ def show_news(items, empty_message):
         return
     lines = []
     for item in items:
-        source = re.sub(r"([\\\[\]_*<>`$])", r"\\\1", item.source)
-        event = re.sub(r"([\\\[\]_*<>`$])", r"\\\1", item.text)
+        source = escape_markdown(item.source)
+        event = escape_markdown(item.text)
         url = quote(item.url, safe=":/?#@!$&'+,;=%-._~[]")
         lines.append(f"- {event}  \n  :gray[{item.kind} · {item.day} ·] [{source}]({url})")
     st.markdown("\n".join(lines))
@@ -507,7 +508,7 @@ def daily_chart(bars):
 def show_source_status(source):
     message = f"{source.source} · {source.status} · {source.detail}"
     if source.status in {"실패", "일부 확인"}:
-        st.warning(message)
+        st.warning(no_strike(message))
 
 
 def resolve_sec():

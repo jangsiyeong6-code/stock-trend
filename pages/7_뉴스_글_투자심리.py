@@ -3,6 +3,7 @@ import json
 
 import pandas as pd
 import streamlit as st
+from md_text import no_strike
 
 from analysis import DATA_DIR, load_news_returns
 from import_trends import snapshot_path
@@ -53,7 +54,7 @@ if mode == "미국 법무부 자료":
     try:
         feed = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        st.error(f"법무부 자료를 읽지 못했습니다. {exc}")
+        st.error(no_strike(f"법무부 자료를 읽지 못했습니다. {exc}"))
         st.stop()
     st.markdown("[미국 법무부 뉴스 API](https://www.justice.gov/developer) · 제목에 Apple Inc.가 명시된 보도자료·공식 블로그")
     if feed["items"]:
