@@ -4,3 +4,5 @@ streamlit
 yfinance>=1.8
 exchange-calendars>=4.13
 beautifulsoup4
+pyarrow
+duckdb
