@@ -88,6 +88,71 @@ class QuarterizeTest(unittest.TestCase):
         self.assertEqual((rows[0]["ni"], rows[0]["assets"], rows[0]["avail"]), (10, 100, "2023-05-03"))
 
 
+class CoverageTest(unittest.TestCase):
+    def test_pretax_flow_and_fallback_concepts_are_collected(self):
+        d = {"facts": {"us-gaap": {
+            "NetIncomeLoss": {"units": {"USD": [fact("2023-01-01", "2023-03-31", 10, "2023-05-01")]}},
+            "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": {"units": {"USD": [fact("2023-01-01", "2023-03-31", 14, "2023-05-01")]}},
+            "LiabilitiesAndStockholdersEquity": {"units": {"USD": [{"end": "2023-03-31", "val": 500, "filed": "2023-05-03"}]}},
+            "PartnersCapital": {"units": {"USD": [{"end": "2023-03-31", "val": 200, "filed": "2023-05-03"}]}}}}}
+        r = c.company_rows("A", d)[0]
+        self.assertEqual((r["pretax"], r["assets"], r["equity"]), (14, 500, 200))          # 세전이익, 자산(총자산 태그가 없으면 부채+자본), 조합 자본
+
+    def test_xbrl_kind_and_forms(self):
+        self.assertEqual(c.xbrl_kind({"facts": {"us-gaap": {"Assets": {}}}}), "us-gaap")
+        self.assertEqual(c.xbrl_kind({"facts": {"ifrs-full": {"Assets": {}}, "dei": {}}}), "ifrs-full")
+        self.assertEqual(c.xbrl_kind({"facts": {"dei": {}}}), "no-xbrl")
+        d = {"facts": {"ifrs-full": {"Assets": {"units": {"EUR": [{"form": "20-F", "filed": "2024-03-01"}, {"form": "6-K", "filed": "2024-06-01"}]}}}}}
+        self.assertEqual(c.latest_forms(d), "6-K|20-F")                               # 최근 접수 순
+
+    def test_share_rows_prefer_cover_page_then_balance_sheet(self):
+        cover = {"dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+            {"end": "2024-02-01", "val": 100, "filed": "2024-02-20"}, {"end": "2024-02-01", "val": 101, "filed": "2024-09-01"}]}}},
+            "us-gaap": {"CommonStockSharesOutstanding": {"units": {"shares": [{"end": "2023-12-31", "val": 7, "filed": "2024-02-20"}]}}}}
+        r = c.share_rows({"facts": cover})
+        self.assertEqual(r, [("2024-02-01", 100, "2024-02-20")])                       # 먼저 접수된 값, 공개 가능일 = max(날짜+14일, 접수일)
+        bs = c.share_rows({"facts": {"us-gaap": cover["us-gaap"]}})
+        self.assertEqual(bs[0][:2], ("2023-12-31", 7))
+        self.assertEqual(c.share_rows({"facts": {}}), [])
+
+    def test_cik_map_uses_exchange_file_and_submissions_when_missing(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(c.base, "load_universe", return_value={"AAA": "AAA", "BBB": "BBB", "CCC": "CCC", "BRK-B": "BRK.B"}):
+            p = Path(d) / "company_tickers.json"
+            p.write_text(json.dumps({"0": {"cik_str": 1, "ticker": "AAA"}, "1": {"cik_str": 4, "ticker": "BRK-B"}}), encoding="utf-8")
+            (Path(d) / "company_tickers_exchange.json").write_text(json.dumps({"fields": ["cik", "name", "ticker", "exchange"], "data": [[2, "b", "BBB", "NYSE"], [9, "x", "AAA", "NYSE"]]}), encoding="utf-8")
+            m, src = c.cik_map(p, {"CCC": {3}, "AAA": {8}}, with_source=True)
+            self.assertEqual(m, {1: ["AAA"], 2: ["BBB"], 3: ["CCC"], 4: ["BRK.B"]})
+            self.assertEqual(src, {"AAA": "company_tickers", "BBB": "exchange", "CCC": "submissions", "BRK.B": "company_tickers"})   # 먼저 나온 표가 이긴다
+
+
+class SuccessorTest(unittest.TestCase):
+    def test_name_key_ignores_corporate_suffixes(self):
+        self.assertEqual(c.name_key("Sysco Holdings Corp"), c.name_key("SYSCO CORP"))
+        self.assertNotEqual(c.name_key("Sysco Corp"), c.name_key("Cisco Systems Inc"))
+
+    def test_successor_only_when_exactly_one_us_gaap_match(self):
+        names = {1: "Acme Holdings Corp", 2: "Acme Corporation", 3: "Acme Inc", 4: "Other Co"}
+        gaap, none = {"facts": {"us-gaap": {"Assets": {}}}}, {"facts": {}}
+        z = {2: lambda: gaap, 3: lambda: none, 4: lambda: gaap}
+        self.assertEqual(c.successor_cik(1, names, {}, z), 2)                         # 같은 이름 중 재무(us-gaap)가 있는 하나
+        z2 = {2: lambda: gaap, 3: lambda: gaap}
+        self.assertIsNone(c.successor_cik(1, names, {}, z2))                          # 둘 이상이면 고르지 않는다
+        self.assertIsNone(c.successor_cik(4, names, {}, z))
+
+    def test_submission_forms_most_recent_first_and_missing_file(self):
+        import io
+        import json
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("CIK0000000007.json", json.dumps({"filings": {"recent": {"form": ["6-K", "6-K", "40-F", "F-10"]}}}))
+        with zipfile.ZipFile(buf) as z:
+            self.assertEqual(c.submission_forms(z, 7), "6-K|40-F|F-10")
+            self.assertEqual(c.submission_forms(z, 8), "")
+
+
 class MarketParseTest(unittest.TestCase):
     def test_vix_and_put_call(self):
         v = c.read_cboe_vix("DATE,OPEN,HIGH,LOW,CLOSE\n01/04/2011,1,1,1,16.5\n01/05/2011,1,1,1,15.5\n")

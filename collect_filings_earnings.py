@@ -19,6 +19,7 @@ import argparse
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -36,6 +37,7 @@ CACHE = ROOT / "research" / "cache" / "c"
 SUBM_URL = "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip"
 FACTS_URL = "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip"
 CIK_URL = base.TICKERS_URL
+CIK_EXCH_URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 CBOE_VIX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{n}_History.csv"
 CBOE_PC = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/{n}.csv"
 CFTC_URL = "https://www.cftc.gov/files/dea/history/fut_fin_txt_{y}.zip"
@@ -56,12 +58,18 @@ FLOWS = {"eps": ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "
          "cfo": ["NetCashProvidedByUsedInOperatingActivities"],
          "opinc": ["OperatingIncomeLoss"],
          "intexp": ["InterestExpense", "InterestExpenseDebt", "InterestAndDebtExpense"],
-         "dsh": ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"]}
-STOCKS = {"assets": ["Assets"], "liab": ["Liabilities"], "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
+         "dsh": ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"],
+         # 세전 이익: 영업이익(opinc)을 따로 공시하지 않는 회사(은행·보험·리츠·많은 제조업)의 이익 대용 (실패 위험 Altman Z 의 EBIT 대용)
+         "pretax": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+                    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]}
+STOCKS = {"assets": ["Assets", "LiabilitiesAndStockholdersEquity"], "liab": ["Liabilities"],
+          "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "PartnersCapital", "MembersEquity"],
           "ca": ["AssetsCurrent"], "cl": ["LiabilitiesCurrent"], "ltd": ["LongTermDebtNoncurrent", "LongTermDebt"],
           "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
-          "re": ["RetainedEarningsAccumulatedDeficit"]}
+          "re": ["RetainedEarningsAccumulatedDeficit", "DevelopmentStageEnterpriseDeficitAccumulatedDuringDevelopmentStage"]}
 SPEC_COLS = ["ticker", "end", "avail", *FLOWS, *STOCKS]
+COVERAGE_COLS = ["symbol", "cik", "xbrl", "forms", "map"]
 
 
 # ---------------------------------------------------------------- 순수 함수 (tests/test_collect_filings_earnings.py 에서 시험)
@@ -203,7 +211,7 @@ def compact_facts(rows):
     d["end"] = pd.to_datetime(d["end"])
     d["avail"] = pd.to_datetime(d["avail"])
     d["eps"] = d["eps"].round(4)
-    for c in ["rev", "ni", "cfo", "opinc", "intexp", "dsh", *STOCKS]:
+    for c in ["rev", "ni", "cfo", "opinc", "intexp", "dsh", "pretax", *STOCKS]:
         d[c] = d[c].round(0)
     return d.sort_values(["ticker", "end"]).drop_duplicates(["ticker", "end"], keep="last").reset_index(drop=True)
 
@@ -305,24 +313,83 @@ def sec_download(url, dest, headers):
         return dest.exists()
 
 
-def cik_map(path):
-    """company_tickers.json -> {cik: [저장소 심볼]} (저장소 가격 자료에 있는 종목만)."""
-    uni = base.load_universe()
-    js = json.loads(Path(path).read_text(encoding="utf-8"))
+def submissions_tickers(zpath, names=None):
+    """submissions.zip 의 회사별 본 파일에 적힌 현재 티커 -> {정규화한 티커: [CIK]} (company_tickers.json 에 없는 종목을 이어 준다: 예 ITGR, WTM).
+    names 로 dict 를 주면 {CIK: 회사 이름} 도 채운다."""
     out = {}
+    with zipfile.ZipFile(zpath) as z:
+        for nm in z.namelist():
+            if len(nm) != 18 or not nm.startswith("CIK"):                  # CIK0000000000.json 만 (추가 조각 파일은 건너뜀)
+                continue
+            with z.open(nm) as f:
+                d = json.load(f)
+            if names is not None:
+                names[int(nm[3:13])] = d.get("name") or ""
+            for t in d.get("tickers") or []:
+                out.setdefault(base.norm_ticker(t), set()).add(int(nm[3:13]))
+    return out
+
+
+def cik_map(path, extra=None, with_source=False):
+    """company_tickers.json (+ 있으면 company_tickers_exchange.json, submissions 의 티커) -> {cik: [저장소 심볼]} (저장소 가격 자료에 있는 종목만).
+    with_source=True 면 ({cik: [심볼]}, {심볼: 어디서 찾았나}) 를 돌려준다. 먼저 나온 곳이 이긴다: company_tickers -> exchange -> submissions."""
+    uni = base.load_universe()
+    path = Path(path)
+    out, src = {}, {}
+    def add(tk, cik, how):
+        t = uni.get(base.norm_ticker(tk))
+        if t and (t not in src or src[t][0] == how):
+            out.setdefault(int(cik), set()).add(t)
+            src.setdefault(t, (how, int(cik)))
+    js = json.loads(path.read_text(encoding="utf-8"))
     for v in js.values():
-        t = uni.get(base.norm_ticker(v["ticker"]))
-        if t:
-            out.setdefault(int(v["cik_str"]), set()).add(t)
-    return {k: sorted(v) for k, v in out.items()}
+        add(v["ticker"], v["cik_str"], "company_tickers")
+    ex = path.with_name("company_tickers_exchange.json")
+    if ex.exists():
+        e = json.loads(ex.read_text(encoding="utf-8"))
+        f = e["fields"]
+        for row in e["data"]:
+            r = dict(zip(f, row))
+            add(r["ticker"], r["cik"], "exchange")
+    for tk, ciks in (extra or {}).items():
+        for c in sorted(ciks):
+            add(tk, c, "submissions")
+    res = {k: sorted(v) for k, v in out.items()}
+    return (res, {t: v[0] for t, v in src.items()}) if with_source else res
+
+
+def build_cik_map(hdr, with_source=False, names=None):
+    """SEC 티커 표 두 개(company_tickers, company_tickers_exchange) + submissions 의 티커로 종목 -> CIK 를 잇는다. 내려받기 실패면 None."""
+    cpath, zpath = CACHE / "company_tickers.json", CACHE / "submissions.zip"
+    if not (sec_download(CIK_URL, cpath, hdr) and sec_download(SUBM_URL, zpath, hdr)):
+        return None
+    sec_download(CIK_EXCH_URL, CACHE / "company_tickers_exchange.json", hdr)         # 없어도 계속 (있으면 더 잇는다)
+    return cik_map(cpath, submissions_tickers(zpath, names), with_source)
+
+
+def name_key(name):
+    """회사 이름 -> 비교용 열쇠 (Corp · Inc · Holdings · Company · Ltd ... 와 기호를 뺀 소문자). 지주회사 전환으로 옛 회사와 새 회사가 CIK 만 다른 경우를 잇는다 (예: Sysco Holdings Corp = Sysco Corporation)."""
+    w = re.sub(r"[^a-z0-9 ]", " ", str(name).lower()).split()
+    drop = {"corp", "corporation", "inc", "incorporated", "holdings", "holding", "company", "co", "ltd", "limited", "plc", "the", "group", "llc", "lp", "de", "new"}
+    return " ".join(x for x in w if x not in drop)
+
+
+def successor_cik(cik, names, kinds, zfiles):
+    """이름 열쇠가 같은 다른 CIK 중 재무(us-gaap)가 있는 것 하나(딱 하나일 때만). 없으면 None. kinds = {CIK: xbrl 종류 캐시}."""
+    key = name_key(names.get(cik, ""))
+    if not key:
+        return None
+    hits = [c for c, n in names.items() if c != cik and name_key(n) == key and c in zfiles]
+    ok = [c for c in hits if kinds.setdefault(c, xbrl_kind(zfiles[c]())) == "us-gaap"]
+    return ok[0] if len(ok) == 1 else None
 
 
 def collect_filings():
     hdr = base.sec_headers()
-    zpath, cpath = CACHE / "submissions.zip", CACHE / "company_tickers.json"
-    if not (sec_download(CIK_URL, cpath, hdr) and sec_download(SUBM_URL, zpath, hdr)):
+    zpath = CACHE / "submissions.zip"
+    cm = build_cik_map(hdr)
+    if cm is None:
         return {"status": "failed", "detail": "submissions 내려받기 실패"}
-    cm = cik_map(cpath)
     rows = []
     with zipfile.ZipFile(zpath) as z:
         names = set(z.namelist())
@@ -341,25 +408,99 @@ def collect_filings():
     return {"status": "ok", "detail": f"{ev['ticker'].nunique()} 종목"}
 
 
+def xbrl_kind(d):
+    """companyfacts JSON 한 개 -> 'us-gaap' | 'ifrs-full' | 'no-xbrl' (총자산 태그가 있는 쪽. 미국 회계기준 우선)."""
+    fs = d.get("facts", {})
+    if "Assets" in fs.get("us-gaap", {}) or "LiabilitiesAndStockholdersEquity" in fs.get("us-gaap", {}):
+        return "us-gaap"
+    return "ifrs-full" if "Assets" in fs.get("ifrs-full", {}) else "no-xbrl"
+
+
+def latest_forms(d, k=6):
+    """가장 최근에 접수된 서식 종류 몇 개 (예: 20-F, 40-F, 10-K, 10-Q). 외국 회사 구분용."""
+    seen = {}
+    for tax in d.get("facts", {}).values():
+        for v in tax.values():
+            for lst in v.get("units", {}).values():
+                for f in lst[-3:]:
+                    if f.get("form"):
+                        seen[f["form"]] = max(seen.get(f["form"], ""), f.get("filed", ""))
+    return "|".join(sorted(seen, key=seen.get, reverse=True)[:k])
+
+
+def share_rows(d, lag_days=base.SHARES_LAG_DAYS):
+    """companyfacts JSON 한 개 -> [(표지 날짜, 발행주식수, 공개 가능일)]. 표지(dei EntityCommonStockSharesOutstanding)를 먼저, 그 값이 하나도 없는 회사만
+    재무제표의 CommonStockSharesOutstanding 로 채운다. 같은 날짜는 가장 먼저 접수된 값. 공개 가능일 = max(날짜 + 14일, 접수일)."""
+    fs = d.get("facts", {})
+    for tax, tag in (("dei", "EntityCommonStockSharesOutstanding"), ("us-gaap", "CommonStockSharesOutstanding")):
+        lst = fs.get(tax, {}).get(tag, {}).get("units", {}).get("shares", [])
+        best = {}
+        for f in lst:
+            if f.get("val") and f["val"] > 0 and (f["end"] not in best or f["filed"] < best[f["end"]][1]):
+                best[f["end"]] = (f["val"], f["filed"])
+        if best:
+            return [(en, v, max(str((pd.Timestamp(en) + pd.Timedelta(days=lag_days)).date()), fl)) for en, (v, fl) in sorted(best.items())]
+    return []
+
+
+def submission_forms(zsub, cik, k=6):
+    """submissions.zip 에서 그 회사가 최근 낸 서식 종류 (최근 순, 중복 뺌). companyfacts 가 없는 회사의 외국 회사 여부(20-F · 40-F)를 가리는 데 쓴다."""
+    try:
+        d = json.loads(zsub.read(f"CIK{cik:010d}.json"))
+    except KeyError:
+        return ""
+    seen = []
+    for f in d.get("filings", {}).get("recent", {}).get("form", []):
+        if f not in seen:
+            seen.append(f)
+        if len(seen) >= k:
+            break
+    return "|".join(seen)
+
+
 def collect_facts():
     hdr = base.sec_headers()
-    zpath, cpath = CACHE / "companyfacts.zip", CACHE / "company_tickers.json"
-    if not (sec_download(CIK_URL, cpath, hdr) and sec_download(FACTS_URL, zpath, hdr)):
+    zpath = CACHE / "companyfacts.zip"
+    if not sec_download(FACTS_URL, zpath, hdr):
         return {"status": "failed", "detail": "companyfacts 내려받기 실패"}
-    cm = cik_map(cpath)
-    rows = []
+    names_of = {}
+    got = build_cik_map(hdr, with_source=True, names=names_of)
+    if got is None:
+        return {"status": "failed", "detail": "SEC 티커 표 내려받기 실패"}
+    cm, src = got
+    rows, cov, shr = [], {}, []
     with zipfile.ZipFile(zpath) as z:
         names = set(z.namelist())
-        for cik, tickers in cm.items():
-            f = f"CIK{cik:010d}.json"
-            if f not in names:
+        zfiles = {int(n[3:13]): (lambda n=n: json.loads(z.read(n))) for n in names if len(n) == 18 and n.startswith("CIK")}
+        kinds = {}
+        for cik, tickers in list(cm.items()):
+            d = zfiles[cik]() if cik in zfiles else None
+            kind = xbrl_kind(d) if d else "no-facts"
+            if kind != "us-gaap":                                                      # 지주회사 전환 등으로 티커가 새 CIK 에 붙어 재무가 없으면 같은 이름의 옛 CIK 를 쓴다
+                alt = successor_cik(cik, names_of, kinds, zfiles)
+                if alt:
+                    cik, d, kind = alt, zfiles[alt](), "us-gaap"
+            if d is None:
+                with zipfile.ZipFile(CACHE / "submissions.zip") as zs:
+                    fm = submission_forms(zs, cik)
+                for t in tickers:
+                    cov[t] = {"symbol": t, "cik": cik, "xbrl": "no-facts", "forms": fm, "map": src[t]}
                 continue
-            first = company_rows(tickers[0], json.loads(z.read(f)))
+            first = company_rows(tickers[0], d) if kind == "us-gaap" else []        # 국제회계기준(IFRS) 회사는 재무를 모으지 않는다 (docs/FAILURE_RISK_BAND.md)
+            forms = latest_forms(d)
+            sh = share_rows(d) if kind == "us-gaap" else []
             for t in tickers:
                 rows += [{**r, "ticker": t} for r in first]
+                shr += [(t, en, v, av) for en, v, av in sh]
+                cov[t] = {"symbol": t, "cik": cik, "xbrl": kind, "forms": forms, "map": src[t]}
     df = compact_facts(rows)
     base._write(df, DATA / "fundamentals_quarterly.csv.gz")
-    base.say(f"  재무(XBRL): 종목 {df['ticker'].nunique()}, 행 {len(df)}, 분기말 {df['end'].min().date()}~{df['end'].max().date()}")
+    sx = pd.DataFrame(shr, columns=["ticker", "cover_date", "shares", "avail"])
+    sx["cover_date"], sx["avail"] = pd.to_datetime(sx["cover_date"]), pd.to_datetime(sx["avail"])
+    base._write(sx.drop_duplicates(["ticker", "cover_date"]).sort_values(["ticker", "cover_date"]).reset_index(drop=True), DATA / "shares_outstanding_extra.csv.gz")
+    cv = pd.DataFrame(sorted(cov.values(), key=lambda r: r["symbol"]), columns=COVERAGE_COLS)
+    base._write(cv, DATA / "fundamentals_coverage.csv.gz")
+    base.say(f"  재무(XBRL): 종목 {df['ticker'].nunique()}, 행 {len(df)}, 분기말 {df['end'].min().date()}~{df['end'].max().date()}; 종류 {cv['xbrl'].value_counts().to_dict()}")
     return {"status": "ok", "detail": f"{df['ticker'].nunique()} 종목"}
 
 

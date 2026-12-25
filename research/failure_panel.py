@@ -107,7 +107,7 @@ def load_price_matrix():
 
 def survivor_caps(close, grid_t):
     """살아남은 종목의 (t, 티커) 마다 최근 3년 최고 시가총액, 종가. 발행주식수는 공개 시점 기준 계단식, 없으면 오늘 값(universe_300m)."""
-    sh = pd.read_csv(DATA / "shares_outstanding.csv.gz", parse_dates=["avail"])
+    sh = cs.read_shares()
     shp = sh.pivot_table(index=sh["avail"].dt.to_period("W-SAT").dt.start_time, columns="ticker", values="shares", aggfunc="last")
     shw = shp.reindex(shp.index.union(close.index)).sort_index().ffill().reindex(close.index).reindex(columns=close.columns)
     uni = pd.read_csv(DATA / "universe_300m.csv").set_index("symbol")
@@ -225,7 +225,53 @@ def add_filings(g):
     return out
 
 
-def fundamentals_table():
+CARRY_DAYS = 400                  # 마지막 분기에 값이 비었을 때 이 기간 안의 지난 분기 값을 이어 쓴다 (merge_asof 허용 기간과 같음)
+FB_WC, FB_EBIT, FB_QTR, FB_CARRY, FB_RE, FB_NI = 1, 2, 4, 8, 16, 32   # 대체 계산 표시(비트): 운전자본 0 / 영업이익 대신 세전이익+이자 / 4분기 합 대신 최근 분기x4 / 지난 분기 값 이어 쓰기 / 이익잉여금 없음 -> 0 / 세전이익도 없어 순이익+이자
+
+
+def altman_fallbacks(fr):
+    """fund_rows 결과에 Altman Z'' 입력의 대체 계산을 적용해 (altman_z, altman_fb) 를 만든다. 대체 순서는 docs/FAILURE_RISK_BAND.md.
+      운전자본/자산: 유동자산·유동부채가 없는 재무제표(은행·보험·리츠 등)는 0 (= 운전자본 신호 없음).
+      EBIT/자산: 영업이익 4분기 합 -> (세전이익 + 이자비용) 4분기 합 -> 같은 두 값의 최근 분기 x 4 (4분기가 이어지지 않는 새 상장 회사).
+      마지막 분기 값이 비면 400일 안의 지난 분기 값을 이어 쓴다."""
+    fr = fr.sort_values(["ticker", "end"]).reset_index(drop=True)
+    ta = fr["assets"].where(fr["assets"] > 0)
+    fb = pd.Series(0, index=fr.index)
+    wc = fr["wc_ta"]
+    nowc = wc.isna() & ta.notna()
+    wc = wc.where(~nowc, 0.0)
+    fb += np.where(nowc, FB_WC, 0)
+    ebit = fr["ebit_ta"]
+    if "pretax_ttm" in fr:
+        alt = ((fr["pretax_ttm"] + fr["intexp_ttm"].fillna(0)) / ta).clip(-2, 1)
+        use = ebit.isna() & alt.notna()
+        ebit, fb = ebit.where(~use, alt), fb + np.where(use, FB_EBIT, 0)
+        ni = ((fr["ni_ttm"] + fr["intexp_ttm"].fillna(0)) / ta).clip(-2, 1)             # 세금을 안 내는 구조(리츠·조합·신탁)는 세전이익 줄이 없다
+        use = ebit.isna() & ni.notna()
+        ebit, fb = ebit.where(~use, ni), fb + np.where(use, FB_NI, 0)
+        q = (fr["opinc"].where(fr["opinc"].notna(), fr["pretax"].where(fr["pretax"].notna(), fr["ni"]) + fr["intexp"].fillna(0)) * 4 / ta).clip(-2, 1)
+        use = ebit.isna() & q.notna()
+        ebit, fb = ebit.where(~use, q), fb + np.where(use, FB_QTR, 0)
+    re_ta = fr["re_ta"]
+    nore = re_ta.isna() & ta.notna() & fr["equity"].notna()                              # 조합·신탁 등은 이익잉여금 줄이 없다
+    re_ta, fb = re_ta.where(~nore, 0.0), fb + np.where(nore, FB_RE, 0)
+    equity = fr["equity"].where(fr["equity"].notna(), fr["assets"] - fr["liab"])         # 자기자본 줄이 없으면 자산 - 부채
+    eq_tl = equity / fr["tl"].where(fr["tl"] > 0)
+    z = altman_book(wc, re_ta, ebit, eq_tl)
+    out = pd.DataFrame({"key": fr["ticker"], "end": fr["end"], "avail": fr["avail"], "leverage": fr["leverage"], "intcov": fr["intcov"], "altman_z": z,
+                        "ohlson_o": fr["ohlson_o"], "gc_proxy": fr["gc_proxy"], "altman_fb": fb.where(z.notna(), 0)})
+    cols = ["leverage", "intcov", "altman_z", "ohlson_o", "gc_proxy"]
+    last_ok = out["end"].where(out["altman_z"].notna()).groupby(out["key"]).ffill()
+    carry = out["altman_z"].isna() & last_ok.notna() & ((out["end"] - last_ok).dt.days <= CARRY_DAYS)
+    filled = out.groupby("key")[cols + ["altman_fb"]].ffill()
+    for c in cols:
+        out[c] = out[c].where(~carry, filled[c])
+    out["altman_fb"] = np.where(carry, filled["altman_fb"].astype(int) | FB_CARRY, out["altman_fb"]).astype(int)
+    return out
+
+
+def fundamentals_table(fallbacks=True):
+    """분기 재무 -> (key, avail, 부실 특성). fallbacks=False 면 대체 계산 없이 원래 정의(연구 때 값)."""
     import new_data_c_experiment as nc
     f = pd.read_csv(DATA / "fundamentals_quarterly.csv.gz", parse_dates=["end", "avail"])
     f["ticker"] = "S:" + f["ticker"]
@@ -233,13 +279,16 @@ def fundamentals_table():
     d["ticker"] = "D:" + d["cik"].astype(str)
     allf = pd.concat([f, d.drop(columns="cik")], ignore_index=True)
     fr = nc.fund_rows(allf)
+    if fallbacks:
+        return altman_fallbacks(fr)
     eq_tl = fr["equity"] / fr["tl"].where(fr["tl"] > 0)
     fr["altman_z"] = altman_book(fr["wc_ta"], fr["re_ta"], fr["ebit_ta"], eq_tl)
-    return fr.rename(columns={"ticker": "key"})[["key", "avail", "leverage", "intcov", "altman_z", "ohlson_o", "gc_proxy"]]
+    fr["altman_fb"] = 0
+    return fr.rename(columns={"ticker": "key"})[["key", "end", "avail", "leverage", "intcov", "altman_z", "ohlson_o", "gc_proxy", "altman_fb"]]
 
 
-def add_fundamentals(g):
-    Fq = fundamentals_table().dropna(subset=["avail"]).sort_values("avail")
+def add_fundamentals(g, fallbacks=True):
+    Fq = fundamentals_table(fallbacks).dropna(subset=["avail"]).sort_values(["avail", "end"]).drop(columns="end")   # 같은 접수일 행이 여럿이면(늦게 접수된 지난 분기) 가장 늦은 분기가 마지막 줄 = 쓰이는 줄
     return pd.merge_asof(g.sort_values("t"), Fq, left_on="t", right_on="avail", by="key", tolerance=pd.Timedelta(days=400)).drop(columns="avail").reset_index(drop=True)
 
 
@@ -285,5 +334,19 @@ def build_panel(verbose=True):
         g = f(g)
         say(f"  {f.__name__} 끝")
     g = add_price_proxy(g, close)
+    g["year"] = g["t"].dt.year
+    return g.sort_values(["t", "key"]).reset_index(drop=True)
+
+
+def build_scoring_panel(verbose=True, fallbacks=True):
+    """등급 점수표(failure_risk_score.py)가 쓰는 특성만 담은 가벼운 표 (13F · 가격 대용은 빼서 빠르다). fallbacks=False 면 재무 대체 계산 없이 원래 정의."""
+    ev = cd.load_events()
+    close = load_price_matrix()
+    g, _ = skeleton(ev, close)
+    say = print if verbose else (lambda *a, **k: None)
+    for f in (add_short, add_insider, add_filings):
+        g = f(g)
+        say(f"  {f.__name__} 끝")
+    g = add_fundamentals(g, fallbacks)
     g["year"] = g["t"].dt.year
     return g.sort_values(["t", "key"]).reset_index(drop=True)

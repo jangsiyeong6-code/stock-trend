@@ -82,8 +82,9 @@ def fund_rows(f):
     sd = f.groupby("ticker")["eps_diff"].transform(lambda x: x.shift(1).rolling(8, min_periods=4).std())
     f["sue"] = (f["eps_diff"] / sd.clip(lower=0.01)).clip(-10, 10)
     f["rev_yoy"] = (f["rev"] / f["rev_py"].where(f["rev_py"] > 0) - 1).clip(-1, 3)
-    for c in ("ni", "cfo", "opinc", "intexp", "rev"):
-        f[c + "_ttm"] = ttm(f, c)
+    for c in ("ni", "cfo", "opinc", "intexp", "rev", "pretax"):
+        if c in f:
+            f[c + "_ttm"] = ttm(f, c)
     f["ni_ttm_py"] = f.groupby("ticker")["ni_ttm"].shift(4)
     ta = f["assets"].where(f["assets"] > 0)
     liab = f["liab"].fillna(f["assets"] - f["equity"])

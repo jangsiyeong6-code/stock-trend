@@ -62,6 +62,41 @@ class RatioTest(unittest.TestCase):
         self.assertTrue(c.add_si_ratios(si, None)["si_pct"].isna().all())
 
 
+class ClassShareSymbolTest(unittest.TestCase):
+    """FINRA 는 클래스 주식 코드에서 점을 빼고(BRKB, 잔고 파일) 슬래시를 쓴다(BRK/B, 일별 거래량 파일)."""
+
+    UNI2 = {"AAPL": "AAPL", "BRK-B": "BRK.B", "BF-A": "BF.A", "BFA": "BFA", "GEF-B": "GEF.B"}
+
+    def test_slash_is_normalised_like_dot(self):
+        self.assertEqual(c.norm_ticker("BRK/B"), "BRK-B")
+
+    def test_finra_keys_adds_flat_code_but_never_overrides(self):
+        k = c.finra_keys(self.UNI2)
+        self.assertEqual(k["BRKB"], "BRK.B")
+        self.assertEqual(k["GEFB"], "GEF.B")
+        self.assertEqual(k["BFA"], "BFA")                           # 원래 코드가 이긴다 (BF.A 가 BFA 를 가로채지 않는다)
+        self.assertEqual(k["AAPL"], "AAPL")
+
+    def test_parse_si_and_shvol_find_class_shares(self):
+        si = ("accountingYearMonthNumber|symbolCode|issueName|issuerServicesGroupExchangeCode|marketClassCode|currentShortPositionQuantity|"
+              "previousShortPositionQuantity|stockSplitFlag|averageDailyVolumeQuantity|daysToCoverQuantity|revisionFlag|changePercent|changePreviousNumber|settlementDate\n"
+              "20241213|BRKB|Berk|A|NYSE|70|60||10|7.00||1|1|2024-12-13\n")
+        self.assertEqual(c.parse_finra_si(si, self.UNI2)["ticker"].tolist(), ["BRK.B"])
+        sv = "Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market\n20241216|BRK/B|40|0|100|B,Q,N\n"
+        self.assertEqual(c.parse_shvol(sv, self.UNI2)["ticker"].tolist(), ["BRK.B"])
+
+    def test_read_shares_merges_extra_and_prefers_frames(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(c, "DATA", Path(d)):
+            pd.DataFrame({"ticker": ["A"], "cover_date": ["2024-01-31"], "shares": [10], "avail": ["2024-02-14"]}).to_csv(Path(d) / "shares_outstanding.csv.gz", index=False)
+            self.assertEqual(len(c.read_shares()), 1)
+            pd.DataFrame({"ticker": ["A", "B"], "cover_date": ["2024-01-31", "2024-01-31"], "shares": [99, 5], "avail": ["2024-02-14"] * 2}).to_csv(
+                Path(d) / "shares_outstanding_extra.csv.gz", index=False)
+            m = c.read_shares().set_index("ticker")
+            self.assertEqual(m.loc["A", "shares"], 10)              # frames 값이 이긴다
+            self.assertEqual(m.loc["B", "shares"], 5)               # frames 에 없는 종목은 보충
+
+
 class FinraTest(unittest.TestCase):
     SI = ("accountingYearMonthNumber|symbolCode|issueName|issuerServicesGroupExchangeCode|marketClassCode|currentShortPositionQuantity|"
           "previousShortPositionQuantity|stockSplitFlag|averageDailyVolumeQuantity|daysToCoverQuantity|revisionFlag|changePercent|changePreviousNumber|settlementDate\n"
