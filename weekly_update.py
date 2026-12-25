@@ -11,6 +11,8 @@
   4. paper       종이 거래 기록                    research/paper_tracker.py
   5. short / insider / f13   공매도(FINRA) · 내부자 거래(Form 4) · 13F 기관 보유   collect_short_insider_13f.py (SEC 단계는 User-Agent 가 없으면 건너뜀)
   6. filings / market   SEC 공시 사건·재무(XBRL) · VIX·CFTC 포지셔닝   collect_filings_earnings.py (filings 는 User-Agent 가 없으면 건너뜀)
+  7. wikipedia   위키백과 조회수 새 주 붙이기       collect_wikipedia.py update, spikes (연결표가 없거나 위키미디어가 막으면 건너뜀)
+  8. macro       FRED 거시지표 주간 표 갱신          collect_macro.py (지표별로 격리: 못 받은 지표는 이전 값 유지)
 그다음 테스트를 돌리고, 통과했고 바뀐 파일이 허용 목록(data/**, docs/NEWS_V6.md)뿐이면 "weekly data update YYYY-MM-DD" 로 커밋해 main 에 올린다.
 아니면 auto/weekly-YYYYMMDD 브랜치로만 올리고 멈춘다 (force push 없음). 로그와 상태는 <복제본>/.weekly/ (git 밖).
 SEC User-Agent 는 환경 변수 STOCK_TREND_SEC_USER_AGENT 에서만 읽히고 이 스크립트는 값을 읽거나 기록하지 않는다 (로그에서도 가린다). AI/LLM 호출 없음.
@@ -34,7 +36,7 @@ ALLOWED_FILES = ("docs/NEWS_V6.md",)               # news_v6.py build 가 매번
 STATE_DIR = ".weekly"
 LOCK_MAX_AGE = 12 * 3600
 NEWS_MINUTES = 90
-STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60}
+STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60}
 UA_ENV = "STOCK_TREND_SEC_USER_AGENT"
 
 
@@ -148,6 +150,8 @@ def counts(clone):
     c["weekly_prices_rows"] = rows("weekly_prices.csv.gz")
     c["spike_weeks_v6"] = rows("new_spikes_v6.csv", encoding="utf-8-sig")
     c["paper_lab_rows"] = rows("paper_lab.csv")
+    c["wikipedia_weekly_rows"] = rows("wikipedia_pageviews_weekly.csv.gz")
+    c["macro_weekly_rows"] = rows("macro_weekly.csv")
     try:
         cls = pd.read_csv(d / "news_classification_v3_v4.csv", encoding="utf-8-sig", usecols=["차수", "분류"])
         v6 = cls[cls["차수"] == "v6"]
@@ -242,6 +246,25 @@ def step_new_data_c(ctx, names):
     return {"status": "ok" if rc == 0 else "failed", "detail": "" if rc == 0 else f"종료 코드 {rc}"}
 
 
+def step_wikipedia(ctx):
+    """위키백과 조회수: 이미 받은 파일의 끝부분만 이어 받고 급증 주를 다시 뽑는다. 연결표·기존 자료가 없으면(처음 받기는 오래 걸려 수동) 건너뛴다."""
+    if not (ctx.clone / "data" / "wikipedia_map.csv").exists() or not (ctx.clone / "data" / "wikipedia_pageviews_weekly.csv.gz").exists():
+        return {"status": "skipped", "detail": "연결표/주간 자료가 아직 없음 (collect_wikipedia.py map, fetch 를 한 번 수동으로)"}
+    rc, to = ctx.run([ctx.python, "collect_wikipedia.py", "update"], STEP_TIMEOUT["wikipedia"], "wikipedia")
+    if to or rc:
+        return {"status": "skipped", "detail": "시간 초과" if to else f"종료 코드 {rc} (이전 파일 그대로, 다음 주에 이어서)"}
+    rc, to = ctx.run([ctx.python, "collect_wikipedia.py", "spikes"], 5 * 60, "wikipedia-spikes")
+    return {"status": "ok" if rc == 0 and not to else "failed", "detail": "" if rc == 0 else f"급증 주 계산 종료 코드 {rc}"}
+
+
+def step_macro(ctx):
+    """FRED 거시지표 주간 표 (키 없음). 지표별 실패는 collect_macro 안에서 격리되고, 하나도 못 받으면 종료 코드가 0 이 아니다 -> 건너뜀."""
+    rc, to = ctx.run([ctx.python, "collect_macro.py"], STEP_TIMEOUT["macro"], "macro")
+    if to or rc:
+        return {"status": "skipped", "detail": "시간 초과" if to else f"종료 코드 {rc} (이전 파일 그대로)"}
+    return {"status": "ok"}
+
+
 def build_steps(ctx):
     return [("prices", lambda: step_prices(ctx)), ("trends", lambda: step_trends(ctx)),
             ("news", lambda: step_news(ctx)), ("paper", lambda: step_paper(ctx)),
@@ -249,7 +272,8 @@ def build_steps(ctx):
             ("short", lambda: step_new_data_b(ctx, ["short", "shvol"])),
             ("f13", lambda: step_new_data_b(ctx, ["f13"])),
             ("filings", lambda: step_new_data_c(ctx, ["filings", "facts"])),
-            ("market", lambda: step_new_data_c(ctx, ["market"]))]
+            ("market", lambda: step_new_data_c(ctx, ["market"])),
+            ("wikipedia", lambda: step_wikipedia(ctx)), ("macro", lambda: step_macro(ctx))]
 
 
 # ---------------------------------------------------------------- git

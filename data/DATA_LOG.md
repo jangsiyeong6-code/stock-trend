@@ -216,3 +216,9 @@
 
 ## SEC 공시 사건 · 실적/재무 · 시장 포지셔닝 (2026-12-24)
 - SEC `submissions` 일괄 zip → `filings_events_weekly.csv.gz`(NT 10-K/10-Q·8-K 항목 4.01/4.02/5.02/3.01/1.03/2.06/2.02·S-3·424B 의 주별 건수, 2016~), SEC `companyfacts` 일괄 zip → `fundamentals_quarterly.csv.gz`(분기 EPS·매출·이익·자산·부채 등, 처음 공시된 접수일 기준, 2012~), CBOE VIX9D/VIX/VIX3M/VIX6M·풋/콜(2019-10 까지)·CFTC 선물 포지션 → `market_positioning_weekly.csv.gz`. 수집기 `collect_filings_earnings.py`, 설명·결과 `docs/NEW_DATA_FILINGS_EARNINGS.md`. 원본 zip(약 3GB)은 `research/cache/c/`(git 제외).
+
+## 새 자료 A: 위키백과 조회수 + FRED 거시지표 (2026-12-24)
+- 위키백과 주간 조회수(`collect_wikipedia.py`): 종목 2,690개 중 1,479개를 영어 위키백과 문서에 연결(시가총액 합계 88.8%), 2015-07-05~2026-12-13 598주. `data/wikipedia_map.csv`(연결·품질), `wikipedia_pageviews_weekly.csv.gz`(1.6MB), `wikipedia_spikes.csv`(급증 주 5,579건). 위키미디어 속도 제한(분당 10건 안팎) 때문에 처음 전체 받기에 약 3시간.
+- FRED 거시 주간 표(`collect_macro.py`): `data/macro_weekly.csv`, 12개 지표, 그 주 금요일까지 공개된 값만.
+- 예측 시험: `research/predict_wiki_macro.py` → `research/results_wiki_macro.json`. 결론: 도움이 안 됨(비교 164개, 본페로니·BH 통과 0). 자세히는 `docs/NEW_DATA_WIKI_MACRO.md`.
+
