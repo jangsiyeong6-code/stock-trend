@@ -60,5 +60,5 @@ def show_failure_risk(symbol):
             for r in reasons:
                 st.markdown(no_strike(f"- {r}"))
             if any("Altman" in r for r in reasons):
-                st.caption(no_strike(NEG_EQUITY_NOTE))
-        st.caption(no_strike(CAUTION))
+                st.markdown(no_strike(NEG_EQUITY_NOTE))
+        st.markdown(no_strike("*" + CAUTION + "*"))
