@@ -34,7 +34,7 @@ class Unavailable(Exception):
 # ---------------------------------------------------------------- 로지스틱 (research/predict_experiments.py 의 fit_logit 과 같은 방식)
 
 def fit_logit(X, y, lam=1.0, iters=50):
-    """표준화 + L2 로지스틱(IRLS). 훈련 구간의 1~99% 로 특성을 잘라 극단값 영향을 줄인다. 계수는 JSON 으로 저장 가능한 dict."""
+    """표준화 + L2 로지스틱(IRLS). 훈련 구간의 1–99% 로 특성을 잘라 극단값 영향을 줄인다. 계수는 JSON 으로 저장 가능한 dict."""
     X, y = np.asarray(X, float), np.asarray(y, float)
     lo, hi = np.percentile(X, [1, 99], axis=0)
     Xc = np.clip(X, lo, hi)
@@ -157,11 +157,11 @@ def round5(x):
 
 
 def range_text(p, half):
-    """6개월처럼 덜 정확한 확률은 오차 폭을 반영한 5% 단위 구간으로 보여준다 (예: 15~25%)."""
+    """6개월처럼 덜 정확한 확률은 오차 폭을 반영한 5% 단위 구간으로 보여준다 (예: 15–25%)."""
     lo, hi = round5(max(0.0, p - half)), round5(min(1.0, p + half))
     if hi <= lo:
         hi = lo + 5
-    return f"{lo}~{hi}%"
+    return f"{lo}–{hi}%"
 
 
 def percent(p):
@@ -220,11 +220,11 @@ def compute_live(symbol, model, prices=None, credit="fetch"):
 
 # ---------------------------------------------------------------- 보여줄 문장
 
-ACCURACY_LINE = ("과거 2022~2025년에 같은 방식으로 맞춰 보니 1주·1개월·12주 확률은 실제와 평균 1~2%p 차이였고, "
-                 "하락장에서는 실제보다 2~4%p 낮게 나왔습니다. 과거 통계일 뿐 앞으로를 약속하지 않습니다.")
-SMALL_NOTE = ("S&P 1500 밖의 작은 종목은 같은 방식으로 맞춰 본 오차가 더 커서(1개월·12주 확률은 평균 2~4%p, 하락장에서는 5~8%p 낮게 나옴) "
+ACCURACY_LINE = ("과거 2022–2025년에 같은 방식으로 맞춰 보니 1주·1개월·12주 확률은 실제와 평균 1–2%p 차이였고, "
+                 "하락장에서는 실제보다 2–4%p 낮게 나왔습니다. 과거 통계일 뿐 앞으로를 약속하지 않습니다.")
+SMALL_NOTE = ("S&P 1500 밖의 작은 종목은 같은 방식으로 맞춰 본 오차가 더 커서(1개월·12주 확률은 평균 2–4%p, 하락장에서는 5–8%p 낮게 나옴) "
               "숫자를 더 느슨하게 보세요.")
-RANGE_NOTE = "6개월 확률은 오차가 더 커서(평균 5~7%p) 구간으로만 보여줍니다."
+RANGE_NOTE = "6개월 확률은 오차가 더 커서(평균 5–7%p) 구간으로만 보여줍니다."
 
 
 def comparison_text(p, average):

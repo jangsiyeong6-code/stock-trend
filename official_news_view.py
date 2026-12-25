@@ -10,6 +10,7 @@ import streamlit as st
 
 import analysis
 from import_trends import snapshot_path
+from md_text import no_strike
 from official_news import ISSUER_ARCHIVES, UNCLASSIFIED, archive_lookup, deduplicate, lookup, normalize_ticker
 from official_news_comparison import (
     compare_cases,
@@ -50,7 +51,7 @@ def compare(ticker, observations, items, current, checked):
         )
         results = compare_cases(cases, prices, ticker, cutoff)
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        st.info(f"SPY 초과 N/M · 0/0 (가격 데이터 오류 · {type(exc).__name__})")
+        st.info(no_strike(f"SPY 초과 N/M · 0/0 (가격 데이터 오류 · {type(exc).__name__})"))
         st.warning("비교 가능 표본 20건 미만")
         return
     m = len(results)
@@ -127,7 +128,7 @@ def render():
             try:
                 ticker = normalize_ticker(entered)
             except ValueError as exc:
-                st.error(str(exc))
+                st.error(no_strike(exc))
                 return
             st.session_state[result_key] = (ticker, *lookup(ticker))
     if result_key in st.session_state:
@@ -153,7 +154,7 @@ def show_result(ticker, checked, items, coverage):
         st.info("이번 조회에서 표시할 최신 공식 자료가 없습니다.")
     failures = [f"{source.source} ({source.detail})" for source in coverage if source.status == "실패"]
     if failures:
-        st.warning(f"공식 출처 조회 실패 · {' · '.join(failures)}")
+        st.warning(no_strike(f"공식 출처 조회 실패 · {' · '.join(failures)}"))
     show_coverage(coverage)
 
     show_comparison(ticker, checked, items, displayed)
@@ -173,7 +174,7 @@ def compare_evidence(ticker, checked, items, displayed, archive, equity_search):
 
     observations, error = load_search_observations(snapshot_path(), ticker, checked)
     if error:
-        st.warning(error)
+        st.warning(no_strike(error))
     available = [(values.index[-1], observation) for observation in observations
                  if not (values := completed_search(observation, checked)).empty]
     if equity_search and not available:
@@ -194,7 +195,7 @@ def compare_evidence(ticker, checked, items, displayed, archive, equity_search):
         st.info("검색 반응 확인 불가 · 공개 시각과 그 이후 시작한 완료 검색 주간이 모두 필요합니다.")
     else:
         week, value, source = later
-        st.write(f"공개 이후 완료 검색 주간 {week:%Y-%m-%d} 시작 · 검색 지수 {value:g} · {source}")
+        st.write(no_strike(f"공개 이후 완료 검색 주간 {week:%Y-%m-%d} 시작 · 검색 지수 {value:g} · {source}"))
     if equity_search and not historical_cases(observations, evidence, current, checked):
         st.info(NO_HISTORICAL_CASES)
     else:

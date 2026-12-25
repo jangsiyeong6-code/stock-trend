@@ -363,7 +363,7 @@ def archive_lookup(ticker, day, *, issuer_page=1, recent=(), request=fetch, inde
     ticker = normalize_ticker(ticker)
     checked = clock()
     if day < date(1994, 7, 1) or day >= checked.astimezone(EASTERN).date() or not 1 <= issuer_page <= 20:
-        raise ValueError("완료된 과거 날짜와 1~20 페이지를 선택하세요.")
+        raise ValueError("완료된 과거 날짜와 1–20 페이지를 선택하세요.")
     coverage, items = [], []
     if ticker in ISSUER_ARCHIVES:
         endpoint = ISSUER_ARCHIVES[ticker].format(year=day.year, page=issuer_page)
