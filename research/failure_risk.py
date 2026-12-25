@@ -273,7 +273,8 @@ def fit_scorecard(tr, ytr, cols, lam=5.0):
         z = (score(x) - mu) / sd
         return 1 / (1 + np.exp(-(a[0] + a[1] * z)))
 
-    return predict, {"점수표": table, "점수→확률": {"절편": float(a[0]), "기울기(표준화 점수)": float(a[1]), "평균 점수": float(mu), "점수 표준편차": float(sd)},
+    return predict, {"_edges": {c: [float(x) for x in edges[c]] for c in cols}, "_points": {c: [int(x) for x in pts[c]] for c in cols},
+                     "_has_na": has_na, "점수표": table, "점수→확률": {"절편": float(a[0]), "기울기(표준화 점수)": float(a[1]), "평균 점수": float(mu), "점수 표준편차": float(sd)},
                      "점수 범위(학습)": [float(s0.min()), float(s0.max())]}
 
 

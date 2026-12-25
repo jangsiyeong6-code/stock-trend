@@ -19,6 +19,7 @@ from equity_search import ListingUnavailable, company_key, find_listings, google
 from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, deduplicate, lookup_filings
 from official_news_view import news_table, recent_by_source, show_comparison
 from md_text import no_strike
+from failure_risk_view import show_failure_risk
 import ui_style
 
 
@@ -318,6 +319,7 @@ def show_history(history, symbol=None, etf=False):
             st.info("이 확률은 개별 종목으로 맞춘 모델이라 ETF에는 계산하지 않습니다.")
     elif symbol:
         show_drop_probability(symbol)
+        show_failure_risk(symbol)
     if "error" in history:
         return
     cases, odds = history["cases"], history["probability"]
