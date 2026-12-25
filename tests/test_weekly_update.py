@@ -213,6 +213,14 @@ class NewDataStepsTest(unittest.TestCase):
             self.assertEqual(wu.step_macro(self.fake_ctx(d, [0]))["status"], "ok")
             self.assertEqual(wu.step_macro(self.fake_ctx(d, [1]))["status"], "skipped")
 
+    def test_failure_risk_step_skips_on_failure_and_runs_after_inputs(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(wu.step_failure_risk(self.fake_ctx(d, [0]))["status"], "ok")
+            self.assertEqual(wu.step_failure_risk(self.fake_ctx(d, [1]))["status"], "skipped")
+        names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
+        for dep in ("insider", "short", "f13", "filings"):
+            self.assertLess(names.index(dep), names.index("failure_risk"))
+
     def test_steps_registered_in_order_and_isolated(self):
         names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
         self.assertEqual(names[-2:], ["wikipedia", "macro"])
