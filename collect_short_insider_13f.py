@@ -68,7 +68,20 @@ class NoUserAgent(Exception):
 # ---------------------------------------------------------------- 공통 도구 (순수 함수는 tests/test_collect_short_insider_13f.py 에서 시험)
 
 def norm_ticker(s):
-    return str(s).strip().upper().replace(".", "-").replace(" ", "")
+    return str(s).strip().upper().replace(".", "-").replace("/", "-").replace(" ", "")      # FINRA 일별 공매도 파일은 클래스 주식을 BRK/B 로 적는다
+
+
+def finra_keys(universe):
+    """FINRA 는 종목 코드의 점·하이픈을 뺀 글자로 적는다 (BRK.B -> BRKB, BF.A -> BFA, GEF.B -> GEFB). 저장소 종목 {정규화 코드: 심볼} 에
+    '점·하이픈을 뺀 코드'를 더한다. 다른 종목의 코드와 겹치는 것은 더하지 않는다 (원래 코드가 이긴다)."""
+    out, seen = dict(universe), {}
+    for k, sym in universe.items():
+        if "-" in k:
+            seen.setdefault(k.replace("-", ""), []).append(sym)
+    for flat, syms in seen.items():
+        if flat not in universe and len(syms) == 1:
+            out[flat] = syms[0]
+    return out
 
 
 def load_universe():
@@ -113,7 +126,7 @@ def parse_finra_si(text, universe):
             "daysToCoverQuantity", "settlementDate"}
     if not need <= set(d.columns):
         return None
-    d["ticker"] = d["symbolCode"].map(norm_ticker).map(universe)
+    d["ticker"] = d["symbolCode"].map(norm_ticker).map(finra_keys(universe))
     d = d.dropna(subset=["ticker"])
     out = pd.DataFrame({"ticker": d["ticker"], "settle": pd.to_datetime(d["settlementDate"], errors="coerce"),
                         "short": pd.to_numeric(d["currentShortPositionQuantity"], errors="coerce"),
@@ -128,7 +141,7 @@ def parse_shvol(text, universe):
     d = read_pipe(text)
     if not {"Date", "Symbol", "ShortVolume", "TotalVolume"} <= set(d.columns):
         return None
-    d["ticker"] = d["Symbol"].map(norm_ticker).map(universe)
+    d["ticker"] = d["Symbol"].map(norm_ticker).map(finra_keys(universe))
     d = d.dropna(subset=["ticker"])
     out = pd.DataFrame({"date": pd.to_datetime(d["Date"], format="%Y%m%d", errors="coerce"), "ticker": d["ticker"],
                         "short_vol": pd.to_numeric(d["ShortVolume"], errors="coerce"),
@@ -375,7 +388,7 @@ def read_yearly(stem, **kw):
 def collect_short(today=None):
     from concurrent.futures import ThreadPoolExecutor
     uni, today = load_universe(), pd.Timestamp(today or pd.Timestamp.today().normalize())
-    raw = CACHE / "si"
+    raw = CACHE / "si_v2"                                # v2: 점·하이픈 뺀 FINRA 코드(BRKB 등)도 받는다. 예전 si 캐시는 그 종목이 빠져 있어 쓰지 않는다
     raw.mkdir(parents=True, exist_ok=True)
     anchors = si_anchor_dates(SI_START, today)
 
@@ -405,8 +418,7 @@ def collect_short(today=None):
         return {"status": "failed", "detail": "FINRA 공매도 잔고 파일을 하나도 못 받음"}
     d = pd.concat(frames, ignore_index=True).drop_duplicates(["ticker", "settle"], keep="last")
     d["avail"] = avail_si(d["settle"]).to_numpy()
-    sf = DATA / "shares_outstanding.csv.gz"
-    d = add_si_ratios(d, pd.read_csv(sf, parse_dates=["avail"]) if sf.exists() else None)
+    d = add_si_ratios(d, read_shares())
     write_yearly(d[["ticker", "settle", "avail", "short", "prev_short", "adv", "dtc", "dtc_calc", "shares_out", "si_pct"]], "short_interest", "settle")
     say(f"short: {len(d):,}행, 종목 {d['ticker'].nunique()}, 발행주식수 붙은 비율 {d['si_pct'].notna().mean():.0%}, 정산일 {d['settle'].min():%Y-%m-%d} ~ {d['settle'].max():%Y-%m-%d}")
     return {"status": "ok", "rows": len(d)}
@@ -415,7 +427,7 @@ def collect_short(today=None):
 def collect_shvol(today=None):
     from concurrent.futures import ThreadPoolExecutor
     uni, today = load_universe(), pd.Timestamp(today or pd.Timestamp.today().normalize())
-    raw = CACHE / "shvol"
+    raw = CACHE / "shvol_v3"                             # v3: BRK/B 처럼 / 로 적힌 클래스 주식 코드도 받는다
     raw.mkdir(parents=True, exist_ok=True)
     days = [d for d in pd.bdate_range(SHVOL_START, today)]
 
@@ -452,6 +464,19 @@ def quarter_list(first, today):
     while (y, q) <= cur:
         yield y, q
         y, q = (y, q + 1) if q < 4 else (y + 1, 1)
+
+
+def read_shares():
+    """발행주식수 표 두 개를 합친다: shares_outstanding.csv.gz (SEC frames) + shares_outstanding_extra.csv.gz (companyfacts 의 표지·재무제표 값, frames 에 없는 종목·날짜).
+    같은 (종목, 표지 날짜) 는 frames 값이 이긴다. 둘 다 없으면 None."""
+    parts = []
+    for name in ("shares_outstanding.csv.gz", "shares_outstanding_extra.csv.gz"):
+        f = DATA / name
+        if f.exists():
+            parts.append(pd.read_csv(f, parse_dates=["cover_date", "avail"]))
+    if not parts:
+        return None
+    return pd.concat(parts, ignore_index=True).drop_duplicates(["ticker", "cover_date"], keep="first").sort_values(["ticker", "cover_date"]).reset_index(drop=True)
 
 
 def collect_shares(today=None):

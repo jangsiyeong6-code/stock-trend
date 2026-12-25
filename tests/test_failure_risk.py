@@ -233,3 +233,40 @@ def test_firm_level_precision_counts_distinct_firms():
     y[0] = 1
     m = fr.metrics(df, p + np.random.default_rng(0).random(300) * 0.01, y)
     assert m["회사 단위 상위 1%"]["한 번이라도 든 회사 수"] == 1 and m["회사 단위 상위 1%"]["비율"] == 1.0
+
+
+def _fund(rows):
+    base = {"ticker": "S:A", "end": pd.Timestamp("2025-12-31"), "avail": pd.Timestamp("2026-02-15"), "assets": 1000.0, "equity": 300.0, "liab": 700.0, "tl": 700.0, "leverage": 0.7,
+            "intcov": 5.0, "ohlson_o": 0.0, "gc_proxy": 0.0, "wc_ta": 0.1, "re_ta": 0.2, "ebit_ta": 0.05, "opinc": 10.0, "pretax": 8.0, "intexp": 2.0, "ni": 6.0,
+            "opinc_ttm": np.nan, "pretax_ttm": np.nan, "intexp_ttm": np.nan, "ni_ttm": np.nan}
+    return pd.DataFrame([{**base, **r} for r in rows])
+
+
+def test_altman_fallback_no_change_when_inputs_present():
+    out = fp.altman_fallbacks(_fund([{}]))
+    assert out["altman_fb"].iloc[0] == 0
+    assert out["altman_z"].iloc[0] == pytest.approx(fp.altman_book(pd.Series([0.1]), pd.Series([0.2]), pd.Series([0.05]), pd.Series([300 / 700.0])).iloc[0])
+
+
+def test_altman_fallback_unclassified_balance_sheet_and_pretax_ebit():
+    out = fp.altman_fallbacks(_fund([{"wc_ta": np.nan, "ebit_ta": np.nan, "pretax_ttm": 80.0, "intexp_ttm": 20.0}]))        # 은행형: 유동 구분 없음, 영업이익 없음
+    assert out["altman_fb"].iloc[0] == fp.FB_WC | fp.FB_EBIT
+    want = fp.altman_book(pd.Series([0.0]), pd.Series([0.2]), pd.Series([0.1]), pd.Series([300 / 700.0])).iloc[0]            # (80 + 20) / 1000 = 0.1
+    assert out["altman_z"].iloc[0] == pytest.approx(want)
+
+
+def test_altman_fallback_new_listing_uses_latest_quarter_times_four_and_equity_from_assets():
+    out = fp.altman_fallbacks(_fund([{"ebit_ta": np.nan, "equity": np.nan, "opinc": 10.0}]))
+    assert out["altman_fb"].iloc[0] == fp.FB_QTR
+    assert np.isfinite(out["altman_z"].iloc[0])                                                       # 자기자본 줄이 없어도 자산 - 부채로 채운다
+
+
+def test_altman_fallback_missing_stays_missing_and_carry_forward_is_limited():
+    nothing = fp.altman_fallbacks(_fund([{"assets": np.nan, "wc_ta": np.nan, "ebit_ta": np.nan, "re_ta": np.nan, "equity": np.nan, "liab": np.nan, "tl": np.nan}]))
+    assert np.isnan(nothing["altman_z"].iloc[0])                                                      # 총자산이 없으면 만들지 않는다
+    a = {"end": pd.Timestamp("2025-06-30")}
+    b = {"end": pd.Timestamp("2025-09-30"), "avail": pd.Timestamp("2026-03-01"), "assets": np.nan, "wc_ta": np.nan, "ebit_ta": np.nan, "re_ta": np.nan, "equity": np.nan, "liab": np.nan, "tl": np.nan}
+    out = fp.altman_fallbacks(_fund([a, b]))
+    assert out["altman_z"].iloc[1] == out["altman_z"].iloc[0] and out["altman_fb"].iloc[1] & fp.FB_CARRY    # 지난 분기 값을 이어 쓴다
+    c = {**b, "end": pd.Timestamp("2027-06-30")}
+    assert np.isnan(fp.altman_fallbacks(_fund([a, c]))["altman_z"].iloc[1])                           # 400일 넘으면 이어 쓰지 않는다

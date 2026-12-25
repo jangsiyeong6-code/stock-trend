@@ -105,3 +105,49 @@ def test_score_function_end_to_end_with_stubbed_rows(tmp_path, monkeypatch):
     assert d.loc["CCC", "status"] == "자료 부족" and d.loc["CCC", "band"] in ("", np.nan) or pd.isna(d.loc["CCC", "band"])
     assert d.loc["AAA", "score"] > d.loc["BBB", "score"] and d.loc["AAA", "reasons"]
     assert (tmp_path / "o.csv").exists()
+
+
+def test_is_foreign_and_missing_reason():
+    assert frs.is_foreign("20-F|6-K") and frs.is_foreign("40-F") and not frs.is_foreign("10-K|10-Q|6-K") and not frs.is_foreign("")
+    nan = float("nan")
+    fund_missing = {"altman_z": nan, "si_pct": 1.0}
+    assert frs.missing_reason(fund_missing, {"xbrl": "ifrs-full", "forms": "S-8"}) == "foreign"
+    assert frs.missing_reason({"altman_z": 1.0, "si_pct": 1.0}, {"xbrl": "us-gaap", "forms": "20-F|6-K"}) == "foreign"      # 재무가 계산돼도 외국 회사는 등급을 내지 않는다
+    assert frs.missing_reason(fund_missing, None) == "no_sec"
+    assert frs.missing_reason(fund_missing, {"xbrl": "no-facts", "forms": ""}) == "no_sec"
+    assert frs.missing_reason(fund_missing, {"xbrl": "no-xbrl", "forms": "10-Q"}) == "no_xbrl"
+    assert frs.missing_reason(fund_missing, {"xbrl": "us-gaap", "forms": "10-Q|10-K"}) == "sparse"
+    assert frs.missing_reason({"altman_z": 1.0}, {"xbrl": "us-gaap", "forms": "10-K"}) == "no_short"
+    assert all(v and "~" not in v for v in frs.MISSING_TEXT.values())
+
+
+def test_card_shows_specific_missing_reason_and_fallback_note():
+    t, lines, rs = view.card_text(MODEL, {"status": "자료 부족", "missing": "foreign"})
+    assert t == "자료 부족" and "외국 회사" in lines[0] and rs == []
+    t, lines, _ = view.card_text(MODEL, {"status": "자료 부족", "missing": ""})
+    assert "자료가 모자라서" in lines[0]                                                              # 이유 코드가 없으면 예전 문장
+    fbm = {**MODEL, "band_rates_fallback": {"상위 1%": 0.04, "상위 1–5%": 0.015, "상위 5–10%": 0.006, "나머지 90%": 0.0004}, "base_rate_fallback": 0.0015}
+    t, lines, _ = view.card_text(fbm, {"status": "ok", "band": "매우 높음", "reasons": "", "fallback": 1})
+    assert "약 4.0%" in lines[0] and "0.1%" in lines[0] and any("대신 계산" in x for x in lines)
+    _, lines, _ = view.card_text(fbm, {"status": "ok", "band": "매우 높음", "reasons": "", "fallback": 0})
+    assert "약 14%" in lines[0] and len(lines) == 1
+
+
+def test_shipped_table_has_reason_for_every_missing_and_no_foreign_band():
+    t = pd.read_csv(ROOT / "data" / "failure_risk.csv", keep_default_na=False)
+    assert {"missing", "fallback"} <= set(t.columns)
+    miss = t[t["status"] == "자료 부족"]
+    assert miss["missing"].isin(set(frs.MISSING_TEXT)).all()
+    assert (t.loc[t["status"] == "ok", "missing"] == "").all()
+    cov = frs.load_coverage()
+    ok = t[t["status"] == "ok"]
+    assert not any(cov.get(s) and (cov[s]["xbrl"] == "ifrs-full" or frs.is_foreign(cov[s]["forms"])) for s in ok["symbol"])
+    assert len(miss) / len(t) < 0.20                                                                 # 자료 부족 40% -> 크게 줄었다
+
+
+def test_shipped_model_has_separate_fallback_rates():
+    m = json.loads((ROOT / "data" / "failure_risk_model.json").read_text(encoding="utf-8"))
+    for k in ("band_rates", "band_rates_fallback"):
+        r = m[k]
+        assert r["상위 1%"] > r["상위 1–5%"] > r["상위 5–10%"] > r["나머지 90%"]
+    assert m["holdout_rows"] > 50000 and m["holdout_failures_fallback"] >= 30
