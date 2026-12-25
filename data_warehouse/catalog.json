@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 14:05",
+ "generated": "2026-12-25 14:38",
  "warehouse_dir": "(STOCK_DATA_DIR 또는 C:\\stock-data)",
  "datasets": {
   "us_master": {
@@ -18,7 +18,7 @@
    "note": "",
    "status": "ok",
    "rows": 17641,
-   "size_bytes": 536464,
+   "size_bytes": 538827,
    "files": 1,
    "columns": [
     {
@@ -380,6 +380,128 @@
    ],
    "start": "1996-12-11",
    "end": "2026-12-25",
+   "last_update": "2026-12-25"
+  },
+  "us_delisted_prices_daily": {
+   "name": "us_delisted_prices_daily",
+   "group": "미국 종목",
+   "ko": "야후에 없는 상장폐지 미국 종목(과 시세가 비어 있던 일부 상장 종목)의 일봉: 시가·고가·저가·종가·수정종가·거래량.",
+   "en": "Daily OHLCV for delisted US tickers (and a few listed ones) that Yahoo lacks.",
+   "source": "stockanalysis.com 공개 시세 API(비공식 주소, 1.2초 간격)",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "ticker",
+    "date"
+   ],
+   "pit": "수정종가는 받은 날 기준. 상장폐지 직전 거래 정지 구간은 값이 없다.",
+   "gaps": "비공식 주소라 언제든 막힐 수 있다. 같은 티커를 다른 회사가 재사용한 경우 옛 회사 자료가 섞일 수 있어 us_master.cik 와 기간(delist_date)을 확인할 것. 배당·분할 열은 없다.",
+   "note": "",
+   "status": "ok",
+   "rows": 333322,
+   "size_bytes": 6956575,
+   "files": 17,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "adj_close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "source",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2014-02-11",
+   "end": "2026-12-24",
+   "last_update": "2026-12-25"
+  },
+  "kr_delisted_prices_daily": {
+   "name": "kr_delisted_prices_daily",
+   "group": "한국",
+   "ko": "상장폐지 한국 종목(과 야후에 없는 종목)의 일봉: 시가·고가·저가·종가·거래량·등락률(분할 등을 반영한 수정 가격).",
+   "en": "Daily prices for delisted Korean stocks (and ones Yahoo lacks), split-adjusted.",
+   "source": "네이버 금융(FinanceDataReader)",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "ticker",
+    "date"
+   ],
+   "pit": "수정 가격이라 과거 가격이 당시 호가와 다를 수 있다.",
+   "gaps": "우선주·권리·스팩 일부는 네이버에 없다. 거래정지 기간은 비어 있다.",
+   "note": "",
+   "status": "ok",
+   "rows": 2567024,
+   "size_bytes": 41494417,
+   "files": 15,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "BIGINT"
+    },
+    {
+     "name": "high",
+     "type": "BIGINT"
+    },
+    {
+     "name": "low",
+     "type": "BIGINT"
+    },
+    {
+     "name": "close",
+     "type": "BIGINT"
+    },
+    {
+     "name": "volume",
+     "type": "BIGINT"
+    },
+    {
+     "name": "change",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "source",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "1996-01-30",
+   "end": "2026-12-24",
    "last_update": "2026-12-25"
   },
   "crypto_daily": {
@@ -3303,6 +3425,6 @@
    "last_update": "2026-12-25"
   }
  },
- "total_bytes": 2131301573,
- "free_bytes": 36835975168
+ "total_bytes": 2179754928,
+ "free_bytes": 39958593536
 }

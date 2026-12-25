@@ -60,3 +60,79 @@ def run(deadline=None, incremental_days=None):
     else:
         yf_daily.collect("kr_prices_daily", tick, batch=40, pause=5.0, deadline=deadline)
     return {"status": "ok"}
+
+
+# ---------------------------------------------------------------- 네이버(FinanceDataReader) 보충: 상장폐지·야후에 없는 종목
+NAVER_COLS = ["ticker", "date", "open", "high", "low", "close", "volume", "change", "source"]
+
+
+def naver_frame(df, ticker):
+    """FinanceDataReader(네이버) 일봉 -> 창고 열. 순수 함수. 가격은 분할 등을 반영한 수정 가격."""
+    if df is None or df.empty:
+        return pd.DataFrame(columns=NAVER_COLS)
+    x = df.rename(columns=str.lower).reset_index()
+    x = x.rename(columns={x.columns[0]: "date"})
+    x["date"] = pd.to_datetime(x["date"]).dt.date
+    for c in ("open", "high", "low", "close", "volume", "change"):
+        if c not in x:
+            x[c] = float("nan")
+        x[c] = pd.to_numeric(x[c], errors="coerce")
+    x.insert(0, "ticker", ticker)
+    x["source"] = "naver"
+    return x[NAVER_COLS].drop_duplicates("date")
+
+
+def naver_history(fdr, code, windows=((1990, 2004), (2005, 2014), (2015, 2030))):
+    """네이버는 한 번에 3000행까지만 주므로 기간을 나눠 받아 합친다."""
+    parts = []
+    for a, b in windows:
+        try:
+            r = fdr.DataReader(code, f"{a}-01-01", f"{b}-12-31")
+        except Exception:  # noqa: BLE001
+            r = None
+        if r is not None and len(r):
+            parts.append(r)
+    return pd.concat(parts) if parts else None
+
+
+def naver_fill(deadline=None, batch=100, sleep=0.25):
+    """상장폐지 한국 종목(6자리 코드)과 야후에 없던 한국 종목의 일봉을 네이버에서 받아 kr_delisted_prices_daily 에 저장. 이어받기 가능."""
+    import time as _t
+    try:
+        import FinanceDataReader as fdr
+    except ImportError:
+        return {"status": "skipped", "detail": "FinanceDataReader 없음"}
+    from ..config import dataset_dir, check_room
+    from ..store import write_parquet
+    m = pd.read_parquet(config.root() / "kr_master" / "data.parquet")
+    yst = config.load_state("kr_prices_daily")
+    have_yahoo = set(yst.get("done", [])) - set(yst.get("no_data", []))
+    todo = m[m["code"].str.fullmatch(r"\d{6}") & ~m["yahoo_ticker"].isin(have_yahoo)]
+    st = config.load_state("kr_naver")
+    done, empty = set(st.get("done", [])), set(st.get("empty", []))
+    todo = todo[~todo["code"].isin(done)]
+    out = dataset_dir("kr_delisted_prices_daily")
+    n = st.get("batches", 0)
+    log(f"네이버 보충: 대상 {len(todo)}개 남음 (이미 {len(done)}개)")
+    codes = list(todo["code"])
+    for i in range(0, len(codes), batch):
+        if deadline and _t.monotonic() > deadline:
+            break
+        check_room(expected_bytes=20 * 1024 * 1024)
+        frames = []
+        for code in codes[i:i + batch]:
+            tk = m.loc[m["code"] == code, "yahoo_ticker"].iloc[0]
+            f = naver_frame(naver_history(fdr, code), tk)
+            if len(f):
+                frames.append(f)
+            else:
+                empty.add(code)
+            done.add(code)
+            _t.sleep(sleep)
+        n += 1
+        if frames:
+            write_parquet(pd.concat(frames, ignore_index=True), out / f"b_{n:05d}.parquet", sort=["ticker", "date"])
+        st.update(done=sorted(done), empty=sorted(empty), batches=n)
+        config.save_state("kr_naver", st)
+        log(f"네이버 보충: {len(done)}개 처리, 자료 없음 {len(empty)}개")
+    return {"status": "ok"}

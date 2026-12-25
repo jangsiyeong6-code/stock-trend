@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from data_warehouse import catalog, config, derive, jobs, loader, store
-from data_warehouse.collectors import imports, korea, macro, sec_bulk, us_master, yf_daily
+from data_warehouse.collectors import imports, korea, macro, sec_bulk, us_delisted, us_master, yf_daily
 
 
 class TmpWarehouse(unittest.TestCase):
@@ -246,6 +246,21 @@ class CollectorPureTests(unittest.TestCase):
         self.assertEqual(list(df["ticker"]), ["A", "B"])
         self.assertEqual(df["date"].iloc[0], date(2024, 1, 2))
         self.assertAlmostEqual(df["short_volume"].iloc[1], 73441.9)
+
+    def test_stockanalysis_parse_and_junk_filter(self):
+        body = json.dumps({"status": 200, "data": [{"t": "2023-03-09", "o": 1, "h": 2, "l": 0.5, "c": 1.5, "a": 1.5, "v": 10}, {"t": "2023-03-08", "o": 1, "h": 2, "l": 0.5, "c": 1.6, "a": 1.6, "v": 5}]})
+        df = us_delisted.parse(body, "SIVB")
+        self.assertEqual(list(df["date"]), [date(2023, 3, 8), date(2023, 3, 9)])
+        self.assertEqual(list(df.columns), us_delisted.COLS)
+        self.assertTrue(us_delisted.parse(json.dumps({"status": 200, "data": []}), "X").empty)
+        self.assertTrue(us_delisted.JUNK.search("ABCDW") and us_delisted.JUNK.search("XYZU") and not us_delisted.JUNK.search("ABCD"))
+
+    def test_naver_frame(self):
+        raw = pd.DataFrame({"Open": [1.0], "High": [2.0], "Low": [0.5], "Close": [1.5], "Volume": [10], "Change": [0.01]}, index=pd.to_datetime(["2013-07-23"]))
+        raw.index.name = "Date"
+        f = korea.naver_frame(raw, "037630.KQ")
+        self.assertEqual((f["ticker"].iloc[0], f["date"].iloc[0], f["source"].iloc[0]), ("037630.KQ", date(2013, 7, 23), "naver"))
+        self.assertTrue(korea.naver_frame(None, "x").empty)
 
     def test_korea_master_merges_delisted(self):
         listing = pd.DataFrame({"Code": ["005930", "035720"], "Name": ["삼성전자", "카카오"], "Market": ["KOSPI", "KOSDAQ"]})

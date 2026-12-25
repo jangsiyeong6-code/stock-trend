@@ -11,7 +11,10 @@ from .config import log, root, StopStep, MissingUA
 
 def job_us_master(**_):
     from .collectors import us_master
-    us_master.run(price_range=price_ranges("us_prices_daily"))
+    pr = price_ranges("us_prices_daily") or {}
+    for t, (a, b) in (price_ranges("us_delisted_prices_daily") or {}).items():     # 야후에 없던 종목은 보충 자료의 범위로
+        pr.setdefault(t.replace(".", "-"), (a, b))
+    us_master.run(price_range=pr)
 
 
 def price_ranges(dataset):
@@ -83,6 +86,16 @@ def job_korea(deadline=None, incremental_days=None, **_):
     return korea.run(deadline=deadline, incremental_days=incremental_days)
 
 
+def job_kr_naver(deadline=None, **_):
+    from .collectors import korea
+    return korea.naver_fill(deadline=deadline)
+
+
+def job_us_delisted(deadline=None, **_):
+    from .collectors import us_delisted
+    return us_delisted.run(deadline=deadline)
+
+
 def job_crypto(incremental_days=None, deadline=None, **_):
     from .collectors import crypto
     return crypto.incremental(incremental_days, deadline) if incremental_days else crypto.run()
@@ -118,7 +131,7 @@ def job_imports(**_):
     return imports.run()
 
 
-JOBS = {"us_master": job_us_master, "us_prices": job_us_prices, "us_prices_retry": job_us_prices_retry, "sec": job_sec, "etf_index": job_etf_index, "korea": job_korea,
+JOBS = {"us_master": job_us_master, "us_prices": job_us_prices, "us_prices_retry": job_us_prices_retry, "sec": job_sec, "etf_index": job_etf_index, "korea": job_korea, "kr_naver": job_kr_naver, "us_delisted": job_us_delisted,
         "crypto": job_crypto, "fred": job_fred, "treasury": job_treasury, "french": job_french, "cboe": job_cboe, "imports": job_imports, "finra": job_finra}
 
 

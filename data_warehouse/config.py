@@ -119,7 +119,7 @@ class MissingUA(Exception):
 
 
 def http_get(url, headers=None, tries=5, timeout=60, sleep=0.0, sec=False, opener=urllib.request.urlopen, nap=time.sleep):
-    """GET -> bytes. 404/403 은 None. 그 밖의 실패는 지수 백오프로 다시 시도. sec=True 면 SEC User-Agent(환경 변수) 를 쓴다 (값은 기록하지 않는다)."""
+    """GET -> bytes. 404·403·400 은 None. 그 밖의 실패는 지수 백오프로 다시 시도. sec=True 면 SEC User-Agent(환경 변수) 를 쓴다 (값은 기록하지 않는다)."""
     h = {"User-Agent": need_sec_ua() if sec else GENERIC_UA, "Accept-Encoding": "identity", **(headers or {})}
     last = None
     for k in range(tries):
@@ -130,7 +130,7 @@ def http_get(url, headers=None, tries=5, timeout=60, sleep=0.0, sec=False, opene
                 nap(sleep)
             return data
         except urllib.error.HTTPError as e:
-            if e.code in (404, 403):
+            if e.code in (404, 403, 400):
                 return None
             last = e
             nap(min(90, 2 ** k) * (5 if e.code in (418, 429) else 1))
