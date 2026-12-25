@@ -37,7 +37,7 @@ ALLOWED_FILES = ("docs/NEWS_V6.md",)               # news_v6.py build 가 매번
 STATE_DIR = ".weekly"
 LOCK_MAX_AGE = 12 * 3600
 NEWS_MINUTES = 90
-STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60, "warehouse": 75 * 60}
+STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60, "failure_risk": 15 * 60, "warehouse": 75 * 60}
 UA_ENV = "STOCK_TREND_SEC_USER_AGENT"
 
 
@@ -276,6 +276,14 @@ def step_warehouse(ctx):
     return {"status": "ok" if rc == 0 else "failed", "detail": "" if rc == 0 else f"종료 코드 {rc}"}
 
 
+def step_failure_risk(ctx):
+    """실패 위험 등급(failure_risk_score.py score): 위 공매도·13F·내부자·공시·재무 단계가 갱신한 표로 data/failure_risk.csv 를 다시 만든다. 실패하면 이전 파일 그대로."""
+    rc, to = ctx.run([ctx.python, "failure_risk_score.py", "score"], STEP_TIMEOUT["failure_risk"], "failure_risk")
+    if to or rc:
+        return {"status": "skipped", "detail": "시간 초과" if to else f"종료 코드 {rc} (이전 파일 그대로)"}
+    return {"status": "ok"}
+
+
 def build_steps(ctx):
     return [("prices", lambda: step_prices(ctx)), ("trends", lambda: step_trends(ctx)),
             ("news", lambda: step_news(ctx)), ("paper", lambda: step_paper(ctx)),
@@ -284,6 +292,7 @@ def build_steps(ctx):
             ("f13", lambda: step_new_data_b(ctx, ["f13"])),
             ("filings", lambda: step_new_data_c(ctx, ["filings", "facts"])),
             ("market", lambda: step_new_data_c(ctx, ["market"])),
+            ("failure_risk", lambda: step_failure_risk(ctx)),
             ("wikipedia", lambda: step_wikipedia(ctx)), ("macro", lambda: step_macro(ctx)),
             ("warehouse", lambda: step_warehouse(ctx))]
 

@@ -86,6 +86,15 @@ SPECS = [
     ("ticker_profiles", ["ticker_profiles.csv"], lambda f: read(f[0])),
     ("universe_300m", ["universe_300m.csv"], lambda f: read(f[0])),
     ("paper_lab", ["paper_lab.csv"], lambda f: read(f[0])),
+    ("failure_risk", ["failure_risk.csv"], lambda f: to_date(read(f[0]), "as_of")),
+    ("pit_universe_spans", ["pit_universe_spans.csv.gz"], lambda f: to_date(read(f[0]), "start_week", "end_week")),
+    ("pit_listings_finra", ["pit_finra_symbols.csv.gz"], lambda f: to_date(read(f[0]), "first", "last")),
+    ("pit_recovered_events", ["pit_recovered_events.csv"], lambda f: to_date(read(f[0]), "delist_date", "last_periodic")),
+    ("pit_dow30_history", ["pit_dow30_history.csv"], lambda f: to_date(read(f[0]), "date")),
+    ("pit_extra_weekly_prices", ["pit_extra_weekly.csv.gz"], lambda f: to_date(read(f[0]), "week")),
+    ("delisted_filings_events_weekly", ["delisted_filings_events_weekly.csv.gz"], lambda f: to_date(read(f[0]), "week")),
+    ("delisted_form4_prices", ["delisted_form4_px_full.csv.gz"], lambda f: to_date(read(f[0]), "date")),
+    ("delisted_fundamentals_quarterly", ["delisted_fundamentals_quarterly.csv.gz"], lambda f: to_date(read(f[0]), "end", "avail")),
 ]
 
 

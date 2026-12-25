@@ -117,16 +117,45 @@ def test_text_helpers():
     assert dm.comparison_text(0.30, 0.19) == "평균보다 높습니다" and dm.comparison_text(0.19, 0.19) == "평균과 비슷합니다"
     assert dm.comparison_text(0.10, 0.19) == "평균보다 낮습니다"
     assert "±3.5%" in dm.move_line(0.0345, 0.05) and "3% 미만" in dm.move_line(0.0345, 0.01)
-    assert "2–4%p" in dm.ACCURACY_LINE and "약속하지 않습니다" in dm.ACCURACY_LINE
+    assert "3–5%p" in dm.ACCURACY_LINE and "약속하지 않습니다" in dm.ACCURACY_LINE
 
 
-def test_stored_scorecard_matches_wide_universe_build():
+def test_stored_scorecard_is_point_in_time_holdout_build():
     card = dm.load_scorecard()
-    expected_ece = {"1": 0.0143, "4": 0.0205, "12": 0.0239, "26": 0.0273}       # 시가총액 3억 달러 이상 전체 종목, 2022+ 바깥 표본
+    expected_ece = {"1": 0.0119, "4": 0.0216, "12": 0.0321, "26": 0.0427}       # 그때 시가총액 3억 달러 이상 종목(낙오·폐지 포함), 2022+ 바깥 표본, 보정 후
     for h, t in card["targets"].items():
         assert t["ECE"] == pytest.approx(expected_ece[h], abs=0.001)
         assert sum(r["건수"] for r in t["구간"]) == t["건수"]
         assert [y["연도"] for y in t["연도별"]][:4] == [2022, 2023, 2024, 2025]
+
+
+def test_recalibration_raises_probabilities_and_keeps_order(model):
+    for h, spec in model["horizons"].items():
+        r = spec["recalibration"]
+        assert r["b"] == 1.0 and r["a"] > 0
+        ps = np.array([0.05, 0.2, 0.5])
+        out = np.array([dm.recalibrate(p, r) for p in ps])
+        assert np.all(out > ps) and np.all(np.diff(out) > 0)
+    assert dm.recalibrate(0.3, None) == 0.3
+
+
+def test_drop_probabilities_apply_recalibration(model):
+    calm = {"vix_l": np.log(13), "credit": 1.2, "spy_tr": 0.05, "spy_dd": -0.01, "spy13": 0.06}
+    stock = {"lvol": -3.4, "ivol": -3.5, "beta": 1.0, "max4": 0.03, "low52": 0.3, "mom": 0.1}
+    out = dm.drop_probabilities(model, calm, stock)
+    for h in dm.HORIZONS:
+        assert out[h]["p"] == pytest.approx(dm.recalibrate(out[h]["p_raw"], model["horizons"][str(h)]["recalibration"]))
+        assert out[h]["p"] > out[h]["p_raw"]
+
+
+def test_recalibration_check_in_scorecard_does_not_hurt_old_universe_much():
+    check = dm.load_scorecard()["check"]
+    for h, r in check.items():
+        pit_b, pit_a = r["그때 목록"]["보정 전"], r["그때 목록"]["보정 후"]
+        old_b, old_a = r["오늘 목록"]["보정 전"], r["오늘 목록"]["보정 후"]
+        assert pit_a["ECE"] <= pit_b["ECE"] and pit_a["최악 연도 ECE"] <= pit_b["최악 연도 ECE"]
+        assert abs(pit_a["AUC"] - pit_b["AUC"]) < 1e-9                         # 절편만 보정: 순위는 그대로
+        assert old_a["ECE"] <= old_b["ECE"] + 0.002 and old_a["Brier"] <= old_b["Brier"] + 0.0002
 
 
 def fake_result(p=0.12):
@@ -168,14 +197,3 @@ def test_scorecard_page_loads_with_all_four_targets():
     assert not page.exception
     assert len(page.metric) == 12 and len(page.dataframe) == 8
     assert "상승" not in " ".join(m.value for m in page.markdown)
-
-
-def test_wider_fit_was_kept_only_if_old_stocks_did_not_get_worse():
-    check = dm.load_scorecard()["check"]
-    for h, r in check.items():
-        old, new = r["옛 학습"]["a 옛 종목"], r["넓힌 학습"]["a 옛 종목"]
-        ok = new["Brier"] <= old["Brier"] + 0.00005 and new["최악 연도 ECE"] <= old["최악 연도 ECE"] + 0.003
-        assert r["넓힌 학습을 쓴다"] == ok
-        assert set(r["넓힌 학습"]) == {"a 옛 종목", "b 새 종목", "c 전체"}
-        if not r["넓힌 학습을 쓴다"]:
-            assert "part2_old" in dm.load_model()["horizons"][h]

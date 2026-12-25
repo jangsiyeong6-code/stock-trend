@@ -137,6 +137,14 @@ def current_features(stock_d, spy_d, vix_d, credit_d=None):
             {c: float(s[c]) for c in STOCK_FEATURES}, float(s["move"]) if np.isfinite(s["move"]) else None, usual)
 
 
+def recalibrate(p, recal):
+    """2단계 확률을 '그때 종목 목록' 기준으로 보정: sigmoid(a + b * logit(p)). 보정 계수가 없으면 그대로 (build_drop_recalibration.py)."""
+    if not recal:
+        return p
+    z = float(np.log(np.clip(p, 1e-6, 1 - 1e-6) / (1 - np.clip(p, 1e-6, 1 - 1e-6))))
+    return float(1 / (1 + np.exp(-(recal["a"] + recal["b"] * z))))
+
+
 def drop_probabilities(model, market, stock):
     """목표별 {p, p_market, 평균, ...}. market['credit'] 이 None 이면 신용 스프레드 없는 모델."""
     variant = "full" if market.get("credit") is not None else "no_credit"
@@ -146,8 +154,9 @@ def drop_probabilities(model, market, stock):
         spec = model["horizons"][str(h)]
         p_mkt = float(predict_logit(spec["part1"][variant], [[market[c] for c in feats]])[0])
         X = stock_matrix([float(logit(p_mkt))], {k: [v] for k, v in stock.items()})
-        p = float(predict_logit(spec["part2"][variant], X)[0])
-        out[h] = {"p": p, "p_market": p_mkt, "average": spec["base_rate"], "drop": spec["drop"], "mkt_cut": spec["mkt_cut"],
+        p_raw = float(predict_logit(spec["part2"][variant], X)[0])
+        p = recalibrate(p_raw, spec.get("recalibration"))
+        out[h] = {"p": p, "p_raw": p_raw, "p_market": p_mkt, "average": spec["base_rate"], "drop": spec["drop"], "mkt_cut": spec["mkt_cut"],
                   "range_half": spec.get("range_half", 0.0), "variant": variant}
     return out
 
@@ -220,11 +229,11 @@ def compute_live(symbol, model, prices=None, credit="fetch"):
 
 # ---------------------------------------------------------------- 보여줄 문장
 
-ACCURACY_LINE = ("과거 2022–2025년에 같은 방식으로 맞춰 보니 1주·1개월·12주 확률은 실제와 평균 1–2%p 차이였고, "
-                 "하락장에서는 실제보다 2–4%p 낮게 나왔습니다. 과거 통계일 뿐 앞으로를 약속하지 않습니다.")
-SMALL_NOTE = ("S&P 1500 밖의 작은 종목은 같은 방식으로 맞춰 본 오차가 더 커서(1개월·12주 확률은 평균 2–4%p, 하락장에서는 5–8%p 낮게 나옴) "
-              "숫자를 더 느슨하게 보세요.")
-RANGE_NOTE = "6개월 확률은 오차가 더 커서(평균 5–7%p) 구간으로만 보여줍니다."
+ACCURACY_LINE = ("2017년 12월부터 '그때 시가총액 3억 달러 이상이던 종목'(지금은 작아졌거나 사라진 종목 포함)으로 같은 방식으로 맞춰 보고, 2022년 이후만 따로 시험하니 "
+                 "1주·1개월·12주 확률은 실제와 평균 1–2%p 차이였고 하락장이던 2022년에는 실제보다 3–5%p 낮게 나왔습니다. "
+                 "확률이 높다고 한 경우에는 실제가 더 높은 편이었습니다. 과거 통계일 뿐 앞으로를 약속하지 않습니다.")
+SMALL_NOTE = "작은 종목은 같은 방식으로 맞춰 본 오차가 더 클 수 있어 숫자를 더 느슨하게 보세요."
+RANGE_NOTE = "6개월 확률은 오차가 더 커서(평균 2–4%p, 하락장이던 2022년에는 10%p) 구간으로만 보여줍니다."
 
 
 def comparison_text(p, average):
