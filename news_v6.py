@@ -225,6 +225,17 @@ def collect_retry(limit=None):
             print(f"{i}/{len(todo)} {rec['종목']} {rec['주']} 헤드라인 {len(res)}건", flush=True)
 
 
+def reclassify_retried():
+    """2차 재조회에서 원인 헤드라인이 새로 나온 주의 '뉴스 없음' 행을 분류 파일에서 지운다 (이어서 build() 가 같은 규칙으로 원인 행을 다시 만든다). 멱등."""
+    cls = pd.read_csv(nv.fnb.CLASS_FILE, encoding="utf-8-sig")
+    gn = {(r["종목"], r["주"]): r for r in read_jsonl(nv.GNEWS)}
+    hits = {k for k in retry_done_keys() if headline_candidates(k, gn)}
+    drop = (cls["차수"] == nv.VERSION) & (cls["분류"] == nv.fnb.NO_NEWS) & pd.Series([k in hits for k in zip(cls["종목"], cls[nv.WEEK_COL])], index=cls.index)
+    if drop.any():
+        cls[~drop].to_csv(nv.fnb.CLASS_FILE, index=False, encoding="utf-8-sig")
+    return int(drop.sum())
+
+
 def write_doc():
     cls = pd.read_csv(nv.fnb.CLASS_FILE, encoding="utf-8-sig")
     sent = pd.read_csv(nv.fnb.SENT_FILE, encoding="utf-8-sig")
@@ -235,6 +246,9 @@ def write_doc():
     s6 = sent.merge(found[["종목", nv.WEEK_COL]], left_on=["종목", "주"], right_on=["종목", nv.WEEK_COL])
     tone = s6["감성"].value_counts().reindex(["긍정", "부정", "중립"]).fillna(0).astype(int)
     total = len(pd.read_csv(nv.TARGETS, encoding="utf-8-sig"))
+    rk = retry_done_keys()
+    retried = t[[k in rk for k in zip(t["종목"], t[nv.WEEK_COL])]]
+    retry_found = int((~retried["분류"].isin(["미확인", nv.fnb.NO_NEWS])).sum())
     text = f"""# v6 급증 주 뉴스 조사 (NEWS_V6): 조사한 {len(t)}건 / 전체 {total}건 (대기 {total - len(t)}건)
 
 > `python update_v6.py` 한 번으로 새 종목 합치기 → 급증 계산 → 뉴스 조사를 이어서 한다 (끝난 것은 건너뜀). 규칙은 `docs/NEWS_V5.md`·`docs/NEWS_FILL.md`와 같다. AI/LLM 호출 없음.
@@ -243,6 +257,7 @@ def write_doc():
 - **뉴스 조회 대기: {total - len(t)}건**: 실적·SEC 원인이 없어 헤드라인 조회(Google News 88건 이후 Google·GDELT 모두 이 PC를 429로 제한)가 필요한데 못 했다. 분류 파일에는 넣지 않았다('뉴스 없음'과 구별). `python update_v6.py`를 나중에 다시 실행하면 이어서 조회하고 채운다.
 - **원인 뉴스를 찾은 것: {len(found)}건 / {len(t)}건**, 조사했지만 뉴스 없음 {none}건 (분류 `data/news_classification_v3_v4.csv`, 차수=`v6`)
 - 감성 (`data/news_sentiment_v3_v4.csv`): 긍정 {tone['긍정']}, 부정 {tone['부정']}, 중립 {tone['중립']}
+- 2차 재조회 (`python update_v6.py --retry`, 티커·전체 회사명 질의, 원래 창 안의 기사만): 첫 조회에서 원인이 없던 {len(retried)}주를 다시 조회해 {retry_found}주에서 원인 헤드라인을 찾았다 (출처는 모두 Google News). 나머지 {len(retried) - retry_found}주는 그래도 뉴스 없음이다 (`data/news_v6_gnews_retry.jsonl`).
 
 원인으로 채택한 출처:
 

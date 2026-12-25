@@ -43,6 +43,7 @@ def main(argv):
     n6.collect_gdelt()
     if "--retry" in argv:
         n6.collect_retry()
+        print(f"재조회로 원인이 나와 다시 분류할 주 {n6.reclassify_retried()}개", flush=True)
     n6.build()
 
 

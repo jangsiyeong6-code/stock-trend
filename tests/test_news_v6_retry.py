@@ -32,3 +32,25 @@ class RetryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReclassifyTest(unittest.TestCase):
+    def test_only_no_news_rows_with_new_headline_are_dropped(self):
+        import tempfile
+        from pathlib import Path
+
+        import pandas as pd
+        wk = n6.nv.WEEK_COL
+        no = n6.nv.fnb.NO_NEWS
+        cls = pd.DataFrame({"종목": ["A", "B", "C"], wk: ["2024-06-23"] * 3, "차수": ["v6"] * 3, "분류": [no, no, "기타"]})
+        gn = {("A", "2024-06-23"): {"증거": [{"head": "Acme Widgets wins large contract", "date": "2024-06-21", "url": "u", "src": "x", "domain": "d"}]},
+              ("B", "2024-06-23"): {"증거": []}, ("C", "2024-06-23"): {"증거": []}}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "c.csv"
+            cls.to_csv(f, index=False, encoding="utf-8-sig")
+            with mock.patch.object(n6.nv.fnb, "CLASS_FILE", f), mock.patch.object(n6, "read_jsonl", lambda p: list(gn.values()) and [{"종목": k[0], "주": k[1], **v} for k, v in gn.items()]), \
+                    mock.patch.object(n6, "retry_done_keys", lambda: set(gn)), \
+                    mock.patch.object(n6, "headline_candidates", lambda k, g: [1] if k[0] == "A" else []):
+                self.assertEqual(n6.reclassify_retried(), 1)
+                left = pd.read_csv(f, encoding="utf-8-sig")
+        self.assertEqual(list(left["종목"]), ["B", "C"])                  # 원인이 나온 A 의 '뉴스 없음' 행만 지워진다

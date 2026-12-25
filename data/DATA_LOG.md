@@ -222,3 +222,7 @@
 - FRED 거시 주간 표(`collect_macro.py`): `data/macro_weekly.csv`, 12개 지표, 그 주 금요일까지 공개된 값만.
 - 예측 시험: `research/predict_wiki_macro.py` → `research/results_wiki_macro.json`. 결론: 도움이 안 됨(비교 164개, 본페로니·BH 통과 0). 자세히는 `docs/NEW_DATA_WIKI_MACRO.md`.
 
+## 긴 채우기: 뉴스 2차 재조회 + 위키백과 전체 이력 (2026-12-25)
+- v6 급증 주 중 첫 조회에서 원인이 없던 2,078주를 2차 규칙(티커·전체 회사명 질의, 원래 창 안의 기사만)으로 재조회했다 (`scripts/long_fill_news.py`, 429가 나오면 5분부터 1시간까지 늘려 가며 기다리고 이어 갔다). 앞서 한 226주를 합해 2,304주 모두 끝났고, 원인 헤드라인 85주를 찾았다 (모두 Google News). 뉴스 없음은 2,300건에서 2,219건으로 줄었다. GDELT는 이 PC에서 아직 429라 쓰지 못했다. 설명 `docs/NEWS_V6.md`.
+- 위키백과 연결을 1,479개에서 2,251개(ok)로 넓히고(상장폐지 522개 포함) 새 종목의 2015-07 이후 전체 이력 598주를 받았다. `data/wikipedia_map.csv`, `wikipedia_pageviews_weekly.csv.gz`(2.3MB), `wikipedia_spikes.csv`(8,788건). 설명 `docs/NEW_DATA_WIKI_MACRO.md`.
+
