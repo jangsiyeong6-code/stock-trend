@@ -528,7 +528,7 @@ def run_fill(log=print, get=http_get, today=None, mapping=None, budget_seconds=N
     m = m.assign(cap=m["symbol"].map(market_caps())).sort_values("cap", ascending=False, na_position="last")
     last = last_complete_saturday(today)
     first = pd.Timestamp("2015-07-05")
-    t0, done, nodata, w, batch = clock(), 0, 0, old.copy(), 0
+    t0, done, nodata, w, batch, newcols = clock(), 0, 0, old.copy(), 0, {}
     for sym, title in zip(m["symbol"], m["title"]):
         if budget_seconds and clock() - t0 > budget_seconds:
             break
@@ -541,14 +541,15 @@ def run_fill(log=print, get=http_get, today=None, mapping=None, budget_seconds=N
             continue
         wk = to_weekly(d, first, last)
         w = w.reindex(w.index.union(wk.index))
-        w[sym] = wk.reindex(w.index).to_numpy()
+        newcols[sym] = wk.reindex(w.index)
         done += 1
         batch += 1
         if batch >= 100:
-            w = save_weekly(w)
+            w = save_weekly(pd.concat([w, pd.DataFrame(newcols)], axis=1))
+            newcols = {}
             batch = 0
             log(f"  {done}/{len(m)} (자료 없음 {nodata}, 재시도 {STATS['retries']}회)")
-    w = save_weekly(w)
+    w = save_weekly(pd.concat([w, pd.DataFrame(newcols)], axis=1) if newcols else w)
     return {"added_symbols": done, "no_data": nodata, "remaining": int(len(m)) - done - nodata, "symbols": int(w.shape[1]), "weeks": int(w.shape[0])}
 
 

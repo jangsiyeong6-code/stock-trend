@@ -881,3 +881,759 @@
 {"종목": "MLCO", "주": "2022-10-02", "name": "Melco Resorts & Entertainment", "증거": []}
 {"종목": "CMP", "주": "2023-10-29", "name": "Compass Minerals International", "증거": []}
 {"종목": "ADV", "주": "2024-01-14", "name": "Advantage Solutions", "증거": []}
+{"종목": "EQX", "주": "2023-03-26", "name": "Equinox Gold", "증거": []}
+{"종목": "BTE", "주": "2022-05-22", "name": "Baytex Energy", "증거": []}
+{"종목": "IRD", "주": "2025-12-07", "name": "Opus Genetics", "증거": []}
+{"종목": "ABEV", "주": "2026-04-26", "name": "Ambev", "증거": []}
+{"종목": "INDI", "주": "2026-04-26", "name": "indie Semiconductor", "증거": [{"src": "Google News(재조회)", "date": "2026-04-30", "head": "Indie Semiconductor Inc (INDI) Q1 2026: Topline in Focus", "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONEhiTTdIWUZUYWd0c2dieTR6RUpFS2JGTERFLXBadWloZzZGem9IZmV6MVVLekxVUHAzQlNuTWl6V3o3T1o3dzlOOVhnU21feDJ2OVRUWV9UbW9ZNE94dFlWVERjZ3pjSFBjZWUzY05MaXY1TV82LW5uWGlULVNDQndvTGNnb0N3akhuS2N0N3cyWkhxaGZxQTBWcks?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "KRP", "주": "2023-11-19", "name": "Kimbell Royalty Partners", "증거": []}
+{"종목": "AQST", "주": "2023-05-07", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "JMIA", "주": "2024-02-25", "name": "Jumia Technologies AG", "증거": []}
+{"종목": "GSBD", "주": "2026-01-18", "name": "Goldman Sachs BDC", "증거": []}
+{"종목": "BBIO", "주": "2023-07-09", "name": "BridgeBio Pharma", "증거": []}
+{"종목": "CSWC", "주": "2023-05-07", "name": "Capital Southwest", "증거": []}
+{"종목": "OIS", "주": "2025-11-09", "name": "OIL States International", "증거": []}
+{"종목": "AAC", "주": "2025-10-19", "name": "Ares Acquisition III", "증거": []}
+{"종목": "DQ", "주": "2025-09-07", "name": "DAQO NEW Energy", "증거": []}
+{"종목": "GFI", "주": "2024-12-08", "name": "GOLD Fields", "증거": []}
+{"종목": "KE", "주": "2025-06-22", "name": "Kimball Electronics", "증거": []}
+{"종목": "LUCK", "주": "2024-03-24", "name": "Lucky Strike Entertainment", "증거": []}
+{"종목": "BSM", "주": "2026-08-23", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "GSM", "주": "2025-06-15", "name": "Ferroglobe", "증거": []}
+{"종목": "HMC", "주": "2024-07-28", "name": "Honda Motor", "증거": []}
+{"종목": "IHG", "주": "2023-12-17", "name": "Intercontinental Hotels", "증거": [{"src": "Google News(재조회)", "date": "2023-12-20", "head": "Do Ritz-Carlton and Four Seasons have an IHG and Regent problem?", "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1memtjcHNIdENOaGh1S2Z6Mmw4dVJQckNTd251MFoxcHFDcElOSVE0UER0R0tkSlVGbWsyQU1wTEhkWGJSRVZmbkJ6Q2FLTGZxZ0ZwTVNvbVNERXc?oc=5", "domain": "The Points Guy"}, {"src": "Google News(재조회)", "date": "2023-12-19", "head": "IHG & Iberostar Strategic Partnership: How It Works", "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5PNzFsQU1VbkNkZ2I5aTNVYkRXNGtKcVM1dC05QjJwbXFUNVhBYVYxeFVEZEtneTh6a1l6YzZqZ3Y5N2tTRnVWRlVPTklwM283WnNjVzU2VDNFckJUU1RfRVNQdERsM25EaEE?oc=5", "domain": "One Mile at a Time"}]}
+{"종목": "COUR", "주": "2023-05-14", "name": "Coursera", "증거": []}
+{"종목": "EVLV", "주": "2023-01-22", "name": "Evolv Technologies", "증거": []}
+{"종목": "BBDC", "주": "2023-07-23", "name": "Barings BDC", "증거": []}
+{"종목": "GENI", "주": "2022-07-31", "name": "Genius Sports", "증거": []}
+{"종목": "CMP", "주": "2022-12-18", "name": "Compass Minerals International", "증거": []}
+{"종목": "GILT", "주": "2023-01-08", "name": "Gilat Satellite Networks", "증거": []}
+{"종목": "ING", "주": "2025-07-20", "name": "ING Groep", "증거": [{"src": "Google News(재조회)", "date": "2025-07-24", "head": "ING’s CFO Phutrakul to Leave Post a Year Early in 2026", "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMnZOb2dLSVFTSmRBOEVNRkk1QWx3aXdQazhQMmNaTXhaenIyNHROenY1dnlFUDZvRGc5OE5ickdpQVU4Vm5PR3FHb0UwR2p4NnlCSlZNS1FJVHo5NVF1YzlaY3F6eHVLT3FOTUM4YnF4VVJYRlRfcE5zbEtjSk9CYmRCbjU1ZlMydHR2QVNhX3V5Tk8tQTBvQm1aNk9NNTlGZDFUYmVKRi00RDlWYUh0bGln?oc=5", "domain": "Bloomberg"}]}
+{"종목": "DAC", "주": "2025-02-23", "name": "Danaos", "증거": []}
+{"종목": "CMP", "주": "2022-02-27", "name": "Compass Minerals International", "증거": []}
+{"종목": "AVPT", "주": "2023-02-05", "name": "AvePoint", "증거": []}
+{"종목": "ETON", "주": "2025-07-13", "name": "Eton Pharmaceuticals", "증거": []}
+{"종목": "CARL", "주": "2023-04-30", "name": "Carlsmed", "증거": []}
+{"종목": "IDT", "주": "2022-02-13", "name": "IDT", "증거": []}
+{"종목": "BLZE", "주": "2023-01-15", "name": "Backblaze", "증거": []}
+{"종목": "HOV", "주": "2022-06-26", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "ANNX", "주": "2026-07-12", "name": "Annexon", "증거": [{"src": "Google News(재조회)", "date": "2026-07-14", "head": "Annexon: Perfect Complement To A Speculative Biotech Portfolio (NASDAQ:ANNX)", "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQOFgwd2hKMUY1Q2dQVTBtZFFCS1M5MkhqUHJyS3V1MzUxMDRNYjVycXp4R3QtQVUweXkwUVNqUXlLdHlFTzBkeW5HczI0R0xEMkJ6ZGtJUXZOcTEyQTV4cVI0Z05CWFY1SEZVY1k0SmdRVkxOMk9Fc0cydjZSYXJvcGZtSE9VTzVnS1E2VzBvVmdwMTU4X21FRGJadnVLWTN6T000VA?oc=5", "domain": "Seeking Alpha"}, {"src": "Google News(재조회)", "date": "2026-07-16", "head": "How Investors Are Reacting To Annexon (ANNX) Phase 3 Tanruprubart Win And Vonaprument Updates", "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUkt6Y2dSNTFXekxmWXZ5bldhajU1OGU4YWR5UmltMEpwWEZBdHlabzc5c3p6Um91bHQ2ZHBoOFJTV1FEaUNYMWlpVUFJb21YRDVEcWFjaEFXSHpvU1FsUVpFZUdJaFdoUVF2eUN4OTh5VzZSMk5mWm0tTVBOekN6ZzVTMGNkZXMwcXBhZ3EyV09KMHJWamUyaFBYSlVVOFhwaE13eQ?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "BDN", "주": "2024-08-04", "name": "Brandywine Realty Trust", "증거": []}
+{"종목": "LUXE", "주": "2025-10-26", "name": "LuxExperience B V", "증거": []}
+{"종목": "ERO", "주": "2026-01-25", "name": "Ero Copper", "증거": []}
+{"종목": "LMB", "주": "2023-09-17", "name": "Limbach", "증거": []}
+{"종목": "MOD", "주": "2025-07-13", "name": "Modexus Solutions", "증거": []}
+{"종목": "NMFC", "주": "2026-03-29", "name": "New Mountain Finance", "증거": []}
+{"종목": "ANNX", "주": "2025-04-13", "name": "Annexon", "증거": []}
+{"종목": "EVLV", "주": "2022-10-02", "name": "Evolv Technologies", "증거": []}
+{"종목": "MAMA", "주": "2025-11-23", "name": "Mama's Creations", "증거": []}
+{"종목": "BBDC", "주": "2026-08-23", "name": "Barings BDC", "증거": []}
+{"종목": "BBDC", "주": "2025-03-30", "name": "Barings BDC", "증거": []}
+{"종목": "FOIL", "주": "2022-05-15", "name": "Londian Wason New Energy Tech", "증거": []}
+{"종목": "GSBD", "주": "2025-04-06", "name": "Goldman Sachs BDC", "증거": []}
+{"종목": "AMX", "주": "2025-07-06", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "CQP", "주": "2023-09-03", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "OIG", "주": "2023-06-18", "name": "Orion180 Insurance", "증거": []}
+{"종목": "ASC", "주": "2025-06-08", "name": "Ardmore Shipping", "증거": []}
+{"종목": "KURA", "주": "2025-05-18", "name": "Kura Oncology", "증거": []}
+{"종목": "CAMT", "주": "2026-05-03", "name": "Camtek", "증거": []}
+{"종목": "ICL", "주": "2023-02-26", "name": "ICL", "증거": []}
+{"종목": "KRP", "주": "2024-03-10", "name": "Kimbell Royalty Partners", "증거": []}
+{"종목": "BDN", "주": "2025-11-30", "name": "Brandywine Realty Trust", "증거": []}
+{"종목": "MSGE", "주": "2024-09-01", "name": "Madison Square Garden Entertainment", "증거": []}
+{"종목": "ARVN", "주": "2022-03-13", "name": "Arvinas", "증거": []}
+{"종목": "BSM", "주": "2025-05-25", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "ADPT", "주": "2024-02-04", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "MIRM", "주": "2026-02-08", "name": "Mirum Pharmaceuticals", "증거": []}
+{"종목": "MGA", "주": "2023-12-17", "name": "Magna International", "증거": []}
+{"종목": "OIS", "주": "2026-02-08", "name": "OIL States International", "증거": []}
+{"종목": "NL", "주": "2023-01-08", "name": "NLI", "증거": []}
+{"종목": "AVPT", "주": "2023-02-19", "name": "AvePoint", "증거": []}
+{"종목": "AVPT", "주": "2024-06-16", "name": "AvePoint", "증거": []}
+{"종목": "NRC", "주": "2025-11-16", "name": "NRC Health", "증거": []}
+{"종목": "ATEC", "주": "2024-01-21", "name": "Alphatec", "증거": []}
+{"종목": "CHKP", "주": "2022-05-22", "name": "Check Point Software Technologies", "증거": []}
+{"종목": "MDXG", "주": "2022-03-13", "name": "Mimedx", "증거": []}
+{"종목": "BOC", "주": "2023-12-10", "name": "Boston Omaha", "증거": []}
+{"종목": "IONS", "주": "2024-04-14", "name": "Ionis Pharmaceuticals", "증거": []}
+{"종목": "LEGN", "주": "2025-06-29", "name": "Legend Biotech", "증거": []}
+{"종목": "CHKP", "주": "2022-03-27", "name": "Check Point Software Technologies", "증거": []}
+{"종목": "BHVN", "주": "2023-06-04", "name": "Biohaven", "증거": []}
+{"종목": "AVPT", "주": "2023-10-15", "name": "AvePoint", "증거": []}
+{"종목": "MGA", "주": "2023-06-25", "name": "Magna International", "증거": []}
+{"종목": "HOV", "주": "2022-09-11", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "ODD", "주": "2025-07-27", "name": "Oddity Tech", "증거": []}
+{"종목": "BSM", "주": "2025-02-09", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "EDU", "주": "2025-07-20", "name": "New Oriental Education & Technology", "증거": []}
+{"종목": "ANNX", "주": "2025-10-05", "name": "Annexon", "증거": []}
+{"종목": "IMNM", "주": "2024-12-15", "name": "Immunome", "증거": []}
+{"종목": "CBC", "주": "2025-06-29", "name": "Central Bancompany", "증거": []}
+{"종목": "HY", "주": "2023-01-29", "name": "Hyster-yale", "증거": []}
+{"종목": "IMNM", "주": "2026-09-13", "name": "Immunome", "증거": []}
+{"종목": "AQST", "주": "2025-06-01", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "LYG", "주": "2023-08-06", "name": "Lloyds Banking", "증거": []}
+{"종목": "LPTH", "주": "2025-01-26", "name": "Lightpath Technologies", "증거": []}
+{"종목": "OIG", "주": "2026-04-26", "name": "Orion180 Insurance", "증거": []}
+{"종목": "ATEC", "주": "2026-10-11", "name": "Alphatec", "증거": []}
+{"종목": "CNA", "주": "2023-11-12", "name": "CNA Financial", "증거": []}
+{"종목": "AURA", "주": "2025-07-13", "name": "Aura Biosciences", "증거": []}
+{"종목": "BBDC", "주": "2023-10-15", "name": "Barings BDC", "증거": []}
+{"종목": "CCB", "주": "2026-03-15", "name": "Coastal Financial", "증거": []}
+{"종목": "CSV", "주": "2025-07-20", "name": "Carriage Services", "증거": []}
+{"종목": "AMX", "주": "2026-05-31", "name": "America Movil SAB DE CV", "증거": [{"src": "Google News(재조회)", "date": "2026-05-27", "head": "AMX/B: Stable growth, margin expansion, and digital innovation drive strong returns through 2028", "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPRXd1WENmUzA1MlA5c2U3b2JINXpRcVdqTTA5b0hYVHVYUEg4QW1zdFpmay1BUExyLUxrdjJic1hIUnRwdm03dWx1OFBtMTdkZjl4WDJjcl9PS29xc1BKTTBJVW9ud0F6TnJpbWE2X0JLTjJTeWNwMFVrMWxuZ25RNFJEZlZMQjZYTjZQQW5HVmxvOHFPTUpqYUNFTnNYMWlhcWZTcDMySTFDMHhDLWxnZm1zUktlemhwQVNEOUhVS2d0d0UtZlN4S1J2Z25uZzlHMl9iQXdiODRqbEV0cFJVVV9Ma1U1bGViMG9rUjI3SjBVVmp6QU91WGpuSENGckZkY29JOWo0MA?oc=5", "domain": "TradingView"}]}
+{"종목": "ABUS", "주": "2024-02-04", "name": "Arbutus Biopharma", "증거": []}
+{"종목": "ALEC", "주": "2025-09-28", "name": "Alector", "증거": []}
+{"종목": "BDN", "주": "2023-06-25", "name": "Brandywine Realty Trust", "증거": []}
+{"종목": "NRC", "주": "2026-01-25", "name": "NRC Health", "증거": []}
+{"종목": "CSWC", "주": "2023-01-01", "name": "Capital Southwest", "증거": []}
+{"종목": "HELE", "주": "2024-07-14", "name": "Helen OF TROY", "증거": []}
+{"종목": "CRVS", "주": "2023-05-21", "name": "Corvus Pharmaceuticals", "증거": []}
+{"종목": "LYG", "주": "2023-04-16", "name": "Lloyds Banking", "증거": []}
+{"종목": "ASC", "주": "2025-06-22", "name": "Ardmore Shipping", "증거": []}
+{"종목": "EVH", "주": "2024-12-01", "name": "Evolent Health", "증거": []}
+{"종목": "BNS", "주": "2023-10-22", "name": "BANK OF NOVA Scotia", "증거": []}
+{"종목": "KOPN", "주": "2022-11-20", "name": "Kopin", "증거": []}
+{"종목": "NVCR", "주": "2024-05-12", "name": "NovoCure", "증거": []}
+{"종목": "HUYA", "주": "2022-09-25", "name": "HUYA", "증거": []}
+{"종목": "ALNY", "주": "2025-02-23", "name": "Alnylam Pharmaceuticals", "증거": []}
+{"종목": "EGY", "주": "2026-09-13", "name": "Vaalco Energy", "증거": []}
+{"종목": "HY", "주": "2025-06-08", "name": "Hyster-yale", "증거": []}
+{"종목": "NCNO", "주": "2022-02-06", "name": "nCino", "증거": []}
+{"종목": "IMC", "주": "2026-04-12", "name": "IMC Rare Earths", "증거": []}
+{"종목": "HUYA", "주": "2022-11-27", "name": "HUYA", "증거": []}
+{"종목": "BLMN", "주": "2023-09-24", "name": "Bloomin' Brands", "증거": []}
+{"종목": "HUYA", "주": "2024-09-29", "name": "HUYA", "증거": [{"src": "Google News(재조회)", "date": "2024-09-28", "head": "Huya Reduces League of Legends Esports License Fees", "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSFV0cnpyODFIc3NSQnVCRXlJWGtPSFNKZ2VQa1ZjSkVGS25TSk9TYzdwb0tEUi0xTUhmM3NEcVFIWnhsUkR6VzNhb2J0cGV4a2xWQW9helAtcEJtSU1yMnVVY2p0Uzh3S3FEeE94YUozWnduNGdsQl9hcEpnUUlYU3J0MWg1MFlqcE95eHdWRld4Zw?oc=5", "domain": "The Esports Advocate"}]}
+{"종목": "FSLY", "주": "2024-12-01", "name": "Fastly", "증거": []}
+{"종목": "AER", "주": "2023-03-12", "name": "AerCap", "증거": []}
+{"종목": "KVYO", "주": "2025-01-26", "name": "Klaviyo", "증거": []}
+{"종목": "LUCK", "주": "2024-07-14", "name": "Lucky Strike Entertainment", "증거": []}
+{"종목": "IBRX", "주": "2024-10-20", "name": "ImmunityBio", "증거": [{"src": "Google News(재조회)", "date": "2024-10-24", "head": "Will ImmunityBio’s Bold Moves Propel IBRX Stock Higher?", "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBCSEZ4Q0hVREJMNVM0SUN0VkVmVXVPSnQ5M0wtUVlPTnd4d193cDBCVXQ4OFRXVWNEX3dkU1hKZ29CU0JhWUpwcy1KZThwTjNUSXNzZTNfVXFTQlR3YURJZTloRnNkaDZ0VW5VS2FzSV82M201UGc?oc=5", "domain": "www.timothysykes.com"}]}
+{"종목": "ABEV", "주": "2022-07-10", "name": "Ambev", "증거": []}
+{"종목": "DSX", "주": "2024-11-17", "name": "Diana Shipping", "증거": []}
+{"종목": "GTN", "주": "2025-05-18", "name": "GRAY Media", "증거": []}
+{"종목": "CODI", "주": "2026-04-26", "name": "Compass Diversified", "증거": [{"src": "Google News(재조회)", "date": "2026-04-23", "head": "How The Compass Diversified (CODI) Story Is Shifting With New Targets And Liquidation Debate", "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeFJrTzlPVGtmUENsQmtHdkVpX0h2MlRXVEt1eHA5LWhFaUY5Njc4a3NVa29CTVhZVTlNU190bXZjNDc1V0wxY3pzSy15X2ZoaDRzaUZ1cWZ0OTF3OVRfOXZFMmtuNHpGTnA5azBfb0R1dFBiazVaMjBhUFdhYjMzZ3ZhbGk5M19fMkFEcElKV0libHEycWtjZF9kYjMzbmdFYVM1QklVOA?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "ADPT", "주": "2024-05-12", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "CRMD", "주": "2026-10-25", "name": "CorMedix", "증거": [{"src": "Google News(재조회)", "date": "2026-10-30", "head": "CRMD Stock Hits Fresh 52-Week Low On DaVita’s Warning Of Sharp 2027 DefenCath Reimbursement Drop", "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQMlh6RkFBN0lNeTllUlJvNEQtVlVQdWVkS21nOUlIY29GbkJlV2hxYXhLOWwyYm9QWVVOc0MyY205U0FlWUdnNGl2X0pTWGZzcDcxVU16RklkbHdnRWJFb2tQRkp4T1ZZa1lQYTlWUHhKT0NmNzhfQUJwSm1EeE9nRThuVHVETlFrQi0tekRQaE56N255U05VTGVZbzVpNzN3Tk14T3BGNlBXRi1rNzdoM1I5NGNNejNvSXZXcmhYeWpJYXFwUlNKeE11bjVpU1dfNDJFcUlDS1B5ek0wSXgwRVhjWG9BRV9NYzRoZGdFMTJ2SWNN?oc=5", "domain": "Stocktwits"}, {"src": "Google News(재조회)", "date": "2026-10-26", "head": "Why Are Surgery Partners (NASDAQ:SGRY), GeneDx (NASDAQ:WGS), CorMedix (NASDAQ:CRMD) and Certara (NASDAQ:CERT) Jumping In early trading indications?", "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOLXZZLWhiZklVQktnSk9ydGp4RDlqYjAtY3hlLXRNdUdoeGNjZHY1bFJQTVY1RVpLQ0V6R3V6WVhGVlV4Z0xEcTM2WVFGUDNDN25yM0szeWR4ZXk2VTBBWVFMM1VSZ01PWTZSOEhtMEZteWxpNVMtWlFpUHM2VVJHVGJpZmtDU2xUUnNoc2l6d1RyVDBLTWN1ZkxaZ1dkd3NRRklEaU94Vmw2YWJVRFpzLUJ0YWxrOFNVTUN1b2N2eVlJUUFrbmZkVFc3RmtxcUxTQlNNTDRfd1MxcDUxZTVJZENaOEVjMGRZLTE3ODg5TWhLZ3doaWUycU14RjhKdw?oc=5", "domain": "kalkine.ca"}, {"src": "Google News(재조회)", "date": "2026-10-30", "head": "CorMedix (NASDAQ:CRMD) Reaches New 1-Year Low - Here's Why", "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTHh0bmNNNkRFQ0pZdW9qOVdDTjVCbmlYWDE5Q2dHV19Nc2lScUo3X2NqbHUyNXFEWHFFQUtXMUNBUURBdFdaM3JFV3hmclpLa2pNdXVoZmJieWtCU2czVDRpb3RBbnJNZFhIUE5tR0pBd1NNUjVFZlBDZXhrLXdob0FtX0JmbV8zTkRhQWZweVg1cmtXLTFiSEQzVEtJWWVOcmZZdFdwSVk1R1oxY0FOSE4xZw?oc=5", "domain": "MarketBeat"}]}
+{"종목": "NCNO", "주": "2026-02-15", "name": "nCino", "증거": []}
+{"종목": "IRTC", "주": "2022-08-21", "name": "iRhythm", "증거": []}
+{"종목": "MGA", "주": "2025-02-23", "name": "Magna International", "증거": []}
+{"종목": "MLCO", "주": "2025-03-30", "name": "Melco Resorts & Entertainment", "증거": []}
+{"종목": "HY", "주": "2025-04-06", "name": "Hyster-yale", "증거": []}
+{"종목": "CNA", "주": "2023-06-18", "name": "CNA Financial", "증거": []}
+{"종목": "DLO", "주": "2025-07-06", "name": "dLocal", "증거": []}
+{"종목": "LTM", "주": "2026-04-12", "name": "Latam Airlines", "증거": []}
+{"종목": "AMRC", "주": "2024-12-15", "name": "Ameresco", "증거": []}
+{"종목": "AAC", "주": "2025-11-02", "name": "Ares Acquisition III", "증거": []}
+{"종목": "CCJ", "주": "2022-03-06", "name": "Cameco", "증거": []}
+{"종목": "BOC", "주": "2022-09-11", "name": "Boston Omaha", "증거": []}
+{"종목": "BOC", "주": "2022-11-27", "name": "Boston Omaha", "증거": []}
+{"종목": "NUTX", "주": "2025-12-07", "name": "Nutex Health", "증거": []}
+{"종목": "ALEC", "주": "2023-08-13", "name": "Alector", "증거": []}
+{"종목": "ATEC", "주": "2022-03-27", "name": "Alphatec", "증거": []}
+{"종목": "GFI", "주": "2023-07-30", "name": "GOLD Fields", "증거": []}
+{"종목": "ABEV", "주": "2025-11-09", "name": "Ambev", "증거": []}
+{"종목": "GORO", "주": "2025-01-12", "name": "Goldgroup Mining", "증거": []}
+{"종목": "BHVN", "주": "2025-07-27", "name": "Biohaven", "증거": []}
+{"종목": "BFLY", "주": "2024-08-18", "name": "Butterfly Network", "증거": []}
+{"종목": "NL", "주": "2022-02-27", "name": "NLI", "증거": []}
+{"종목": "AER", "주": "2022-07-10", "name": "AerCap", "증거": []}
+{"종목": "MLCO", "주": "2025-10-05", "name": "Melco Resorts & Entertainment", "증거": []}
+{"종목": "ABSI", "주": "2024-06-09", "name": "Absci", "증거": []}
+{"종목": "LOB", "주": "2024-05-05", "name": "Live Oak Bancshares", "증거": []}
+{"종목": "BHVN", "주": "2025-01-19", "name": "Biohaven", "증거": []}
+{"종목": "BW", "주": "2024-06-16", "name": "Babcock & Wilcox Enterprises", "증거": []}
+{"종목": "AVIR", "주": "2022-05-15", "name": "Atea Pharmaceuticals", "증거": []}
+{"종목": "BOC", "주": "2023-03-12", "name": "Boston Omaha", "증거": []}
+{"종목": "EC", "주": "2025-07-27", "name": "Ecopetrol", "증거": [{"src": "Google News(재조회)", "date": "2025-07-25", "head": "Ecopetrol S.A. Current Report (Foreign Issuer)", "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVGthV2VQd05LejdJNDVPS0ZNaXA4ekRKNS1BVVFwZXk0WjhaWDRaTmZ6cmk2WmJwVUhXa1BxOF9lazgtejkyVXJkZkxkQUhrNUlCclVaV0JPZXZPVGJXcFV1a0p1MzF4Y2Q2SHh5MFFOOWFqZUdXMHF2R0tyX3JtRFhJR2VBSWVULVVfdm95Rl9JMkd3MkVmNmlBNVViWDdfS2tKb3l6OTdmUUU?oc=5", "domain": "StockTitan"}]}
+{"종목": "GENI", "주": "2025-02-09", "name": "Genius Sports", "증거": []}
+{"종목": "HNGE", "주": "2026-01-25", "name": "Hinge Health", "증거": []}
+{"종목": "HY", "주": "2022-08-21", "name": "Hyster-yale", "증거": []}
+{"종목": "CQP", "주": "2022-08-28", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "BLDP", "주": "2024-10-13", "name": "Ballard Power Systems", "증거": []}
+{"종목": "FROG", "주": "2025-07-27", "name": "JFrog", "증거": []}
+{"종목": "CNI", "주": "2023-01-08", "name": "Canadian National Railway", "증거": []}
+{"종목": "HEI", "주": "2022-03-27", "name": "Heico", "증거": []}
+{"종목": "CIM", "주": "2025-11-30", "name": "Chimera Investment", "증거": []}
+{"종목": "NN", "주": "2023-10-22", "name": "Nextnav", "증거": []}
+{"종목": "AQST", "주": "2025-09-14", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "ABUS", "주": "2024-09-08", "name": "Arbutus Biopharma", "증거": []}
+{"종목": "CSWC", "주": "2025-04-06", "name": "Capital Southwest", "증거": []}
+{"종목": "CSWC", "주": "2025-04-20", "name": "Capital Southwest", "증거": []}
+{"종목": "IMC", "주": "2025-09-14", "name": "IMC Rare Earths", "증거": []}
+{"종목": "CRVS", "주": "2025-09-07", "name": "Corvus Pharmaceuticals", "증거": []}
+{"종목": "ALNY", "주": "2024-08-25", "name": "Alnylam Pharmaceuticals", "증거": [{"src": "Google News(재조회)", "date": "2024-08-30", "head": "Alnylam (ALNY) Shares Fall as Heart Disease Drug Data Disappoint Investors", "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYmstM2NMVFFzUVU1MlB5RXNuVDdTWG9pM3pDZnFLVVpJN3FwbzdvMTBMY2lpd0RaQnRoUXJLd2RVQUZ1cHJMc0MtWXBLMEc4YUkxMU1sREwwSks3b0k4eFJnVW1fTlpRMVl1SzhkSnlCZFJaYkl1Ymo4ZVp2eGVGbHhHeTJkLW1pZ2F6UGd5VWNQbnV6U04wTDJfQlRjZ0JGeF9TM1VQSVQwVGs0b1RZbExB?oc=5", "domain": "Bloomberg"}]}
+{"종목": "HOV", "주": "2023-10-29", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "ING", "주": "2023-11-12", "name": "ING Groep", "증거": []}
+{"종목": "ATTO", "주": "2023-06-04", "name": "Attovia Therapeutics", "증거": []}
+{"종목": "CCAP", "주": "2022-05-01", "name": "Crescent Capital BDC", "증거": []}
+{"종목": "MFI", "주": "2024-04-28", "name": "mF International", "증거": []}
+{"종목": "JBS", "주": "2022-03-06", "name": "JBS", "증거": []}
+{"종목": "LXRX", "주": "2023-03-26", "name": "Lexicon Pharmaceuticals", "증거": []}
+{"종목": "GLBE", "주": "2024-05-26", "name": "Global-E Online", "증거": []}
+{"종목": "GSM", "주": "2022-10-30", "name": "Ferroglobe", "증거": []}
+{"종목": "IHG", "주": "2022-02-13", "name": "Intercontinental Hotels", "증거": []}
+{"종목": "ADV", "주": "2024-11-24", "name": "Advantage Solutions", "증거": []}
+{"종목": "CGEM", "주": "2024-06-16", "name": "Cullinan Therapeutics", "증거": []}
+{"종목": "DKL", "주": "2025-06-01", "name": "Delek Logistics Partners", "증거": []}
+{"종목": "KE", "주": "2025-11-23", "name": "Kimball Electronics", "증거": []}
+{"종목": "HEI", "주": "2023-04-09", "name": "Heico", "증거": []}
+{"종목": "GLBE", "주": "2024-12-08", "name": "Global-E Online", "증거": []}
+{"종목": "GRPN", "주": "2025-06-01", "name": "Groupon", "증거": []}
+{"종목": "IE", "주": "2024-01-21", "name": "Ivanhoe Electric", "증거": []}
+{"종목": "ADV", "주": "2022-04-03", "name": "Advantage Solutions", "증거": []}
+{"종목": "IHG", "주": "2022-12-25", "name": "Intercontinental Hotels", "증거": [{"src": "Google News(재조회)", "date": "2022-12-30", "head": "Sign Up/Renew for IHG Ambassador by December 31, 2022 (to renew your Diamond Elite Status)", "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVjVBalNHVHJ3OXgweVl5bVdaX3E4b3MzblZTM0E1TnFiZ0tRNnR4dEtSM21VMnNSdWdFenlXTTRrR3dkTF9wOEtCUk42bk5xMDdIckozOFpkY1ZFRFAtQk1hN2V6TEQtemtXenU4b29iRk1ZZ2YtMlZoRm1VR1V4UWhPN3BFWE5UREYxcGZ6QkRjZ2UydUh4U3Vqd295b2doTzc0R2ZPZUhNR2hVVlA4enoxeGlPbmc?oc=5", "domain": "Live From A Lounge"}]}
+{"종목": "KOPN", "주": "2024-12-01", "name": "Kopin", "증거": []}
+{"종목": "LUXE", "주": "2025-06-22", "name": "LuxExperience B V", "증거": []}
+{"종목": "BBD", "주": "2022-12-25", "name": "BANK Bradesco", "증거": []}
+{"종목": "GFI", "주": "2024-09-08", "name": "GOLD Fields", "증거": []}
+{"종목": "LYNX", "주": "2025-11-02", "name": "Lyntris", "증거": []}
+{"종목": "ATRO", "주": "2023-12-17", "name": "Astronics", "증거": []}
+{"종목": "DIN", "주": "2023-11-19", "name": "Dine Brands Global", "증거": []}
+{"종목": "NCNO", "주": "2025-08-03", "name": "nCino", "증거": []}
+{"종목": "EOSE", "주": "2023-06-25", "name": "Eos Energy Enterprises", "증거": []}
+{"종목": "NRC", "주": "2025-12-07", "name": "NRC Health", "증거": []}
+{"종목": "LUCK", "주": "2023-02-05", "name": "Lucky Strike Entertainment", "증거": []}
+{"종목": "LMB", "주": "2025-07-20", "name": "Limbach", "증거": []}
+{"종목": "BBDC", "주": "2022-09-18", "name": "Barings BDC", "증거": []}
+{"종목": "FLGT", "주": "2022-10-23", "name": "Fulgent Genetics", "증거": []}
+{"종목": "HYLN", "주": "2026-04-26", "name": "Hyliion", "증거": []}
+{"종목": "ALNY", "주": "2024-11-17", "name": "Alnylam Pharmaceuticals", "증거": []}
+{"종목": "ESTA", "주": "2022-11-13", "name": "Establishment LABS", "증거": []}
+{"종목": "HY", "주": "2023-08-27", "name": "Hyster-yale", "증거": []}
+{"종목": "MUX", "주": "2024-03-31", "name": "McEwen", "증거": []}
+{"종목": "IRTC", "주": "2022-05-22", "name": "iRhythm", "증거": []}
+{"종목": "GORO", "주": "2025-08-03", "name": "Goldgroup Mining", "증거": []}
+{"종목": "LEGN", "주": "2026-03-22", "name": "Legend Biotech", "증거": []}
+{"종목": "KC", "주": "2022-03-13", "name": "Kingsoft Cloud", "증거": []}
+{"종목": "OIS", "주": "2026-05-31", "name": "OIL States International", "증거": []}
+{"종목": "BSM", "주": "2022-02-13", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "MGA", "주": "2023-11-12", "name": "Magna International", "증거": []}
+{"종목": "MGA", "주": "2024-08-25", "name": "Magna International", "증거": []}
+{"종목": "CARE", "주": "2024-12-01", "name": "Carter Bankshares", "증거": []}
+{"종목": "GSBD", "주": "2026-09-13", "name": "Goldman Sachs BDC", "증거": [{"src": "Google News(재조회)", "date": "2026-09-16", "head": "Goldman Sachs BDC Is Getting Closer To A Buy (NYSE:GSBD)", "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPaUtjUVRJR1V1RXZvVFUwaVkzS1RDZ2JrNXRXcE1VWEVSMXpzX3Y5RnlNWGFWTGJVWGRKdWxqcnE4bnNiVzhfMzhvcXNBbEZpTkM3TXZtd3MydkJ5SU9ZN0tkSkZ0X29ELTRKMmwwQ0lJM1ZVNmRXX3VCZ3hueS1HeTRKbWk5ZXBfUC00?oc=5", "domain": "Seeking Alpha"}]}
+{"종목": "GOTU", "주": "2024-05-26", "name": "Gaotu Techedu", "증거": []}
+{"종목": "ACCO", "주": "2026-04-19", "name": "ACCO Brands", "증거": []}
+{"종목": "CHKP", "주": "2026-02-22", "name": "Check Point Software Technologies", "증거": []}
+{"종목": "HIMX", "주": "2024-12-01", "name": "Himax Technologies", "증거": []}
+{"종목": "IMNM", "주": "2026-05-17", "name": "Immunome", "증거": []}
+{"종목": "GSBD", "주": "2022-03-27", "name": "Goldman Sachs BDC", "증거": []}
+{"종목": "HELE", "주": "2025-12-14", "name": "Helen OF TROY", "증거": []}
+{"종목": "DC", "주": "2025-01-26", "name": "Dakota Gold", "증거": []}
+{"종목": "NTRA", "주": "2024-03-10", "name": "Natera", "증거": []}
+{"종목": "HOV", "주": "2024-05-05", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "AGEN", "주": "2022-11-13", "name": "Agenus", "증거": []}
+{"종목": "CMP", "주": "2023-07-16", "name": "Compass Minerals International", "증거": []}
+{"종목": "GLBE", "주": "2024-09-22", "name": "Global-E Online", "증거": []}
+{"종목": "MANE", "주": "2025-03-16", "name": "Veradermics", "증거": []}
+{"종목": "CD", "주": "2023-11-05", "name": "Chaince Digital", "증거": []}
+{"종목": "BBD", "주": "2022-04-17", "name": "BANK Bradesco", "증거": []}
+{"종목": "GORO", "주": "2026-01-11", "name": "Goldgroup Mining", "증거": []}
+{"종목": "DYN", "주": "2024-09-29", "name": "Dyne Therapeutics", "증거": []}
+{"종목": "LOB", "주": "2025-08-10", "name": "Live Oak Bancshares", "증거": [{"src": "Google News(재조회)", "date": "2025-08-12", "head": "Live Oak Bancshares Announces Appointment of Jeffrey W. Lunsford to Board of Directors", "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdzVVT1Q1RXhqYl9IcENNaXBuQk5KRHI2Y05ab3NOQ0dld1ZfdTkwM0ctUHZvR1pGSlM3OVJucVJZM29fSHF2OEREbzN1WEJFZExmM3pscXBEWUdfY281Mmg4eXphUzNCTU9ELWQzMDl0Q2VIbGhBQmViSmJhQlFTU0dSR05hUUZ5VWdxek0tRmM?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "OCUL", "주": "2025-11-30", "name": "Ocular Therapeutix", "증거": []}
+{"종목": "HOS", "주": "2026-06-28", "name": "Hornbeck Offshore Services", "증거": []}
+{"종목": "CQP", "주": "2022-09-11", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "GSM", "주": "2022-02-13", "name": "Ferroglobe", "증거": []}
+{"종목": "IONS", "주": "2024-08-18", "name": "Ionis Pharmaceuticals", "증거": []}
+{"종목": "EQX", "주": "2025-04-20", "name": "Equinox Gold", "증거": []}
+{"종목": "GRC", "주": "2026-01-25", "name": "Gorman RUPP", "증거": []}
+{"종목": "OBE", "주": "2026-04-12", "name": "Obsidian Energy", "증거": []}
+{"종목": "AMX", "주": "2022-05-01", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "BTE", "주": "2023-12-10", "name": "Baytex Energy", "증거": []}
+{"종목": "BTE", "주": "2025-09-07", "name": "Baytex Energy", "증거": []}
+{"종목": "BTE", "주": "2026-01-25", "name": "Baytex Energy", "증거": []}
+{"종목": "FOIL", "주": "2025-07-20", "name": "Londian Wason New Energy Tech", "증거": []}
+{"종목": "NESR", "주": "2025-11-23", "name": "National Energy Services Reunited", "증거": []}
+{"종목": "CNA", "주": "2024-12-29", "name": "CNA Financial", "증거": []}
+{"종목": "IE", "주": "2023-12-10", "name": "Ivanhoe Electric", "증거": []}
+{"종목": "MANE", "주": "2023-03-12", "name": "Veradermics", "증거": []}
+{"종목": "BBD", "주": "2025-01-12", "name": "BANK Bradesco", "증거": []}
+{"종목": "DTIL", "주": "2022-11-27", "name": "Precision Biosciences", "증거": []}
+{"종목": "MGA", "주": "2023-06-04", "name": "Magna International", "증거": []}
+{"종목": "LEGN", "주": "2025-01-12", "name": "Legend Biotech", "증거": []}
+{"종목": "AQST", "주": "2023-12-03", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "BRZE", "주": "2025-11-30", "name": "Braze", "증거": []}
+{"종목": "CRMD", "주": "2024-08-04", "name": "CorMedix", "증거": []}
+{"종목": "ABEV", "주": "2025-11-23", "name": "Ambev", "증거": []}
+{"종목": "GSBD", "주": "2026-04-19", "name": "Goldman Sachs BDC", "증거": []}
+{"종목": "ESTA", "주": "2025-01-19", "name": "Establishment LABS", "증거": []}
+{"종목": "IRD", "주": "2026-08-30", "name": "Opus Genetics", "증거": []}
+{"종목": "COUR", "주": "2024-04-07", "name": "Coursera", "증거": []}
+{"종목": "ANNX", "주": "2025-06-29", "name": "Annexon", "증거": []}
+{"종목": "MDXG", "주": "2022-02-20", "name": "Mimedx", "증거": []}
+{"종목": "EOLS", "주": "2022-03-13", "name": "Evolus", "증거": []}
+{"종목": "CARL", "주": "2025-03-02", "name": "Carlsmed", "증거": []}
+{"종목": "ADPT", "주": "2023-10-08", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "BHVN", "주": "2023-10-15", "name": "Biohaven", "증거": []}
+{"종목": "CNA", "주": "2023-09-10", "name": "CNA Financial", "증거": []}
+{"종목": "ATTO", "주": "2026-03-01", "name": "Attovia Therapeutics", "증거": []}
+{"종목": "LEGO", "주": "2025-07-13", "name": "Legato Merger IV", "증거": []}
+{"종목": "MESO", "주": "2026-05-10", "name": "Mesoblast", "증거": []}
+{"종목": "DIN", "주": "2024-01-21", "name": "Dine Brands Global", "증거": []}
+{"종목": "DTIL", "주": "2026-04-12", "name": "Precision Biosciences", "증거": []}
+{"종목": "LOAR", "주": "2026-04-12", "name": "Loar", "증거": [{"src": "Google News(재조회)", "date": "2026-04-14", "head": "LOAR DEFA14A & SEC Filings", "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9NX2tyemtDbWVva2ZielRiVnpzTi1saGluQkNrdXlOUlA4OUFQZzhpSnZiNmpTQlJlaVVkOTJWLUw5dnlBUjU0MmZJUlMwYm83YVlCZ21NT2NvclB3WG9oa0NqZm8tY1ZpLUtJazlEMGJ0Z2E1RjRUZTdOQ2Vudw?oc=5", "domain": "Yahoo Finance Australia"}]}
+{"종목": "BOC", "주": "2026-03-01", "name": "Boston Omaha", "증거": []}
+{"종목": "KOS", "주": "2025-07-27", "name": "Kosmos Energy", "증거": []}
+{"종목": "BHVN", "주": "2025-04-20", "name": "Biohaven", "증거": []}
+{"종목": "LYNX", "주": "2025-12-07", "name": "Lyntris", "증거": []}
+{"종목": "HPP", "주": "2023-04-30", "name": "Hudson Pacific Properties", "증거": []}
+{"종목": "CTO", "주": "2023-09-10", "name": "CTO Realty Growth", "증거": []}
+{"종목": "AQST", "주": "2024-01-07", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "HPK", "주": "2022-08-28", "name": "HighPeak Energy", "증거": []}
+{"종목": "HOV", "주": "2024-12-15", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "AMLX", "주": "2025-11-16", "name": "Amylyx Pharmaceuticals", "증거": [{"src": "Google News(재조회)", "date": "2025-11-13", "head": "Adage Capital Reports 6.39% Stake in Amylyx Pharmaceuticals | AMLX SEC Filing - Form SCHEDULE 13G/A", "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPN2RfSEtWajdTNzFoakhLRkhFdFhyQk8ySXBDMHdRUEstSkoxdkt6bG0tU2Q5RDlNTUxFZUNmVExjY0diVmQyTkE2N21FdWZscEkwcUQtR19zVmxMbzRETmd2Z25jcXFXM0lWdlpxV0xyeTNNV09HOXlwRHUzc3p2X1puTWUteUFOUnN0ZEVpRGpOemFCdHNDNFBaV21URnJlQndsQ3FpcmxGaWZHblFxcHZ5cjNCT0FHbzhuT1hldy1FWUVuMGMyQjNMSQ?oc=5", "domain": "StockTitan"}]}
+{"종목": "GIL", "주": "2025-06-08", "name": "Gildan Activewear", "증거": [{"src": "Google News(재조회)", "date": "2025-06-11", "head": "Should You Buy Gildan Activewear While it Trades Below $67?", "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYWtia25wZFRobVNsdDZGeFlwWDNqRkQ2ejRHUGVpTFJXbWdpSE1ULW85UzJPWnlTbmFObGZzTjE3NkhEVnVPNktxWXp0VUlUYmQ4dUR5SU11Nkp5YzR3eXdpSXNoSl9NZm9jbTF1WW1YeXBUVWFoMVJHNkZJdGotbkZLUTNBUDRXSGhJ?oc=5", "domain": "Yahoo! Finance Canada"}]}
+{"종목": "FORTY", "주": "2025-10-26", "name": "Formula Systems (1985)", "증거": []}
+{"종목": "DTIL", "주": "2022-05-15", "name": "Precision Biosciences", "증거": []}
+{"종목": "EC", "주": "2023-02-26", "name": "Ecopetrol", "증거": []}
+{"종목": "FPI", "주": "2025-11-23", "name": "Farmland Partners", "증거": []}
+{"종목": "GIL", "주": "2025-07-06", "name": "Gildan Activewear", "증거": []}
+{"종목": "CMP", "주": "2023-04-09", "name": "Compass Minerals International", "증거": []}
+{"종목": "CNA", "주": "2022-02-20", "name": "CNA Financial", "증거": []}
+{"종목": "GORO", "주": "2023-02-12", "name": "Goldgroup Mining", "증거": []}
+{"종목": "NGL", "주": "2023-12-10", "name": "NGL Energy Partners", "증거": []}
+{"종목": "AVPT", "주": "2025-06-01", "name": "AvePoint", "증거": []}
+{"종목": "BBD", "주": "2023-01-08", "name": "BANK Bradesco", "증거": []}
+{"종목": "OBE", "주": "2022-09-11", "name": "Obsidian Energy", "증거": []}
+{"종목": "FMS", "주": "2022-11-13", "name": "Fresenius Medical Care AG", "증거": [{"src": "Google News(재조회)", "date": "2022-11-16", "head": "Should You Now Sell Fresenius Medical Care AG & Co. KGaA (FMS)?", "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONi1Kb09qbF9VNldYTHhVdU9pVFYwQXlGVFMxb1hJd2dZSDlsdXppanNjZHk5Y281eXNqVnlsekxkSXVkTUpLV3dWMEpGUVBrbXpfYWxKUEZpczRXajB2WmRPc2w4RFNJeXNOcnpaX3FiNjltbWZRQ0h1Z2JNZG13a1lLWQ?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "BSM", "주": "2023-05-14", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "ING", "주": "2023-12-10", "name": "ING Groep", "증거": []}
+{"종목": "MDGL", "주": "2024-02-04", "name": "Madrigal Pharmaceuticals", "증거": [{"src": "Google News(재조회)", "date": "2024-02-10", "head": "Madrigal Pharmaceuticals: Perceived Threat From Eli Lilly Is Overblown (NASDAQ:MDGL)", "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaXRGaXR2LXBBMnM2UXl3OGViUzU0TEd2b1gtTXBxa0ZpUHJ0WlJFSE5vdGNkenlpNXI0aXBUU3k5RE5zbE1MZEZ6WkxtcmdkdVpFUkp0OHd2WEZ4OTNMeUdYU3NZOFp3MEFHVVRuVm50Z3RWQ0Ixa0RCcHN6VVFkcFMtNFJneFBFaHQ2cEMxa2Rsc19Ld0UzM0t5MUhPX0FFd1NyQmxRZGxQTmR0eW1F?oc=5", "domain": "Seeking Alpha"}]}
+{"종목": "NVCR", "주": "2022-08-14", "name": "NovoCure", "증거": []}
+{"종목": "BBD", "주": "2026-06-21", "name": "BANK Bradesco", "증거": []}
+{"종목": "MDXG", "주": "2024-02-11", "name": "Mimedx", "증거": []}
+{"종목": "ASC", "주": "2024-01-21", "name": "Ardmore Shipping", "증거": []}
+{"종목": "GNK", "주": "2023-12-17", "name": "Genco Shipping & Trading", "증거": []}
+{"종목": "NESR", "주": "2022-10-16", "name": "National Energy Services Reunited", "증거": []}
+{"종목": "NCNO", "주": "2026-03-08", "name": "nCino", "증거": []}
+{"종목": "KRP", "주": "2025-03-30", "name": "Kimbell Royalty Partners", "증거": []}
+{"종목": "CAC", "주": "2022-07-17", "name": "Camden National", "증거": []}
+{"종목": "CAC", "주": "2023-06-11", "name": "Camden National", "증거": []}
+{"종목": "CAC", "주": "2023-11-19", "name": "Camden National", "증거": []}
+{"종목": "CAC", "주": "2024-02-18", "name": "Camden National", "증거": []}
+{"종목": "ESTA", "주": "2024-06-23", "name": "Establishment LABS", "증거": []}
+{"종목": "ABSI", "주": "2025-02-09", "name": "Absci", "증거": []}
+{"종목": "JKS", "주": "2022-02-27", "name": "Jinko", "증거": []}
+{"종목": "JMIA", "주": "2024-06-09", "name": "Jumia Technologies AG", "증거": []}
+{"종목": "JKS", "주": "2023-06-25", "name": "Jinko", "증거": []}
+{"종목": "DTIL", "주": "2022-04-03", "name": "Precision Biosciences", "증거": []}
+{"종목": "EVLV", "주": "2024-07-14", "name": "Evolv Technologies", "증거": []}
+{"종목": "ABEV", "주": "2024-12-01", "name": "Ambev", "증거": []}
+{"종목": "CCC", "주": "2023-12-10", "name": "CCC Intelligent Solutions", "증거": []}
+{"종목": "CCC", "주": "2025-01-26", "name": "CCC Intelligent Solutions", "증거": [{"src": "Google News(재조회)", "date": "2025-01-30", "head": "CIC Highlights Changes to Estimating Guide for CCC System", "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWkZZazBnUnNyMTdpMF91NWxUcmR0Nm8tcUVPRURROE1tYVQyM3Z1NjI5aHNNWWVfT3o0c08xbDZfSXhtR2I4Vk5Ub0ZpSi1STV8xQTBqUktGWjVBbmNUZDFWOTVZVlgzaDhTNXFvSnFTRVlZVS03YnVsbklJcUI2UVpjQjhEaW42QlZnZk9uMkNaLXcwa3c?oc=5", "domain": "Autobody News"}]}
+{"종목": "DQ", "주": "2024-09-15", "name": "DAQO NEW Energy", "증거": []}
+{"종목": "DQ", "주": "2025-11-09", "name": "DAQO NEW Energy", "증거": []}
+{"종목": "IRTC", "주": "2023-12-10", "name": "iRhythm", "증거": []}
+{"종목": "CIM", "주": "2026-01-11", "name": "Chimera Investment", "증거": []}
+{"종목": "DB", "주": "2024-11-24", "name": "Deutsche BANK Aktiengesellschaft", "증거": []}
+{"종목": "EVLV", "주": "2022-02-06", "name": "Evolv Technologies", "증거": []}
+{"종목": "CCC", "주": "2023-01-08", "name": "CCC Intelligent Solutions", "증거": []}
+{"종목": "CCC", "주": "2023-01-29", "name": "CCC Intelligent Solutions", "증거": []}
+{"종목": "CCC", "주": "2023-10-15", "name": "CCC Intelligent Solutions", "증거": [{"src": "Google News(재조회)", "date": "2023-10-13", "head": "2 AI tools from CCC work based on photos, still need repairer expertise & OEM guidance", "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeGQwaURnNUhlcE1ZRThVUnVLWWt3RE13V3U0WHFMMi15SEJFNXJ4bW1NelFtVkpmUkdjOTVQalBGSEpsdEtUUWVQcHZJSXktU2tuUVJvQUdZZVV2UjdkOWMwY3ZaUTV6YnJmWDIxWXBCS0tYb2tQWkNXWkxiWGl1bkhmaUl2NDZBRHB2SkoxY2ZXdXpzOC02MlNnSVg0TGVIS3VLb25MOTkzWTBSaDRTd1FhUnJtZGJPMkV5SDFqdFZmZw?oc=5", "domain": "Repairer Driven News"}]}
+{"종목": "DQ", "주": "2025-04-20", "name": "DAQO NEW Energy", "증거": []}
+{"종목": "NXE", "주": "2022-12-18", "name": "NexGen Energy", "증거": []}
+{"종목": "NXE", "주": "2023-02-05", "name": "NexGen Energy", "증거": []}
+{"종목": "AURA", "주": "2024-04-14", "name": "Aura Biosciences", "증거": []}
+{"종목": "LXRX", "주": "2023-03-12", "name": "Lexicon Pharmaceuticals", "증거": []}
+{"종목": "AQST", "주": "2023-10-08", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "BORR", "주": "2023-12-31", "name": "Borr Drilling", "증거": []}
+{"종목": "AAC", "주": "2026-09-06", "name": "Ares Acquisition III", "증거": []}
+{"종목": "HUYA", "주": "2022-07-31", "name": "HUYA", "증거": []}
+{"종목": "NCNO", "주": "2025-05-04", "name": "nCino", "증거": []}
+{"종목": "EVLV", "주": "2022-06-19", "name": "Evolv Technologies", "증거": []}
+{"종목": "ADPT", "주": "2026-09-13", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "BSM", "주": "2024-07-21", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "CDNA", "주": "2026-03-08", "name": "CareDx", "증거": []}
+{"종목": "NN", "주": "2023-12-17", "name": "Nextnav", "증거": []}
+{"종목": "NGL", "주": "2025-06-15", "name": "NGL Energy Partners", "증거": []}
+{"종목": "NUTX", "주": "2022-09-04", "name": "Nutex Health", "증거": []}
+{"종목": "CRMD", "주": "2022-11-20", "name": "CorMedix", "증거": []}
+{"종목": "CSWC", "주": "2023-03-12", "name": "Capital Southwest", "증거": []}
+{"종목": "ALLT", "주": "2025-10-19", "name": "Allot", "증거": []}
+{"종목": "OCUL", "주": "2026-09-27", "name": "Ocular Therapeutix", "증거": [{"src": "Google News(재조회)", "date": "2026-10-02", "head": "Ocular Therapeutix (OCUL) Stock Still Looks Pricey As 145% Gain Draws Scrutiny", "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOczlMbkl3MEhRN1Z1Q180MUVEaFVscXdRUXdkdnpvMXVjZ28yRk9YajZGQ2QwWGpVX29aLXZTRjRpM1lVQ3RUSXczZHh1X0NWY3F5N3h5V2NpV0U2REoxMEpzbU40b3BmNXMyYUdwc1p5Y3NJYXQ3OEhwSGxub0Y2S0hsTTNEazBZUEpPRTNSWlhySVFLN1U1ckQtaTBJYXpYRlE?oc=5", "domain": "Yahoo Finance"}, {"src": "Google News(재조회)", "date": "2026-09-28", "head": "OCUL Stock Suffers Sharpest Drop Since February As KOD And FDMT Post Updates On Their Wet AMD Drugs", "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOT1hKOTJtbGNPVHYzaHlzblJ4RHdReVRkRmpUUVY4V3k1SERDT0N4RTlQMmlfVUZyNzYwSC1qZUNQT0pvYm02Yk1lWjVHOVZ4VGtseFNFdkZfY1BtS0puUjJZaXRYVWZGZkxOTldrLTVRVXlHNXJLRFVrOXNqblpjMXV4ejh2Q2JaclptZjNOTVhlQm83LVl4cmhBQ0NXNmcwNHF1WXo4a1ItREF5UTNFZnhaaWVkUFZiQVRaQS14Z2tqdExFZmJCMFdHLWdWNWNxZldqSi1GUXR3OFRuY05nTTRQdFA0Q0Z2ZXRJbmIxNUFaNDJCM2c?oc=5", "domain": "Stocktwits"}, {"src": "Google News(재조회)", "date": "2026-10-01", "head": "3 Reasons to Avoid OCUL and 1 Stock to Buy Instead", "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdnFJTzVhYzBVYWdjQWlKNzVJUGJHTFpmRHRrZ19FOUJLckJBMkwtZEFoME5NSGtrZ1BMTW04VjlzanVPM0RvZ3JDNl9rdmhrVEdBQVNSSE44aFE0dTlfOHQyNEg4WkdlVjE4NUlQRFBGV293eWJYX3BTeUNtVm9JTllHS01vX3VEME5HdzY4NzU?oc=5", "domain": "Yahoo Finance"}, {"src": "Google News(재조회)", "date": "2026-09-25", "head": "Did Positive FDA Meeting Just Shift Ocular Therapeutix Stock Investment Narrative?", "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxORzFwQzBsWTJVSUxSU2JKbzFxR2lfdUFpX25TeHJfMlRVTEQxZWNKTzdBZlZKNmhVMHQ0SUVxWW02ajhNVzBuVTQ3SzJULU1tRWRkSlg1bGItazRsQkJfUzdXZjdkbjZsU0NjTkFnNGdBOXI4T0hqVlFlcnJTUEEtek12N3VzdWpKbVF3MlFxV3ZSeWhkZGQyaXptMnJLdFdpeW1DWWhtU1Jjcms0UWJCOUFBcXNpcWt4Q3VVWS1vaTZDWnFHRkRPNTVNTWNtekJLQTlUQTNNWFluQXl6V3VBU2N2MXFZeGM?oc=5", "domain": "Simply Wall St"}, {"src": "Google News(재조회)", "date": "2026-09-23", "head": "Is Ocular Therapeutix (OCUL) Stock a Buy Ahead of Its Major NDA Catalyst?", "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObUFOb20zYndYQk1fdlRScVN2RWdoR3puc3hVREhMYnI0YW5KODVXOEZWUTVGU0xKZFBPSm92VGJTVnR6R1ZMcVBtWlFRRmloQUh2Wng5NkpTSHVSd0plelk0NGNVbVJiYXNWOEgxS3A4YVdKdmZTTWNCLWFtVS1NMFdlbDN2RTg5alBUcVlHanVucDQ2X2hzODRpQmtERnpLTzVsUG9KRkxkTWJ2Rm55ODF4c0_SAbwBQVVfeXFMTjV5ZmlKOHZYeGpLNHpnUEc1c2NOS0pFeXhaYXdNZEVHQW1INHlmeDZXZi04bTJ6UFFfRlJCMHQzRWpHZGtPcGZiUnU5REZpSU4yWmJ4SjNLb0VNdXp6aklDQ1VSR3ZzN2pTemMtdVhESW5XVVU5RUVacnJSQnlmbEdObWdFY1luT1NmYnkyM0FmeEZabnVDNG5FWVlZV3V0bkk5OEJqREoxWExtcXBLTFpJUjE0bEFMbXh6aGU?oc=5", "domain": "Insider Monkey"}, {"src": "Google News(재조회)", "date": "2026-09-29", "head": "OCUL Reiterated by Needham -- Price Target Maintained at $18.00", "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVkQ1LXFTejNQTXRlQmRlTGhhUGF3THVNTmY0V3VGTWVnQnhocy1IdERaSG5TU3lqNnJyQ1FzSkJtajdPc0ZMdmZkMUxXcm1OSXpWZnFyeENoMklrYnFnMG9QVEl6aFZLTWw2WTR5QXhkTE42N3Rqb2tYREc1c3BpallBbXhoLUp1U1U1eUZoU0ZaUmZXWlFBaV8yeUxkdw?oc=5", "domain": "GuruFocus"}]}
+{"종목": "HOV", "주": "2025-11-16", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "DSX", "주": "2023-12-03", "name": "Diana Shipping", "증거": []}
+{"종목": "AMX", "주": "2023-10-29", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "AUPH", "주": "2026-06-21", "name": "Aurinia Pharmaceuticals", "증거": []}
+{"종목": "DIN", "주": "2025-07-20", "name": "Dine Brands Global", "증거": []}
+{"종목": "KPLT", "주": "2022-08-28", "name": "Katapult", "증거": []}
+{"종목": "CAMT", "주": "2026-03-01", "name": "Camtek", "증거": []}
+{"종목": "AVPT", "주": "2024-11-17", "name": "AvePoint", "증거": [{"src": "Google News(재조회)", "date": "2024-11-22", "head": "Big Money All Over AvePoint", "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9fWTY4X2ZVQmFVbGZyMGxwZk5fbk9Kc3pwQjZBZzdSSFFuZS02MEZNeXFRMXJ0bTdBSk8yVnEtaC1hc29jbnZfVGFuTzg5UTdOMkFCSmtiUjVreGQ1Z1k0VWtTNzB6OWp1R1RxbEhWTnpaVzl6WWUtaw?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "CMP", "주": "2023-09-17", "name": "Compass Minerals International", "증거": []}
+{"종목": "BILI", "주": "2024-04-21", "name": "Bilibili", "증거": []}
+{"종목": "CMP", "주": "2024-03-17", "name": "Compass Minerals International", "증거": []}
+{"종목": "OBE", "주": "2026-07-19", "name": "Obsidian Energy", "증거": []}
+{"종목": "MSGE", "주": "2023-07-02", "name": "Madison Square Garden Entertainment", "증거": []}
+{"종목": "ING", "주": "2025-02-16", "name": "ING Groep", "증거": []}
+{"종목": "BW", "주": "2024-07-07", "name": "Babcock & Wilcox Enterprises", "증거": []}
+{"종목": "FORTY", "주": "2025-09-28", "name": "Formula Systems (1985)", "증거": []}
+{"종목": "BILI", "주": "2022-03-13", "name": "Bilibili", "증거": []}
+{"종목": "MAZE", "주": "2025-04-13", "name": "Maze Therapeutics", "증거": []}
+{"종목": "NTRA", "주": "2023-03-19", "name": "Natera", "증거": []}
+{"종목": "COUR", "주": "2025-02-16", "name": "Coursera", "증거": []}
+{"종목": "EC", "주": "2022-12-25", "name": "Ecopetrol", "증거": []}
+{"종목": "IMO", "주": "2022-02-13", "name": "Imperial OIL", "증거": []}
+{"종목": "CP", "주": "2025-07-13", "name": "Canadian Pacific Kansas CITY", "증거": []}
+{"종목": "GTX", "주": "2025-11-02", "name": "Garrett Motion", "증거": [{"src": "Google News(재조회)", "date": "2025-11-05", "head": "Cyrus Capital Partners Reports 7.3% Stake in Garrett Motion | GTX SEC Filing - Form SCHEDULE 13D/A", "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOeGFrX24xdlBZNGJpMG5KZ1g0LWRReUF2M1JscFJ0MzhZc0hmdFpUb0ctaVNfX3VFUEhSVFFlM2JtdDNBZ2FaZ05LaE9LT1l6dHc1eXRVUmR3dHVZZFB4T2FuaHVnMzcxejJTbHNUVmVEbWhuZUpLS1Bqb1dsQVRWNUw1YzFFMjFRdGNiM29oSGV6bWVLLVVNTEdNdTJGRUhXdWxZRHZxcEg1US1uVWFxY3NFbW53amxUWnNfNXU3LTlKNWF0RlE?oc=5", "domain": "StockTitan"}, {"src": "Google News(재조회)", "date": "2025-11-05", "head": "Garrett Motion Repurchases 2.5M Shares From Oaktree | GTX SEC Filing - Form SCHEDULE 13D/A", "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQM0R3ZTBnbnNWYlpndk5Jb1hGcTBvdm9DMHQ5VXJ2a2V5Y0lhemkxTG9zLXE0UTl6R0VEdHNSc09LT192dTNvcHV0VDE5Z0NwZkdMaFBhcFdWTVBIbUU5RWh3d0xwdjNtcVlpYVFpUjZTSGpDbG1Sal9CVGZ5S01XaWJWOXd5YUVWSzBMd3JMOXExMWFSWXBuRDlXUHBIbk1pejRucU1KOVFsQ21JS09HWk04NVExNUV2OVRjV2JsNU1zOHRsdFE?oc=5", "domain": "StockTitan"}, {"src": "Google News(재조회)", "date": "2025-10-29", "head": "Oaktree Funds Sell 6M Garrett Motion Shares in Block Sale | GTX SEC Filing - Form SCHEDULE 13D/A", "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNlN1VUJuanc5S1FGRWJvazBvTGwyRVBIS2w2ZFExMll0Z1NRRnMyalo0X1pMMmYzQ29wcm1MSF9iQkVYZ1RWUkphNldXMU5Pb1NpQ0Y0SVE5eE5McWFKYXFyVVJEb2hwTlkwUkZwVnI0ZkpJRVI4OTlqaEtuOUlyelgtWWs3ZlRMcVJhUzJmR1lLejJyRjYyWURGVFdOTTBFY0pFQ2lvNEhzdE50WWJQUXZSN0RMaHdMUVE2VEZJY0Z2MVlVWHc?oc=5", "domain": "StockTitan"}, {"src": "Google News(재조회)", "date": "2025-11-06", "head": "Garrett Motion Announces Participation at Baird Global Industrial Conference", "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQWVc1TTh3TTlqMm5OTnBidGY2WlV1MUtBWGpiSUZMdXZFeVR6aHRla0ZvNmFQQWt0UExkcVdGUVBzYXlDdTNOOVB2dU9VVy04ZklYbFZBcjBRR1k0N0pQWUhPRktianlSWGZhZTFzaW8xcmxNbnBkQ1d6LXFjNW1pWmdvOUdIbkQ0SW9panVrX1dtRzhISF9OeGh6cUxFSW9DR3o1UjgxRHY0MFU3UE82ZmstbjlmWDBVaW5sUUVmMWhHSC02NVEzTVMtVktpdWduZjF6dmdRVkNwb3dyWTkxclNRQWnSAeoBQVVfeXFMTl9jZHJGU3hHMXBMcjlwa1JGMl9xbFV3TTFOOTlXMHVBVDBoUEZrMC1JT3h2RlpyYjF0YzNOLW1QV0VjbG5BUExZLXFQeEN5VjR1QUJuQlRFYnpvQ2J6Z05Oa1BmakZST2tXSGN4dkljdWw4Vm5XcndJa0F5Z1hraFhHNjdLSzBvb2M0RjRaTFAxUlJSQm1Qbks3TXZMalJubE1aTTVsMFFxX09yWFEzZzB1WS04ZzB5czFjOVhpeElJdDhTbW1oMVA3WWpETnNXeS1aYmtDck9kZ05nazFZY290N0ZaczRyS2J3?oc=5", "domain": "The Manila Times"}]}
+{"종목": "OCUL", "주": "2025-01-26", "name": "Ocular Therapeutix", "증거": []}
+{"종목": "MBLY", "주": "2024-06-02", "name": "Mobileye Global", "증거": []}
+{"종목": "ASPN", "주": "2025-07-20", "name": "Aspen Aerogels", "증거": []}
+{"종목": "AUR", "주": "2024-07-14", "name": "Aurora Innovation", "증거": []}
+{"종목": "ATEC", "주": "2024-06-09", "name": "Alphatec", "증거": []}
+{"종목": "AMBA", "주": "2022-12-11", "name": "Ambarella", "증거": []}
+{"종목": "GSM", "주": "2024-12-01", "name": "Ferroglobe", "증거": []}
+{"종목": "EGY", "주": "2025-01-26", "name": "Vaalco Energy", "증거": []}
+{"종목": "HEI", "주": "2024-02-18", "name": "Heico", "증거": []}
+{"종목": "MPB", "주": "2026-05-17", "name": "MID PENN Bancorp", "증거": []}
+{"종목": "IONS", "주": "2024-07-21", "name": "Ionis Pharmaceuticals", "증거": []}
+{"종목": "ASM", "주": "2023-12-10", "name": "Avino Silver & GOLD Mines", "증거": []}
+{"종목": "BH", "주": "2026-11-29", "name": "Biglari", "증거": [{"src": "Google News(재조회)", "date": "2026-11-30", "head": "Biglari Holdings CEO Sardar Biglari buys $4.29M in company stock", "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOalBJeW1SbUFYSC0wUkxtS3JrZ2ZNSW1SYm1zSVlqVEFZSGMyOW5BTFJSWS1QbDRaakctQ2lFb0VuZnhWODRTWmZudVhYRjdUUE1ZdzJuOXBkT0tSTEpEdnZqQjdaU0NJY2lOSXRlNHZnZEdiaWhuX3FUREVvTmhFY0ljTXhjSm9rMWV3Zi16QXF6UGVsWDhmR0NMVmJKeWtGUFhPOExRMThLOTVScWl3bjQ3c1BKUDFJRXlxOWZUYzdUcWt2ZUE?oc=5", "domain": "Investing.com"}]}
+{"종목": "HOV", "주": "2023-03-19", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "IHG", "주": "2023-01-29", "name": "Intercontinental Hotels", "증거": [{"src": "Google News(재조회)", "date": "2023-01-26", "head": "IHG Hotels & Resorts celebrates “Topping Off” of InterContinental Hotel – Bellevue at the Avenue", "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNUnJMX2NuZmNJTG5FT3FnU2dUVTVENWZZdVg4M1RNM0VyV3JJMEdtTFZwcDZxVGZfdldnWWZQRXlmQU5Xd0NRcmhqd2xSRnZWd1BheG9XNWNHS04yTWdLVFk5UmFOcERPOTBSQWItNUJuMHBUYVcyNm1fX3VURlhLWFlYRkhSWnNJQ0ViVmlSYS1PRDlHYWwwMS1mSjE4TnBaTlF0ZkVrWTg3NFZVdDRXdjAzdFlNSVg2S3REaTdhZGRVMFFQU3VjcFRCVVB3MWJYMUdhRWxPRW1MTW5aNGZyV1N5cDRnejFLVVE?oc=5", "domain": "InterContinental Hotels Group PLC"}, {"src": "Google News(재조회)", "date": "2023-02-02", "head": "IHG Hotels & Resorts heralds first Vignette Collection signing in Germany", "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOMkxCQnpnaWQwN1N1aWxQMEx1bk80SzIzUUVqZmJaSmdlWmV5V0Jlb1BDYlNXbm16SFIyYlJBdkJ6aGNrcFRYckpLT2xyX29STjVKRG1oclRpaF9vTUlMcnJycENEMmduc2ZuVU5zMlNfNk8xRmdQeDBOTVN0NF9yR3cxSlYyR2tRSWYzQnpkS2RuM041QXdtaUh1akpMamdPcUxCM3FpRklPOVdxeDN1UmEwUDBjcjVJTThHU3h3UkFnejltNnVQNDBkSE12ejF6?oc=5", "domain": "InterContinental Hotels Group PLC"}]}
+{"종목": "ANNX", "주": "2024-04-14", "name": "Annexon", "증거": []}
+{"종목": "IMNM", "주": "2024-12-29", "name": "Immunome", "증거": []}
+{"종목": "ABUS", "주": "2024-06-02", "name": "Arbutus Biopharma", "증거": []}
+{"종목": "CERS", "주": "2023-03-05", "name": "Cerus", "증거": []}
+{"종목": "HIMX", "주": "2025-01-19", "name": "Himax Technologies", "증거": []}
+{"종목": "INMD", "주": "2022-07-10", "name": "InMode", "증거": []}
+{"종목": "CLOV", "주": "2024-05-12", "name": "Clover Health Investments", "증거": []}
+{"종목": "GSBD", "주": "2026-06-28", "name": "Goldman Sachs BDC", "증거": []}
+{"종목": "BBD", "주": "2026-07-05", "name": "BANK Bradesco", "증거": []}
+{"종목": "GSL", "주": "2026-02-22", "name": "Global Ship Lease", "증거": []}
+{"종목": "GSL", "주": "2026-05-03", "name": "Global Ship Lease", "증거": []}
+{"종목": "FSM", "주": "2023-10-08", "name": "Fortuna Mining", "증거": []}
+{"종목": "GH", "주": "2023-08-20", "name": "Guardant Health", "증거": []}
+{"종목": "MESO", "주": "2025-12-07", "name": "Mesoblast", "증거": []}
+{"종목": "OIS", "주": "2026-03-01", "name": "OIL States International", "증거": []}
+{"종목": "AVPT", "주": "2025-05-18", "name": "AvePoint", "증거": []}
+{"종목": "ABUS", "주": "2024-07-14", "name": "Arbutus Biopharma", "증거": []}
+{"종목": "ASPN", "주": "2023-07-09", "name": "Aspen Aerogels", "증거": []}
+{"종목": "BHVN", "주": "2026-05-10", "name": "Biohaven", "증거": []}
+{"종목": "ING", "주": "2023-01-01", "name": "ING Groep", "증거": []}
+{"종목": "ATEC", "주": "2024-03-10", "name": "Alphatec", "증거": []}
+{"종목": "ATEC", "주": "2025-07-20", "name": "Alphatec", "증거": []}
+{"종목": "NL", "주": "2025-04-27", "name": "NLI", "증거": []}
+{"종목": "ADV", "주": "2024-02-11", "name": "Advantage Solutions", "증거": []}
+{"종목": "AMLX", "주": "2025-02-23", "name": "Amylyx Pharmaceuticals", "증거": []}
+{"종목": "BBIO", "주": "2023-03-26", "name": "BridgeBio Pharma", "증거": []}
+{"종목": "DAC", "주": "2023-04-09", "name": "Danaos", "증거": []}
+{"종목": "GOTU", "주": "2026-02-08", "name": "Gaotu Techedu", "증거": []}
+{"종목": "NP", "주": "2025-06-29", "name": "Neptune Insurance", "증거": []}
+{"종목": "DRS", "주": "2022-03-27", "name": "Leonardo DRS", "증거": []}
+{"종목": "BFLY", "주": "2023-04-02", "name": "Butterfly Network", "증거": [{"src": "Google News(재조회)", "date": "2023-04-03", "head": "FDA clears AI-enabled lung ultrasound tech from Butterfly Network", "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNR3ZYa3FPZnZaakpJZXNPTXpwUE1ra0ZtOXRIWG1TYU9IdGlxOFY5T1FEMnFNS1F6aHB0Z2pGdUlqLW85dFR2UGFBaXNCV1M0QWNzMUJnZmhsZngwOXBnaFRqVU5scFdaNWMycWN2VXQtb3pVWmhwQzRaMHY1dDZ5VA?oc=5", "domain": "MassDevice"}, {"src": "Google News(재조회)", "date": "2023-04-03", "head": "Butterfly Network Inc (BFLY) Profile, Company FAQs & Facts, Industry, Sector, Employee Strength", "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Lczk0cmZENl9pakZPY1RBWTdBUi1tb0lzSkZZNV9yWXg1NGF4UmE5N29wanZGcTJ5VHlvMTJ6RkVGZEE2bVJ0WFRoaXJ2ZlYzT0E?oc=5", "domain": "Stocktwits"}]}
+{"종목": "CORZ", "주": "2022-12-11", "name": "Core Scientific", "증거": []}
+{"종목": "COUR", "주": "2023-10-15", "name": "Coursera", "증거": []}
+{"종목": "CTO", "주": "2025-06-01", "name": "CTO Realty Growth", "증거": []}
+{"종목": "AGM", "주": "2025-05-25", "name": "Federal Agricultural Mortgage", "증거": []}
+{"종목": "AGM", "주": "2025-06-22", "name": "Federal Agricultural Mortgage", "증거": []}
+{"종목": "OCUL", "주": "2025-07-27", "name": "Ocular Therapeutix", "증거": []}
+{"종목": "EE", "주": "2025-07-20", "name": "Excelerate Energy", "증거": []}
+{"종목": "IMC", "주": "2026-01-04", "name": "IMC Rare Earths", "증거": []}
+{"종목": "KOS", "주": "2024-03-03", "name": "Kosmos Energy", "증거": []}
+{"종목": "GEVO", "주": "2024-10-13", "name": "Gevo", "증거": [{"src": "Google News(재조회)", "date": "2024-10-17", "head": "Gevo Secures $1.5 Billion DOE Funding For Net-Zero Sustainable Aviation Fuel Plant", "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVFM2d1BEZ1kxWGVuN25ucXRuaDdrcFItTE41aVR3TTRwQmxtckR4OURBcjNrajQ1VTNQZXJ6V1RkMngtRkprOXRtU0FzSUthLVdYVVlrZUxiYldSUEJUSHhnbmEwU0p4Z3BWMTN2U0FYQXk2bEZwdkgtY3dGVV82cHpnUmFvZEpNTlJDcVpYcXNZTFQzNDRmNW5wZw?oc=5", "domain": "Carbon Herald"}]}
+{"종목": "CQP", "주": "2025-03-30", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "ADV", "주": "2023-07-23", "name": "Advantage Solutions", "증거": []}
+{"종목": "LYG", "주": "2024-03-17", "name": "Lloyds Banking", "증거": []}
+{"종목": "INMD", "주": "2024-09-08", "name": "InMode", "증거": [{"src": "Google News(재조회)", "date": "2024-09-04", "head": "InMode to Present at 2024 Baird Global Healthcare Conference", "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRzNQNFZlMk93aUxJVW00QWNFYWdMTXloTTF3WU5ZalAycXhPYS1RTThpZF9HODktbGFvYXhZekhMT3dSNVhua0VYTlBnaTZfMk1qWWpDaEp2TkpmbDRqcTVVcHBlYlRzZUtjc0UxTWtFYUdhZHBfZzJBdkptQ0RMc2Y3YXZDSnpEeUV4aG54OTRwWHNqTWhkZlBpUXdiWjJwY2ZMQ2R3?oc=5", "domain": "Quantisnow"}]}
+{"종목": "IRTC", "주": "2022-09-18", "name": "iRhythm", "증거": []}
+{"종목": "GH", "주": "2025-01-19", "name": "Guardant Health", "증거": []}
+{"종목": "CMP", "주": "2024-06-23", "name": "Compass Minerals International", "증거": []}
+{"종목": "NESR", "주": "2025-12-21", "name": "National Energy Services Reunited", "증거": [{"src": "Google News(재조회)", "date": "2025-12-22", "head": "NESR Becomes First Oilfield Services Company to Commission Original Artwork Created from Recycled Produced Water", "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQR000b0lOZTk5QmptMHZBb3NGM1dkaVNiMDlZWDEyMG1GYnJ3b1ZUUzM3Q1MwZ1ZlanUtV2RfU3drTWh2Z1M2cU9sSWtockx0QWFhOXZpSnpWR0hhWk5BdnRLaGU0NU92aEV1cFd5UlhtcVB0THA0dE9NQ3FFWXV6SFFOdWtpUjNBYWxaaHdEMzRVbm5xTUZFczJNZFJnT3JtenU1YkhaYW8xaUZXT2pFdnh0V0E3UGMyTzA2cGtNc3RhcXFETjZBZHhEekUxbFhDM191RXM0MFZEZ1Y1VHc0TUhmZlk?oc=5", "domain": "ACCESS Newswire"}, {"src": "Google News(재조회)", "date": "2025-12-24", "head": "Al Rasheed to supply NESR with silica sand for over SAR 1.1B", "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8yLXJ6aFNzQ05uUVVQRDBBcUJFdDVNbjRydUIwQ0pDZGltdEZPUGpxXzNrbGYtYVlILW9vZjh6UDZ2aWRvUDhPNVd1YnNVcjl2d3lEWDVwS0w1aXVYNkFkZjZPckZzSER4OVE?oc=5", "domain": "Argaam"}]}
+{"종목": "ERAS", "주": "2025-09-21", "name": "Erasca", "증거": []}
+{"종목": "ANNX", "주": "2025-12-21", "name": "Annexon", "증거": []}
+{"종목": "FSK", "주": "2026-11-15", "name": "FS KKR Capital", "증거": [{"src": "Google News(재조회)", "date": "2026-11-12", "head": "FS KKR Capital: Don't Fall For The Special Dividend (NYSE:FSK)", "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORVZBMTVqSUtfMnBSYUFSZGRzeGc2Z3AtSzZYeXdFdWpfTTdBVmNZWTRKU3l4aEZicXJ1UlYxemVWM0I4U2pqVDVFZzBTVFF2UUViV0JSWko3WVhjRzNJeVEyXzFQM2hfbk1hV2twLWxwUHJtcHNrRVQ3UWZmVkpXZ1JTSGtIazcyUjRFNFNXVDcwUQ?oc=5", "domain": "Seeking Alpha"}]}
+{"종목": "LWLG", "주": "2023-06-04", "name": "Lightwave Logic", "증거": []}
+{"종목": "BHVN", "주": "2024-07-28", "name": "Biohaven", "증거": []}
+{"종목": "MH", "주": "2025-11-02", "name": "McGraw Hill", "증거": []}
+{"종목": "BNTX", "주": "2025-06-01", "name": "BioNTech SE", "증거": []}
+{"종목": "MDGL", "주": "2022-12-11", "name": "Madrigal Pharmaceuticals", "증거": []}
+{"종목": "BDN", "주": "2026-05-10", "name": "Brandywine Realty Trust", "증거": []}
+{"종목": "FMS", "주": "2023-01-08", "name": "Fresenius Medical Care AG", "증거": []}
+{"종목": "MGA", "주": "2023-05-21", "name": "Magna International", "증거": []}
+{"종목": "GLBE", "주": "2022-11-06", "name": "Global-E Online", "증거": []}
+{"종목": "CUB", "주": "2022-03-20", "name": "Lionheart", "증거": []}
+{"종목": "DRUG", "주": "2022-08-21", "name": "Bright Minds Biosciences", "증거": []}
+{"종목": "MGA", "주": "2024-09-15", "name": "Magna International", "증거": []}
+{"종목": "BBDC", "주": "2024-06-16", "name": "Barings BDC", "증거": []}
+{"종목": "AMX", "주": "2026-01-11", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "ADV", "주": "2023-10-01", "name": "Advantage Solutions", "증거": []}
+{"종목": "AERO", "주": "2022-04-17", "name": "Grupo Aeromexico B de C V", "증거": []}
+{"종목": "EVO", "주": "2025-07-20", "name": "Evotec SE", "증거": []}
+{"종목": "AXS", "주": "2026-03-01", "name": "AXIS Capital", "증거": []}
+{"종목": "DAC", "주": "2025-11-30", "name": "Danaos", "증거": []}
+{"종목": "ADPT", "주": "2025-07-27", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "ABEV", "주": "2024-08-11", "name": "Ambev", "증거": []}
+{"종목": "DAC", "주": "2025-07-06", "name": "Danaos", "증거": []}
+{"종목": "AMX", "주": "2023-04-09", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "AER", "주": "2022-03-13", "name": "AerCap", "증거": []}
+{"종목": "LXRX", "주": "2024-01-21", "name": "Lexicon Pharmaceuticals", "증거": []}
+{"종목": "DK", "주": "2025-07-13", "name": "Delek US", "증거": []}
+{"종목": "HQ", "주": "2024-11-03", "name": "Horizon Quantum", "증거": []}
+{"종목": "AER", "주": "2025-07-13", "name": "AerCap", "증거": []}
+{"종목": "ASIC", "주": "2025-01-26", "name": "Ategrity Specialty Insurance", "증거": []}
+{"종목": "AXS", "주": "2022-03-27", "name": "AXIS Capital", "증거": []}
+{"종목": "AXS", "주": "2022-04-17", "name": "AXIS Capital", "증거": []}
+{"종목": "HBM", "주": "2026-05-17", "name": "Hudbay Minerals", "증거": []}
+{"종목": "CMP", "주": "2026-10-25", "name": "Compass Minerals International", "증거": []}
+{"종목": "ITUB", "주": "2022-04-03", "name": "Itau Unibanco", "증거": []}
+{"종목": "ALEC", "주": "2022-09-25", "name": "Alector", "증거": []}
+{"종목": "CAC", "주": "2025-07-13", "name": "Camden National", "증거": []}
+{"종목": "BEAM", "주": "2025-07-27", "name": "Beam Therapeutics", "증거": []}
+{"종목": "DKL", "주": "2026-08-30", "name": "Delek Logistics Partners", "증거": []}
+{"종목": "AAC", "주": "2025-11-30", "name": "Ares Acquisition III", "증거": []}
+{"종목": "HIMX", "주": "2024-05-19", "name": "Himax Technologies", "증거": []}
+{"종목": "GROY", "주": "2025-06-15", "name": "Gold Royalty", "증거": []}
+{"종목": "ING", "주": "2022-02-27", "name": "ING Groep", "증거": []}
+{"종목": "CNA", "주": "2025-01-12", "name": "CNA Financial", "증거": []}
+{"종목": "DSX", "주": "2025-02-02", "name": "Diana Shipping", "증거": []}
+{"종목": "CRMD", "주": "2024-04-07", "name": "CorMedix", "증거": []}
+{"종목": "HUYA", "주": "2025-03-30", "name": "HUYA", "증거": []}
+{"종목": "ABEV", "주": "2023-10-15", "name": "Ambev", "증거": []}
+{"종목": "NUVB", "주": "2025-07-06", "name": "Nuvation Bio", "증거": []}
+{"종목": "CNA", "주": "2025-07-27", "name": "CNA Financial", "증거": []}
+{"종목": "BSM", "주": "2025-09-14", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "ERO", "주": "2025-11-23", "name": "Ero Copper", "증거": []}
+{"종목": "GSL", "주": "2022-11-20", "name": "Global Ship Lease", "증거": []}
+{"종목": "BSM", "주": "2025-07-13", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "BSM", "주": "2026-07-12", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "GLBE", "주": "2023-01-29", "name": "Global-E Online", "증거": []}
+{"종목": "NRDS", "주": "2023-08-13", "name": "Nerdwallet", "증거": []}
+{"종목": "GTX", "주": "2023-11-19", "name": "Garrett Motion", "증거": []}
+{"종목": "HAWK", "주": "2025-06-08", "name": "HawkEye 360", "증거": []}
+{"종목": "BORR", "주": "2026-04-26", "name": "Borr Drilling", "증거": []}
+{"종목": "FORTY", "주": "2022-04-17", "name": "Formula Systems (1985)", "증거": []}
+{"종목": "GOTU", "주": "2023-08-27", "name": "Gaotu Techedu", "증거": []}
+{"종목": "IRD", "주": "2025-11-23", "name": "Opus Genetics", "증거": []}
+{"종목": "OBDC", "주": "2024-06-02", "name": "Blue Owl Capital", "증거": []}
+{"종목": "EGG", "주": "2025-07-20", "name": "Enigmatig", "증거": []}
+{"종목": "INDI", "주": "2024-06-02", "name": "indie Semiconductor", "증거": []}
+{"종목": "GLBE", "주": "2024-05-05", "name": "Global-E Online", "증거": []}
+{"종목": "HIVE", "주": "2022-11-20", "name": "HIVE Digital Technologies", "증거": []}
+{"종목": "OBE", "주": "2022-09-25", "name": "Obsidian Energy", "증거": []}
+{"종목": "ABUS", "주": "2022-10-30", "name": "Arbutus Biopharma", "증거": []}
+{"종목": "KRP", "주": "2023-01-08", "name": "Kimbell Royalty Partners", "증거": []}
+{"종목": "BHC", "주": "2024-12-08", "name": "Bausch Health Companies", "증거": []}
+{"종목": "HELE", "주": "2025-11-30", "name": "Helen OF TROY", "증거": []}
+{"종목": "BBDC", "주": "2023-11-26", "name": "Barings BDC", "증거": []}
+{"종목": "EMA", "주": "2025-07-13", "name": "Emera", "증거": []}
+{"종목": "GNK", "주": "2023-10-29", "name": "Genco Shipping & Trading", "증거": []}
+{"종목": "FPI", "주": "2023-03-05", "name": "Farmland Partners", "증거": []}
+{"종목": "MAZE", "주": "2025-06-15", "name": "Maze Therapeutics", "증거": []}
+{"종목": "NAMS", "주": "2026-05-31", "name": "NewAmsterdam Pharma", "증거": []}
+{"종목": "FSM", "주": "2024-03-31", "name": "Fortuna Mining", "증거": []}
+{"종목": "AMX", "주": "2024-06-16", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "FORTY", "주": "2022-05-08", "name": "Formula Systems (1985)", "증거": []}
+{"종목": "MUFG", "주": "2025-11-30", "name": "Mitsubishi UFJ Financial", "증거": [{"src": "Google News(재조회)", "date": "2025-12-02", "head": "News Release: MUFG Backs Weave Living’s First Domestic Multi-Family Vehicle in Japan", "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWExRd1JlOHpDZzdQaEt6RENfVW5pZE1WQkhjZ3FZZnExeUhlZGdFX0Y0b0w5aml1dFR0YlpsZENLczFQWEwyaXRySW5YWE5YUjR2TERCdUdaVnRnRXBjR3BFZU0xQ1RkdEVHRzdXTXpNZEFHMG4tN2NSOHhTVDFjMUl2QzNGbGJzM2ktZ18zMTBYWjByNGNCZUtaV0FkS0ZYRHMzTkJFRnRqWGNUaDRmOGNDaVJSVkxQVjRTaHg1RQ?oc=5", "domain": "The Worldfolio"}]}
+{"종목": "HY", "주": "2023-10-22", "name": "Hyster-yale", "증거": []}
+{"종목": "AMLX", "주": "2025-07-13", "name": "Amylyx Pharmaceuticals", "증거": []}
+{"종목": "CRMD", "주": "2023-10-08", "name": "CorMedix", "증거": []}
+{"종목": "MUFG", "주": "2023-10-15", "name": "Mitsubishi UFJ Financial", "증거": []}
+{"종목": "BTE", "주": "2023-09-10", "name": "Baytex Energy", "증거": []}
+{"종목": "LYG", "주": "2022-09-25", "name": "Lloyds Banking", "증거": []}
+{"종목": "DNA", "주": "2025-07-20", "name": "Ginkgo Bioworks", "증거": []}
+{"종목": "BSM", "주": "2026-03-15", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "CBC", "주": "2025-03-02", "name": "Central Bancompany", "증거": []}
+{"종목": "MDGL", "주": "2024-06-09", "name": "Madrigal Pharmaceuticals", "증거": []}
+{"종목": "BHC", "주": "2023-05-14", "name": "Bausch Health Companies", "증거": []}
+{"종목": "ING", "주": "2024-03-17", "name": "ING Groep", "증거": []}
+{"종목": "EVLV", "주": "2025-04-06", "name": "Evolv Technologies", "증거": []}
+{"종목": "NUTX", "주": "2022-10-16", "name": "Nutex Health", "증거": []}
+{"종목": "FORTY", "주": "2026-02-15", "name": "Formula Systems (1985)", "증거": []}
+{"종목": "INMD", "주": "2023-01-08", "name": "InMode", "증거": []}
+{"종목": "MDXG", "주": "2023-10-15", "name": "Mimedx", "증거": []}
+{"종목": "MGNI", "주": "2023-01-29", "name": "Magnite", "증거": []}
+{"종목": "IRON", "주": "2025-07-20", "name": "Disc Medicine", "증거": []}
+{"종목": "CLBT", "주": "2025-02-23", "name": "Cellebrite DI", "증거": []}
+{"종목": "DK", "주": "2025-12-21", "name": "Delek US", "증거": []}
+{"종목": "OIS", "주": "2026-04-26", "name": "OIL States International", "증거": []}
+{"종목": "FSCO", "주": "2025-05-04", "name": "FS Credit Opportunities", "증거": []}
+{"종목": "ING", "주": "2024-06-02", "name": "ING Groep", "증거": []}
+{"종목": "IRTC", "주": "2022-03-27", "name": "iRhythm", "증거": []}
+{"종목": "AMSC", "주": "2026-04-19", "name": "American Superconductor", "증거": []}
+{"종목": "IHG", "주": "2023-11-12", "name": "Intercontinental Hotels", "증거": [{"src": "Google News(재조회)", "date": "2023-11-10", "head": "IHG's Tom Rowntree on the coming InterContinental brand transformation", "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qUFFzcnJqd1FpMGpuVlRldVlUTkpCTENlM0dfcnUwam9xQkhNQzVjTWhzSEFoRjdYWDBxckdGRWkzNThyRzJ2TF84ZlRsVmJ2TWpQOE12MU9zRzdiVHpIMXk4Z3YtUGZkcjl1bFplQkd1bUk2SkowWDlENFNqdnM?oc=5", "domain": "Travel Weekly"}, {"src": "Google News(재조회)", "date": "2023-11-14", "head": "IHG Hotels and Resorts boosts presence in Al Shafa, Taif with dual hotel signing in line with Saudi Arabia’s Vision 2030", "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQX2ZSb0VvNDBIRE5BNVYxUlJCandiX3Q5dGdoZENFSFJwTXZ0Yl91NEl2eFl6RTlFUXM4RGQtU21nemVYT2JaanVwYzZYVm5vZHdFWTRUOGdzQll6NjY1R2gyUXpnRGlfTTVKN2pBbVdwQXE3RVZ5S2hJSjF2Zll1MTQtQXNZbFMtQzdhRWNvX3o1aDhKdW1OeGhVMXROd3JKcmtoSHlUblZKbVhxM2ViNDljdGxTQWZlZFVLN1BMQ3d3MlBseGstTUN5aXl2SVhPdTN4SjYySmh3ZTI1MzhCV29STnRkVS1RRFQ5VUYtZw?oc=5", "domain": "InterContinental Hotels Group PLC"}, {"src": "Google News(재조회)", "date": "2023-11-08", "head": "Women hold 58% of IHG’s senior management positions in Malaysia", "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSkx6Y1JBTnZpMEl4dEFZRGFYbmJfNkJzNnFxQVhjV2d1a2h4YS1RTk1sWURLRjh2eXJjOVVZMkFGOXhvUlZkOGg3eXFQcGhQbWhSSWVGbXBkVEFhYzliRHNKU2FsWHZ3VGhrTFhSdFp6TWRyeG4wNWw3V3ZoSVpoMWpHVW5VR0J0N0tqanJMRDdITVVyUTNMOHJ2WDJyQ2JqRmhjWjRlSUg4UWV3Wm9panpSUVhkUThnQV85LXJR?oc=5", "domain": "InterContinental Hotels Group PLC"}, {"src": "Google News(재조회)", "date": "2023-11-16", "head": "IHG and AWC grow partnership to create luxury destination resort experiences in Chiang Rai", "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPWVV3al90RzI4TWJXamJaNXgwWm4tcVUwTTNiU05kOGNNNnBpZjlqVWxWMGpWN2RyQkhnTGQxQ2RPVkJya05VdGtpa01RQTVwTFczOURUeTBoSXkycjRKbFAtU2RVTm5GUlMwM29rR0MwWWMwd3BLZzl3VmZpeU1hMDhmN2l5MklZbFNpWmVLTllaMF92eThoS25wUTVKMjRpdEhOalpOVC12Y1VVVkh2c0FKcXlWOF96U0hVSThRZEljM1Z3ZHRIZ1l3UDNZOHFzSE1Hb0h4a0p4ZExFYXhhcVpxYk4?oc=5", "domain": "InterContinental Hotels Group PLC"}]}
+{"종목": "BOC", "주": "2023-04-16", "name": "Boston Omaha", "증거": []}
+{"종목": "CMP", "주": "2024-06-02", "name": "Compass Minerals International", "증거": []}
+{"종목": "CQP", "주": "2022-07-17", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "MAAS", "주": "2026-02-22", "name": "Maase", "증거": []}
+{"종목": "AER", "주": "2024-01-14", "name": "AerCap", "증거": []}
+{"종목": "AMX", "주": "2026-06-14", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "FPS", "주": "2025-11-02", "name": "Forgent Power Solutions", "증거": []}
+{"종목": "LUCK", "주": "2022-12-04", "name": "Lucky Strike Entertainment", "증거": []}
+{"종목": "AMLX", "주": "2022-06-19", "name": "Amylyx Pharmaceuticals", "증거": []}
+{"종목": "ALEC", "주": "2023-07-09", "name": "Alector", "증거": []}
+{"종목": "DTIL", "주": "2022-09-11", "name": "Precision Biosciences", "증거": []}
+{"종목": "INDI", "주": "2024-08-18", "name": "indie Semiconductor", "증거": []}
+{"종목": "AGM", "주": "2024-12-22", "name": "Federal Agricultural Mortgage", "증거": []}
+{"종목": "ASIC", "주": "2025-06-29", "name": "Ategrity Specialty Insurance", "증거": []}
+{"종목": "BKSY", "주": "2024-08-25", "name": "BlackSky Technology", "증거": []}
+{"종목": "DAC", "주": "2022-12-18", "name": "Danaos", "증거": []}
+{"종목": "DAC", "주": "2023-02-26", "name": "Danaos", "증거": []}
+{"종목": "GRPN", "주": "2024-09-01", "name": "Groupon", "증거": []}
+{"종목": "KURA", "주": "2023-12-31", "name": "Kura Oncology", "증거": []}
+{"종목": "LUCK", "주": "2023-04-09", "name": "Lucky Strike Entertainment", "증거": []}
+{"종목": "CAC", "주": "2026-03-01", "name": "Camden National", "증거": []}
+{"종목": "GOLD", "주": "2026-01-25", "name": "Gold com", "증거": []}
+{"종목": "HPP", "주": "2023-04-16", "name": "Hudson Pacific Properties", "증거": []}
+{"종목": "ATEC", "주": "2024-03-31", "name": "Alphatec", "증거": []}
+{"종목": "GSM", "주": "2022-05-29", "name": "Ferroglobe", "증거": []}
+{"종목": "CUB", "주": "2025-02-23", "name": "Lionheart", "증거": []}
+{"종목": "NP", "주": "2025-04-13", "name": "Neptune Insurance", "증거": []}
+{"종목": "NTRA", "주": "2023-04-30", "name": "Natera", "증거": []}
+{"종목": "BUR", "주": "2023-05-14", "name": "Burford Capital", "증거": []}
+{"종목": "ING", "주": "2024-10-13", "name": "ING Groep", "증거": []}
+{"종목": "FPS", "주": "2025-11-30", "name": "Forgent Power Solutions", "증거": []}
+{"종목": "GROY", "주": "2025-04-13", "name": "Gold Royalty", "증거": []}
+{"종목": "AQST", "주": "2024-02-25", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "NANO", "주": "2025-07-27", "name": "Forge Nano", "증거": []}
+{"종목": "MDXG", "주": "2023-06-25", "name": "Mimedx", "증거": []}
+{"종목": "OCUL", "주": "2023-02-19", "name": "Ocular Therapeutix", "증거": []}
+{"종목": "ASPN", "주": "2025-10-05", "name": "Aspen Aerogels", "증거": []}
+{"종목": "ADPT", "주": "2023-12-31", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "ERAS", "주": "2025-12-21", "name": "Erasca", "증거": []}
+{"종목": "ASM", "주": "2023-12-31", "name": "Avino Silver & GOLD Mines", "증거": []}
+{"종목": "BOBS", "주": "2023-01-08", "name": "Bob's Discount Furniture", "증거": []}
+{"종목": "KVYO", "주": "2025-01-12", "name": "Klaviyo", "증거": []}
+{"종목": "NP", "주": "2022-03-06", "name": "Neptune Insurance", "증거": []}
+{"종목": "ALKT", "주": "2025-09-21", "name": "Alkami Technology", "증거": []}
+{"종목": "GORO", "주": "2022-03-06", "name": "Goldgroup Mining", "증거": []}
+{"종목": "IPI", "주": "2022-11-20", "name": "Intrepid Potash", "증거": []}
+{"종목": "MRVI", "주": "2022-03-06", "name": "Maravai Lifesciences", "증거": []}
+{"종목": "MNR", "주": "2024-12-08", "name": "MACH Natural Resources", "증거": []}
+{"종목": "DKL", "주": "2024-12-15", "name": "Delek Logistics Partners", "증거": []}
+{"종목": "GSBD", "주": "2025-03-23", "name": "Goldman Sachs BDC", "증거": []}
+{"종목": "EGY", "주": "2026-01-25", "name": "Vaalco Energy", "증거": []}
+{"종목": "CCC", "주": "2025-11-30", "name": "CCC Intelligent Solutions", "증거": []}
+{"종목": "DNN", "주": "2024-10-13", "name": "Denison Mines", "증거": []}
+{"종목": "ABX", "주": "2022-04-17", "name": "Abacus Global Management", "증거": []}
+{"종목": "OBE", "주": "2022-08-07", "name": "Obsidian Energy", "증거": []}
+{"종목": "DB", "주": "2022-10-02", "name": "Deutsche BANK Aktiengesellschaft", "증거": []}
+{"종목": "DB", "주": "2025-01-26", "name": "Deutsche BANK Aktiengesellschaft", "증거": []}
+{"종목": "IMNM", "주": "2026-05-31", "name": "Immunome", "증거": []}
+{"종목": "AURA", "주": "2025-06-08", "name": "Aura Biosciences", "증거": []}
+{"종목": "CIM", "주": "2025-12-28", "name": "Chimera Investment", "증거": []}
+{"종목": "ECO", "주": "2025-07-06", "name": "Okeanis Eco Tankers", "증거": []}
+{"종목": "ASM", "주": "2024-10-13", "name": "Avino Silver & GOLD Mines", "증거": []}
+{"종목": "AGM", "주": "2025-01-19", "name": "Federal Agricultural Mortgage", "증거": []}
+{"종목": "BOBS", "주": "2022-05-22", "name": "Bob's Discount Furniture", "증거": []}
+{"종목": "GRPN", "주": "2022-10-23", "name": "Groupon", "증거": []}
+{"종목": "ERAS", "주": "2024-02-04", "name": "Erasca", "증거": []}
+{"종목": "MANE", "주": "2023-02-26", "name": "Veradermics", "증거": []}
+{"종목": "KEN", "주": "2025-07-06", "name": "Kenon", "증거": []}
+{"종목": "HUYA", "주": "2022-11-06", "name": "HUYA", "증거": []}
+{"종목": "GSL", "주": "2022-02-06", "name": "Global Ship Lease", "증거": []}
+{"종목": "HUYA", "주": "2024-12-08", "name": "HUYA", "증거": []}
+{"종목": "BRZE", "주": "2025-08-03", "name": "Braze", "증거": []}
+{"종목": "BTDR", "주": "2024-01-21", "name": "Bitdeer Technologies", "증거": [{"src": "Google News(재조회)", "date": "2024-01-23", "head": "Bitdeer’s (NASDAQ: BTDR) Eco-Friendly Bet On Bhutan: How Balancing Growth With Environmental Impact Is Paying Off For The Company", "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNdXR5NkIzZ0VLZW9ZMVFNTnVhV19GUmdrazZYWmFZRG1sTW13UUhpenNZSDBXeEY0WFFfeEN0TWlINDlISW1tNG9QMElzaDNSSFJUTXkyN1VNYVBpTndhUjlOSURMUk91M0VfX3dXa3lYdUw3TmlEWTlNdDVtdjgxemcyYW1vRFRqUFNQS1B5eWNfelhCb0dLTW1sTl9VckVSeGlaME54cGdvWnRtUl9jOTNqa0FvRndkVXFnUmk4TlRtQ2lUOFU5MXFQSFRZMEswWU9UdElnWnFSbm1RLTBjeWdka3Y?oc=5", "domain": "ACCESS Newswire"}]}
+{"종목": "CQP", "주": "2026-11-29", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "CSWC", "주": "2023-12-10", "name": "Capital Southwest", "증거": []}
+{"종목": "ADPT", "주": "2023-07-09", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "DSX", "주": "2024-12-08", "name": "Diana Shipping", "증거": []}
+{"종목": "BHVN", "주": "2024-03-24", "name": "Biohaven", "증거": []}
+{"종목": "CQP", "주": "2023-10-08", "name": "Cheniere Energy Partners L P", "증거": []}
+{"종목": "KOPN", "주": "2024-07-21", "name": "Kopin", "증거": []}
+{"종목": "LAR", "주": "2025-09-21", "name": "Lithium Argentina AG", "증거": []}
+{"종목": "CNQ", "주": "2023-07-09", "name": "Canadian Natural Resources", "증거": []}
+{"종목": "BTE", "주": "2026-02-22", "name": "Baytex Energy", "증거": []}
+{"종목": "IHG", "주": "2025-02-02", "name": "Intercontinental Hotels", "증거": [{"src": "Google News(재조회)", "date": "2025-02-05", "head": "IHG elite status: What it is and how to earn it", "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBzMVk0X05GaGk4dDZ5cFFVbU54eDhaV2RXQkc0Y0pOVEw4RnQzWS1lYU15Y2VGNDNZbXNGdl9LcW1wU013MTliMm1ybHVjR2FyM0tRbU5zV3ZEYXFDclBJcGNCUExIS3ktUWV6ZjdURFUtaFBESGZnelNxWE8?oc=5", "domain": "The Points Guy"}, {"src": "Google News(재조회)", "date": "2025-02-01", "head": "Speaker Bio: Abhijay Sandilya of IHG Hotels & Resorts", "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOa2I5ekNCXzlheGMwa2plLWlYeFBmSDNsUURhcEVnRjhYYUFhdVR5UEpkUnRSVEZEZk11ZWI1Y1hmRjVaS3FBMXBxX1V5UkNmQjNkMXM1T0hvMzRILUIwdE9ZSnlTdHVlaEc1STVSLUhLZS1uQ3hXYXpEMFFTaXU0ZHZpX29CcVhBbkNfSmpDU3VGenJs?oc=5", "domain": "Mingtiandi"}, {"src": "Google News(재조회)", "date": "2025-02-07", "head": "Deal: Download IHG App, Earn 500 Bonus Points", "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5haUljYWhKOWI4M3ZreGpfc1RKYXl5YVNTUF9rbmk1eUZBaUpYNDBmcE1lTWdTNXYyY3J0STQtd1BfdW1JMkV2b1NZeHNzS0d6OFl2YXBnYlNSeHAwM2dRVw?oc=5", "domain": "One Mile at a Time"}]}
+{"종목": "GSL", "주": "2023-01-08", "name": "Global Ship Lease", "증거": []}
+{"종목": "BTDR", "주": "2025-10-12", "name": "Bitdeer Technologies", "증거": [{"src": "Google News(재조회)", "date": "2025-10-15", "head": "Bitdeer (BTDR) Accelerates AI Pivot", "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdUFaS0w4RHBfdFdhTGtUSEpVaUtZSnlSbkJGelRpMF9lSmJZM0JVb1U2RWtFa3dlZ0NfSFVoZkdNYVJpTDBQajRndDJGa2N0c3F1eDJfdFQxQVZpb1NUcFdxTm5ZM1RsMnA4OHVTTHdrVnltUkJIZlJTT1oySGQyM2VsS3B3X3RwbDVwcTFpRHdCM1VqZVVYVW5uTFUwajhMSWRGWVY0MXRKVG9oY3phd25mZjFiSkxzUFNMczYzc0RoT3RHMXJSRDhER2h0QQ?oc=5", "domain": "CoinDesk"}]}
+{"종목": "AMX", "주": "2024-07-28", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "HTGC", "주": "2023-01-08", "name": "Hercules Capital", "증거": []}
+{"종목": "ASC", "주": "2024-10-13", "name": "Ardmore Shipping", "증거": []}
+{"종목": "BORR", "주": "2024-10-27", "name": "Borr Drilling", "증거": []}
+{"종목": "CTO", "주": "2025-02-09", "name": "CTO Realty Growth", "증거": []}
+{"종목": "LYG", "주": "2023-08-27", "name": "Lloyds Banking", "증거": []}
+{"종목": "NESR", "주": "2025-07-06", "name": "National Energy Services Reunited", "증거": []}
+{"종목": "LEGN", "주": "2026-02-22", "name": "Legend Biotech", "증거": []}
+{"종목": "LNG", "주": "2025-01-19", "name": "Cheniere Energy", "증거": []}
+{"종목": "HIVE", "주": "2023-12-17", "name": "HIVE Digital Technologies", "증거": []}
+{"종목": "ING", "주": "2024-03-03", "name": "ING Groep", "증거": []}
+{"종목": "DK", "주": "2024-02-11", "name": "Delek US", "증거": []}
+{"종목": "HEI", "주": "2024-04-14", "name": "Heico", "증거": []}
+{"종목": "INTA", "주": "2025-10-05", "name": "Intapp", "증거": []}
+{"종목": "CCJ", "주": "2022-08-28", "name": "Cameco", "증거": []}
+{"종목": "AMBA", "주": "2026-05-10", "name": "Ambarella", "증거": []}
+{"종목": "NVCR", "주": "2022-11-13", "name": "NovoCure", "증거": []}
+{"종목": "AQST", "주": "2023-04-16", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "AQST", "주": "2023-07-30", "name": "Aquestive Therapeutics", "증거": []}
+{"종목": "ADPT", "주": "2025-04-06", "name": "Adaptive Biotechnologies", "증거": []}
+{"종목": "KURA", "주": "2025-02-02", "name": "Kura Oncology", "증거": []}
+{"종목": "ABSI", "주": "2026-04-26", "name": "Absci", "증거": [{"src": "Google News(재조회)", "date": "2026-05-01", "head": "Here is Why Absci Corp. (ABSI) is One of the Best Biotech Penny Stocks to Buy in 2026", "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZTdWaGRHX01QUjBLLVhCdGxVQVU4c1Rjd0pZV0JzZTAyZndkdkk0ZFNRRHNsQ2wyejBMQ19GREdZSDVoOUpLcVpwSHY0ZlhXdXByZE43X1AySVlsWHNRN2MzbGt1cy1qNl9MSnZZeXBZZXZHMktrOFA1c1BJTzZXT2FaNm1yUFVFZTZDRzFtR0w5TlR4VUZn?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "AXS", "주": "2025-12-07", "name": "AXIS Capital", "증거": [{"src": "Google News(재조회)", "date": "2025-12-10", "head": "Reflecting On Reinsurance Stocks’ Q3 Earnings: AXIS Capital (NYSE:AXS)", "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNQ1VDUWtNeWxMNkFCRzg5M2lBS2JhR0dEbjZHdzhGMXkyc2d4UDFLTDUxOHlzbW1KcTEtbVJEa1hrU0dtYjVPcUVYcGFIaGkwWDhaZklxRXU0eUZETFdTbmRfcHpzWlJBWEx6LWhiTlVaN0RrSG9PYmR6cnFWWmJ1aDRZYzZCd21DSkVwbVdsdmY?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "ALEC", "주": "2023-01-22", "name": "Alector", "증거": []}
+{"종목": "ASC", "주": "2024-08-11", "name": "Ardmore Shipping", "증거": []}
+{"종목": "DLO", "주": "2025-04-20", "name": "dLocal", "증거": []}
+{"종목": "CHKP", "주": "2022-04-17", "name": "Check Point Software Technologies", "증거": []}
+{"종목": "ERAS", "주": "2024-02-25", "name": "Erasca", "증거": []}
+{"종목": "BTE", "주": "2024-01-21", "name": "Baytex Energy", "증거": [{"src": "Google News(재조회)", "date": "2024-01-24", "head": "BAYTEX ENERGY CORP.", "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ldkJjMzBtQ0g0TUY4RUhDY2RpZEdmcHBac3JOa2g0VC1Ba2xGMVloWkNpTjVvakpOeWdsZDdYTHREVF9xX01hZjU3VVIwYVVLdDBySWNkZ09rb1Z4QjJqUG9Xbw?oc=5", "domain": "The Canadian Securities Exchange (CSE)"}]}
+{"종목": "MNR", "주": "2025-06-01", "name": "MACH Natural Resources", "증거": []}
+{"종목": "NRDS", "주": "2022-05-29", "name": "Nerdwallet", "증거": []}
+{"종목": "IRTC", "주": "2023-02-12", "name": "iRhythm", "증거": []}
+{"종목": "MDXG", "주": "2022-04-10", "name": "Mimedx", "증거": []}
+{"종목": "ATEC", "주": "2023-06-11", "name": "Alphatec", "증거": []}
+{"종목": "BSM", "주": "2026-03-29", "name": "Black Stone Minerals L P", "증거": []}
+{"종목": "DQ", "주": "2023-04-09", "name": "DAQO NEW Energy", "증거": []}
+{"종목": "IVR", "주": "2022-06-05", "name": "Invesco Mortgage Capital", "증거": []}
+{"종목": "CARL", "주": "2024-02-11", "name": "Carlsmed", "증거": []}
+{"종목": "LOCO", "주": "2024-06-09", "name": "El Pollo Loco", "증거": []}
+{"종목": "HOS", "주": "2026-01-25", "name": "Hornbeck Offshore Services", "증거": []}
+{"종목": "ESTA", "주": "2024-06-09", "name": "Establishment LABS", "증거": []}
+{"종목": "BUR", "주": "2026-08-30", "name": "Burford Capital", "증거": []}
+{"종목": "OIG", "주": "2023-08-27", "name": "Orion180 Insurance", "증거": []}
+{"종목": "KRP", "주": "2026-09-27", "name": "Kimbell Royalty Partners", "증거": [{"src": "Google News(재조회)", "date": "2026-09-23", "head": "Kimbell Royalty Partners Is My 12% Oil Income Play (NYSE:KRP)", "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbDk5SVoyS3BHcHB6UHNkVC14UGw1dGhxcXhOTTIzdHM2aHJFSVBmeXV5TjhobGx3cDFFbWotaVdCdTRnUUdxcWU4V3IwQ0lRa1FwWThsb08zNWMyNl8tMUl2Z2JmZ19UTmVaY0ZsYnJ1TUxNUDNNSEpZanI5N2I0SFdxQ2R4dDN6ekxIckZCMU9NZGZLMU5ZeHk5cw?oc=5", "domain": "Seeking Alpha"}]}
+{"종목": "BDN", "주": "2023-03-26", "name": "Brandywine Realty Trust", "증거": []}
+{"종목": "BUR", "주": "2024-02-11", "name": "Burford Capital", "증거": []}
+{"종목": "CRSP", "주": "2023-12-03", "name": "Crispr Therapeutics AG", "증거": []}
+{"종목": "ATRO", "주": "2025-07-20", "name": "Astronics", "증거": []}
+{"종목": "NTRA", "주": "2022-11-27", "name": "Natera", "증거": []}
+{"종목": "NVCR", "주": "2026-05-10", "name": "NovoCure", "증거": []}
+{"종목": "NVCR", "주": "2024-01-14", "name": "NovoCure", "증거": []}
+{"종목": "NVS", "주": "2023-01-08", "name": "Novartis AG", "증거": []}
+{"종목": "LPLA", "주": "2024-07-07", "name": "LPL Financial", "증거": []}
+{"종목": "GOTU", "주": "2024-01-21", "name": "Gaotu Techedu", "증거": []}
+{"종목": "GOTU", "주": "2023-08-13", "name": "Gaotu Techedu", "증거": []}
+{"종목": "ABSI", "주": "2024-06-30", "name": "Absci", "증거": [{"src": "Google News(재조회)", "date": "2024-06-30", "head": "Absci Corporation(NasdaqGS: ABSI) added to Russell Microcap Growth Index", "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQUUdBWTR5cnB3bmlyR1loRlJPVjhERGxHT0p4QUVqOUtPcm9pZ1FQVDRMd3Ewa2NRWWFfSWQtWmw1ZURXQlI3OWdOc2ZtWkxFTjNmLU9IWXJzdlJWcHB4ZEZiYnJRMkZQUHFkZXI0Mmsxd2lLbG5vOU1YTlI0U1lRSHVpQXNaLXhSdE4yZXhVeE5GeTMwa296N1FjekstZHY3dmFmdTdnRlprb05BbEliQzUwZnJIVGh6UG5vc3lFM1RUcUtVZGRMMU9SRU0xZEpNWmlxM0N2LVhtZjZoc2xJZXNKNEpaYmRHTkQ0Rg?oc=5", "domain": "www.marketscreener.com"}]}
+{"종목": "ABUS", "주": "2023-06-25", "name": "Arbutus Biopharma", "증거": []}
+{"종목": "BW", "주": "2024-11-17", "name": "Babcock & Wilcox Enterprises", "증거": []}
+{"종목": "BW", "주": "2025-01-26", "name": "Babcock & Wilcox Enterprises", "증거": []}
+{"종목": "MUFG", "주": "2023-04-09", "name": "Mitsubishi UFJ Financial", "증거": []}
+{"종목": "GFS", "주": "2024-07-14", "name": "Globalfoundries", "증거": []}
+{"종목": "HDL", "주": "2025-10-26", "name": "Super HI International", "증거": []}
+{"종목": "HOV", "주": "2022-11-20", "name": "Hovnanian Enterprises", "증거": []}
+{"종목": "LWLG", "주": "2025-08-24", "name": "Lightwave Logic", "증거": []}
+{"종목": "MAIN", "주": "2025-02-09", "name": "Main Street Capital", "증거": []}
+{"종목": "APPS", "주": "2025-06-08", "name": "Digital Turbine", "증거": []}
+{"종목": "ATEC", "주": "2022-10-16", "name": "Alphatec", "증거": []}
+{"종목": "CRMD", "주": "2022-12-11", "name": "CorMedix", "증거": []}
+{"종목": "CRMD", "주": "2023-10-29", "name": "CorMedix", "증거": []}
+{"종목": "HTZ", "주": "2026-04-05", "name": "Hertz Global", "증거": [{"src": "Google News(재조회)", "date": "2026-04-08", "head": "Hertz: I Remain Neutral As Fundamentals Lag The Price Move (NASDAQ:HTZ)", "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPYldHbkQ5OEotTzFYYW1WR3I5bDZPTmdSMVNCNUdQS0Y1V1F6Q0NqRmxvTnBCeXBZRTZiSmtZRWJpMnYzbVBJcnQwNFVDSVZxWkxkcmpvWU41OGtDNVc1aDZrUjlhdFRxWHhWd1BSWGZqYWpwYkhEUnhJUXI0eW5kYmdOMk93TFAyeWJnMVllcEJwSnJ4V3k5OFM3WmVLaUk?oc=5", "domain": "Seeking Alpha"}]}
+{"종목": "ING", "주": "2024-09-29", "name": "ING Groep", "증거": [{"src": "Google News(재조회)", "date": "2024-09-25", "head": "ING Is Lone Too-Big-to-Fail Bank in Test-Run for New CO2 Metric", "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQW5laW1iRm00TDJkUzRyLTNCQTZ4eXVlaUdXZjBXdE9sZUZoel92d3BQX0JKTU50RUZrUk1udlJSVHQtVHd0SEhhNmQ2azl5eHFCUG42WVhmcDd0YnhLMDFKdHRQQ2ExQzFBUDMwU3liX1pqa2FSbGRudDdSRnJFeEdyaHZnVW5QVE5rMXQ5TEIyYXUzVnRWSmNieW5mYnRXNU1IS0Vydm92QjA2eC1lQ25ZelM?oc=5", "domain": "Bloomberg"}]}
+{"종목": "ASM", "주": "2023-01-29", "name": "Avino Silver & GOLD Mines", "증거": []}
+{"종목": "NEXT", "주": "2025-07-13", "name": "NextDecade", "증거": [{"src": "Google News(재조회)", "date": "2025-07-11", "head": "NEXT Options Chain — NASDAQ:NEXT", "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1BNXFSZnE0cVQteFp0MXcwc2swUnhhNndNcVlndVd1R1hHZ01ZaTU5dE1yS21sYWdjYnBoX2lXZzhCdm5GRGlyaXR3RHNLN2NCSldlR21MREQzWE1PSG5HSmY4aWRUc0Q3ck5RRFVaaw?oc=5", "domain": "TradingView"}]}
+{"종목": "MAX", "주": "2025-07-13", "name": "MediaAlpha", "증거": []}
+{"종목": "IONS", "주": "2022-09-11", "name": "Ionis Pharmaceuticals", "증거": []}
+{"종목": "CLBT", "주": "2026-05-03", "name": "Cellebrite DI", "증거": []}
+{"종목": "IAG", "주": "2023-12-17", "name": "Iamgold", "증거": []}
+{"종목": "EOSE", "주": "2025-10-05", "name": "Eos Energy Enterprises", "증거": [{"src": "Google News(재조회)", "date": "2025-10-03", "head": "Analysts Expect Breakeven For Eos Energy Enterprises, Inc. (NASDAQ:EOSE) Before Long", "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeHo2RXo3aDR5aEdpbDBLMU5pQjBnUGdjeFBGbVozXzhxY21EQVQ2WlFUU25YVWFheXFlZmFMd3hFbC1YWm1aVndmWkxqZjlUOGlmM0RUWjUyVExXYTZ1SzAwLWFVZlRPX0owQ1VGNVJlTk5Ob3RKWVZISUdQWEJlUUFRR1R3Q21Ic0E?oc=5", "domain": "Yahoo Finance"}]}
+{"종목": "NN", "주": "2024-03-24", "name": "Nextnav", "증거": []}
+{"종목": "AMLX", "주": "2025-01-19", "name": "Amylyx Pharmaceuticals", "증거": []}
+{"종목": "FUTU", "주": "2025-02-23", "name": "Futu", "증거": []}
+{"종목": "GOTU", "주": "2024-09-08", "name": "Gaotu Techedu", "증거": []}
+{"종목": "GROY", "주": "2026-06-28", "name": "Gold Royalty", "증거": []}
+{"종목": "LWLG", "주": "2024-10-20", "name": "Lightwave Logic", "증거": []}
+{"종목": "IRTC", "주": "2025-06-22", "name": "iRhythm", "증거": []}
+{"종목": "AMX", "주": "2023-08-20", "name": "America Movil SAB DE CV", "증거": []}
+{"종목": "LOCO", "주": "2022-02-13", "name": "El Pollo Loco", "증거": []}
+{"종목": "OCUL", "주": "2023-06-11", "name": "Ocular Therapeutix", "증거": []}
+{"종목": "CNA", "주": "2023-02-26", "name": "CNA Financial", "증거": []}
+{"종목": "ARRY", "주": "2025-03-16", "name": "Array Technologies", "증거": []}
+{"종목": "HPP", "주": "2025-03-30", "name": "Hudson Pacific Properties", "증거": []}
+{"종목": "ABSI", "주": "2026-03-15", "name": "Absci", "증거": []}
+{"종목": "AEM", "주": "2025-02-02", "name": "Agnico Eagle Mines", "증거": []}
+{"종목": "KOPN", "주": "2024-12-15", "name": "Kopin", "증거": []}
+{"종목": "JMIA", "주": "2024-07-07", "name": "Jumia Technologies AG", "증거": []}
+{"종목": "BTE", "주": "2023-09-24", "name": "Baytex Energy", "증거": []}
+{"종목": "CRMD", "주": "2022-06-19", "name": "CorMedix", "증거": []}
+{"종목": "HEI", "주": "2023-11-12", "name": "Heico", "증거": []}
+{"종목": "BLZE", "주": "2025-09-07", "name": "Backblaze", "증거": []}
+{"종목": "IMO", "주": "2022-02-27", "name": "Imperial OIL", "증거": []}
