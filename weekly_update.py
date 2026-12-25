@@ -10,8 +10,9 @@
   3. news        새·미완 급증 주 뉴스 원인         update_v6.py --gnews (시간 제한), 그 뒤 news_v6.py build
   4. paper       종이 거래 기록                    research/paper_tracker.py
   5. short / insider / f13   공매도(FINRA) · 내부자 거래(Form 4) · 13F 기관 보유   collect_short_insider_13f.py (SEC 단계는 User-Agent 가 없으면 건너뜀)
-  6. wikipedia   위키백과 조회수 새 주 붙이기       collect_wikipedia.py update, spikes (연결표가 없거나 위키미디어가 막으면 건너뜀)
-  7. macro       FRED 거시지표 주간 표 갱신          collect_macro.py (지표별로 격리: 못 받은 지표는 이전 값 유지)
+  6. filings / market   SEC 공시 사건·재무(XBRL) · VIX·CFTC 포지셔닝   collect_filings_earnings.py (filings 는 User-Agent 가 없으면 건너뜀)
+  7. wikipedia   위키백과 조회수 새 주 붙이기       collect_wikipedia.py update, spikes (연결표가 없거나 위키미디어가 막으면 건너뜀)
+  8. macro       FRED 거시지표 주간 표 갱신          collect_macro.py (지표별로 격리: 못 받은 지표는 이전 값 유지)
 그다음 테스트를 돌리고, 통과했고 바뀐 파일이 허용 목록(data/**, docs/NEWS_V6.md)뿐이면 "weekly data update YYYY-MM-DD" 로 커밋해 main 에 올린다.
 아니면 auto/weekly-YYYYMMDD 브랜치로만 올리고 멈춘다 (force push 없음). 로그와 상태는 <복제본>/.weekly/ (git 밖).
 SEC User-Agent 는 환경 변수 STOCK_TREND_SEC_USER_AGENT 에서만 읽히고 이 스크립트는 값을 읽거나 기록하지 않는다 (로그에서도 가린다). AI/LLM 호출 없음.
@@ -35,7 +36,7 @@ ALLOWED_FILES = ("docs/NEWS_V6.md",)               # news_v6.py build 가 매번
 STATE_DIR = ".weekly"
 LOCK_MAX_AGE = 12 * 3600
 NEWS_MINUTES = 90
-STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60}
+STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60}
 UA_ENV = "STOCK_TREND_SEC_USER_AGENT"
 
 
@@ -235,6 +236,16 @@ def step_new_data_b(ctx, names):
     return {"status": "ok" if rc == 0 else "failed", "detail": "" if rc == 0 else f"종료 코드 {rc}"}
 
 
+def step_new_data_c(ctx, names):
+    """새 자료 C(collect_filings_earnings.py): SEC 공시 사건 · XBRL 재무 · 시장 포지셔닝(VIX·CFTC). 종료 코드 0 = 성공, 3 = SEC User-Agent 가 없어 건너뜀, 그 밖 = 실패."""
+    rc, to = ctx.run([ctx.python, "collect_filings_earnings.py", *names], STEP_TIMEOUT["newdata_c"], "+".join(names))
+    if to:
+        return {"status": "failed", "detail": "시간 초과"}
+    if rc == 3:
+        return {"status": "skipped", "detail": f"환경 변수 {UA_ENV} 가 없어 SEC 단계를 건너뜀"}
+    return {"status": "ok" if rc == 0 else "failed", "detail": "" if rc == 0 else f"종료 코드 {rc}"}
+
+
 def step_wikipedia(ctx):
     """위키백과 조회수: 이미 받은 파일의 끝부분만 이어 받고 급증 주를 다시 뽑는다. 연결표·기존 자료가 없으면(처음 받기는 오래 걸려 수동) 건너뛴다."""
     if not (ctx.clone / "data" / "wikipedia_map.csv").exists() or not (ctx.clone / "data" / "wikipedia_pageviews_weekly.csv.gz").exists():
@@ -260,6 +271,8 @@ def build_steps(ctx):
             ("insider", lambda: step_new_data_b(ctx, ["shares", "insider"])),
             ("short", lambda: step_new_data_b(ctx, ["short", "shvol"])),
             ("f13", lambda: step_new_data_b(ctx, ["f13"])),
+            ("filings", lambda: step_new_data_c(ctx, ["filings", "facts"])),
+            ("market", lambda: step_new_data_c(ctx, ["market"])),
             ("wikipedia", lambda: step_wikipedia(ctx)), ("macro", lambda: step_macro(ctx))]
 
 
