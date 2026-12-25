@@ -1,0 +1,57 @@
+{
+ "finra_symbols_exchange_listed": 24242,
+ "finra_by_category": {
+  "other": 17877,
+  "S": 2730,
+  "X": 1870,
+  "D": 804,
+  "renamed": 709,
+  "M": 252
+ },
+ "x_candidates": 1870,
+ "x_with_yahoo_price": 1790,
+ "x_price_glitch_excluded": 26,
+ "x_ever_eligible": 960,
+ "s_symbols": 2740,
+ "s_share_methods": {
+  "sec": 2393,
+  "const": 342,
+  "none": 5
+ },
+ "s_last_week_mcap_ratio_median": 1.0,
+ "s_last_week_mcap_ratio_within_20pct": 0.9906542056074766,
+ "events": 1395,
+ "events_by_src": {
+  "sec_25nse": 1217,
+  "finra_gap": 178
+ },
+ "events_by_reason": {
+  "인수합병": 1138,
+  "파산": 127,
+  "상장 요건 미달·자진": 85,
+  "기타(사유 불명)": 45
+ },
+ "events_by_reason_and_src": {
+  "finra_gap|기타(사유 불명)": 4,
+  "finra_gap|상장 요건 미달·자진": 44,
+  "finra_gap|인수합병": 87,
+  "finra_gap|파산": 43,
+  "sec_25nse|기타(사유 불명)": 41,
+  "sec_25nse|상장 요건 미달·자진": 41,
+  "sec_25nse|인수합병": 1051,
+  "sec_25nse|파산": 84
+ },
+ "events_with_price": 3,
+ "events_by_delist_year": {
+  "2017": 142,
+  "2018": 162,
+  "2019": 154,
+  "2020": 135,
+  "2021": 135,
+  "2022": 137,
+  "2023": 150,
+  "2024": 132,
+  "2025": 142,
+  "2026": 106
+ }
+}
