@@ -294,6 +294,21 @@ class ImportAndWeeklyTests(TmpWarehouse):
             res0 = jobs.weekly(minutes=0)
             self.assertTrue(all(r["status"] == "skipped" for r in res0["results"].values()))
 
+    def test_weekly_prices_new_tickers_full_then_incremental_only_for_known_good(self):
+        config.save_state("us_prices_daily", {"done": ["AAA", "BBB", "GONE"], "no_data": ["GONE"]})
+        calls = []
+
+        def fake_collect(dataset, tickers, **kw):
+            calls.append((sorted(tickers), kw.get("start") is not None))
+            if kw.get("start") is None:
+                st = config.load_state("us_prices_daily")
+                st["done"] = sorted(set(st["done"]) | set(tickers))
+                config.save_state("us_prices_daily", st)
+        with mock.patch("data_warehouse.collectors.yf_daily.collect", side_effect=fake_collect):
+            jobs.weekly_prices("us_prices_daily", ["AAA", "BBB", "GONE", "NEW"], 14, None)
+        self.assertEqual(calls[0], (["NEW"], False))                            # 새 종목은 전체 기간
+        self.assertEqual(calls[1], (["AAA", "BBB", "NEW"], True))               # 시세 없던 종목(GONE)은 뺀다
+
     def test_run_job_maps_stop_and_missing_ua(self):
         def stop(**kw):
             raise config.StopStep("꽉 참")

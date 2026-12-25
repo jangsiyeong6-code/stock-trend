@@ -32,13 +32,26 @@ def us_universe():
     return sorted(m["yahoo_ticker"].dropna().unique())
 
 
+def weekly_prices(dataset, universe, days, deadline, extra_full=None):
+    """주간 갱신 공통: (1) 처음 보는 종목은 전체 기간으로 받고 (2) 시세가 있던 종목은 최근 days 일만 받아 incr_ 파일로 붙인다.
+    시세가 없던 종목(no_data)과 아직 시도하지 않은 종목은 건드리지 않는다 (야후가 없는 종목 요청에 요청 한도를 건다)."""
+    from .collectors import yf_daily
+    base = config.load_state(dataset)
+    seen = set(base.get("done", []))
+    new = [t for t in universe if t not in seen]
+    if new:
+        yf_daily.collect(dataset, new, deadline=deadline)                       # 새 상장: 전체 기간 (기본 상태 파일에 기록)
+        base = config.load_state(dataset)
+    have = [t for t in base.get("done", []) if t not in set(base.get("no_data", [])) and t in set(universe) | set(extra_full or [])]
+    start = (pd.Timestamp.today() - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+    yf_daily.collect(dataset, have, batch=200, start=start, tag=f"_incr_{time.strftime('%Y%m%d')}", deadline=deadline)
+
+
 def job_us_prices(incremental_days=None, deadline=None, **_):
     from .collectors import yf_daily
     tick = us_universe()
     if incremental_days:
-        start = (pd.Timestamp.today() - pd.Timedelta(days=incremental_days)).strftime("%Y-%m-%d")
-        tag = f"_incr_{time.strftime('%Y%m%d')}"
-        yf_daily.collect("us_prices_daily", tick, start=start, tag=tag, deadline=deadline)
+        weekly_prices("us_prices_daily", tick, incremental_days, deadline)
     else:
         yf_daily.collect("us_prices_daily", tick, deadline=deadline)
     job_us_master()                                            # 첫·마지막 가격일 갱신
@@ -60,8 +73,7 @@ def job_etf_index(incremental_days=None, deadline=None, **_):
     from .collectors import yf_daily
     tick = list(dict.fromkeys(lists.ETFS + lists.INDEXES + lists.FX + lists.FUTURES))
     if incremental_days:
-        start = (pd.Timestamp.today() - pd.Timedelta(days=incremental_days)).strftime("%Y-%m-%d")
-        yf_daily.collect("etf_index_daily", tick, start=start, tag=f"_incr_{time.strftime('%Y%m%d')}", deadline=deadline)
+        weekly_prices("etf_index_daily", tick, incremental_days, deadline)
     else:
         yf_daily.collect("etf_index_daily", tick, deadline=deadline)
 

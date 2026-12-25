@@ -54,7 +54,7 @@ DATASETS = {
     "fred_series": D("거시", "FRED 거시지표 수백 개(금리·스프레드·물가·고용·주택·통화량·생산·소비심리·유가·환율·해외): 긴 표(series_id, date, value).",
                      "A few hundred FRED macro series in a long table (rates, spreads, inflation, employment, housing, money, production, sentiment, oil, FX, global).", "FRED 공개 CSV(키 없음)", "지표마다 다름", "date", ["series_id", "date"],
                      pit="FRED 는 '최신 수정치'를 준다. 고용·GDP·물가는 나중에 수정되므로 당시 처음 발표된 값과 다르다(선견 편향 가능). 월간 지표는 날짜가 그 달 1일이지만 실제 공개는 한 달쯤 뒤.",
-                     gaps="일부 지표는 라이선스로 최근 몇 년만 공개된다(예: 하이일드 스프레드). 못 받은 지표는 fred_meta 의 status 에 있다."),
+                     gaps="일부 지표는 라이선스로 최근 몇 년만 공개된다(예: 하이일드 스프레드). 못 받은 지표는 fred_meta 의 status 에 있다. 잠재 GDP 등 일부 지표에는 미래 추정치(2036까지)가 들어 있다."),
     "fred_meta": D("거시", "FRED 지표 목록: 제목·묶음·기간·행 수·받기 상태.", "Index of FRED series: title, group, range, rows, download status.", "FRED", "수시"),
     "treasury_yield_curve": D("거시", "미 재무부 일별 수익률 곡선 (1개월–30년 만기, 1990–).", "US Treasury daily par yield curve (1M–30Y) since 1990.", "home.treasury.gov", "일별", "date", ["date"],
                               "당일 오후 발표.", "1990년대에는 일부 만기(2개월·4개월·6주 등)가 비어 있다."),

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 12:57",
+ "generated": "2026-12-25 14:03",
  "warehouse_dir": "(STOCK_DATA_DIR 또는 C:\\stock-data)",
  "datasets": {
   "us_master": {
@@ -333,9 +333,9 @@
    "gaps": "상장폐지 종목 대부분은 야후에 시세가 없다. 한국 일부 종목은 야후 자료가 짧거나 비어 있다.",
    "note": "",
    "status": "ok",
-   "rows": 1635316,
-   "size_bytes": 29595743,
-   "files": 13,
+   "rows": 10727009,
+   "size_bytes": 190254082,
+   "files": 78,
    "columns": [
     {
      "name": "ticker",
@@ -817,8 +817,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 2612,
-   "size_bytes": 13908,
+   "rows": 2723,
+   "size_bytes": 14574,
    "files": 1,
    "columns": [
     {
@@ -832,6 +832,55 @@
    ],
    "start": null,
    "end": null,
+   "last_update": "2026-12-25"
+  },
+  "finra_short_volume_daily": {
+   "name": "finra_short_volume_daily",
+   "group": "미국 종목",
+   "ko": "FINRA 일별 공매도 거래량(종목별): 공매도 거래량·면제 거래량·전체 거래량·시장(2018-08–). 저장소의 주간 표(short_volume_weekly)의 일별 원자료.",
+   "en": "FINRA daily short sale volume per ticker (short, exempt, total volume, market) since Aug 2018 — the daily source of short_volume_weekly.",
+   "source": "FINRA Reg SHO 일별 파일(cdn.finra.org)",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "ticker",
+    "date"
+   ],
+   "pit": "해당 거래일 장 마감 후 당일 저녁 공개. 공매도 '잔고'(short_interest)와 다른 흐름 지표.",
+   "gaps": "장외·대체거래소 거래분 포함 합계라 거래소 공식 거래량과 다르다. 2018-08 이전 파일은 FINRA 가 공개하지 않는다.",
+   "note": "",
+   "status": "ok",
+   "rows": 20422949,
+   "size_bytes": 204565809,
+   "files": 101,
+   "columns": [
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "short_volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "short_exempt_volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "total_volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "market",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2018-08-01",
+   "end": "2026-12-24",
    "last_update": "2026-12-25"
   },
   "fred_series": {
@@ -2764,6 +2813,6 @@
    "last_update": "2026-12-25"
   }
  },
- "total_bytes": 1761939927,
- "free_bytes": 41399967744
+ "total_bytes": 2127164741,
+ "free_bytes": 36877234176
 }
