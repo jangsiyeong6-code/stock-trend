@@ -9,7 +9,7 @@ GROUP_ORDER = ["미국 종목", "지수·ETF", "한국", "코인", "재무(SEC)"
 
 
 def short(text, n=80):
-    t = text.split(":")[0] if ":" in text[:60] else text
+    t = text.split(": ")[0]
     return (t if len(t) <= n else t[:n].rstrip() + "…").replace("|", "/")
 
 
