@@ -1,0 +1,21 @@
+﻿series_id,title,grp,start,end,rows,status
+DGS1MO,1-Month Treasury,rates,2001-07-31,2026-12-22,6350,ok
+DGS3MO,3-Month Treasury,rates,1981-09-01,2026-12-22,11326,ok
+DGS6MO,6-Month Treasury,rates,1981-09-01,2026-12-22,11326,ok
+DGS1,1-Year Treasury,rates,1962-01-02,2026-12-22,16228,ok
+DGS2,2-Year Treasury,rates,1976-06-01,2026-12-22,12636,ok
+DGS3,3-Year Treasury,rates,1962-01-02,2026-12-22,16228,ok
+DGS5,5-Year Treasury,rates,1962-01-02,2026-12-22,16228,ok
+DGS7,7-Year Treasury,rates,1969-07-01,2026-12-22,14358,ok
+DGS10,10-Year Treasury,rates,1962-01-02,2026-12-22,16228,ok
+DGS20,20-Year Treasury,rates,1962-01-02,2026-12-22,14539,ok
+DGS30,30-Year Treasury,rates,1977-02-15,2026-12-22,12458,ok
+DFII5,5-Year TIPS yield,rates,2003-01-02,2026-12-22,5997,ok
+DFII10,10-Year TIPS yield,rates,2003-01-02,2026-12-22,5997,ok
+T5YIE,5-Year breakeven inflation,rates,2003-01-02,2026-12-24,5999,ok
+T10YIE,10-Year breakeven inflation,rates,2003-01-02,2026-12-24,5999,ok
+T5YIFR,5y5y forward inflation expectation,rates,2003-01-02,2026-12-24,5999,ok
+FEDFUNDS,Effective federal funds rate (monthly),rates,1954-07-01,2026-11-01,869,ok
+DFF,Effective federal funds rate (daily),rates,1954-07-01,2026-12-22,26473,ok
+SOFR,SOFR,rates,2018-04-03,2026-12-23,2179,ok
+DPRIME,Bank prime loan rate,rates,1955-08-04,2026-12-14,18190,ok

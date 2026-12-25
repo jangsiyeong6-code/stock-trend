@@ -6,7 +6,7 @@ from . import jobs
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m data_warehouse", description="로컬 주식 자료 창고 (기본 위치 C:\\stock-data, 환경 변수 STOCK_DATA_DIR 로 바꿈)")
-    ap.add_argument("cmd", choices=["status", "collect", "catalog", "duckdb", "weekly", "jobs"], help="status=요약 보기, collect=수집, catalog=카탈로그 다시 만들기, duckdb=SQL 파일 만들기, weekly=주간 증분")
+    ap.add_argument("cmd", choices=["status", "collect", "catalog", "duckdb", "weekly", "jobs", "docs"], help="status=요약 보기, collect=수집, catalog=카탈로그 다시 만들기, duckdb=SQL 파일 만들기, weekly=주간 증분")
     ap.add_argument("names", nargs="*", help="collect 할 작업 이름 (생략하면 전부)")
     ap.add_argument("--minutes", type=float, default=40, help="weekly 시간 제한(분)")
     a = ap.parse_args(argv)
@@ -25,6 +25,9 @@ def main(argv=None):
         derive.no_data_tickers()
         cat = catalog.build()
         print(catalog.status_text(cat))
+    elif a.cmd == "docs":
+        from . import docs_table
+        print(docs_table.update())
     elif a.cmd == "duckdb":
         print(derive.build_duckdb())
     elif a.cmd == "weekly":

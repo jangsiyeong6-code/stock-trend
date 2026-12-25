@@ -87,7 +87,7 @@ def download_batch(tickers, start=None, retries=3, sleep=time.sleep):
         lg.removeHandler(h)
 
 
-def collect(dataset, tickers, batch=60, pause=3.0, start=None, tag="", deadline=None):
+def collect(dataset, tickers, batch=60, pause=3.0, start=None, tag="", deadline=None, retry_missing=False):
     """tickers 중 아직 안 받은 것을 batch 개씩 받아 <dataset>/b_<번호>.parquet 로 저장. 이어받기 가능.
     start 를 주면 그 날짜부터만 받아 incr_<날짜>_<번호>.parquet 로 추가한다 (주간 갱신).
     야후가 요청 한도(429)를 걸면 그 묶음의 '자료 없음'은 없음으로 치지 않고, 쉬었다가 같은 종목을 다시 받는다."""
@@ -98,6 +98,9 @@ def collect(dataset, tickers, batch=60, pause=3.0, start=None, tag="", deadline=
         done -= no_data
         no_data = set()
         st["v"] = 2
+    if retry_missing:                                          # '자료 없음'으로 적힌 종목을 한 번 더 시도 (일시적 오류였을 수 있음)
+        done -= no_data
+        no_data = set()
     out = dataset_dir(dataset)
     n0 = st.get("batches", 0)
     prefix = "b" if not start else f"incr_{time.strftime('%Y%m%d')}"

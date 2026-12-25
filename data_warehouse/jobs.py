@@ -44,6 +44,12 @@ def job_us_prices(incremental_days=None, deadline=None, **_):
     job_us_master()                                            # 첫·마지막 가격일 갱신
 
 
+def job_us_prices_retry(deadline=None, **_):
+    from .collectors import yf_daily
+    yf_daily.collect("us_prices_daily", us_universe(), deadline=deadline, retry_missing=True)
+    job_us_master()
+
+
 def job_sec(refresh=False, **_):
     from .collectors import sec_bulk
     sec_bulk.run(refresh=refresh)
@@ -90,13 +96,18 @@ def job_cboe(**_):
     return macro.cboe()
 
 
+def job_finra(deadline=None, incremental_days=None, **_):
+    from .collectors import macro
+    return macro.finra_daily(deadline=deadline, months_back=1 if incremental_days else None)
+
+
 def job_imports(**_):
     from .collectors import imports
     return imports.run()
 
 
-JOBS = {"us_master": job_us_master, "us_prices": job_us_prices, "sec": job_sec, "etf_index": job_etf_index, "korea": job_korea,
-        "crypto": job_crypto, "fred": job_fred, "treasury": job_treasury, "french": job_french, "cboe": job_cboe, "imports": job_imports}
+JOBS = {"us_master": job_us_master, "us_prices": job_us_prices, "us_prices_retry": job_us_prices_retry, "sec": job_sec, "etf_index": job_etf_index, "korea": job_korea,
+        "crypto": job_crypto, "fred": job_fred, "treasury": job_treasury, "french": job_french, "cboe": job_cboe, "imports": job_imports, "finra": job_finra}
 
 
 def run_job(name, **kw):
@@ -121,7 +132,7 @@ def weekly(minutes=40, today=None):
     t0 = time.monotonic()
     end = t0 + minutes * 60
     plan = [("imports", {}), ("us_master", {}), ("us_prices", {"incremental_days": 14}), ("etf_index", {"incremental_days": 14}),
-            ("korea", {"incremental_days": 14}), ("crypto", {"incremental_days": 10}), ("fred", {}), ("treasury", {}), ("cboe", {}), ("french", {})]
+            ("korea", {"incremental_days": 14}), ("crypto", {"incremental_days": 10}), ("fred", {}), ("treasury", {}), ("cboe", {}), ("french", {}), ("finra", {"incremental_days": 1})]
     results = {}
     from .collectors import sec_bulk
     if sec_bulk.stale_days() > SEC_REFRESH_DAYS or config.load_state("build_sec").get("active"):

@@ -240,6 +240,13 @@ class CollectorPureTests(unittest.TestCase):
         t = macro.parse_treasury('Date,"1 Mo","10 Yr"\n01/02/2024,5.5,4.0\n')
         self.assertEqual(list(t.columns), ["date", "1mo", "10yr"])
 
+    def test_finra_parser_handles_fractional_volume(self):
+        text = "Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market\r\n20240102|A|214302|2595|425742|B,Q,N\r\n20261224|B|73441.9|654|352137.8|Q\r\n"
+        df = macro.parse_finra(text)
+        self.assertEqual(list(df["ticker"]), ["A", "B"])
+        self.assertEqual(df["date"].iloc[0], date(2024, 1, 2))
+        self.assertAlmostEqual(df["short_volume"].iloc[1], 73441.9)
+
     def test_korea_master_merges_delisted(self):
         listing = pd.DataFrame({"Code": ["005930", "035720"], "Name": ["삼성전자", "카카오"], "Market": ["KOSPI", "KOSDAQ"]})
         dl = pd.DataFrame({"Symbol": ["999999", "005930"], "Name": ["폐지사", "삼성전자"], "Market": ["KOSDAQ", "KOSPI"],
@@ -277,7 +284,7 @@ class ImportAndWeeklyTests(TmpWarehouse):
     def test_weekly_isolates_failures_and_respects_time_box(self):
         def boom(**kw):
             raise RuntimeError("x")
-        fake = {n: (lambda **kw: {"status": "ok"}) for n in ("imports", "us_master", "us_prices", "etf_index", "korea", "crypto", "fred", "treasury", "cboe", "french", "sec")}
+        fake = {n: (lambda **kw: {"status": "ok"}) for n in ("imports", "us_master", "us_prices", "etf_index", "korea", "crypto", "fred", "treasury", "cboe", "french", "finra", "sec")}
         fake["fred"] = boom
         with mock.patch.dict(jobs.JOBS, fake), mock.patch("data_warehouse.collectors.sec_bulk.stale_days", return_value=0), \
                 mock.patch("data_warehouse.derive.build_duckdb"), mock.patch("data_warehouse.derive.no_data_tickers"):

@@ -1,4 +1,4 @@
-"""FRED 공개 CSV 로 받는 거시지표 목록 (id, 영문 제목, 묶음). 키 없음. 못 받는 지표는 상태에 기록하고 넘어간다."""
+"""FRED 공개 CSV 로 받는 거시지표 목록 (id, 영문 제목, 묶음). 키 없음. 못 받는 지표는 상태에 기록하고 넘어간다. (받아 보니 없어졌거나 라이선스로 내려간 14개 ID 는 뺐다: LIBOR 3개월, 금·원유 재고·생산 일부 등)"""
 S = """
 rates|DGS1MO|1-Month Treasury
 rates|DGS3MO|3-Month Treasury
@@ -33,7 +33,6 @@ rates|GS10|10-Year Treasury (monthly)
 rates|GS2|2-Year Treasury (monthly)
 rates|GS30|30-Year Treasury (monthly)
 rates|TEDRATE|TED spread
-rates|USD3MTD156N|3-Month LIBOR USD
 rates|EFFR|Effective federal funds rate
 spreads|T10Y2Y|10Y minus 2Y
 spreads|T10Y3M|10Y minus 3M
@@ -56,7 +55,6 @@ inflation|CPILFESL|Core CPI
 inflation|CPIUFDSL|CPI food
 inflation|CPIENGSL|CPI energy
 inflation|CUSR0000SAH1|CPI shelter
-inflation|CUSR0000SAM|CPI medical care
 inflation|CUSR0000SETA01|CPI new vehicles
 inflation|PCEPI|PCE price index
 inflation|PCEPILFE|Core PCE price index
@@ -129,7 +127,6 @@ money|BUSLOANS|Commercial & industrial loans
 money|TOTALSL|Consumer credit
 money|REVOLSL|Revolving consumer credit
 money|CONSUMER|Consumer loans
-money|MORTGAGE|Mortgage loans
 money|DRTSCILM|Senior loan officer tightening C&I
 money|DRCCLACBS|Credit card delinquency rate
 money|TERMCBCCALLNS|Credit card interest rate
@@ -181,7 +178,6 @@ sentiment|UMCSENT|U Michigan consumer sentiment
 sentiment|CSCICP03USM665S|OECD consumer confidence US
 sentiment|BSCICP03USM665S|OECD business confidence US
 sentiment|USSLIND|Leading index
-sentiment|NAPM|ISM manufacturing PMI (old id)
 sentiment|MANEMP|Manufacturing employment
 sentiment|USEPUINDXD|Economic policy uncertainty (daily)
 sentiment|USEPUINDXM|Economic policy uncertainty (monthly)
@@ -197,7 +193,6 @@ sentiment|SP500|S&P 500 (FRED copy)
 sentiment|NASDAQCOM|Nasdaq composite (FRED copy)
 sentiment|DJIA|Dow Jones (FRED copy)
 sentiment|NASDAQ100|Nasdaq 100 (FRED copy)
-sentiment|WILL5000INDFC|Wilshire 5000 full cap
 oil|DCOILWTICO|WTI crude oil
 oil|DCOILBRENTEU|Brent crude oil
 oil|DHHNGSP|Henry Hub natural gas
@@ -205,11 +200,6 @@ oil|GASREGW|US regular gasoline price
 oil|GASDESW|US diesel price
 oil|DJFUELUSGULF|Jet fuel Gulf Coast
 oil|MCOILWTICO|WTI monthly
-oil|WCESTUS1|US crude oil stocks
-oil|WCRSTUS1|US crude stocks ex SPR
-oil|WCRFPUS2|US crude production
-oil|GOLDAMGBD228NLBM|Gold fixing price
-oil|GOLDPMGBD228NLBM|Gold fixing PM
 oil|PCOPPUSDM|Copper price
 oil|PALUMUSDM|Aluminum price
 oil|PWHEAMTUSDM|Wheat price
@@ -218,7 +208,6 @@ oil|PSOYBUSDM|Soybean price
 oil|PCOTTINDUSDM|Cotton price
 oil|PSUGAISAUSDM|Sugar price
 oil|PNGASUSUSDM|US natural gas price
-oil|PPIDCO|PPI crude petroleum
 oil|PNRGINDEXM|Global energy price index
 oil|PALLFNFINDEXQ|Global commodity price index
 fx|DEXUSEU|USD per EUR
@@ -258,7 +247,6 @@ global|IR3TIB01KRM156N|Korea 3M rate
 global|IR3TIB01EZM156N|Euro area 3M rate
 global|ECBDFR|ECB deposit facility rate
 global|CPALTT01KRM659N|Korea CPI inflation
-global|CPALTT01EZM659N|Euro area CPI inflation
 global|CPALTT01JPM659N|Japan CPI inflation
 global|CPALTT01GBM659N|UK CPI inflation
 global|CPALTT01CNM659N|China CPI inflation
@@ -266,14 +254,12 @@ global|LRHUTTTTKRM156S|Korea unemployment
 global|LRHUTTTTEZM156S|Euro area unemployment
 global|LRHUTTTTJPM156S|Japan unemployment
 global|LRHUTTTTGBM156S|UK unemployment
-global|CLVMNACSCAB1GQKR|Korea real GDP
 global|CLVMNACSCAB1GQEA19|Euro area real GDP
 global|JPNRGDPEXP|Japan real GDP
 global|CHNGDPNQDSMEI|China GDP
 global|DEXUSEU|USD per EUR
 global|XTEXVA01KRM667S|Korea exports
 global|BPBLTT01KRQ188S|Korea balance of payments
-global|NBKRMTM|Korea unemployment (alt)
 global|SPASTT01KRM661N|Korea share price index
 global|SPASTT01JPM661N|Japan share price index
 global|SPASTT01GBM661N|UK share price index

@@ -1,0 +1,21 @@
+﻿cik,name,entity_type,sic,sic_desc,tickers,exchanges,fiscal_year_end,state_inc,category,former_names
+1,"WAGA,Test (01)",operating,,,,,1231,X0,,"[{""name"": ""12blo Diego Jose Francisco de Paula Juan Nepomuceno Maria de los Remedios Cipriano de la Santisima Trinidad Ruiz y Picasso Pablo Diego Jose Francis150"", ""to"": ""2019-09-12""}]"
+2,NIDA TEST 12,other,,,,,,,,"[{""name"": ""ABCDE"", ""to"": ""2019-12-09""}, {""name"": ""A&amp;M INVESTMENT CO /ADV"", ""to"": ""2018-12-28""}, {""name"": ""A&amp;M INVESTMENT CO                                       /ADV"", ""to"": ""2018-12-14""}]"
+3,DEFINED ASSET FUNDS MUNICIPAL INVT TR FD NEW YORK SER 33,other,0000,,,,1231,NY,,[]
+4,CORPORATE INCOME FUND EIGHTY SECOND SHORT TERM SERIES,operating,6189,,,,0101,VA,,[]
+8,MOVIE SYSTEMS INC,other,4841,,,,0831,IA,,[]
+10,NUTRI SYSTEM INC,other,7200,,,,0731,PA,,[]
+13,CORPORATE INCOME FUND SEVENTY NINTH SHORT TERM SERIES,other,,,,,,,,[]
+14,DEFINED ASSET FUNDS MUNICIPAL INVT TR FD MON PYMT SER 155,other,0000,,,,1231,DE,,[]
+17,DEFINED ASSET FUNDS MUNICIPAL INVT TR FD MON PYMT SER 156,other,0000,,,,1231,DE,,[]
+18,NUVEEN TAX EXEMPT UNIT TRUST SERIES 169 NATIONAL TRUST 169,other,,,,,0930,,,[]
+20,K TRON INTERNATIONAL INC,operating,3823,"Industrial Instruments For Measurement, Display, and Control",,,0102,NJ,,[]
+23,CORPORATE INCOME FUND EIGHTIETH SHORT TERM SERIES,other,,,,,0000,,,[]
+49,NEW YORK MUNICIPAL TRUST SERIES 15,other,0000,,,,1231,NY,,[]
+51,UC CORP,other,7385,Services-Telephone Interconnect Systems,,,0630,VA,,[]
+63,FNW BANCORP INC,other,6021,National Commercial Banks,,,1231,DE,,[]
+1725,A&W RESTAURANT PROPERTIES,other,,,,,0000,,,[]
+1727,AA CORP,other,,,,,0000,,,[]
+1731,AAZEYN INVESTMENTS                                      /ADV,other,,,,,0000,,,[]
+1732,AAA AIR CONDITIONING & MANUFACTURING CO,other,,,,,0000,,,[]
+1733,AAA ENTERPRISES INC,other,,,,,0000,,,[]

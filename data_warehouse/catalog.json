@@ -1,0 +1,2769 @@
+{
+ "generated": "2026-12-25 12:57",
+ "warehouse_dir": "(STOCK_DATA_DIR 또는 C:\\stock-data)",
+ "datasets": {
+  "us_master": {
+   "name": "us_master",
+   "group": "미국 종목",
+   "ko": "미국 증권 마스터: 현재 상장 전체(나스닥·NYSE·NYSE American·Arca·Cboe·장외 일부)와 알려진 상장폐지 종목의 티커·이름·CIK·거래소·업종(SIC)·ETF 여부·폐지일·사유·시세 첫/마지막 날짜.",
+   "en": "US security master: all currently listed tickers plus known delisted ones, with CIK, exchange, SIC sector, ETF flag, delisting date/reason and first/last price date.",
+   "source": "nasdaqtrader 종목 목록, SEC company_tickers_exchange.json, SEC submissions, 저장소 data/delisted_events.csv",
+   "freq": "스냅샷(매주 갱신)",
+   "date_col": null,
+   "key": [
+    "ticker"
+   ],
+   "pit": "'현재' 시점의 목록이다. 과거 시점의 상장 목록이 아니다(그건 us_ticker_history 가 쌓여 가는 대로 보완).",
+   "gaps": "상장폐지일은 2017년 이후 거래소 폐지 서류(Form 25-NSE)로 확인된 종목만 있다. 상장일은 따로 없고 first_price(시세 첫 날)로 대신한다.",
+   "note": "",
+   "status": "ok",
+   "rows": 17641,
+   "size_bytes": 536464,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "yahoo_ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "exchange",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "is_etf",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "sic",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "sic_desc",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delist_date",
+     "type": "DATE"
+    },
+    {
+     "name": "delist_reason",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "first_price",
+     "type": "DATE"
+    },
+    {
+     "name": "last_price",
+     "type": "DATE"
+    },
+    {
+     "name": "source",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "us_ticker_history": {
+   "name": "us_ticker_history",
+   "group": "미국 종목",
+   "ko": "CIK(회사 고유번호)별 티커 이력: 어떤 티커를 언제 처음·마지막으로 봤는지(매주 스냅샷을 쌓음).",
+   "en": "Ticker history by CIK: first/last date each ticker was seen for each company, accumulated from weekly snapshots.",
+   "source": "SEC company_tickers_exchange.json 주간 스냅샷 + 저장소 폐지 목록",
+   "freq": "스냅샷(매주 갱신)",
+   "date_col": null,
+   "key": [
+    "cik",
+    "ticker"
+   ],
+   "pit": "first_seen 은 이 창고가 처음 본 날이지 실제 상장일이 아니다.",
+   "gaps": "창고를 만들기 전 티커 변경 이력은 SEC 가 공개하지 않아 없다(옛 이름은 sec_companies.former_names).",
+   "note": "",
+   "status": "ok",
+   "rows": 11966,
+   "size_bytes": 114314,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "exchange",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "first_seen",
+     "type": "DATE"
+    },
+    {
+     "name": "last_seen",
+     "type": "DATE"
+    },
+    {
+     "name": "source",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "us_prices_daily": {
+   "name": "us_prices_daily",
+   "group": "미국 종목",
+   "ko": "미국 전 종목(상장 + 시세가 남아 있는 상장폐지) 일봉: 시가·고가·저가·종가·수정종가·거래량·배당·분할.",
+   "en": "Daily OHLCV, adjusted close, dividends and splits for all US tickers (listed + any delisted that Yahoo still has).",
+   "source": "yfinance(야후 파이낸스)",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "ticker",
+    "date"
+   ],
+   "pit": "일봉은 그날 장 마감 후 확정. adj_close 는 오늘 시점의 분할·배당 조정값이라 과거 시점 분석에는 close(원래 값)와 splits/dividends 를 쓸 것.",
+   "gaps": "야후 파이낸스에 없는 종목(상장폐지 대부분, 워런트·유닛 등)은 시세가 없다. 못 받은 종목은 us_no_data_tickers 표에 있다. 야후가 가끔 빈 날짜·분할 오류를 낸다.",
+   "note": "",
+   "status": "ok",
+   "rows": 42570121,
+   "size_bytes": 731313073,
+   "files": 305,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "adj_close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dividends",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "splits",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1962-01-02",
+   "end": "2026-12-24",
+   "last_update": "2026-12-25"
+  },
+  "etf_index_daily": {
+   "name": "etf_index_daily",
+   "group": "지수·ETF",
+   "ko": "주요 지수(S&P500·나스닥·다우·러셀·VIX·해외 지수), 섹터·업종·해외·채권·원자재 ETF, 환율, 원자재 선물 일봉(가능한 가장 긴 기간).",
+   "en": "Daily history of major indexes, sector/industry/international/bond/commodity ETFs, FX pairs and commodity futures.",
+   "source": "yfinance",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "ticker",
+    "date"
+   ],
+   "pit": "지수는 거래량이 0 일 수 있다. 선물은 연속월물이라 롤오버 구간에 점프가 있다.",
+   "gaps": "야후 파이낸스에 없는 종목(상장폐지 대부분, 워런트·유닛 등)은 시세가 없다. 못 받은 종목은 us_no_data_tickers 표에 있다. 야후가 가끔 빈 날짜·분할 오류를 낸다.",
+   "note": "",
+   "status": "ok",
+   "rows": 2464638,
+   "size_bytes": 47570140,
+   "files": 8,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "adj_close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dividends",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "splits",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1928-01-19",
+   "end": "2026-12-25",
+   "last_update": "2026-12-25"
+  },
+  "kr_master": {
+   "name": "kr_master",
+   "group": "한국",
+   "ko": "한국 상장·상장폐지 종목 목록(코드·이름·시장·상장/폐지일·폐지사유).",
+   "en": "Korean listed and delisted stocks (code, name, market, listing/delisting dates, reason).",
+   "source": "FinanceDataReader(KRX 공개 목록)",
+   "freq": "스냅샷",
+   "date_col": null,
+   "key": [
+    "code"
+   ],
+   "pit": "",
+   "gaps": "KRX 가 막히면 갱신되지 않는다.",
+   "note": "",
+   "status": "ok",
+   "rows": 7124,
+   "size_bytes": 169549,
+   "files": 1,
+   "columns": [
+    {
+     "name": "code",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "market",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "listing_date",
+     "type": "DATE"
+    },
+    {
+     "name": "delist_date",
+     "type": "DATE"
+    },
+    {
+     "name": "delist_reason",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "yahoo_ticker",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "kr_prices_daily": {
+   "name": "kr_prices_daily",
+   "group": "한국",
+   "ko": "코스피·코스닥 지수와 한국 상장 종목 일봉 (미국 일봉과 같은 열).",
+   "en": "Daily prices for KOSPI/KOSDAQ indexes and Korean listed stocks (same columns as US daily).",
+   "source": "yfinance (.KS/.KQ)",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "ticker",
+    "date"
+   ],
+   "pit": "일봉은 그날 장 마감 후 확정. adj_close 는 오늘 시점의 분할·배당 조정값이라 과거 시점 분석에는 close(원래 값)와 splits/dividends 를 쓸 것.",
+   "gaps": "상장폐지 종목 대부분은 야후에 시세가 없다. 한국 일부 종목은 야후 자료가 짧거나 비어 있다.",
+   "note": "",
+   "status": "ok",
+   "rows": 1635316,
+   "size_bytes": 29595743,
+   "files": 13,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "adj_close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dividends",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "splits",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1996-12-11",
+   "end": "2026-12-25",
+   "last_update": "2026-12-25"
+  },
+  "crypto_daily": {
+   "name": "crypto_daily",
+   "group": "코인",
+   "ko": "코인 일봉(UTC): 바이낸스 현물 USDT 마켓 전체(상장폐지 코인 포함), 바이낸스 USD-M 선물, 비트스탬프 BTC/USD(2013–).",
+   "en": "Daily crypto candles (UTC): Binance spot USDT markets incl. delisted coins, USD-M futures, Bitstamp BTC/USD since 2013.",
+   "source": "research/crypto_data.py (바이낸스 공개 시세, 비트스탬프)",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "symbol",
+    "market",
+    "date"
+   ],
+   "pit": "UTC 기준 일봉. 시세는 사후에 바뀌지 않는다.",
+   "gaps": "스테이블코인·법정화폐·감싼 토큰·레버리지 토큰은 뺐다. 바이낸스에 상장된 적 없는 코인은 없다.",
+   "note": "",
+   "status": "ok",
+   "rows": 1557409,
+   "size_bytes": 38652828,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "market",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "quote_volume",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2013-01-01",
+   "end": "2026-12-24",
+   "last_update": "2026-12-25"
+  },
+  "crypto_funding": {
+   "name": "crypto_funding",
+   "group": "코인",
+   "ko": "바이낸스 선물 펀딩비(8시간마다).",
+   "en": "Binance perpetual futures funding rates (every 8h).",
+   "source": "바이낸스 공개 시세",
+   "freq": "8시간",
+   "date_col": "time",
+   "key": [
+    "symbol",
+    "time"
+   ],
+   "pit": "",
+   "gaps": "거래대금 상위 30위 안에 든 적 있는 선물 심볼만.",
+   "note": "",
+   "status": "ok",
+   "rows": 1280419,
+   "size_bytes": 5258347,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "time",
+     "type": "TIMESTAMP"
+    },
+    {
+     "name": "rate",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2019-09-10",
+   "end": "2026-12-25",
+   "last_update": "2026-12-25"
+  },
+  "crypto_hourly": {
+   "name": "crypto_hourly",
+   "group": "코인",
+   "ko": "BTC·ETH 1시간봉 (2017–).",
+   "en": "BTC and ETH hourly candles since 2017.",
+   "source": "바이낸스 공개 시세",
+   "freq": "시간",
+   "date_col": "ts",
+   "key": [
+    "symbol",
+    "ts"
+   ],
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 163758,
+   "size_bytes": 6291781,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ts",
+     "type": "TIMESTAMP"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "quote_volume",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2017-08-17",
+   "end": "2026-12-25",
+   "last_update": "2026-12-25"
+  },
+  "sec_facts": {
+   "name": "sec_facts",
+   "group": "재무(SEC)",
+   "ko": "SEC XBRL 재무 사실 전부(companyfacts): 회사(cik)·분류(taxonomy)·항목(tag)·단위·기간·값·공시 접수일(filed)·서식(form)·회계연도(fy/fp).",
+   "en": "All SEC XBRL facts (companyfacts) as one long table: cik, taxonomy, tag, unit, period, value, filed date, form, fiscal year/period.",
+   "source": "SEC companyfacts.zip (data.sec.gov 일괄 파일)",
+   "freq": "공시 때마다(분기)",
+   "date_col": "filed",
+   "key": null,
+   "pit": "시점 정확: filed(접수일) 이후에만 알 수 있던 값이다. 같은 기간 값이 정정공시로 여러 번 나오며 모두 남겼다. 백테스트에는 filed <= 기준일 인 것만.",
+   "gaps": "XBRL 을 낸 회사만(대략 2009년 이후). 일괄 파일은 하루 단위로 갱신되며 창고는 분기에 한 번 새로 받는다.",
+   "note": "",
+   "status": "ok",
+   "rows": 127835905,
+   "size_bytes": 604924772,
+   "files": 36,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "INTEGER"
+    },
+    {
+     "name": "taxonomy",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "tag",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "unit",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "period_start",
+     "type": "DATE"
+    },
+    {
+     "name": "period_end",
+     "type": "DATE"
+    },
+    {
+     "name": "value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "accn",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "fy",
+     "type": "INTEGER"
+    },
+    {
+     "name": "fp",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "filed",
+     "type": "DATE"
+    },
+    {
+     "name": "frame",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2009-04-15",
+   "end": "2026-12-23",
+   "last_update": "2026-12-25"
+  },
+  "sec_companies": {
+   "name": "sec_companies",
+   "group": "재무(SEC)",
+   "ko": "SEC 에 등록된 회사·개인 약 100만 건의 기본 정보: 이름·SIC 업종·티커·거래소·결산월·옛 이름.",
+   "en": "Basic info for about 1M SEC registrants: name, SIC, tickers, exchanges, fiscal year end, former names.",
+   "source": "SEC submissions.zip",
+   "freq": "스냅샷(분기)",
+   "date_col": null,
+   "key": [
+    "cik"
+   ],
+   "pit": "현재 시점 정보(업종·이름은 바뀔 수 있다).",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 998668,
+   "size_bytes": 20953837,
+   "files": 333,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "entity_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "sic",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "sic_desc",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "tickers",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "exchanges",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "fiscal_year_end",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "state_inc",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "former_names",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "sec_filings": {
+   "name": "sec_filings",
+   "group": "재무(SEC)",
+   "ko": "공시 색인: 상장사(티커 있음)와 알려진 상장폐지 회사의 모든 공시(서식 종류·접수일·보고기간·8-K 항목·문서 이름).",
+   "en": "Filing index for listed companies and known delisted ones: form, filing date, report date, 8-K items, primary document.",
+   "source": "SEC submissions.zip",
+   "freq": "공시 때마다(분기)",
+   "date_col": "filing_date",
+   "key": null,
+   "pit": "filing_date(접수일)가 시점 기준. acceptance 는 접수 시각(미국 동부시간 아닌 UTC 표기).",
+   "gaps": "티커가 없는 옛 회사는 색인에서 빠진다(위 알려진 폐지 회사만 예외).",
+   "note": "",
+   "status": "ok",
+   "rows": 8552903,
+   "size_bytes": 203793697,
+   "files": 333,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "accession",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "filing_date",
+     "type": "DATE"
+    },
+    {
+     "name": "report_date",
+     "type": "DATE"
+    },
+    {
+     "name": "acceptance",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "act",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "file_number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "items",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "size",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "is_xbrl",
+     "type": "BIGINT"
+    },
+    {
+     "name": "is_inline_xbrl",
+     "type": "BIGINT"
+    },
+    {
+     "name": "primary_doc",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "primary_desc",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "1993-08-13",
+   "end": "2026-12-23",
+   "last_update": "2026-12-25"
+  },
+  "us_shares_outstanding": {
+   "name": "us_shares_outstanding",
+   "group": "미국 종목",
+   "ko": "회사별 발행주식수(표지에 적힌 수, dei:EntityCommonStockSharesOutstanding)를 공시일과 함께.",
+   "en": "Shares outstanding per company from filing cover pages, with filing date.",
+   "source": "sec_facts 에서 뽑음",
+   "freq": "공시 때마다",
+   "date_col": "filed",
+   "key": null,
+   "pit": "filed(접수일) 이후에만 알 수 있던 값.",
+   "gaps": "클래스별(A/B주)로 여러 값이 있을 수 있다.",
+   "note": "",
+   "status": "ok",
+   "rows": 381332,
+   "size_bytes": 4473461,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "INTEGER"
+    },
+    {
+     "name": "cover_date",
+     "type": "TIMESTAMP"
+    },
+    {
+     "name": "shares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "filed",
+     "type": "TIMESTAMP"
+    },
+    {
+     "name": "form",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "accn",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2009-04-15",
+   "end": "2026-12-23",
+   "last_update": "2026-12-25"
+  },
+  "us_no_data_tickers": {
+   "name": "us_no_data_tickers",
+   "group": "미국 종목",
+   "ko": "시세를 받지 못한 티커 목록(야후에 없음).",
+   "en": "Tickers for which no price data could be found.",
+   "source": "수집 기록",
+   "freq": "수시",
+   "date_col": null,
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 2612,
+   "size_bytes": 13908,
+   "files": 1,
+   "columns": [
+    {
+     "name": "dataset",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "fred_series": {
+   "name": "fred_series",
+   "group": "거시",
+   "ko": "FRED 거시지표 수백 개(금리·스프레드·물가·고용·주택·통화량·생산·소비심리·유가·환율·해외): 긴 표(series_id, date, value).",
+   "en": "A few hundred FRED macro series in a long table (rates, spreads, inflation, employment, housing, money, production, sentiment, oil, FX, global).",
+   "source": "FRED 공개 CSV(키 없음)",
+   "freq": "지표마다 다름",
+   "date_col": "date",
+   "key": [
+    "series_id",
+    "date"
+   ],
+   "pit": "FRED 는 '최신 수정치'를 준다. 고용·GDP·물가는 나중에 수정되므로 당시 처음 발표된 값과 다르다(선견 편향 가능). 월간 지표는 날짜가 그 달 1일이지만 실제 공개는 한 달쯤 뒤.",
+   "gaps": "일부 지표는 라이선스로 최근 몇 년만 공개된다(예: 하이일드 스프레드). 못 받은 지표는 fred_meta 의 status 에 있다.",
+   "note": "",
+   "status": "ok",
+   "rows": 898719,
+   "size_bytes": 3849995,
+   "files": 1,
+   "columns": [
+    {
+     "name": "series_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "value",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1854-12-01",
+   "end": "2036-10-01",
+   "last_update": "2026-12-25"
+  },
+  "fred_meta": {
+   "name": "fred_meta",
+   "group": "거시",
+   "ko": "FRED 지표 목록: 제목·묶음·기간·행 수·받기 상태.",
+   "en": "Index of FRED series: title, group, range, rows, download status.",
+   "source": "FRED",
+   "freq": "수시",
+   "date_col": null,
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 310,
+   "size_bytes": 11504,
+   "files": 1,
+   "columns": [
+    {
+     "name": "series_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "title",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "grp",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "start",
+     "type": "DATE"
+    },
+    {
+     "name": "end",
+     "type": "DATE"
+    },
+    {
+     "name": "rows",
+     "type": "BIGINT"
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "treasury_yield_curve": {
+   "name": "treasury_yield_curve",
+   "group": "거시",
+   "ko": "미 재무부 일별 수익률 곡선 (1개월–30년 만기, 1990–).",
+   "en": "US Treasury daily par yield curve (1M–30Y) since 1990.",
+   "source": "home.treasury.gov",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "date"
+   ],
+   "pit": "당일 오후 발표.",
+   "gaps": "1990년대에는 일부 만기(2개월·4개월·6주 등)가 비어 있다.",
+   "note": "",
+   "status": "ok",
+   "rows": 9252,
+   "size_bytes": 188899,
+   "files": 1,
+   "columns": [
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "3mo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "6mo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "1yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "2yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "3yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "5yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "7yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "10yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "30yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "20yr",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "1mo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "2mo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "4mo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "1.5month",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1990-01-02",
+   "end": "2026-12-24",
+   "last_update": "2026-12-25"
+  },
+  "fama_french": {
+   "name": "fama_french",
+   "group": "거시",
+   "ko": "Ken French 라이브러리: 3·5 요인, 모멘텀, 단기/장기 반전, 49·10 업종, 25 포트폴리오 수익률(일별·월별).",
+   "en": "Ken French data library: 3/5 factors, momentum, reversal, industry and size/value portfolios (daily, monthly).",
+   "source": "mba.tuck.dartmouth.edu Ken French",
+   "freq": "일별/월별",
+   "date_col": "date",
+   "key": [
+    "file",
+    "block",
+    "name",
+    "date"
+   ],
+   "pit": "사후에 학술적으로 재계산되며 가끔 과거 값이 수정된다. 값은 퍼센트(%) 단위.",
+   "gaps": "월별 값의 날짜는 그 달 1일.",
+   "note": "",
+   "status": "ok",
+   "rows": 4836133,
+   "size_bytes": 15483744,
+   "files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "block",
+     "type": "BIGINT"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "value",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1926-01-26",
+   "end": "2026-10-30",
+   "last_update": "2026-12-25"
+  },
+  "cboe_indexes": {
+   "name": "cboe_indexes",
+   "group": "거시",
+   "ko": "CBOE 지수 일별: VIX 계열(9일·3개월·6개월·1년), VVIX, SKEW, PUT/BXM 전략지수, 상관관계 지수 등.",
+   "en": "CBOE index history: VIX family, VVIX, SKEW, PUT/BXM, correlation indexes, etc.",
+   "source": "cdn.cboe.com",
+   "freq": "일별",
+   "date_col": "date",
+   "key": [
+    "symbol",
+    "date"
+   ],
+   "pit": "당일 종가 후 확정.",
+   "gaps": "일부 지수는 최근에야 시작한다.",
+   "note": "",
+   "status": "ok",
+   "rows": 193369,
+   "size_bytes": 1359098,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "DATE"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "low",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1986-06-20",
+   "end": "2026-12-24",
+   "last_update": "2026-12-25"
+  },
+  "news_causes": {
+   "name": "news_causes",
+   "group": "저장소 자료",
+   "ko": "구글 검색량 급증 주의 '뉴스 원인' 분류(원인·요약·출처·링크·확신도). 라운드 v3–v6.",
+   "en": "News cause classification for Google-search spike weeks (category, summary, source, link, confidence); rounds v3–v6.",
+   "source": "저장소 data/news_classification_v3_v4.csv",
+   "freq": "주간(수동+주간 갱신)",
+   "date_col": "spike_week",
+   "key": null,
+   "pit": "뉴스 날짜는 source 열에 있다. 분류 시점은 사후라 예측에 쓰려면 날짜 확인 필요.",
+   "gaps": "아직 조사 안 된 급증 주가 남아 있다('미확인').",
+   "note": "",
+   "status": "ok",
+   "rows": 16554,
+   "size_bytes": 675262,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "spike_week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "summary",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "url",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "confidence",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "round",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "group",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "search_status",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2022-01-30",
+   "end": "2026-12-06",
+   "last_update": "2026-12-25"
+  },
+  "news_returns": {
+   "name": "news_returns",
+   "group": "저장소 자료",
+   "ko": "뉴스 분류 + 다음 주 초과수익률(v3·v4).",
+   "en": "News classification joined with next-week excess return (v3/v4).",
+   "source": "저장소",
+   "freq": "일회성",
+   "date_col": "spike_week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 977,
+   "size_bytes": 61738,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "spike_week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "summary",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "url",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "confidence",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "round",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "group",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "search_status",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "earnings_week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "next_week_excess_return",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "수익률_빈칸_사유",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2022-01-30",
+   "end": "2026-11-29",
+   "last_update": "2026-12-25"
+  },
+  "google_trends_weekly": {
+   "name": "google_trends_weekly",
+   "group": "저장소 자료",
+   "ko": "구글 트렌드 주간 검색량(0–100, 종목별로 따로 정규화) 긴 표. 버전별(v1,v3–v6).",
+   "en": "Google Trends weekly search interest (0–100, per ticker) long table by version.",
+   "source": "구글 트렌드(저장소 수집기)",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "0–100 눈금은 조회 기간마다 다시 잡혀 종목·버전 사이 비교는 위험.",
+   "gaps": "수집이 오래 걸려 종목·기간이 버전마다 다르다. 구글이 막으면 중단.",
+   "note": "",
+   "status": "ok",
+   "rows": 433517,
+   "size_bytes": 358228,
+   "files": 1,
+   "columns": [
+    {
+     "name": "version",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "search_value",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2021-11-21",
+   "end": "2026-12-13",
+   "last_update": "2026-12-25"
+  },
+  "trend_spike_weeks": {
+   "name": "trend_spike_weeks",
+   "group": "저장소 자료",
+   "ko": "구글 검색량 급증 주 목록(v6).",
+   "en": "List of search-spike weeks (v6).",
+   "source": "저장소",
+   "freq": "주간",
+   "date_col": "spike_week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 5086,
+   "size_bytes": 23584,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "group",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "spike_week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "search_value",
+     "type": "BIGINT"
+    },
+    {
+     "name": "baseline",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2022-02-06",
+   "end": "2026-12-06",
+   "last_update": "2026-12-25"
+  },
+  "wikipedia_pageviews_weekly": {
+   "name": "wikipedia_pageviews_weekly",
+   "group": "저장소 자료",
+   "ko": "위키백과 주간 조회수(종목별) 긴 표.",
+   "en": "Wikipedia weekly pageviews per ticker (long).",
+   "source": "위키미디어 REST",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "그 주 일요일 시작 기준.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 884442,
+   "size_bytes": 1620993,
+   "files": 1,
+   "columns": [
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "views",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2015-07-05",
+   "end": "2026-12-13",
+   "last_update": "2026-12-25"
+  },
+  "short_interest": {
+   "name": "short_interest",
+   "group": "저장소 자료",
+   "ko": "FINRA 공매도 잔고(격월)·days-to-cover.",
+   "en": "FINRA short interest (twice a month) with days to cover.",
+   "source": "FINRA",
+   "freq": "반월",
+   "date_col": "settle",
+   "key": null,
+   "pit": "avail(공개일)부터 쓸 수 있다. settle 은 기준일.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 481157,
+   "size_bytes": 9206804,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "settle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "avail",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "short",
+     "type": "BIGINT"
+    },
+    {
+     "name": "prev_short",
+     "type": "BIGINT"
+    },
+    {
+     "name": "adv",
+     "type": "BIGINT"
+    },
+    {
+     "name": "dtc",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dtc_calc",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "shares_out",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "si_pct",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2017-12-29",
+   "end": "2026-11-30",
+   "last_update": "2026-12-25"
+  },
+  "short_volume_weekly": {
+   "name": "short_volume_weekly",
+   "group": "저장소 자료",
+   "ko": "FINRA 일별 공매도 거래량을 주간으로 요약(공매도 비율).",
+   "en": "Weekly summary of FINRA daily short volume ratio.",
+   "source": "FINRA",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 993722,
+   "size_bytes": 3755969,
+   "files": 1,
+   "columns": [
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "short_ratio",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "total_k",
+     "type": "BIGINT"
+    },
+    {
+     "name": "days",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2018-07-29",
+   "end": "2026-12-20",
+   "last_update": "2026-12-25"
+  },
+  "insider_weekly": {
+   "name": "insider_weekly",
+   "group": "저장소 자료",
+   "ko": "내부자 거래(Form 4) 주간 요약: 매수·매도 건수·금액·클러스터.",
+   "en": "Weekly insider-trading (Form 4) summary: counts, values, clusters.",
+   "source": "SEC EDGAR",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 362869,
+   "size_bytes": 4013679,
+   "files": 1,
+   "columns": [
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "nb",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ns",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "buy_value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "sell_value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "net_value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "nb30",
+     "type": "BIGINT"
+    },
+    {
+     "name": "cluster",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2006-01-01",
+   "end": "2026-04-19",
+   "last_update": "2026-12-25"
+  },
+  "inst13f_quarterly": {
+   "name": "inst13f_quarterly",
+   "group": "저장소 자료",
+   "ko": "13F 기관 보유 합계(분기): 보유기관 수·주식 수.",
+   "en": "Aggregated 13F institutional holdings by quarter.",
+   "source": "SEC 13F",
+   "freq": "분기",
+   "date_col": "period",
+   "key": null,
+   "pit": "avail(공시 마감 후)부터 쓸 수 있다. 분기말 후 45일.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 96592,
+   "size_bytes": 859482,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "period",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "holders",
+     "type": "BIGINT"
+    },
+    {
+     "name": "shares",
+     "type": "BIGINT"
+    },
+    {
+     "name": "filers",
+     "type": "BIGINT"
+    },
+    {
+     "name": "avail",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "holders_chg",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2013-06-30",
+   "end": "2026-09-30",
+   "last_update": "2026-12-25"
+  },
+  "filings_events_weekly": {
+   "name": "filings_events_weekly",
+   "group": "저장소 자료",
+   "ko": "공시 사건(지연공시 NT 10-K/Q, 8-K 항목, S-3 등) 주간 개수.",
+   "en": "Weekly counts of filing events (NT 10-K/Q, 8-K items, S-3...).",
+   "source": "SEC EDGAR",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 153122,
+   "size_bytes": 300194,
+   "files": 1,
+   "columns": [
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "nt10k",
+     "type": "BIGINT"
+    },
+    {
+     "name": "nt10q",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i401",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i402",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i502",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i301",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i103",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i206",
+     "type": "BIGINT"
+    },
+    {
+     "name": "i202",
+     "type": "BIGINT"
+    },
+    {
+     "name": "s3",
+     "type": "BIGINT"
+    },
+    {
+     "name": "b424",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2016-01-03",
+   "end": "2026-12-20",
+   "last_update": "2026-12-25"
+  },
+  "fundamentals_quarterly": {
+   "name": "fundamentals_quarterly",
+   "group": "저장소 자료",
+   "ko": "분기 재무 요약(EPS·매출·순이익·현금흐름·자산·부채 등).",
+   "en": "Quarterly fundamentals summary (EPS, revenue, net income, cash flow, assets, liabilities...).",
+   "source": "SEC XBRL",
+   "freq": "분기",
+   "date_col": "end",
+   "key": null,
+   "pit": "avail(공시일)부터 쓸 수 있다.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 116254,
+   "size_bytes": 7574241,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "end",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "avail",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "eps",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "rev",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ni",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cfo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "opinc",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "intexp",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dsh",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "assets",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "liab",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "equity",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ca",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cl",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ltd",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cash",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "re",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2012-01-01",
+   "end": "2026-12-03",
+   "last_update": "2026-12-25"
+  },
+  "shares_outstanding_repo": {
+   "name": "shares_outstanding_repo",
+   "group": "저장소 자료",
+   "ko": "저장소가 모은 발행주식수(상장·상장폐지).",
+   "en": "Shares outstanding collected in the repo (listed and delisted).",
+   "source": "SEC",
+   "freq": "공시",
+   "date_col": "cover_date",
+   "key": null,
+   "pit": "avail 이후부터.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 112071,
+   "size_bytes": 994784,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "cover_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "shares",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "avail",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "cik",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "delisted",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "outcome",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2009-03-27",
+   "end": "2026-12-18",
+   "last_update": "2026-12-25"
+  },
+  "market_positioning_weekly": {
+   "name": "market_positioning_weekly",
+   "group": "저장소 자료",
+   "ko": "VIX 기간구조·풋콜비율·CFTC 포지셔닝(주간).",
+   "en": "VIX term structure, put/call ratio and CFTC positioning (weekly).",
+   "source": "CBOE, CFTC",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "CFTC 는 화요일 기준을 금요일에 공개.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 886,
+   "size_bytes": 46068,
+   "files": 1,
+   "columns": [
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "vix9d",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "vix",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "vix3m",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "vix6m",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "pc_total",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "pc_equity",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cot_es_lev",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cot_es_am",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cot_nq_lev",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cot_nq_am",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2010-01-03",
+   "end": "2026-12-20",
+   "last_update": "2026-12-25"
+  },
+  "macro_weekly": {
+   "name": "macro_weekly",
+   "group": "저장소 자료",
+   "ko": "FRED 주요 12개 지표의 주간 표(공개 지연 반영).",
+   "en": "Weekly table of 12 FRED indicators with publication lag applied.",
+   "source": "FRED",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "각 값은 그 주 금요일에 이미 공개돼 있던 값(공개 지연 반영).",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 1459,
+   "size_bytes": 47480,
+   "files": 1,
+   "columns": [
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "DGS10",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "DGS2",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "T10Y2Y",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "T10Y3M",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "BAA10Y",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "BAMLH0A0HYM2",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "VIXCLS",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "DTWEXBGS",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "NFCI",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ICSA",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "UNRATE",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "SAHMREALTIME",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "1999-01-03",
+   "end": "2026-12-13",
+   "last_update": "2026-12-25"
+  },
+  "weekly_prices": {
+   "name": "weekly_prices",
+   "group": "저장소 자료",
+   "ko": "주간 가격(저장소 연구에 쓴 종목, 2016-12–).",
+   "en": "Weekly prices used by the repo research (since Dec 2016).",
+   "source": "yfinance",
+   "freq": "주간",
+   "date_col": "session",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 1212895,
+   "size_bytes": 14193288,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "session",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "open",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2016-12-09",
+   "end": "2026-12-11",
+   "last_update": "2026-12-25"
+  },
+  "delisted_weekly_prices": {
+   "name": "delisted_weekly_prices",
+   "group": "저장소 자료",
+   "ko": "상장폐지 종목 주간 종가(검증된 것만).",
+   "en": "Weekly closes of delisted stocks (verified only).",
+   "source": "yfinance",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "",
+   "gaps": "시세가 있는 폐지 종목은 소수.",
+   "note": "",
+   "status": "ok",
+   "rows": 608,
+   "size_bytes": 8140,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "close",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2016-10-30",
+   "end": "2026-12-20",
+   "last_update": "2026-12-25"
+  },
+  "delisted_events": {
+   "name": "delisted_events",
+   "group": "저장소 자료",
+   "ko": "상장폐지 사건(2017–): 폐지일·사유(파산·인수·상장요건 미달)·유통시총.",
+   "en": "Delisting events since 2017: date, reason, float value.",
+   "source": "SEC Form 25-NSE",
+   "freq": "분기",
+   "date_col": "delist_date",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 2130,
+   "size_bytes": 129043,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "sic",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "sic_desc",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delist_filed",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "n_25nse",
+     "type": "BIGINT"
+    },
+    {
+     "name": "float_usd",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "float_max_3y",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "float_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "reason",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "basis",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ticker_seen",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "current_tickers",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "current_exchanges",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "last_periodic",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "state",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "filing_count",
+     "type": "BIGINT"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "still_listed",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "in_universe",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "spac_or_fund",
+     "type": "BOOLEAN"
+    }
+   ],
+   "start": "2017-01-13",
+   "end": "2026-12-28",
+   "last_update": "2026-12-25"
+  },
+  "delisted_insider_weekly": {
+   "name": "delisted_insider_weekly",
+   "group": "저장소 자료",
+   "ko": "상장폐지 종목의 내부자 거래 주간 요약.",
+   "en": "Insider trades for delisted names (weekly).",
+   "source": "SEC",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 28928,
+   "size_bytes": 372485,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delisted",
+     "type": "BIGINT"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "outcome",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "nb",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ns",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "buy_value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "sell_value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "net_value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "nb30",
+     "type": "BIGINT"
+    },
+    {
+     "name": "cluster",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2016-01-03",
+   "end": "2026-04-12",
+   "last_update": "2026-12-25"
+  },
+  "delisted_short_interest": {
+   "name": "delisted_short_interest",
+   "group": "저장소 자료",
+   "ko": "상장폐지 종목의 공매도 잔고.",
+   "en": "Short interest for delisted names.",
+   "source": "FINRA",
+   "freq": "반월",
+   "date_col": null,
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 54462,
+   "size_bytes": 1423579,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delisted",
+     "type": "BIGINT"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "outcome",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "settle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "short",
+     "type": "BIGINT"
+    },
+    {
+     "name": "prev_short",
+     "type": "BIGINT"
+    },
+    {
+     "name": "adv",
+     "type": "BIGINT"
+    },
+    {
+     "name": "dtc",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "avail",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "shares_out",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "si_pct",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dtc_calc",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "delisted_short_volume_weekly": {
+   "name": "delisted_short_volume_weekly",
+   "group": "저장소 자료",
+   "ko": "상장폐지 종목의 주간 공매도 거래 비율.",
+   "en": "Weekly short volume ratio for delisted names.",
+   "source": "FINRA",
+   "freq": "주간",
+   "date_col": "week",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 107425,
+   "size_bytes": 471058,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delisted",
+     "type": "BIGINT"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "outcome",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "week",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "short_ratio",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "total_k",
+     "type": "BIGINT"
+    },
+    {
+     "name": "days",
+     "type": "BIGINT"
+    }
+   ],
+   "start": "2018-07-29",
+   "end": "2026-11-22",
+   "last_update": "2026-12-25"
+  },
+  "delisted_inst13f_quarterly": {
+   "name": "delisted_inst13f_quarterly",
+   "group": "저장소 자료",
+   "ko": "상장폐지 종목의 13F 기관 보유(분기).",
+   "en": "13F holdings for delisted names (quarterly).",
+   "source": "SEC",
+   "freq": "분기",
+   "date_col": null,
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 10829,
+   "size_bytes": 123559,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delisted",
+     "type": "BIGINT"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "outcome",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "period",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "holders",
+     "type": "BIGINT"
+    },
+    {
+     "name": "shares",
+     "type": "BIGINT"
+    },
+    {
+     "name": "filers",
+     "type": "BIGINT"
+    },
+    {
+     "name": "avail",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "holders_chg",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "earnings_results": {
+   "name": "earnings_results",
+   "group": "저장소 자료",
+   "ko": "실적 발표 결과: 예상·실제 EPS·서프라이즈·발표 반응(갭·종가·거래량).",
+   "en": "Earnings results: EPS estimate/actual, surprise, price reaction.",
+   "source": "yfinance",
+   "freq": "분기",
+   "date_col": "report_date",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 70322,
+   "size_bytes": 935818,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "report_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "report_time",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "timing",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "eps_estimate",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "eps_actual",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "surprise_pct",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "reaction_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "gap_pct",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "close_pct",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "volume_ratio",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2016-12-09",
+   "end": "2027-05-13",
+   "last_update": "2026-12-25"
+  },
+  "earnings_dates": {
+   "name": "earnings_dates",
+   "group": "저장소 자료",
+   "ko": "실적 발표일 목록(v4).",
+   "en": "Earnings date list (v4).",
+   "source": "yfinance",
+   "freq": "분기",
+   "date_col": "earnings_date",
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 3039,
+   "size_bytes": 10587,
+   "files": 1,
+   "columns": [
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "earnings_date",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2001-11-01",
+   "end": "2027-03-31",
+   "last_update": "2026-12-25"
+  },
+  "sp1500_members": {
+   "name": "sp1500_members",
+   "group": "저장소 자료",
+   "ko": "S&P 1500 구성 종목(현재).",
+   "en": "S&P 1500 constituents (current).",
+   "source": "위키백과",
+   "freq": "스냅샷",
+   "date_col": null,
+   "key": null,
+   "pit": "현재 구성만. 과거 편입·제외 이력 없음(생존 편향).",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 1501,
+   "size_bytes": 23746,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "index",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "as_of",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "ticker_profiles": {
+   "name": "ticker_profiles",
+   "group": "저장소 자료",
+   "ko": "종목 프로필: 섹터·업종·시가총액.",
+   "en": "Ticker profiles: sector, industry, market cap.",
+   "source": "yfinance",
+   "freq": "스냅샷",
+   "date_col": null,
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 3206,
+   "size_bytes": 43244,
+   "files": 1,
+   "columns": [
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "sector",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "industry",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "market_cap",
+     "type": "BIGINT"
+    },
+    {
+     "name": "as_of",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "index",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "universe_300m": {
+   "name": "universe_300m",
+   "group": "저장소 자료",
+   "ko": "시총 3억 달러 이상 미국 종목 목록(연구용).",
+   "en": "US stocks with market cap >= $300M (research universe).",
+   "source": "저장소",
+   "freq": "스냅샷",
+   "date_col": null,
+   "key": null,
+   "pit": "현재 시점 기준 생존 종목.",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 2690,
+   "size_bytes": 94140,
+   "files": 1,
+   "columns": [
+    {
+     "name": "built",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "exchange",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "market_cap",
+     "type": "BIGINT"
+    },
+    {
+     "name": "price",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "avg_dollar_volume",
+     "type": "BIGINT"
+    },
+    {
+     "name": "sector",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "target",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  },
+  "paper_lab": {
+   "name": "paper_lab",
+   "group": "저장소 자료",
+   "ko": "종이 거래 기록.",
+   "en": "Paper trading log.",
+   "source": "저장소",
+   "freq": "주간",
+   "date_col": null,
+   "key": null,
+   "pit": "",
+   "gaps": "",
+   "note": "",
+   "status": "ok",
+   "rows": 1,
+   "size_bytes": 17580,
+   "files": 1,
+   "columns": [
+    {
+     "name": "run_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "price_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "decision_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usdkrw",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "value_krw",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cash_krw",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cost_krw",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "return_since_start",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "price_usd_SPY",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "units_SPY",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "weight_SPY",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "trade_krw_SPY",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "price_usd_TLT",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "units_TLT",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "weight_TLT",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "trade_krw_TLT",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "price_usd_GLD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "units_GLD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "weight_GLD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "trade_krw_GLD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "price_usd_IEF",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "units_IEF",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "weight_IEF",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "trade_krw_IEF",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "price_usd_BTC-USD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "units_BTC-USD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "weight_BTC-USD",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "trade_krw_BTC-USD",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": null,
+   "end": null,
+   "last_update": "2026-12-25"
+  }
+ },
+ "total_bytes": 1761939927,
+ "free_bytes": 41399967744
+}

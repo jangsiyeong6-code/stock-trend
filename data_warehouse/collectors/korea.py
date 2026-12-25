@@ -52,10 +52,11 @@ def run(deadline=None, incremental_days=None):
     m = master_from_listing(listing, dl)
     write_dataset("kr_master", m)
     log(f"kr_master {len(m):,}개 (폐지 {int((m.status == 'delisted').sum())})")
-    tick = INDEXES + sorted(m["yahoo_ticker"])
+    order = m.sort_values(["status", "yahoo_ticker"], ascending=[True, True])          # 상장(listed) 먼저, 폐지(delisted)는 뒤에 (야후에 거의 없어 요청 한도를 잘 건드린다)
+    tick = INDEXES + list(order["yahoo_ticker"])
     if incremental_days:
         start = (pd.Timestamp.today() - pd.Timedelta(days=incremental_days)).strftime("%Y-%m-%d")
-        yf_daily.collect("kr_prices_daily", tick, batch=60, deadline=deadline, start=start, tag=f"_incr_{pd.Timestamp.today():%Y%m%d}")
+        yf_daily.collect("kr_prices_daily", tick, batch=40, pause=5.0, deadline=deadline, start=start, tag=f"_incr_{pd.Timestamp.today():%Y%m%d}")
     else:
-        yf_daily.collect("kr_prices_daily", tick, batch=60, deadline=deadline)
+        yf_daily.collect("kr_prices_daily", tick, batch=40, pause=5.0, deadline=deadline)
     return {"status": "ok"}

@@ -181,3 +181,55 @@ def cboe(**_):
     write_dataset("cboe_indexes", df, sort=["symbol", "date"])
     log(f"cboe_indexes {df['symbol'].nunique()}개 지수, {len(df):,}행")
     return {"status": "ok"}
+
+
+# ---------------------------------------------------------------- FINRA 일별 공매도 거래량
+FINRA = "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{d}.txt"
+FINRA_START = date(2018, 8, 1)
+
+
+def parse_finra(text):
+    df = pd.read_csv(io.StringIO(text), sep="|", dtype=str)
+    df = df[df["Date"].str.fullmatch(r"\d{8}", na=False)]
+    out = pd.DataFrame({"date": pd.to_datetime(df["Date"], format="%Y%m%d").dt.date, "ticker": df["Symbol"].str.strip(),
+                        "short_volume": pd.to_numeric(df["ShortVolume"], errors="coerce"),
+                        "short_exempt_volume": pd.to_numeric(df["ShortExemptVolume"], errors="coerce"),
+                        "total_volume": pd.to_numeric(df["TotalVolume"], errors="coerce"), "market": df["Market"]})
+    return out
+
+
+def finra_daily(deadline=None, months_back=None):
+    """FINRA 일별 공매도 거래량(종목별, 2018-08–). 지난 달까지는 한 번 받으면 끝, 이번 달·지난 달은 매번 다시. 달 단위 파일 -> 이어받기."""
+    from ..store import write_parquet
+    from ..config import dataset_dir, check_room
+    today = date.today()
+    out = dataset_dir("finra_short_volume_daily")
+    y, m = FINRA_START.year, FINRA_START.month
+    if months_back:
+        t = today.year * 12 + today.month - 1 - months_back
+        y, m = max((FINRA_START.year, FINRA_START.month), (t // 12, t % 12 + 1))
+    n = 0
+    while (y, m) <= (today.year, today.month):
+        target = out / f"m_{y}{m:02d}.parquet"
+        recent = (today.year * 12 + today.month) - (y * 12 + m) <= 1
+        if not target.exists() or recent:
+            if deadline and time.monotonic() > deadline:
+                log("FINRA 일별: 시간 제한으로 멈춤 (이어서)")
+                break
+            check_room(expected_bytes=30 * 1024 * 1024)
+            frames = []
+            for d in pd.bdate_range(date(y, m, 1), date(y, m, 1) + pd.offsets.MonthEnd(0)):
+                if d.date() > today or d.date() < FINRA_START:
+                    continue
+                try:
+                    b = config.http_get(FINRA.format(d=d.strftime("%Y%m%d")), sleep=0.15, tries=3)
+                except RuntimeError:
+                    b = None
+                if b:
+                    frames.append(parse_finra(b.decode("utf-8", "replace")))
+            if frames:
+                write_parquet(pd.concat(frames, ignore_index=True), target, sort=["ticker", "date"])
+                n += 1
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    log(f"finra_short_volume_daily: 새로 만든/갱신한 달 {n}개")
+    return {"status": "ok"}

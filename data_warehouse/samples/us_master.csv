@@ -1,0 +1,21 @@
+﻿ticker,yahoo_ticker,name,cik,exchange,is_etf,sic,sic_desc,status,delist_date,delist_reason,first_price,last_price,source
+---,---,TWDC Enterprises 18 Corp.,1001039,,False,7990,Services-Miscellaneous Amusement & Recreation,delisted,2019-03-30,인수합병,,,delisted_events
+A,A,"Agilent Technologies, Inc. Common Stock",1090872,NYSE,False,3826,Laboratory Analytical Instruments,listed,,,1999-11-18,2026-12-24,nasdaqtrader
+AA,AA,Alcoa Corporation Common Stock ,1675149,NYSE,False,3334,Primary Production of  Aluminum,listed,,,1962-01-02,2026-12-24,nasdaqtrader
+AAA,AAA,Alternative Access First Priority CLO Bond ETF,,NYSE Arca,True,,,listed,,,2020-09-09,2026-12-24,nasdaqtrader
+AAAA,AAAA,Amplius Aggressive Asset Allocation ETF,,Cboe BZX,True,,,listed,,,2025-07-16,2026-12-24,nasdaqtrader
+AAAB,AAAB,Corgi FTSE Aaa-A Intermediate Corporate Bond ETF,,Cboe BZX,True,,,listed,,,2026-10-16,2026-12-24,nasdaqtrader
+AAAC,AAAC,Columbia AAA CLO ETF,,NYSE Arca,True,,,listed,,,2025-12-11,2026-12-24,nasdaqtrader
+AAAD,AAAD,PGIM AAA CLO Aggregate Duration ETF,,NYSE Arca,True,,,listed,,,2026-06-03,2026-12-24,nasdaqtrader
+AAAP,AAAP,Pacer Barings CLO Market Flex ETF,,NASDAQ,True,,,listed,,,2026-06-23,2026-12-24,nasdaqtrader
+AAAU,AAAU,Goldman Sachs Physical Gold ETF Shares,1708646,Cboe BZX,True,6221,Commodity Contracts Brokers & Dealers,listed,,,2018-08-15,2026-12-24,nasdaqtrader
+AAC,AAC,Ares Acquisition Corporation III Class A Ordinary Shares,2128115,NYSE,False,6770,Blank Checks,listed,,,2026-08-27,2026-12-24,nasdaqtrader
+AAC-UN,AAC-UN,Ares Acquisition Corp III,2128115,NYSE,False,6770,Blank Checks,listed,,,2026-06-30,2026-12-23,sec
+AAC-WT,AAC-WT,Ares Acquisition Corp III,2128115,NYSE,False,6770,Blank Checks,listed,,,,,sec
+AAC.U,AAC-U,"Ares Acquisition Corporation III Units, each consisting of one Class A ordinary share and one-tenth of one redeemable warrant",,NYSE,False,,,listed,,,,,nasdaqtrader
+AAC.W,AAC-W,"Ares Acquisition Corporation III Redeemable warrants, each whole warrant exercisable for one Class A ordinary share at an exercise price of $11.50",,NYSE,False,,,listed,,,,,nasdaqtrader
+AACB,AACB,Artius II Acquisition Inc.,2034334,,False,6770,Blank Checks,delisted,2026-08-29,상장 요건 미달·자진,,,delisted_events
+AACG,AACG,"ATA Creativity Global - American Depositary Shares, each representing two common shares",1420529,NASDAQ,False,8200,Services-Educational Services,listed,,,2008-01-29,2026-12-24,nasdaqtrader
+AACI,AACI,Armada Acquisition Corp. III - Class A Ordinary Share,2092897,NASDAQ,False,6770,Blank Checks,listed,,,2026-03-27,2026-12-24,nasdaqtrader
+AACIU,AACIU,Armada Acquisition Corp. III - Units,2092897,NASDAQ,False,6770,Blank Checks,listed,,,2026-02-18,2026-12-24,nasdaqtrader
+AACIW,AACIW,Armada Acquisition Corp. III - Warrant,2092897,NASDAQ,False,6770,Blank Checks,listed,,,2026-12-23,2026-12-23,nasdaqtrader
