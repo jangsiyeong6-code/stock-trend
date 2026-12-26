@@ -205,3 +205,12 @@ python -W ignore research/price_ranges.py
 ```
 
 필요한 것: 자료 창고(`C:\stock-data`, 환경변수 `STOCK_DATA_DIR`, 읽기만), 그 안의 `sec_filings`(실적 발표일), `etf_index_daily`(VIX). 결과는 `research/results_price_ranges.json`에 저장됩니다. 시험: `python -m pytest tests/test_price_ranges.py`.
+
+## 7. 종목 페이지에 보여 주기 (적용됨)
+
+연구 결과에 따라 종목 페이지에 "앞으로 가격 범위" 카드를 추가했습니다. 규칙 기반이며 AI/LLM은 쓰지 않습니다. 다른 확률·모델은 바꾸지 않았습니다.
+
+- **쓰는 방법:** 1개월·6개월은 **M4**(최근·장기 변동성 섞기 + 과거 결과로 폭 보정), 1년은 **M2**(섞기만, 보정 없음). 1년에서 K1–K5를 모두 통과한 것은 M2뿐이었기 때문입니다(M4는 50% 범위가 0.3%p 차이로 K1을 못 넘음).
+- **만드는 곳:** `build_price_ranges.py` → `data/price_ranges.csv`(종목마다 기준 가격, 기준일, 기간별 50%·80% 범위의 가격 비율). 매주 업데이트(`weekly_update.py`)의 `price_ranges` 단계가 가격 갱신 바로 뒤에 다시 만듭니다. 실패하면 이전 파일이 그대로 남습니다.
+- **화면:** `price_ranges_view.py`. 기간마다 80%·50% 범위를 가격과 현재 대비 퍼센트로 보여 주고, 항상 경고 문구를 함께 보여 줍니다. 가격 기록이 약 40주보다 짧은 종목은 범위 대신 그 사실을 보여 줍니다.
+- **한계:** 앱의 가격 자료에는 지금 거래되는 종목만 있어, 보정에 상장폐지 종목이 빠져 있습니다(연구에는 포함). 그래서 아래쪽으로 크게 빠지는 경우를 조금 덜 반영할 수 있습니다. 시험: `tests/test_build_price_ranges.py`.

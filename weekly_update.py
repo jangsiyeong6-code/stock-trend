@@ -13,6 +13,7 @@
   6. filings / market   SEC 공시 사건·재무(XBRL) · VIX·CFTC 포지셔닝   collect_filings_earnings.py (filings 는 User-Agent 가 없으면 건너뜀)
   7. wikipedia   위키백과 조회수 새 주 붙이기       collect_wikipedia.py update, spikes (연결표가 없거나 위키미디어가 막으면 건너뜀)
   8. macro       FRED 거시지표 주간 표 갱신          collect_macro.py (지표별로 격리: 못 받은 지표는 이전 값 유지)
+  1b. price_ranges 종목별 앞으로 가격 범위(1개월·6개월·1년)   build_price_ranges.py (prices 바로 뒤, 실패하면 이전 파일 그대로)
   9. warehouse   로컬 자료 창고(STOCK_DATA_DIR, 기본 C:\\stock-data; git 밖) 에 새 주 자료 덧붙이기   python -m data_warehouse weekly (창고가 없으면 건너뜀)
 그다음 테스트를 돌리고, 통과했고 바뀐 파일이 허용 목록(data/**, docs/NEWS_V6.md)뿐이면 "weekly data update YYYY-MM-DD" 로 커밋해 main 에 올린다.
 아니면 auto/weekly-YYYYMMDD 브랜치로만 올리고 멈춘다 (force push 없음). 로그와 상태는 <복제본>/.weekly/ (git 밖).
@@ -37,7 +38,7 @@ ALLOWED_FILES = ("docs/NEWS_V6.md",)               # news_v6.py build 가 매번
 STATE_DIR = ".weekly"
 LOCK_MAX_AGE = 12 * 3600
 NEWS_MINUTES = 90
-STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60, "failure_risk": 15 * 60, "warehouse": 75 * 60}
+STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60, "failure_risk": 15 * 60, "warehouse": 75 * 60, "price_ranges": 10 * 60}
 UA_ENV = "STOCK_TREND_SEC_USER_AGENT"
 
 
@@ -284,8 +285,16 @@ def step_failure_risk(ctx):
     return {"status": "ok"}
 
 
+def step_price_ranges(ctx):
+    """종목별 앞으로 가격 범위(build_price_ranges.py): 새 가격으로 data/price_ranges.csv 를 다시 만든다. 실패하면 이전 파일 그대로."""
+    rc, to = ctx.run([ctx.python, "build_price_ranges.py"], STEP_TIMEOUT["price_ranges"], "price_ranges")
+    if to or rc:
+        return {"status": "skipped", "detail": "시간 초과" if to else f"종료 코드 {rc} (이전 파일 그대로)"}
+    return {"status": "ok"}
+
+
 def build_steps(ctx):
-    return [("prices", lambda: step_prices(ctx)), ("trends", lambda: step_trends(ctx)),
+    return [("prices", lambda: step_prices(ctx)), ("price_ranges", lambda: step_price_ranges(ctx)), ("trends", lambda: step_trends(ctx)),
             ("news", lambda: step_news(ctx)), ("paper", lambda: step_paper(ctx)),
             ("insider", lambda: step_new_data_b(ctx, ["shares", "insider"])),
             ("short", lambda: step_new_data_b(ctx, ["short", "shvol"])),
