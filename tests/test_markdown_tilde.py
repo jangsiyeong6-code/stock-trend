@@ -10,7 +10,7 @@ import equity_search_view
 
 ROOT = Path(__file__).resolve().parent.parent
 # app entry point, its pages and every module that produces text those pages show
-RENDER_FILES = ["app.py", "ui_style.py", "equity_search_view.py", "official_news_view.py", "equity_brief.py",
+RENDER_FILES = ["app.py", "ui_style.py", "equity_search_view.py", "price_ranges_view.py", "official_news_view.py", "equity_brief.py",
                 "equity_history.py", "equity_market.py", "equity_search.py", "drop_model.py", "analysis.py",
                 "official_news.py", "official_news_comparison.py", "news_explain.py", "prediction_eval.py",
                 "refresh_status.py", "snapshot_analysis.py", "korean_names.py", "ticker_search.py",

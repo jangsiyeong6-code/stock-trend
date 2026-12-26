@@ -20,6 +20,7 @@ from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, de
 from official_news_view import news_table, recent_by_source, show_comparison
 from md_text import no_strike
 from failure_risk_view import show_failure_risk
+from price_ranges_view import show_price_ranges
 import ui_style
 
 
@@ -320,6 +321,7 @@ def show_history(history, symbol=None, etf=False):
     elif symbol:
         show_drop_probability(symbol)
         show_failure_risk(symbol)
+        show_price_ranges(symbol)
     if "error" in history:
         return
     cases, odds = history["cases"], history["probability"]
