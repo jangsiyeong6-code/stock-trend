@@ -16,7 +16,7 @@ st.title("그래프: 종가와 급증한 주, 다음 주 초과수익률 분포"
 
 @st.cache_data(ttl=60 * 60 * 12, show_spinner=False)
 def get_prices(start):
-    prices = analysis.load_prices(start)
+    prices = analysis.load_prices_cached(start)
     return prices, pd.Timestamp.now(tz="UTC")
 
 

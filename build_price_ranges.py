@@ -9,6 +9,7 @@
 보정은 이미 결과가 끝난 행만 쓴다(시작 주 + h주 <= 마지막 주): 미래 정보 없음.
 범위는 가격 비율(미래/지금)로 저장하고, 화면이 기준 가격을 곱해 가격으로 보여 준다. 변동성 계산에 필요한 가격 기록이 모자라면 '자료 부족'.
 """
+import json
 import sys
 from pathlib import Path
 from statistics import NormalDist
@@ -19,6 +20,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 PRICES = ROOT / "data" / "weekly_prices.csv.gz"
 OUT = ROOT / "data" / "price_ranges.csv"
+CALIBRATION = ROOT / "data" / "price_ranges_calibration.json"   # 표에 없는 종목을 화면에서 같은 방식으로 바로 계산할 때 쓰는 보정값
 HORIZONS = {"1m": 4, "6m": 26, "1y": 52}                 # 주
 METHOD = {"1m": "M4", "6m": "M4", "1y": "M2"}
 LEVELS = {50: (0.25, 0.75), 80: (0.10, 0.90)}
@@ -69,6 +71,7 @@ def build(prices):
     as_of = close.index.max()
     blend = sigma_blend(close)
     quants = {k: (calibration_quantiles(close, blend, h) if METHOD[k] == "M4" else None) for k, h in HORIZONS.items()}
+    build.last_quants = quants
     rows = []
     last = close.iloc[-1]
     sig = blend.iloc[-1]
@@ -89,6 +92,8 @@ def build(prices):
 def main():
     out = build(pd.read_csv(PRICES, usecols=["symbol", "session", "close"]))
     out.to_csv(OUT, index=False)
+    CALIBRATION.write_text(json.dumps({k: ({str(p): float(v) for p, v in q.items()} if q else None) for k, q in build.last_quants.items()}),
+                           encoding="utf-8")
     n_ok = int((out["status"] == "ok").sum())
     print(f"{OUT.name}: {len(out)}종목 (범위 {n_ok}, 자료 부족 {len(out) - n_ok}), 기준일 {out['as_of'].iloc[0] if len(out) else '-'}")
     return 0 if n_ok else 1

@@ -135,7 +135,8 @@ def show_equity(listing, result):
             sections = situation_summary(slice_range(bars, "1개월"), current, brief, stats)
             st.markdown(summary_html(sections, len(news)), unsafe_allow_html=True)
 
-    show_history(history, symbol=listing.symbol, etf=listing.etf)
+    show_history(history, symbol=listing.symbol, etf=listing.etf, bars=None if price_error else bars,
+                 security=listing.security)
 
     with st.container(border=True, key="eq_news"):
         st.subheader("뉴스")
@@ -257,6 +258,12 @@ def core_symbols():
     return {s for s, p in equity_history.load_profiles().items() if p.index}
 
 
+@st.cache_data(show_spinner=False)
+def large_symbols():
+    """지수 표시는 없어도 시가총액이 큰 종목(예: 해외 상장 대형주). 이런 종목에 '작은 종목' 안내를 붙이지 않는다."""
+    return {s for s, p in equity_history.load_profiles().items() if p.size == "대형"}
+
+
 def drop_result(symbol):
     """(결과 dict, None) 또는 (None, 이유). 신용 스프레드만 못 받으면 그 입력 없이 계산한다."""
     try:
@@ -300,7 +307,7 @@ def show_drop_probability(symbol):
         st.markdown(drop_cards_html(result), unsafe_allow_html=True)
         st.markdown(drop_model.move_line(result["usual_move"], result["week_move"]))
         st.markdown(drop_model.ACCURACY_LINE + " " + drop_model.RANGE_NOTE)
-        if symbol not in core_symbols():
+        if symbol not in core_symbols() and symbol not in large_symbols():
             st.markdown(drop_model.SMALL_NOTE)
         if not result["credit_used"]:
             st.markdown("신용 스프레드 자료를 받지 못해 그 입력을 뺀 모델로 계산했습니다.")
@@ -321,15 +328,15 @@ def show_drop_record():
             st.dataframe(drop_model.record_table(t), hide_index=True)
 
 
-def show_history(history, symbol=None, etf=False):
+def show_history(history, symbol=None, etf=False, bars=None, security=""):
     if etf:
         with st.container(border=True, key="eq_odds"):
             st.subheader("크게 떨어질 확률")
             st.info("이 확률은 개별 종목으로 맞춘 모델이라 ETF에는 계산하지 않습니다.")
     elif symbol:
         show_drop_probability(symbol)
-        show_failure_risk(symbol)
-        show_price_ranges(symbol)
+        show_failure_risk(symbol, security)
+        show_price_ranges(symbol, bars)
     if "error" in history:
         return
     cases, odds = history["cases"], history["probability"]

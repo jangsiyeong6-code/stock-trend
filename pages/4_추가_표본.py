@@ -27,7 +27,7 @@ def sample_performance(sample):
     events = events.merge(flags, on=KEY, how="left", validate="one_to_one")
     start = events[WEEK].min().date().isoformat()
     end = (events[WEEK].max() + pd.Timedelta(days=14)).date().isoformat()
-    prices = analysis.load_prices(start, events["종목"].unique(), end)
+    prices = analysis.load_prices_cached(start, list(events["종목"].unique()), end)
     results = [
         group.join(
             analysis.next_week_performance(group.index, prices, ticker)

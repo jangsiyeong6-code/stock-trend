@@ -86,6 +86,45 @@ def load_prices(start, tickers=None, end=None):
     return prices.reindex(columns=columns)
 
 
+PRICE_CACHE_DIR = Path(__file__).parent / ".cache" / "prices"
+PRICE_CACHE_TTL = 12 * 3600
+
+
+def load_prices_cached(start, tickers=None, end=None, *, ttl=PRICE_CACHE_TTL, loader=None, now=None):
+    """자료 페이지용: load_prices 결과를 디스크에 12시간 저장해 앱을 다시 켜도 첫 화면이 느리지 않게 한다.
+    새로 받기에 실패하면(인터넷 끊김 등) 오래된 저장본이라도 보여 준다. 연구·장부 계산은 이 함수를 쓰지 않는다."""
+    import hashlib
+    import pickle
+    import time
+    loader = loader or load_prices
+    symbols = list(dict.fromkeys([*(TICKERS if tickers is None else tickers), MARKET]))
+    key = hashlib.sha1(repr((symbols, str(start), str(end))).encode()).hexdigest()[:16]
+    path = PRICE_CACHE_DIR / f"{key}.pkl"
+    clock = now if now is not None else time.time()
+    stale = None
+    if path.exists():
+        try:
+            stale = pickle.loads(path.read_bytes())
+            if clock - path.stat().st_mtime < ttl:
+                return stale
+        except Exception:  # noqa: BLE001  깨진 저장본은 무시하고 새로 받는다
+            stale = None
+    try:
+        fresh = loader(start, tickers, end)
+        if fresh is None or fresh.empty:
+            raise ValueError("empty price download")
+    except Exception:
+        if stale is not None:
+            return stale
+        raise
+    try:
+        PRICE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps(fresh))
+    except OSError:
+        pass
+    return fresh
+
+
 CALENDAR_SPAN = (pd.Timestamp("2005-01-03"), pd.Timestamp("2035-12-31"))
 
 
