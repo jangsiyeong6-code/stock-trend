@@ -48,6 +48,8 @@ def weekly_prices(dataset, universe, days, deadline, extra_full=None):
     have = [t for t in base.get("done", []) if t not in set(base.get("no_data", [])) and t in set(universe) | set(extra_full or [])]
     start = (pd.Timestamp.today() - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
     yf_daily.collect(dataset, have, batch=200, start=start, tag=f"_incr_{time.strftime('%Y%m%d')}", deadline=deadline)
+    from . import repair
+    config.log(f"{dataset}: 갱신 파일이 앞선 파일과 겹친 줄 정리 {repair.dedupe_dataset(dataset)}")     # 같은 (종목, 날짜) 는 나중 값만
 
 
 def job_us_prices(incremental_days=None, deadline=None, **_):

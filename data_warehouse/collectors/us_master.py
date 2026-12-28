@@ -87,6 +87,8 @@ def build_master(listed, sec, delisted, companies=None, today=None):
         if c not in m:
             m[c] = None
         m[c] = m[c].where(m[c].notna(), m["ticker"].map(dd[c]))
+    listed_now = m["status"] == "listed"                                  # 상장 중인 종목에는 폐지일을 두지 않는다 (같은 코드를 다른 회사가 쓰거나 거래소만 옮긴 경우)
+    m.loc[listed_now, ["delist_date", "delist_reason"]] = None
     m["yahoo_ticker"] = m["ticker"].map(yahoo)
     m["cik"] = pd.to_numeric(m["cik"], errors="coerce").astype("Int64")
     if companies is not None and len(companies):

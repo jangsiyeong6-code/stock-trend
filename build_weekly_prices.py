@@ -16,6 +16,7 @@ import pandas as pd
 import yfinance as yf
 
 import analysis
+import data_quality
 
 OUT = analysis.DATA_DIR / "weekly_prices.csv.gz"
 FAILED = analysis.DATA_DIR / "weekly_prices_failed.csv"
@@ -85,6 +86,15 @@ def extend(old, symbols, today):
     return new, failed
 
 
+def tidy_output(frame):
+    """Sort, drop duplicate (symbol, session) rows and repair one-week bad prints (see data_quality.clean_bad_ticks)."""
+    frame = frame.drop_duplicates(["symbol", "session"]).sort_values(["symbol", "session"]).reset_index(drop=True)
+    frame, fixed = data_quality.clean_bad_ticks(frame, volume="volume", open_col="open")
+    if fixed:
+        print(f"repaired {fixed} one-week bad price rows")
+    return frame
+
+
 def load(path=OUT):
     if not path.exists():
         return pd.DataFrame(columns=COLUMNS)
@@ -116,7 +126,7 @@ def main(argv=None):
                 frames.append(weekly)
             except Exception:
                 failed.append(symbol)
-        out = pd.concat(frames, ignore_index=True).sort_values(["symbol", "session"])
+        out = tidy_output(pd.concat(frames, ignore_index=True))
         out.to_csv(OUT, index=False, compression="gzip")      # partial progress is kept
         print(f"{min(i + BATCH, len(todo))}/{len(todo)}")
     pd.DataFrame({"symbol": failed}).to_csv(FAILED, index=False, encoding="utf-8-sig")
@@ -124,7 +134,7 @@ def main(argv=None):
     if args.extend and not args.refresh:
         new, ext_failed = extend(out, symbols, today)
         print(f"extend: {len(new)} new weekly rows, {len(ext_failed)} tickers without data")
-        out = pd.concat([out, new], ignore_index=True).drop_duplicates(["symbol", "session"]).sort_values(["symbol", "session"])
+        out = tidy_output(pd.concat([out, new], ignore_index=True))
         out.to_csv(OUT, index=False, compression="gzip")
     print(f"{len(out)} rows, {out['symbol'].nunique()} tickers, {len(failed)} failed -> {OUT}")
 

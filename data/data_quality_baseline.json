@@ -1,0 +1,36 @@
+{
+ "weekly_prices": {
+  "duplicate_weeks": 0,
+  "nonpositive_close": 0,
+  "nonpositive_open": 0,
+  "missing_values": 0,
+  "duplicate_calendar_weeks": 0,
+  "missing_weeks": 1,
+  "bad_tick_rows": 0,
+  "midweek_session_rows": 2
+ },
+ "delisted_weekly": {
+  "duplicate_weeks": 0,
+  "nonpositive_close": 0,
+  "bad_tick_rows": 0
+ },
+ "delisted_events": {
+  "events_without_ticker": 81
+ },
+ "universe_300m": {
+  "below_300m": 0,
+  "missing_cap": 0,
+  "duplicate_symbols": 0
+ },
+ "pit_universe_spans": {
+  "end_before_start": 0
+ },
+ "warehouse": {
+  "weekly_unadjusted_splits": 0,
+  "duplicate_rows": 0,
+  "nonpositive_close": 5,
+  "nonpositive_adj_close": 0,
+  "absurd_adj_close": 0,
+  "master_listed_with_delist_date": 0
+ }
+}

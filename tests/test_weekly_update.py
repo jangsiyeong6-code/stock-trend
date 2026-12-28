@@ -222,6 +222,17 @@ class NewDataStepsTest(unittest.TestCase):
             wu.step_warehouse(ctx)
             self.assertEqual(ctx.calls[0][1][:3], ["-m", "data_warehouse", "weekly"])
 
+    def test_data_quality_step_warns_but_never_fails_on_new_problems(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(wu.step_data_quality(self.fake_ctx(d, [0]))["status"], "ok")
+            warn = wu.step_data_quality(self.fake_ctx(d, [4]))
+            self.assertEqual(warn["status"], "ok")
+            self.assertIn("경고", warn["detail"])
+            self.assertEqual(wu.step_data_quality(self.fake_ctx(d, [1]))["status"], "failed")
+            ctx = self.fake_ctx(d, [0])
+            wu.step_data_quality(ctx)
+            self.assertEqual(ctx.calls[0][1][0], "data_quality.py")
+
     def test_failure_risk_step_skips_on_failure_and_runs_after_inputs(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(wu.step_failure_risk(self.fake_ctx(d, [0]))["status"], "ok")
@@ -232,7 +243,7 @@ class NewDataStepsTest(unittest.TestCase):
 
     def test_steps_registered_in_order_and_isolated(self):
         names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
-        self.assertEqual(names[-4:], ["wikipedia", "macro", "warehouse", "ledger_check"])
+        self.assertEqual(names[-5:], ["wikipedia", "macro", "warehouse", "ledger_check", "data_quality"])
         self.assertEqual(names.index("ledger"), names.index("failure_risk") + 1)
         self.assertLess(names.index("price_ranges"), names.index("ledger"))
         self.assertIn("paper", names)
