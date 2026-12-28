@@ -217,9 +217,17 @@ def main_news(current, brief, official, articles, checked, limit=MAIN_NEWS):
     return items[:limit]
 
 
+def yahoo_symbol(symbol):
+    return symbol.replace(".", "-")
+
+
 @st.cache_data(ttl=1800, show_spinner=False)
 def live_prices(symbol):
-    prices = drop_model.fetch_prices([symbol, "SPY", "^VIX"])
+    # Yahoo는 클래스 주식을 BRK-B 로 적는다. 받은 뒤 원래 코드(BRK.B)로 이름을 되돌려 모델이 찾게 한다.
+    yahoo = yahoo_symbol(symbol)
+    prices = drop_model.fetch_prices([yahoo, "SPY", "^VIX"])
+    if yahoo in prices and yahoo != symbol:
+        prices[symbol] = prices.pop(yahoo)
     if not prices:
         raise drop_model.Unavailable("가격 자료를 받지 못했습니다")   # 예외는 캐시되지 않는다
     return prices

@@ -4,6 +4,8 @@ import csv
 from dataclasses import dataclass
 import io
 import re
+import threading
+from time import monotonic
 import unicodedata
 from urllib.parse import quote_plus
 
@@ -119,13 +121,28 @@ def company_key(value):
     return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold()))
 
 
-def load_directory(request):
+DIRECTORY_TTL = 6 * 3600
+_directory_cache = {"at": None, "value": None}
+_directory_lock = threading.Lock()
+
+
+def load_directory(request, *, clock=monotonic):
+    """거래소 종목 목록. 기본 요청 함수일 때만, 둘 다 성공한 결과를 6시간 재사용한다(검색마다 3초씩 받던 것을 줄임)."""
+    cacheable = request is fetch
+    if cacheable:
+        with _directory_lock:
+            cached_at, value = _directory_cache["at"], _directory_cache["value"]
+            if value is not None and clock() - cached_at < DIRECTORY_TTL:
+                return list(value), set()
     listings, failures = [], set()
     for endpoint in (NASDAQ, OTHER):
         try:
             listings.extend(parse_directory(request(endpoint), endpoint))
         except SOURCE_ERRORS:
             failures.add(endpoint)
+    if cacheable and not failures:
+        with _directory_lock:
+            _directory_cache["at"], _directory_cache["value"] = clock(), tuple(listings)
     return listings, failures
 
 
@@ -159,7 +176,7 @@ def korean_listings(entered, request):
 
 
 def find_listings(value, *, request=fetch):
-    entered = value.strip()
+    entered = value.strip().lstrip("$").strip()   # "$AAPL" 처럼 앞에 $ 를 붙여 쓰는 사람도 있다
     query = company_key(entered)
     if not query or len(entered) > 150:
         raise ValueError("유효한 미국 종목 코드 또는 회사명을 입력하세요.")
