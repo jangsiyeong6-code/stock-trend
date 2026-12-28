@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 14:38",
+ "generated": "2026-12-29 01:04",
  "warehouse_dir": "(STOCK_DATA_DIR 또는 C:\\stock-data)",
  "datasets": {
   "us_master": {
@@ -18,7 +18,7 @@
    "note": "",
    "status": "ok",
    "rows": 17641,
-   "size_bytes": 538827,
+   "size_bytes": 537527,
    "files": 1,
    "columns": [
     {
@@ -80,7 +80,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "us_ticker_history": {
    "name": "us_ticker_history",
@@ -129,7 +129,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "us_prices_daily": {
    "name": "us_prices_daily",
@@ -147,9 +147,9 @@
    "gaps": "야후 파이낸스에 없는 종목(상장폐지 대부분, 워런트·유닛 등)은 시세가 없다. 못 받은 종목은 us_no_data_tickers 표에 있다. 야후가 가끔 빈 날짜·분할 오류를 낸다.",
    "note": "",
    "status": "ok",
-   "rows": 42570121,
-   "size_bytes": 731313073,
-   "files": 305,
+   "rows": 42704547,
+   "size_bytes": 735084706,
+   "files": 382,
    "columns": [
     {
      "name": "ticker",
@@ -194,7 +194,7 @@
    ],
    "start": "1962-01-02",
    "end": "2026-12-24",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "etf_index_daily": {
    "name": "etf_index_daily",
@@ -212,9 +212,9 @@
    "gaps": "야후 파이낸스에 없는 종목(상장폐지 대부분, 워런트·유닛 등)은 시세가 없다. 못 받은 종목은 us_no_data_tickers 표에 있다. 야후가 가끔 빈 날짜·분할 오류를 낸다.",
    "note": "",
    "status": "ok",
-   "rows": 2464638,
-   "size_bytes": 47570140,
-   "files": 8,
+   "rows": 2468591,
+   "size_bytes": 47698801,
+   "files": 11,
    "columns": [
     {
      "name": "ticker",
@@ -258,8 +258,8 @@
     }
    ],
    "start": "1928-01-19",
-   "end": "2026-12-25",
-   "last_update": "2026-12-25"
+   "end": "2026-12-26",
+   "last_update": "2026-12-26"
   },
   "kr_master": {
    "name": "kr_master",
@@ -315,7 +315,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "kr_prices_daily": {
    "name": "kr_prices_daily",
@@ -333,9 +333,9 @@
    "gaps": "상장폐지 종목 대부분은 야후에 시세가 없다. 한국 일부 종목은 야후 자료가 짧거나 비어 있다.",
    "note": "",
    "status": "ok",
-   "rows": 10727009,
-   "size_bytes": 190254082,
-   "files": 78,
+   "rows": 10751914,
+   "size_bytes": 190814135,
+   "files": 92,
    "columns": [
     {
      "name": "ticker",
@@ -380,7 +380,7 @@
    ],
    "start": "1996-12-11",
    "end": "2026-12-25",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "us_delisted_prices_daily": {
    "name": "us_delisted_prices_daily",
@@ -395,12 +395,12 @@
     "date"
    ],
    "pit": "수정종가는 받은 날 기준. 상장폐지 직전 거래 정지 구간은 값이 없다.",
-   "gaps": "비공식 주소라 언제든 막힐 수 있다. 같은 티커를 다른 회사가 재사용한 경우 옛 회사 자료가 섞일 수 있어 us_master.cik 와 기간(delist_date)을 확인할 것. 배당·분할 열은 없다.",
+   "gaps": "비공식 주소라 언제든 막힐 수 있다. 같은 티커를 다른 회사가 재사용한 경우 옛 회사 자료가 섞일 수 있어 us_master.cik 와 기간(delist_date)을 확인할 것. 배당·분할 열은 없다. 파산 뒤 장외(OTC)에서 Q 코드로 거래된 14개 회사의 시세는 otc_00001.parquet 에 폐지 목록의 원래 코드로 넣었고 source 열에 stockanalysis(OTC:EBIXQ) 처럼 적혀 있다(docs/DELISTED_PRICES.md).",
    "note": "",
    "status": "ok",
-   "rows": 333322,
-   "size_bytes": 6956575,
-   "files": 17,
+   "rows": 348453,
+   "size_bytes": 7283028,
+   "files": 18,
    "columns": [
     {
      "name": "ticker",
@@ -441,7 +441,7 @@
    ],
    "start": "2014-02-11",
    "end": "2026-12-24",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-29"
   },
   "kr_delisted_prices_daily": {
    "name": "kr_delisted_prices_daily",
@@ -521,9 +521,9 @@
    "gaps": "스테이블코인·법정화폐·감싼 토큰·레버리지 토큰은 뺐다. 바이낸스에 상장된 적 없는 코인은 없다.",
    "note": "",
    "status": "ok",
-   "rows": 1557409,
-   "size_bytes": 38652828,
-   "files": 1,
+   "rows": 1570132,
+   "size_bytes": 39108359,
+   "files": 2,
    "columns": [
     {
      "name": "symbol",
@@ -563,8 +563,8 @@
     }
    ],
    "start": "2013-01-01",
-   "end": "2026-12-24",
-   "last_update": "2026-12-25"
+   "end": "2026-12-25",
+   "last_update": "2026-12-26"
   },
   "crypto_funding": {
    "name": "crypto_funding",
@@ -619,9 +619,9 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 163758,
-   "size_bytes": 6291781,
-   "files": 1,
+   "rows": 164236,
+   "size_bytes": 6315627,
+   "files": 2,
    "columns": [
     {
      "name": "symbol",
@@ -657,8 +657,8 @@
     }
    ],
    "start": "2017-08-17",
-   "end": "2026-12-25",
-   "last_update": "2026-12-25"
+   "end": "2026-12-26",
+   "last_update": "2026-12-26"
   },
   "sec_facts": {
    "name": "sec_facts",
@@ -924,7 +924,7 @@
    ],
    "start": "2009-04-15",
    "end": "2026-12-23",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-29"
   },
   "us_no_data_tickers": {
    "name": "us_no_data_tickers",
@@ -954,7 +954,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-29"
   },
   "finra_short_volume_daily": {
    "name": "finra_short_volume_daily",
@@ -1003,7 +1003,7 @@
    ],
    "start": "2018-08-01",
    "end": "2026-12-24",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "fred_series": {
    "name": "fred_series",
@@ -1040,7 +1040,7 @@
    ],
    "start": "1854-12-01",
    "end": "2036-10-01",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "fred_meta": {
    "name": "fred_meta",
@@ -1055,8 +1055,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 310,
-   "size_bytes": 11504,
+   "rows": 296,
+   "size_bytes": 11114,
    "files": 1,
    "columns": [
     {
@@ -1090,7 +1090,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "treasury_yield_curve": {
    "name": "treasury_yield_curve",
@@ -1174,7 +1174,7 @@
    ],
    "start": "1990-01-02",
    "end": "2026-12-24",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "fama_french": {
    "name": "fama_french",
@@ -1221,7 +1221,7 @@
    ],
    "start": "1926-01-26",
    "end": "2026-10-30",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "cboe_indexes": {
    "name": "cboe_indexes",
@@ -1270,7 +1270,7 @@
    ],
    "start": "1986-06-20",
    "end": "2026-12-24",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "news_causes": {
    "name": "news_causes",
@@ -1286,7 +1286,7 @@
    "note": "",
    "status": "ok",
    "rows": 16554,
-   "size_bytes": 675262,
+   "size_bytes": 691676,
    "files": 1,
    "columns": [
     {
@@ -1332,7 +1332,7 @@
    ],
    "start": "2022-01-30",
    "end": "2026-12-06",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "news_returns": {
    "name": "news_returns",
@@ -1406,7 +1406,7 @@
    ],
    "start": "2022-01-30",
    "end": "2026-11-29",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "google_trends_weekly": {
    "name": "google_trends_weekly",
@@ -1444,7 +1444,7 @@
    ],
    "start": "2021-11-21",
    "end": "2026-12-13",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "trend_spike_weeks": {
    "name": "trend_spike_weeks",
@@ -1486,7 +1486,7 @@
    ],
    "start": "2022-02-06",
    "end": "2026-12-06",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "wikipedia_pageviews_weekly": {
    "name": "wikipedia_pageviews_weekly",
@@ -1501,8 +1501,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 884442,
-   "size_bytes": 1620993,
+   "rows": 1346098,
+   "size_bytes": 2299477,
    "files": 1,
    "columns": [
     {
@@ -1520,7 +1520,7 @@
    ],
    "start": "2015-07-05",
    "end": "2026-12-13",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "short_interest": {
    "name": "short_interest",
@@ -1535,8 +1535,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 481157,
-   "size_bytes": 9206804,
+   "rows": 550945,
+   "size_bytes": 10470449,
    "files": 1,
    "columns": [
     {
@@ -1582,7 +1582,7 @@
    ],
    "start": "2017-12-29",
    "end": "2026-11-30",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "short_volume_weekly": {
    "name": "short_volume_weekly",
@@ -1597,8 +1597,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 993722,
-   "size_bytes": 3755969,
+   "rows": 1138576,
+   "size_bytes": 4359193,
    "files": 1,
    "columns": [
     {
@@ -1624,7 +1624,7 @@
    ],
    "start": "2018-07-29",
    "end": "2026-12-20",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "insider_weekly": {
    "name": "insider_weekly",
@@ -1639,8 +1639,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 362869,
-   "size_bytes": 4013679,
+   "rows": 380712,
+   "size_bytes": 4166546,
    "files": 1,
    "columns": [
     {
@@ -1682,7 +1682,7 @@
    ],
    "start": "2006-01-01",
    "end": "2026-04-19",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "inst13f_quarterly": {
    "name": "inst13f_quarterly",
@@ -1732,7 +1732,7 @@
    ],
    "start": "2013-06-30",
    "end": "2026-09-30",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "filings_events_weekly": {
    "name": "filings_events_weekly",
@@ -1747,8 +1747,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 153122,
-   "size_bytes": 300194,
+   "rows": 165728,
+   "size_bytes": 329461,
    "files": 1,
    "columns": [
     {
@@ -1806,7 +1806,7 @@
    ],
    "start": "2016-01-03",
    "end": "2026-12-20",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "fundamentals_quarterly": {
    "name": "fundamentals_quarterly",
@@ -1821,8 +1821,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 116254,
-   "size_bytes": 7574241,
+   "rows": 124626,
+   "size_bytes": 8624315,
    "files": 1,
    "columns": [
     {
@@ -1866,6 +1866,10 @@
      "type": "DOUBLE"
     },
     {
+     "name": "pretax",
+     "type": "DOUBLE"
+    },
+    {
      "name": "assets",
      "type": "DOUBLE"
     },
@@ -1900,7 +1904,7 @@
    ],
    "start": "2012-01-01",
    "end": "2026-12-03",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "shares_outstanding_repo": {
    "name": "shares_outstanding_repo",
@@ -1915,8 +1919,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 112071,
-   "size_bytes": 994784,
+   "rows": 116975,
+   "size_bytes": 1036085,
    "files": 1,
    "columns": [
     {
@@ -1954,7 +1958,7 @@
    ],
    "start": "2009-03-27",
    "end": "2026-12-18",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "market_positioning_weekly": {
    "name": "market_positioning_weekly",
@@ -1970,7 +1974,7 @@
    "note": "",
    "status": "ok",
    "rows": 886,
-   "size_bytes": 46068,
+   "size_bytes": 46070,
    "files": 1,
    "columns": [
     {
@@ -2020,7 +2024,7 @@
    ],
    "start": "2010-01-03",
    "end": "2026-12-20",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "macro_weekly": {
    "name": "macro_weekly",
@@ -2094,7 +2098,7 @@
    ],
    "start": "1999-01-03",
    "end": "2026-12-13",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "weekly_prices": {
    "name": "weekly_prices",
@@ -2109,8 +2113,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 1212895,
-   "size_bytes": 14193288,
+   "rows": 1389472,
+   "size_bytes": 16032700,
    "files": 1,
    "columns": [
     {
@@ -2135,8 +2139,8 @@
     }
    ],
    "start": "2016-12-09",
-   "end": "2026-12-11",
-   "last_update": "2026-12-25"
+   "end": "2026-12-18",
+   "last_update": "2026-12-26"
   },
   "delisted_weekly_prices": {
    "name": "delisted_weekly_prices",
@@ -2151,8 +2155,8 @@
    "gaps": "시세가 있는 폐지 종목은 소수.",
    "note": "",
    "status": "ok",
-   "rows": 608,
-   "size_bytes": 8140,
+   "rows": 3757,
+   "size_bytes": 21625,
    "files": 1,
    "columns": [
     {
@@ -2174,7 +2178,113 @@
    ],
    "start": "2016-10-30",
    "end": "2026-12-20",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-29"
+  },
+  "delisted_final_values": {
+   "name": "delisted_final_values",
+   "group": "저장소 자료",
+   "ko": "가격이 없던 나쁜 폐지(파산·요건 미달·기타) 회사의 마지막 값: 주식 소각(0원) 여부, 출처 서류 주소, 확신도, 폐지 전 마지막 내부자 거래 가격, 장외(OTC) 시세 마지막 값.",
+   "en": "Final value of bad delistings (bankruptcy, listing failure, other) that had no prices: equity cancelled for nothing or not, source filing, confidence, last insider-trade price, last OTC price.",
+   "source": "SEC 8-K, Form 4, stockanalysis.com",
+   "freq": "비정기",
+   "date_col": "delist_date",
+   "key": null,
+   "pit": "폐지 뒤에 알게 되는 값이라 폐지일 이전 시점의 신호로 쓰지 말 것.",
+   "gaps": "약 3분의 1만 확인(나머지는 서류에서 문구를 못 찾음 → final_kind=none).",
+   "note": "",
+   "status": "ok",
+   "rows": 188,
+   "size_bytes": 27773,
+   "files": 1,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "BIGINT"
+    },
+    {
+     "name": "ticker",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "reason",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "delist_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "final_value_pct",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "final_kind",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "confidence",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "final_source",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "bankruptcy_filed",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form15",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "last_price",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "last_price_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "high_52w_before",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "fall_from_high",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "n_price_points",
+     "type": "BIGINT"
+    },
+    {
+     "name": "price_source",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "otc_symbol",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "otc_last_price",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "otc_last_date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "note",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2017-01-14",
+   "end": "2026-12-21",
+   "last_update": "2026-12-29"
   },
   "delisted_events": {
    "name": "delisted_events",
@@ -2284,7 +2394,7 @@
    ],
    "start": "2017-01-13",
    "end": "2026-12-28",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_insider_weekly": {
    "name": "delisted_insider_weekly",
@@ -2358,7 +2468,7 @@
    ],
    "start": "2016-01-03",
    "end": "2026-04-12",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_short_interest": {
    "name": "delisted_short_interest",
@@ -2436,7 +2546,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_short_volume_weekly": {
    "name": "delisted_short_volume_weekly",
@@ -2494,7 +2604,7 @@
    ],
    "start": "2018-07-29",
    "end": "2026-11-22",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_inst13f_quarterly": {
    "name": "delisted_inst13f_quarterly",
@@ -2560,7 +2670,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "earnings_results": {
    "name": "earnings_results",
@@ -2626,7 +2736,7 @@
    ],
    "start": "2016-12-09",
    "end": "2027-05-13",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "earnings_dates": {
    "name": "earnings_dates",
@@ -2656,7 +2766,7 @@
    ],
    "start": "2001-11-01",
    "end": "2027-03-31",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "sp1500_members": {
    "name": "sp1500_members",
@@ -2694,7 +2804,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "ticker_profiles": {
    "name": "ticker_profiles",
@@ -2740,7 +2850,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "universe_300m": {
    "name": "universe_300m",
@@ -2798,7 +2908,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "failure_risk": {
    "name": "failure_risk",
@@ -2813,8 +2923,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 2740,
-   "size_bytes": 31349,
+   "rows": 3194,
+   "size_bytes": 42377,
    "files": 1,
    "columns": [
     {
@@ -2844,11 +2954,19 @@
     {
      "name": "reasons",
      "type": "VARCHAR"
+    },
+    {
+     "name": "missing",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "fallback",
+     "type": "BIGINT"
     }
    ],
-   "start": "2026-12-25",
-   "end": "2026-12-25",
-   "last_update": "2026-12-25"
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "last_update": "2026-12-26"
   },
   "pit_universe_spans": {
    "name": "pit_universe_spans",
@@ -2894,7 +3012,7 @@
    ],
    "start": "2016-12-04",
    "end": "2026-12-06",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "pit_listings_finra": {
    "name": "pit_listings_finra",
@@ -2944,7 +3062,7 @@
    ],
    "start": "2017-12-29",
    "end": "2026-11-30",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "pit_recovered_events": {
    "name": "pit_recovered_events",
@@ -3010,7 +3128,7 @@
    ],
    "start": "2018-02-07",
    "end": "2026-10-22",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "pit_dow30_history": {
    "name": "pit_dow30_history",
@@ -3048,7 +3166,7 @@
    ],
    "start": "2017-12-31",
    "end": "2024-11-08",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "pit_extra_weekly_prices": {
    "name": "pit_extra_weekly_prices",
@@ -3082,7 +3200,7 @@
    ],
    "start": "2016-12-04",
    "end": "2026-12-06",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_filings_events_weekly": {
    "name": "delisted_filings_events_weekly",
@@ -3156,7 +3274,7 @@
    ],
    "start": "2016-01-03",
    "end": "2026-12-20",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_form4_prices": {
    "name": "delisted_form4_prices",
@@ -3194,7 +3312,7 @@
    ],
    "start": "2014-03-11",
    "end": "2026-10-05",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "delisted_fundamentals_quarterly": {
    "name": "delisted_fundamentals_quarterly",
@@ -3210,7 +3328,7 @@
    "note": "",
    "status": "ok",
    "rows": 38885,
-   "size_bytes": 2594396,
+   "size_bytes": 2778693,
    "files": 1,
    "columns": [
     {
@@ -3254,6 +3372,10 @@
      "type": "DOUBLE"
     },
     {
+     "name": "pretax",
+     "type": "DOUBLE"
+    },
+    {
      "name": "assets",
      "type": "DOUBLE"
     },
@@ -3288,7 +3410,7 @@
    ],
    "start": "2012-01-01",
    "end": "2026-10-03",
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   },
   "paper_lab": {
    "name": "paper_lab",
@@ -3303,8 +3425,8 @@
    "gaps": "",
    "note": "",
    "status": "ok",
-   "rows": 1,
-   "size_bytes": 17580,
+   "rows": 2,
+   "size_bytes": 17732,
    "files": 1,
    "columns": [
     {
@@ -3422,9 +3544,9 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-25"
+   "last_update": "2026-12-26"
   }
  },
- "total_bytes": 2179754928,
- "free_bytes": 39958593536
+ "total_bytes": 2190930840,
+ "free_bytes": 37612490752
 }

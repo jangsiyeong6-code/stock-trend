@@ -75,6 +75,7 @@ SPECS = [
     ("macro_weekly", ["macro_weekly.csv"], lambda f: to_date(read(f[0]), "week")),
     ("weekly_prices", ["weekly_prices.csv.gz"], lambda f: to_date(read(f[0]), "session")),
     ("delisted_weekly_prices", ["delisted_weekly.csv.gz"], lambda f: to_date(read(f[0]), "week")),
+    ("delisted_final_values", ["delisted_final_values.csv"], lambda f: to_date(read(f[0]), "delist_date", "bankruptcy_filed", "last_price_date", "otc_last_date")),
     ("delisted_events", ["delisted_events.csv"], lambda f: to_date(read(f[0]), "delist_filed", "delist_date", "float_date", "last_periodic")),
     ("delisted_insider_weekly", ["delisted_insider_weekly.csv.gz"], lambda f: to_date(read(f[0]), "delist_date", "week")),
     ("delisted_short_interest", ["delisted_short_interest.csv.gz"], lambda f: read(f[0])),
