@@ -1,6 +1,6 @@
 # Google Trends API 알파 연동 계획
 
-승인 대기 중에는 Google Trends에서 내려받은 CSV를 사용합니다. 승인 뒤에도 CSV와 보관 표본을 조회할 수 있게 둡니다. 공개 안내에서 확인한 API 특성은 5년 이동 기간, 주간 단위 요청 지원, 기간을 나눠 조회할 때 일관된 척도입니다. 웹 내보내기는 선택한 기간 안에서 0~100으로 표시됩니다. [Google Trends API 알파 공식 안내](https://developers.google.com/search/apis/trends)
+승인 대기 중에는 Google Trends에서 내려받은 CSV를 사용합니다. 승인 뒤에도 CSV와 보관 표본을 조회할 수 있게 둡니다. 공개 안내에서 확인한 API 특성은 5년 이동 기간, 주간 단위 요청 지원, 기간을 나눠 조회할 때 일관된 척도입니다. 웹 내보내기는 선택한 기간 안에서 0–100으로 표시됩니다. [Google Trends API 알파 공식 안내](https://developers.google.com/search/apis/trends)
 
 ## 승인 뒤 확인할 설정
 
