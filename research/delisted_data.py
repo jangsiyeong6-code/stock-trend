@@ -399,6 +399,10 @@ def stage_prices(limit=None):
     if rows:
         out = pd.concat(rows)
         out["close"] = out["close"].round(4)
+        sys.path.insert(0, str(ROOT))
+        import data_quality
+        out, fixed = data_quality.clean_bad_ticks(out.reset_index(drop=True), order="week")   # 한 주짜리 잘못된 가격 고침 (docs/DATA_QUALITY.md)
+        print(f"한 주짜리 잘못된 가격 {fixed}줄 고침")
         out.to_csv(PRICE_OUT, index=False, compression="gzip")
     print(f"가격 검증 통과 {sum(a['ok'] for a in audit)} / {len(audit)}")
 

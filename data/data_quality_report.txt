@@ -1,0 +1,66 @@
+자료 품질 점검 2026-12-29  (설명: docs/DATA_QUALITY.md)
+
+[weekly_prices]
+  rows: 1,389,472
+  symbols: 3,194
+  duplicate_weeks: 0
+  nonpositive_open: 0
+  nonpositive_close: 0
+  missing_values: 0
+  duplicate_calendar_weeks: 0
+  missing_weeks: 1
+  symbols_with_missing_weeks: 1
+  midweek_session_rows: 2
+  split_like_jumps_2: 111
+  split_like_jumps_3: 26
+  split_like_jumps_4: 14
+  split_like_jumps_5: 14
+  split_like_jumps_10: 6
+  split_like_jumps_20: 5
+  split_like_rows_total: 176
+  bad_tick_rows: 0
+  bad_tick_symbols: 0
+  zero_volume_rows: 2,516
+  flat_close_rows: 12,819
+[delisted_events]
+  events: 2,130
+  tickers_used_by_more_than_one_company: 37
+  events_without_ticker: 81
+  delist_date_is_filing_plus_10d_estimate: 2,130
+  still_listed_flag_true: 554
+[delisted_weekly]
+  rows: 3,757
+  symbols: 17
+  duplicate_weeks: 0
+  nonpositive_close: 0
+  bad_tick_rows: 0
+  symbols_priced_over_90d_after_delisting: 6
+[universe_300m]
+  rows: 2,690
+  below_300m: 0
+  missing_cap: 0
+  duplicate_symbols: 0
+  unknown_exchange_code: 6
+  foreign_ordinary_shares_by_name: 171
+  price_below_5: 0
+[pit_universe_spans]
+  spans: 11,147
+  end_before_start: 0
+  overlapping_spans: 31
+  delisted_spans_where_ticker_price_continues_after: 44
+[warehouse]
+  rows: 42,571,132
+  tickers: 15,337
+  duplicate_rows: 0
+  nonpositive_close: 5
+  nonpositive_adj_close: 0
+  absurd_adj_close: 0
+  high_below_low: 6
+  close_outside_range: 351
+  master_rows: 17,641
+  master_duplicate_tickers: 24
+  master_listed_with_delist_date: 0
+  master_delisted_but_priced_400d_after: 90
+  weekly_unadjusted_splits: 0
+
+경고 없음 (새 문제 없음)

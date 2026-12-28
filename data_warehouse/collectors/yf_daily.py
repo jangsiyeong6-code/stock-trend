@@ -49,6 +49,8 @@ def tidy(raw, tickers):
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df["dividends"] = df["dividends"].fillna(0.0)
     df["splits"] = df["splits"].fillna(0.0)
+    from data_quality import clean_adj_close            # 말이 안 되는 수정종가는 비운다 (docs/DATA_QUALITY.md)
+    df, _ = clean_adj_close(df)
     return df[COLS], missing
 
 

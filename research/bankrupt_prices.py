@@ -411,7 +411,9 @@ def save(daily, out):
     f = DATA / "delisted_weekly.csv.gz"
     old = pd.read_csv(f)
     old = old[~old["cik"].isin(set(w["cik"]))]
-    pd.concat([old, w], ignore_index=True).sort_values(["cik", "week"]).to_csv(f, index=False)
+    import data_quality
+    merged, _ = data_quality.clean_bad_ticks(pd.concat([old, w], ignore_index=True), order="week")   # 한 주짜리 잘못된 가격 고침
+    merged.sort_values(["cik", "week"]).to_csv(f, index=False)
     from data_warehouse.collectors.us_delisted import COLS
     from data_warehouse.config import dataset_dir
     from data_warehouse.store import write_parquet
