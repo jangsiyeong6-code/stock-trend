@@ -15,7 +15,7 @@ official_news_view.render()
 
 @st.cache_data(ttl=60 * 60 * 12)  # 주가는 12시간 동안 다시 받지 않는다
 def get_prices(start):
-    prices = analysis.load_prices(start)
+    prices = analysis.load_prices_cached(start)
     return prices, pd.Timestamp.now(tz="UTC")
 
 

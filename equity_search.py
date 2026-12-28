@@ -29,6 +29,9 @@ EQUITY = re.compile(
     r"american depo[sz]itary (?:shares?|receipts?)|shares? of beneficial interest|"
     r"shares? representing .*limited partner interests?)\b", re.I
 )
+# 보통주가 아닌 증권(우선주·워런트·권리·단위·채권·신탁 등)으로 보이는 이름
+NON_COMMON = re.compile(r"\b(?:preferred|preference|warrants?|rights?|units?|notes?|bonds?|debentures?|depositary shares|"
+                        r"trust|fund|etn|etf|due|subordinated|convertible|cumulative|series|class [a-z]\b.*(?:pref|note))\b|%", re.I)
 CLASS_SUFFIX = re.compile(r"\s+(?:new|class [\w-]+|series [\w-]+)$", re.I)
 LEGAL_SUFFIX = re.compile(r" (?:incorporated|inc|corporation|corp|company|co|limited|ltd|plc|llc|lp)$")
 
@@ -61,6 +64,7 @@ class Listing:
     exchange: str
     current_directory: bool = True
     etf: bool = False
+    loose: bool = False   # 이름에 "보통주/ADS" 같은 말이 없는 종목(예: TSM). 이름 검색에서는 정식 이름 종목보다 뒤에 나온다.
 
     @property
     def yahoo_symbol(self):
@@ -101,6 +105,10 @@ def parse_directory(raw, endpoint):
             continue
         equity = EQUITY.search(kind)
         if not equity:
+            exchange = "Nasdaq" if endpoint == NASDAQ else EXCHANGES.get(row["Exchange"])
+            if (exchange and " - " not in security and not NON_COMMON.search(security)
+                    and re.fullmatch(r"[A-Z][A-Z0-9.]{0,9}", symbol)):
+                listings.append(Listing(symbol, security, security, exchange, loose=True))
             continue
         # Some preferred/depositary issues mention common shares in their description.
         if re.search(r"\b(?:preferred|preference|warrants?|rights)\b", kind[:equity.end()], re.I):
@@ -189,7 +197,7 @@ def find_listings(value, *, request=fetch):
     symbol = known or entered.upper().replace("-", ".")
     exact = [listing for listing in listings if listing.symbol == symbol]
     if exact:
-        return exact
+        return sorted(exact, key=lambda listing: listing.loose)
     if known and NASDAQ in failures:
         # Keep the established issuer aliases usable during a directory outage.
         issuer = ISSUER_NAMES[known][1]
@@ -207,5 +215,5 @@ def find_listings(value, *, request=fetch):
         elif len(query) >= 3 and f" {query} " in f" {name} ":
             partial.append(listing)
     # Stocks before ETFs so a plain company search is not flooded by funds.
-    found = sorted(exact or partial, key=lambda listing: (listing.etf, listing.issuer.casefold(), listing.symbol))
+    found = sorted(exact or partial, key=lambda listing: (listing.etf, listing.loose, listing.issuer.casefold(), listing.symbol))
     return found[:MAX_RESULTS]

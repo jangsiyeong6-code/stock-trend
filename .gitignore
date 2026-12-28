@@ -37,3 +37,6 @@ research/cache/
 
 # 위키백과 조회수 응답 캐시 (재개용, 올리지 않는다)
 /data/_cache_wiki/
+
+# 앱이 만드는 가격 저장본
+.cache/
