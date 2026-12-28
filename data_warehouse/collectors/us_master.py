@@ -64,7 +64,7 @@ def delisted_table():
     d = d.rename(columns={"reason": "delist_reason"})
     d = d[["cik", "ticker", "name", "sic", "sic_desc", "delist_date", "delist_reason"]].dropna(subset=["ticker"])
     d["ticker"] = d["ticker"].astype(str).str.strip()
-    d = d[d["ticker"].str.fullmatch(r"[A-Za-z0-9.\-]{1,10}")]                 # '(NYSE:FBC)' 같은 지저분한 값은 뺀다
+    d = d[d["ticker"].str.fullmatch(r"[A-Za-z0-9.\-]{1,10}(@[0-9]{1,10})?")]                 # '(NYSE:FBC)' 같은 지저분한 값은 뺀다
     d["sic"] = pd.to_numeric(d["sic"], errors="coerce").astype("Int64").astype("string")
     return d
 

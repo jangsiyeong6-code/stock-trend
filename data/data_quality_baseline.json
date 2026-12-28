@@ -25,6 +25,10 @@
  "pit_universe_spans": {
   "end_before_start": 0
  },
+ "ticker_reuse": {
+  "reuse_rows_without_key": 0,
+  "new_reuse_cases_not_in_table": 0
+ },
  "warehouse": {
   "weekly_unadjusted_splits": 0,
   "duplicate_rows": 0,

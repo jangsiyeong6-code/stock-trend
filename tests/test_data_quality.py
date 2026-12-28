@@ -125,3 +125,53 @@ class AuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReuseTests(unittest.TestCase):
+    def events(self):
+        return pd.DataFrame({"cik": [1, 2, 3], "name": ["SUNTRUST BANKS INC", "Aaron's Inc", "Old Co"], "ticker": ["STI", "AAN", "OLD"],
+                             "delist_date": ["2018-03-25", "2020-10-29", "2019-01-01"]})
+
+    def current(self):
+        return pd.DataFrame({"ticker": ["STI", "AAN"], "cik": [10, 20], "name": ["Solidion Technology, Inc.", "Aaron's Company, Inc."]})
+
+    def test_different_company_gets_its_own_key_same_business_keeps_ticker(self):
+        t = dq.build_reuse_table(self.events(), self.current())
+        by = t.set_index("ticker")
+        self.assertEqual(by.loc["STI", "verdict"], "different")
+        self.assertEqual(by.loc["STI", "key"], "STI@1")
+        self.assertEqual(by.loc["AAN", "verdict"], "same")
+        self.assertEqual(by.loc["AAN", "key"], "AAN")
+        self.assertNotIn("OLD", by.index)                       # a ticker nobody else used is untouched
+
+    def test_apply_keys_is_idempotent_and_only_touches_that_company(self):
+        t = dq.build_reuse_table(self.events(), self.current())
+        df = pd.DataFrame({"cik": [1, 10, 2], "ticker": ["STI", "STI", "AAN"], "x": [1, 2, 3]})
+        out, n = dq.apply_reuse_keys(df, "ticker", "cik", t)
+        self.assertEqual((n, out["ticker"].tolist()), (1, ["STI@1", "STI", "AAN"]))
+        self.assertEqual(dq.apply_reuse_keys(out, "ticker", "cik", t)[1], 0)
+
+    def test_price_table_is_split_at_the_old_delisting(self):
+        t = dq.build_reuse_table(self.events(), self.current())
+        px = pd.DataFrame({"ticker": "STI", "date": ["2018-03-20", "2018-03-30", "2019-06-01", "2022-01-03"], "close": [1, 2, 3, 4]})
+        out, n = dq.split_reused_prices(px, t)
+        self.assertEqual(out["ticker"].tolist(), ["STI@1", "STI@1", "STI", "STI"])
+        self.assertEqual(n, 2)
+
+
+class DividendTests(unittest.TestCase):
+    def test_history_is_rescaled_to_the_newer_basis(self):
+        w = weekly([100, 100, 100], symbol="D")
+        ref = pd.DataFrame({"symbol": "D", "session": w["session"], "ref_close": [95.0, 95.0, 100.0]})
+        out, n, k = dq.rescale_to_reference(w, ref)
+        self.assertEqual((n, k), (2, 1))
+        self.assertEqual(out["close"].tolist(), [95.0, 95.0, 100.0])
+        self.assertEqual(dq.rescale_to_reference(out, ref)[1], 0)
+
+    def test_extend_overlap_factor_rescales_whole_symbol_and_ignores_noise(self):
+        w = pd.concat([weekly([100, 100], symbol="A"), weekly([50, 50], symbol="B")], ignore_index=True)
+        out, n = dq.rescale_for_overlap(w, {"A": 0.97, "B": 1.0002})
+        self.assertEqual(n, 1)
+        self.assertEqual(out[out.symbol == "A"]["close"].tolist(), [97.0, 97.0])
+        self.assertEqual(out[out.symbol == "B"]["close"].tolist(), [50, 50])
+        self.assertEqual(dq.rescale_for_overlap(w, {"A": 0.01})[1], 0)      # absurd factors are not applied

@@ -68,10 +68,38 @@ def repair_master():
     return {"rows_fixed": n}
 
 
+def apply_reuse(table=None):
+    """코드 재사용(docs/DATA_QUALITY.md): 폐지 종목 일봉을 앞·뒤 주인으로 나누고, 마스터·티커 이력의 앞선 주인 줄에 '코드@cik' 이름표를 단다."""
+    import data_quality as dq
+    t = table if table is not None else pd.read_csv(dq.REUSE_FILE, dtype={"ticker": str, "key": str})
+    out = {"prices_rows": 0, "master_rows": 0, "history_rows": 0}
+    for f in dataset_files("us_delisted_prices_daily"):
+        df = pd.read_parquet(f)
+        df, n = dq.split_reused_prices(df, t)
+        if n:
+            write_parquet(df, f, sort=KEY)
+            out["prices_rows"] += n
+    for ds, key in (("us_master", "master_rows"), ("us_ticker_history", "history_rows")):
+        files = dataset_files(ds)
+        if not files:
+            continue
+        m = pd.read_parquet(files[0])
+        m["ticker"] = m["ticker"].astype(object)
+        m, n = dq.apply_reuse_keys(m, "ticker", "cik", t)
+        if n:
+            if "yahoo_ticker" in m:
+                hit = m["ticker"].str.contains("@", na=False)
+                m.loc[hit, "yahoo_ticker"] = m.loc[hit, "ticker"]
+            write_parquet(m, files[0])
+            out[key] = n
+    return out
+
+
 def run_all(datasets=("us_prices_daily",)):
     out = {}
     for ds in datasets:
         out[ds] = {"dedupe": dedupe_dataset(ds), "adj_close": sanitize_prices(ds)}
         log(f"repair {ds}: {out[ds]}")
     out["us_master"] = repair_master()
+    out["reuse"] = apply_reuse()
     return out

@@ -1,0 +1,148 @@
+ticker,cik,name,delist_date,last_holder_cik,last_holder_name,verdict,key,basis
+AAN,706688,AARON'S INC,2020-10-29,1821393,"Aaron's Company, Inc.",same,AAN,이름 규칙
+ACAT,719866,ARCTIC CAT INC,2017-03-16,1781726,NP Life Sciences Health Industry Group Inc.,different,ACAT@719866,이름 규칙
+ACET,2034,ACETO CORP,2019-06-13,1720580,"Adicet Bio, Inc. - Common Stock",different,ACET@2034,이름 규칙
+ADPT,1602367,Adeptus Health Inc.,2017-05-18,1478320,Adaptive Biotechnologies Corporation - Common Stock,different,ADPT@1602367,이름 규칙
+ALPS,1882607,"ALPINE SUMMIT ENERGY PARTNERS, INC.",2023-08-06,2025774,ALPS Group Inc - Ordinary Share,different,ALPS@1882607,이름 규칙
+AM,1598968,Antero Midstream Partners LP,2019-03-23,1623925,Antero Midstream Corporation Common Stock,same,AM,이름 규칙
+AMBR,1314223,"Amber Road, Inc.",2019-07-12,1697818,Amber International Holding Limited - American Depositary Shares,different,AMBR@1314223,이름이 비슷하지만 다른 회사(사람이 확인)
+AMTD,1173431,TD AMERITRADE HOLDING CORP,2020-10-16,1769731,"AMTD IDEA Group American Depositary Shares, each representing three hundred sixty (360) Class A Ordinary Shares",different,AMTD@1173431,이름 규칙
+ANAT,904163,AMERICAN NATIONAL INSURANCE CO,2020-07-12,1801075,American National Group Inc,same,ANAT,이름 규칙
+ANDX,50104,ANDEAVOR LLC,2018-10-11,1507615,ANDEAVOR LOGISTICS LP,same,ANDX,이름 규칙
+ANGI,1491778,"Angie's List, Inc.",2017-10-12,1705110,Angi Inc. - Class A Common Stock,same,ANGI,이름 규칙
+APA,6769,APACHE CORP,2021-03-14,1841666,APA Corporation - Common Stock,same,APA,이름 규칙
+APO,1411494,"Apollo Asset Management, Inc.",2019-09-15,1858681,"Apollo Global Management, Inc. (New) Common Stock",same,APO,이름 규칙
+ARIS,1865187,"Aris Water Solutions, Inc.",2025-10-25,1964504,Aris Mining Corporation Common Shares,different,ARIS@1865187,이름이 비슷하지만 다른 회사(사람이 확인)
+ARLP,1344980,"Alliance Holdings GP, L.P.",2018-06-10,1086600,"Alliance Resource Partners, L.P. - Common Units Representing Limited Partnership Interests",same,ARLP,이름 규칙
+ARNC,4281,Howmet Aerospace Inc.,2017-10-12,1790982,Arconic Corp,different,ARNC@4281,이름 규칙
+ARRY,1100412,ARRAY BIOPHARMA INC,2019-08-09,1820721,"Array Technologies, Inc. - Common Stock",different,ARRY@1100412,이름이 비슷하지만 다른 회사(사람이 확인)
+ATCX,1751143,"ATLAS TECHNICAL CONSULTANTS, INC.",2020-02-24,1684688,Atlas Critical Minerals Corporation - Common Stock,different,ATCX@1751143,이름이 비슷하지만 다른 회사(사람이 확인)
+AVGO,1649338,Broadcom Pte. Ltd.,2018-04-14,1730168,Broadcom Inc. - Common Stock,same,AVGO,이름 규칙
+AVX,859163,AVX Corp,2020-04-09,1826397,Avax One Technology Ltd. - Common Shares,different,AVX@859163,이름 규칙
+AXNX,1603756,"Axonics, Inc.",2024-11-25,1998560,Axonex AI Group Limited - Class A Ordinary Shares,different,AXNX@1603756,이름 규칙
+AZPN,929940,ASPENTECH Corp,2022-05-26,1897982,"Aspen Technology, Inc.",same,AZPN,이름 규칙
+B,9984,BARNES GROUP INC,2025-02-06,756894,Barrick Mining Corporation Common Shares,different,B@9984,이름 규칙
+BEAT,1574774,"BIOTELEMETRY, INC.",2021-02-19,1779372,"Heartbeam, Inc. - Common Stock",different,BEAT@1574774,이름 규칙
+BETR,1640313,"Amplify Snack Brands, INC",2018-02-10,1835856,Better Home & Finance Holding Company - Class A Common Stock,different,BETR@1640313,이름 규칙
+BG,1144519,BUNGELTD,2023-11-11,1996862,Bunge Limited Common Shares,same,BG,이름 규칙
+BGC,886035,GENERAL CABLE CORP /DE/,2018-06-17,1094831,"BGC Group, Inc. - Class A Common Stock",different,BGC@886035,이름 규칙
+BH,93859,OBH Inc.,2018-05-11,1726173,Biglari Holdings Inc. Class B Common Stock,same,BH,OBH 지주 재편
+BHVN,1689813,Biohaven Pharmaceutical Holding Co Ltd.,2022-10-14,1935979,Biohaven Ltd. Common Shares ,same,BHVN,이름 규칙
+BID,823094,SOTHEBYS,2019-10-13,2094919,Tribeca Strategic Acquisition Corp. - Class A Ordinary Shares,different,BID@823094,이름 규칙
+BLK,1364742,"BlackRock Finance, Inc.",2024-10-12,2012383,"BlackRock, Inc. Common Stock",same,BLK,이름 규칙
+BOLD,1628738,"Audentes Therapeutics, Inc.",2020-01-25,1782303,"Boundless Bio, Inc.",different,BOLD@1628738,이름 규칙
+BSIG,1611702,BrightSphere Investment Group plc,2019-07-25,1748824,Acadian Asset Management Inc.,different,BSIG@1611702,이름 규칙
+BTX,876343,"Lineage Cell Therapeutics, Inc.",2018-10-07,1836057,BlackRock Technology and Private Equity Term Trust Common Shares of Beneficial Interest,different,BTX@876343,이름 규칙
+BV,1330421,Bazaarvoice Inc,2018-02-11,1734713,"BrightView Holdings, Inc. Common Stock",different,BV@1330421,이름 규칙
+BV,1404912,KKR & Co. Inc.,2018-07-12,1734713,"BrightView Holdings, Inc. Common Stock",different,BV@1404912,이름 규칙
+CAI,1388430,"CAI International, Inc.",2021-12-03,2019410,"Caris Life Sciences, Inc. - Common Stock",different,CAI@1388430,이름 규칙
+CALD,1035748,CALLIDUS SOFTWARE INC,2018-04-15,2149535,"Sonic Holdco, Inc.",different,CALD@1035748,이름 규칙
+CAMP,730255,CalAmp Corp.,2024-07-08,1736730,CAMP4 Therapeutics Corporation - Common Stock,different,CAMP@730255,이름 규칙
+CCC,812701,CALGON CARBON Corp,2018-03-19,1818201,CCC Intelligent Solutions Holdings Inc. - Common Stock,different,CCC@812701,이름 규칙
+CCC,1744895,Churchill Capital Corp,2019-05-24,1818201,CCC Intelligent Solutions Holdings Inc. - Common Stock,different,CCC@1744895,이름 규칙
+CI,701221,Cigna Holding Co,2018-12-31,1739940,The Cigna Group Common Stock,same,CI,이름 규칙
+CJ,1615817,King Merger Sub II LLC,2017-11-19,1509273,"C&J Old Co,Inc.",different,CJ@1615817,이름 규칙
+CLB,1000229,CORE LABORATORIES N V,2023-05-12,1958086,Core Laboratories Inc. Common Stock,same,CLB,이름 규칙
+CNR,883902,"Cornerstone Building Brands, Inc.",2022-08-04,1710366,"Core Natural Resources, Inc. Common Stock",different,CNR@883902,이름 규칙
+COHR,21510,COHERENT INC,2022-07-11,820318,Coherent Corp. Common Stock,same,COHR,이름 규칙
+COR,1490892,CoreSite Realty Corp,2017-12-22,1140859,"Cencora, Inc. Common Stock",different,COR@1490892,이름 규칙
+CORE,1318084,"Core-Mark Holding Company, LLC",2021-09-11,1834261,"Core Specialty Insurance Holdings, Inc.",different,CORE@1318084,이름이 비슷하지만 다른 회사(사람이 확인)
+CR,25445,"Crane NXT, Co.",2022-05-27,1944013,Crane Company Common Stock,same,CR,이름 규칙
+CUB,26076,CUBIC CORP /DE/,2021-06-04,2015955,Lionheart Holdings - Class A Ordinary Shares,different,CUB@26076,이름 규칙
+CZR,858339,"CAESARS HOLDINGS, INC.",2020-07-30,1590895,"Caesars Entertainment, Inc. - Common Stock",different,CZR@858339,이름이 비슷하지만 다른 회사(사람이 확인)
+DAVE,1021270,"BBQ HOLDINGS, INC.",2019-10-11,1841408,Dave Inc.  - Class A Common Stock,different,DAVE@1021270,이름 규칙
+DCOM,1005409,DIME COMMUNITY BANCSHARES INC,2021-02-08,846617,"Dime Commercial Bancshares, Inc. Common Stock",same,DCOM,이름 규칙
+DD,30554,"EIDP, Inc.",2017-09-11,1666700,"DuPont de Nemours, Inc. Common Stock",different,DD@30554,이름 규칙
+DERM,1557883,"Dermira, Inc.",2020-03-01,1867066,Journey Medical Corporation - Common Stock,different,DERM@1557883,이름 규칙
+DK,1351541,"Delek US Energy, Inc.",2017-07-13,1694426,"Delek US Holdings, Inc. Common Stock",same,DK,이름 규칙
+DM,1603286,"Dominion Energy Midstream Partners, LP",2019-02-07,1754820,"Desktop Metal, Inc.",different,DM@1603286,이름 규칙
+DNB,1115222,DUN & BRADSTREET CORP/NW,2019-02-18,1799208,"Dun & Bradstreet Holdings, Inc.",same,DNB,이름 규칙
+DOW,29915,DOW CHEMICAL CO /DE/,2017-09-11,1751788,Dow Inc. Common Stock ,same,DOW,이름 규칙
+DVA,1067983,BERKSHIRE HATHAWAY INC,2020-03-26,927066,DaVita Inc. Common Stock,different,DVA@1067983,이름 규칙
+DYN,1379895,DYNEGY INC.,2017-10-08,1818794,"Dyne Therapeutics, Inc. - Common Stock",different,DYN@1379895,이름이 비슷하지만 다른 회사(사람이 확인)
+ECHO,1426945,"Echo Global Logistics, Inc.",2021-12-03,1415404,EchoStar Corporation - Common stock,different,ECHO@1426945,이름이 비슷하지만 다른 회사(사람이 확인)
+ECOL,742126,"US Ecology Holdings, Inc.",2019-11-10,1783400,"US Ecology, Inc.",same,ECOL,이름 규칙
+EE,31978,EL PASO ELECTRIC CO /TX/,2020-08-10,1888447,"Excelerate Energy, Inc. Class A Common Stock",different,EE@31978,이름 규칙
+ETP,1012569,"Energy Transfer, LP",2017-05-08,1161154,"Energy Transfer Operating, L.P.",same,ETP,이름 규칙
+EVER,1502749,"TIAA FSB Holdings, Inc.",2017-06-19,1640428,"EverQuote, Inc. - Class A Common Stock",different,EVER@1502749,이름 규칙
+FERG,1832433,Ferguson (Jersey) Ltd,2024-08-11,2011641,Ferguson Enterprises Inc. Common Stock,same,FERG,이름 규칙
+FG,1668428,FGL Holdings,2020-06-13,1934850,"F&G Annuities & Life, Inc. Common Stock",different,FG@1668428,이름 규칙
+FGL,1585064,Fidelity & Guaranty Life,2017-12-11,1989930,Founder Group Limited - Class A Ordinary Shares,different,FGL@1585064,이름 규칙
+FIG,1380393,Fortress Investment Group LLC,2018-01-06,1579878,"Figma, Inc. Class A Common Stock",different,FIG@1380393,이름 규칙
+FIT,1447599,"FITBIT, INC.",2021-01-24,2065232,Fitness Fanatics Ltd,different,FIT@1447599,이름 규칙
+FTI,1135152,FMC TECHNOLOGIES INC,2017-01-27,1681459,TechnipFMC plc Ordinary Share,different,FTI@1135152,이름 규칙
+FUN,811532,CEDAR FAIR L P,2024-07-12,1999001,Six Flags Entertainment Corporation Common Stock New,same,FUN,Cedar Fair 와 Six Flags 합병 뒤 같은 코드 유지
+GIW,1848795,"GigInternational1, Inc.",2023-01-02,2080019,GigCapital8 Corp. - Class A Ordinary Shares,different,GIW@1848795,이름 규칙
+HAWK,1411488,"BLACKHAWK NETWORK HOLDINGS, INC",2018-06-25,1750704,"HawkEye 360, Inc. Common Stock",different,HAWK@1411488,이름 규칙
+HCICU,1829455,HENNESSY CAPITAL INVESTMENT CORP. V,2022-12-31,2099093,Hennessy Capital Investment Corp. VIII - Units,different,HCICU@1829455,이름이 비슷하지만 다른 회사(사람이 확인)
+HESM,1619739,Hess Midstream Operations LP,2019-12-27,1789832,Hess Midstream LP Class A Representing Limited Partner Interests,same,HESM,이름 규칙
+HIVE,1372414,"AEROHIVE NETWORKS, INC",2019-08-19,1720424,HIVE Digital Technologies Ltd - Common Shares,different,HIVE@1372414,이름 규칙
+HR,899749,"HRTI, LLC",2022-07-31,1360604,Healthcare Realty Trust Incorporated Common Stock,same,HR,HRTI 지주 재편
+HZN,1637655,Horizon Global Corp,2023-02-18,1130464,Bright Horizon Energy Corporation Common Stock,different,HZN@1637655,이름이 비슷하지만 다른 회사(사람이 확인)
+INBX,1739614,"Inhibrx, Inc.",2024-06-09,2007919,"Inhibrx Biosciences, Inc. - Common Stock",same,INBX,이름 규칙
+INST,1355754,INSTRUCTURE INC,2020-04-03,1841804,"INSTRUCTURE HOLDINGS, INC.",same,INST,이름 규칙
+ITG,920424,VIRTU ITG HOLDINGS LLC,2019-03-11,2110117,"ITG, Inc. - Class A Common Stock",same,ITG,이름 규칙
+JCAP,1622353,"Jernigan Capital, Inc.",2020-11-16,2046042,"Jefferson Capital, Inc. - Common Stock",different,JCAP@1622353,이름이 비슷하지만 다른 회사(사람이 확인)
+KNX,929452,KNIGHT TRANSPORTATION INC,2017-09-21,1492691,Knight-Swift Transportation Holdings Inc.,same,KNX,이름 규칙
+KTWO,1499807,"K2M GROUP HOLDINGS, INC.",2018-11-19,2086524,K2 Capital Acquisition Corporation - Class A Ordinary Share,different,KTWO@1499807,이름 규칙
+LGCY,1735828,Legacy Reserves Inc.,2019-08-11,1836754,Legacy Education Inc. Common Stock,different,LGCY@1735828,이름이 비슷하지만 다른 회사(사람이 확인)
+LION,822662,FIDELITY SOUTHERN CORP,2019-07-11,2052959,Lionsgate Studios Corp Common Shares,different,LION@822662,이름 규칙
+LUCD,1624326,PAVmed Inc.,2022-02-07,1799011,Lucid Diagnostics Inc. - Common Stock,different,LUCD@1624326,이름 규칙
+MB,1458962,"MINDBODY, Inc.",2019-02-25,2027265,MasterBeef Group - Ordinary Shares,different,MB@1458962,이름 규칙
+MIC,1289790,Macquarie Infrastructure Corp,2021-10-03,1845290,"AMF Hawaii Investments, LLC",different,MIC@1289790,이름 규칙
+MNR,67625,MONMOUTH REAL ESTATE INVESTMENT CORP,2017-06-17,1980088,Mach Natural Resources LP Common Units representing Limited Partner Interests,different,MNR@67625,이름 규칙
+MTCH,1575189,"Match Group Holdings II, LLC",2020-07-11,891103,"Match Group, Inc. - Common Stock",same,MTCH,이름 규칙
+NAVI,1593538,Navient LLC,2017-03-24,2152623,"Navient Holdings, Inc. - Common Stock",same,NAVI,이름 규칙
+NCI,1019737,NAVIGANT CONSULTING INC,2019-10-21,1916331,Neo-Concept International Group Holdings Limited - Class A Ordinary Shares,different,NCI@1019737,이름 규칙
+NHIC,1852931,NewHold Investment Corp. II,2023-05-05,2043699,NewHold Investment Corp. III,different,NHIC@1852931,이름이 비슷하지만 다른 회사(사람이 확인)
+NONE,1414475,"Western Midstream Operating, LP",2019-03-10,1472595,R1 RCM Holdco Inc.,different,NONE@1414475,이름 규칙
+NONE,1635718,Gannett Media Corp.,2019-11-30,1472595,R1 RCM Holdco Inc.,different,NONE@1635718,이름 규칙
+NONE,1752474,KLDiscovery Inc.,2020-01-17,1472595,R1 RCM Holdco Inc.,different,NONE@1752474,이름 규칙
+NP,1296435,Neenah Inc,2022-07-16,2067129,Neptune Insurance Holdings Inc. Class A Common Stock,different,NP@1296435,이름 규칙
+NWE,73088,NORTHWESTERN CORP,2023-10-09,1993004,"NorthWestern Energy Group, Inc.",same,NWE,이름 규칙
+NWN,73020,NORTHWEST NATURAL GAS CO,2018-10-14,1733998,Northwest Natural Holding Company Common Stock,same,NWN,이름 규칙
+OSG,75208,OVERSEAS SHIPHOLDING GROUP INC,2024-07-20,874501,"Octave Specialty Group, Inc. Common Stock",different,OSG@75208,이름 규칙
+P,1230276,"Pandora Media, LLC",2019-02-11,1474432,"Everpure, Inc. Class A common stock",different,P@1230276,이름 규칙
+PAY,1312073,"VERIFONE SYSTEMS, INC.",2018-08-30,1841156,"Paymentus Holdings, Inc. Class A Common Stock",different,PAY@1312073,이름 규칙
+PFSI,1568669,"PNMAC Holdings, Inc.",2018-11-11,1745916,"PennyMac Financial Services, Inc. Common Stock",same,PFSI,PNMAC = PennyMac
+PRMW,1365101,Primo Water Holdings LLC,2020-03-12,884713,Primo Water Corp /CN/,same,PRMW,이름 규칙
+PS,1725579,"Pluralsight, Inc.",2021-04-16,2026053,Pershing Square Inc. Common Stock,different,PS@1725579,이름 규칙
+QDEL,353569,QUIDEL CORP /DE/,2022-06-06,1906324,QuidelOrtho Corporation - Common Stock,same,QDEL,이름 규칙
+RDUS,1428522,"Radius Health, Inc.",2022-08-25,912603,"RADIUS RECYCLING, INC.",different,RDUS@1428522,이름이 비슷하지만 다른 회사(사람이 확인)
+RGC,1168696,REGAL ENTERTAINMENT GROUP,2018-03-11,1829667,Regencell Bioscience Holdings Limited - Ordinary Shares,different,RGC@1168696,이름 규칙
+RMP,1588238,"EQT RE, LLC",2017-11-23,1620928,Rice Midstream Partners LP,different,RMP@1588238,이름 규칙
+S,101830,SPRINT LLC,2020-04-11,1583708,"SentinelOne, Inc. Class A Common Stock",different,S@101830,이름 규칙
+SAFE,1688852,Safehold Inc. /MD,2023-04-10,1095651,Safehold Inc. New Common Stock ,same,SAFE,이름 규칙
+SAIL,1627857,"Sailpoint Technologies Holdings, Inc.",2022-08-26,2030781,"SailPoint, Inc. - Common Stock",same,SAIL,이름 규칙
+SCOR,1611983,Liberty Broadband Corp,2026-08-30,1158172,"comScore, Inc. - Common Stock",different,SCOR@1611983,이름 규칙
+SE,1373835,Spectra Energy Corp.,2017-03-09,1703399,"Sea Limited American Depositary Shares, each representing one Class A Ordinary Share",different,SE@1373835,이름 규칙
+SFR,1579471,Invitation Homes,2017-11-26,1821075,"Appreciate Holdings, Inc.",different,SFR@1579471,이름 규칙
+SI,1312109,Silvergate Capital Corp,2023-05-21,1699350,"Shoulder Innovations, Inc. Common Stock",different,SI@1312109,이름 규칙
+SOHU,1104188,SOHU COM INC,2018-06-10,1734107,Sohu.com Limited  - American Depositary Shares,same,SOHU,이름 규칙
+SPB,1487730,"Spectrum Brands Legacy, Inc.",2018-07-26,109177,"Spectrum Brands Holdings, Inc. Common Stock",same,SPB,이름 규칙
+SPWR,867773,SUNPOWER CORP,2024-09-30,1838987,SunPower Inc. - Common Stock,same,SPWR,이름 규칙
+STE,1624899,STERIS Ltd,2019-04-07,1757898,STERIS plc (Ireland) Ordinary Shares,same,STE,이름 규칙
+STI,750556,SUNTRUST BANKS INC,2018-03-25,1881551,"Solidion Technology, Inc. - Common Stock",different,STI@750556,이름 규칙
+SUPN,1356576,"SUPERNUS PHARMACEUTICALS, INC.",2026-11-12,1625297,"Supernus, Inc. - Common Stock",same,SUPN,이름 규칙
+SWX,92416,SOUTHWEST GAS CORP,2017-01-13,1692115,"Southwest Gas Holdings, Inc. Common Stock (DE)",same,SWX,이름 규칙
+SYY,96021,SYSCO CORP,2023-07-03,2134688,Sysco Holdings Corporation Common Stock,same,SYY,이름 규칙
+TACO,1585583,"Del Taco Restaurants, Inc.",2020-07-06,2033122,Berto Acquisition Corp. - Ordinary Shares,different,TACO@1585583,이름 규칙
+TBIO,936402,Shire plc,2019-01-18,1693415,"Translate Bio, Inc.",different,TBIO@936402,이름 규칙
+TCF,814184,TCF FINANCIAL CORP,2017-10-26,19612,TCF FINANCIAL CORP,same,TCF,이름 규칙
+TEN,1024725,TENNECO INC,2022-11-27,1166663,Tsakos Energy Navigation Ltd Common Shares,different,TEN@1024725,이름 규칙
+TGE,1633651,"Tallgrass Energy, LP",2020-04-27,2053456,The Generation Essentials Group Class A Ordinary Shares,different,TGE@1633651,이름 규칙
+TREE,808461,"GRIZZLY MERGER SUB 1, LLC",2018-03-18,1434621,"LendingTree, Inc. - Common Stock",same,TREE,합병용 껍데기 회사들의 재편
+TREE,1355096,"Old QVC Group, Inc.",2018-03-19,1434621,"LendingTree, Inc. - Common Stock",same,TREE,합병용 껍데기 회사들의 재편
+TWLV,1819498,Twelve Seas Investment Co. II,2024-07-08,2052243,Twelve Seas Investment Company III - Class A Ordinary Shares,different,TWLV@1819498,이름이 비슷하지만 다른 회사(사람이 확인)
+TWLVU,1726146,BPGIC INTERNATIONAL,2019-12-30,2052243,Twelve Seas Investment Company III - Units,different,TWLVU@1726146,이름 규칙
+VAL,102741,VALSPAR CORP,2017-06-11,314808,Valaris Ltd,different,VAL@102741,이름 규칙
+VG,1272830,VONAGE HOLDINGS CORP,2022-07-31,2007855,"Venture Global, Inc. Class A common stock",different,VG@1272830,이름 규칙
+VIVO,794172,MERIDIAN BIOSCIENCE INC,2023-02-10,1681348,VivoPower PLC - Class A Ordinary Shares,different,VIVO@794172,이름 규칙
+VST,1403528,"Brookfield Oaktree Holdings, LLC",2019-10-10,1692819,Vistra Corp. Common Stock,different,VST@1403528,이름 규칙
+WOOF,817366,VCA INC,2017-09-22,1826470,"Petco Health and Wellness Company, Inc. - Class A Common Stock",different,WOOF@817366,이름 규칙
+WRK,1636023,WRKCo Inc.,2018-11-15,1732845,WestRock Co,different,WRK@1636023,이름 규칙
+XL,875159,XL GROUP LTD,2018-09-22,1772720,SPRUCE POWER HOLDING CORP,different,XL@875159,이름 규칙
+XOM,34088,EXXON MOBIL CORP,2024-07-06,2115436,ExxonMobil Holdings Corporation Common Stock,same,XOM,이름 규칙
+XPRO,1575828,EXPRO GROUP HOLDINGS N.V.,2026-07-24,2126198,Expro Ltd Ordinary Shares,same,XPRO,이름 규칙
+XRX,108772,XEROX CORP,2019-08-11,1770450,Xerox Holdings Corporation - Common Stock,same,XRX,이름 규칙
+ZYME,1403752,Zymeworks BC Inc.,2022-10-23,1937653,Zymeworks Inc. - Common Stock,same,ZYME,이름 규칙

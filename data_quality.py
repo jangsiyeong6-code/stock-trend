@@ -84,6 +84,181 @@ def clean_master_delist(master):
     return out, int(bad.sum())
 
 
+# ---------------------------------------------------------------- 같은 코드를 다른 회사가 이어 쓴 경우 (코드 재사용)
+REUSE_FILE = DATA / "ticker_reuse.csv"
+REUSE_STOP = set("inc incorporated corp corporation co company ltd limited plc holdings holding group the common stock class a b ordinary shares sa nv ag lp llc trust new de md".split())
+# 이름 규칙이 '다른 회사'로 잘못 보는, 사람이 확인한 같은 사업의 재편 (코드, 이유)
+REUSE_SAME = {"FUN": "Cedar Fair 와 Six Flags 합병 뒤 같은 코드 유지", "BH": "OBH 지주 재편", "PFSI": "PNMAC = PennyMac", "TREE": "합병용 껍데기 회사들의 재편", "HR": "HRTI 지주 재편"}
+# 사람이 확인한 서로 다른 회사 (이름이 겹쳐 보여도)
+REUSE_DIFFERENT = {t: "이름이 비슷하지만 다른 회사(사람이 확인)" for t in "ECHO AMBR ARIS ARRY ATCX CORE CZR DYN HCICU HZN JCAP LGCY NHIC RDUS TWLV".split()}
+
+
+def _reuse_tokens(name):
+    import re
+    return [t for t in re.sub(r"[^a-z0-9 ]", " ", str(name).lower()).split() if t not in REUSE_STOP and len(t) >= 3]
+
+
+def same_business(a, b):
+    """두 회사 이름이 같은 사업으로 보이는가: 의미 있는 낱말 하나가 다른 쪽 낱말의 앞부분이면 같다 (APACHE / APA, Cigna Holding / The Cigna Group)."""
+    return any(x.startswith(y) or y.startswith(x) for x in _reuse_tokens(a) for y in _reuse_tokens(b))
+
+
+def reuse_key(ticker, cik):
+    return f"{ticker}@{int(cik)}"
+
+
+def build_reuse_table(events, current):
+    """같은 종목 코드를 여러 회사가 쓴 경우를 찾아 앞선 회사마다 한 줄. events = 폐지 사건표(cik, name, ticker, delist_date), current = 지금 상장 종목(ticker, cik, name).
+    마지막 주인(지금 상장 중인 회사, 없으면 가장 늦게 폐지된 회사)과 이름 규칙으로 견줘 verdict = same(같은 사업) / different(다른 회사).
+    key = different 면 '코드@cik' (그 회사만의 이름표), 아니면 코드 그대로."""
+    e = events.dropna(subset=["ticker"]).copy()
+    e = e[e["ticker"].astype(str).str.fullmatch(r"[A-Za-z0-9.\-]{1,10}")]
+    e["last_date"] = pd.to_datetime(e["delist_date"])
+    cur = current.dropna(subset=["ticker", "cik"]).drop_duplicates("ticker").set_index("ticker")
+    rows = []
+    for t, g in e.groupby("ticker"):
+        g = g.sort_values("last_date").drop_duplicates("cik")
+        holders = [(int(r.cik), r.name, r.last_date) for r in g.itertuples()]
+        if t in cur.index:
+            c = int(cur.loc[t, "cik"])
+            holders = [h for h in holders if h[0] != c] + [(c, cur.loc[t, "name"], pd.NaT)]
+        if len(holders) < 2:
+            continue
+        last = holders[-1]
+        for cik, name, dt in holders[:-1]:
+            if t in REUSE_DIFFERENT:
+                same, basis = False, REUSE_DIFFERENT[t]
+            elif t in REUSE_SAME:
+                same, basis = True, REUSE_SAME[t]
+            else:
+                same, basis = same_business(name, last[1]), "이름 규칙"
+            rows.append({"ticker": t, "cik": cik, "name": name, "delist_date": dt.date().isoformat() if pd.notna(dt) else "", "last_holder_cik": last[0], "last_holder_name": last[1],
+                         "verdict": "same" if same else "different", "key": t if same else reuse_key(t, cik), "basis": basis})
+    return pd.DataFrame(rows, columns=["ticker", "cik", "name", "delist_date", "last_holder_cik", "last_holder_name", "verdict", "key", "basis"])
+
+
+def apply_reuse_keys(df, ticker_col, cik_col, table=None):
+    """다른 회사로 판정된 앞선 주인의 줄에서 종목 코드를 '코드@cik' 로 바꾼다 (이미 바뀐 줄·다른 줄은 그대로). (표, 바꾼 줄 수)."""
+    if table is None:
+        if not REUSE_FILE.exists():
+            return df, 0
+        table = pd.read_csv(REUSE_FILE, dtype={"ticker": str, "key": str})
+    t = table[table["verdict"] == "different"]
+    if t.empty or ticker_col not in df or cik_col not in df:
+        return df, 0
+    want = dict(zip(zip(t["cik"].astype("int64"), t["ticker"]), t["key"]))
+    cik = pd.to_numeric(df[cik_col], errors="coerce")
+    new = [want.get((int(c), tk)) if pd.notna(c) else None for c, tk in zip(cik, df[ticker_col])]
+    hit = pd.Series([n is not None for n in new], index=df.index)
+    if not hit.any():
+        return df, 0
+    out = df.copy()
+    out.loc[hit, ticker_col] = pd.Series(new, index=df.index)[hit]
+    return out, int(hit.sum())
+
+
+def build_reuse(data=DATA, warehouse=None):
+    """폐지 사건표(+되찾은 사건)와 창고 us_master 의 지금 상장 종목으로 코드 재사용 표를 새로 만든다 (창고가 없으면 사건끼리만 견준다)."""
+    data = Path(data)
+    parts = []
+    for name in ("delisted_events.csv", "pit_recovered_events.csv"):
+        if (data / name).exists():
+            d = pd.read_csv(data / name, dtype={"ticker": str})
+            d, _ = apply_reuse_keys(d, "ticker", "cik", pd.DataFrame(columns=["cik", "ticker", "key", "verdict"]))
+            parts.append(d[["cik", "name", "ticker", "delist_date"]])
+    ev = pd.concat(parts).drop_duplicates("cik")
+    cur = pd.DataFrame(columns=["ticker", "cik", "name"])
+    if warehouse is not None and (Path(warehouse) / "us_master").exists():
+        import duckdb
+        cur = duckdb.connect().sql(f"select ticker, cik, name from read_parquet('{(Path(warehouse) / 'us_master' / '*.parquet').as_posix()}') where status = 'listed'").df()
+    return build_reuse_table(unkey_events(ev), cur)
+
+
+def unkey_events(ev):
+    """이미 '코드@cik' 이름표가 붙은 줄을 원래 코드로 되돌린다 (표를 다시 만들 때 쓴다)."""
+    out = ev.copy()
+    out["ticker"] = out["ticker"].astype(str).str.split("@").str[0].where(out["ticker"].notna())
+    return out
+
+
+def split_reused_prices(df, table, ticker_col="ticker", date_col="date", grace_days=7):
+    """코드가 두 회사 이상의 시세를 섞은 일봉 표(폐지 종목 일봉)를 나눈다: 다른 회사로 판정된 앞선 주인의 폐지일(+7일) 이전 줄은 '코드@cik',
+    그 뒤 줄은 뒤 주인의 것으로 코드 그대로 둔다. 앞선 주인이 둘 이상이면 폐지일 순서대로 구간을 나눈다. (표, 바꾼 줄 수)."""
+    t = table[(table["verdict"] == "different") & table["ticker"].isin(df[ticker_col].unique())].copy()
+    if t.empty:
+        return df, 0
+    out = df.copy()
+    when = pd.to_datetime(out[date_col])
+    changed = 0
+    for tk, g in t.groupby("ticker"):
+        g = g.assign(d=pd.to_datetime(g["delist_date"])).dropna(subset=["d"]).sort_values("d")
+        rows = out[ticker_col] == tk
+        lo = pd.Timestamp.min
+        for r in g.itertuples():
+            hi = r.d + pd.Timedelta(days=grace_days)
+            part = rows & (when > lo) & (when <= hi)
+            out.loc[part, ticker_col] = r.key
+            changed += int(part.sum())
+            lo = hi
+    return out, changed
+
+
+# 코드를 쓰는 저장소 파일: (파일, 종목 코드 열, cik 열)
+REUSE_FILES = [("delisted_events.csv", "ticker", "cik"), ("pit_recovered_events.csv", "ticker", "cik"), ("delisted_coverage.csv", "ticker", "cik"),
+               ("delisted_price_audit.csv", "ticker", "cik"), ("delisted_final_values.csv", "ticker", "cik"), ("delisted_weekly.csv.gz", "symbol", "cik"),
+               ("delisted_insider_weekly.csv.gz", "ticker", "cik"), ("delisted_short_interest.csv.gz", "ticker", "cik"),
+               ("delisted_short_volume_weekly.csv.gz", "ticker", "cik"), ("delisted_inst13f_quarterly.csv.gz", "ticker", "cik"),
+               ("delisted_shares_outstanding.csv.gz", "ticker", "cik"), ("pit_universe_spans.csv.gz", "symbol", "cik")]
+
+
+def fix_reuse_files(data=DATA, table=None):
+    """위 파일들에 이름표를 적용한다 (여러 번 해도 같다). {파일: 바뀐 줄 수}."""
+    out = {}
+    for name, tcol, ccol in REUSE_FILES:
+        p = Path(data) / name
+        if not p.exists():
+            continue
+        d = pd.read_csv(p, dtype={tcol: str}, low_memory=False)
+        d, n = apply_reuse_keys(d, tcol, ccol, table)
+        if n:
+            d.to_csv(p, index=False, compression="gzip" if name.endswith(".gz") else "infer", encoding="utf-8")
+        out[name] = n
+    return out
+
+
+# ---------------------------------------------------------------- 배당 때문에 어긋난 주간 가격
+DIV_TOL = 0.0005
+
+
+def rescale_to_reference(w, ref):
+    """주간 가격(symbol, session, open, close, volume)을 기준(symbol, session, ref_close: 더 나중에 받은 수정종가)에 맞춘다.
+    같은 날짜에서 기준/주간 비율이 0.05% 넘게 다르고 0.5–1.5 안이면 그 줄의 시가·종가에 그 비율을 곱한다 (배당 뒤에 더 낮아진 수정 기준).
+    (표, 고친 줄 수, 고친 종목 수)."""
+    m = w.merge(ref, on=["symbol", "session"], how="left")
+    f = m["ref_close"] / m["close"]
+    hit = f.notna() & ((f - 1).abs() > DIV_TOL) & (f > 0.5) & (f < 1.5)
+    if not hit.any():
+        return w, 0, 0
+    out = w.copy()
+    out.loc[hit.to_numpy(), "close"] = (out.loc[hit.to_numpy(), "close"] * f[hit].to_numpy()).round(4)
+    out.loc[hit.to_numpy(), "open"] = (out.loc[hit.to_numpy(), "open"] * f[hit].to_numpy()).round(4)
+    return out, int(hit.sum()), int(out.loc[hit.to_numpy(), "symbol"].nunique())
+
+
+def rescale_for_overlap(old, factors):
+    """--extend 에서: 다시 받은 같은 마지막 주 종가 / 저장된 마지막 주 종가 = factors[symbol] (배당·분할로 기준이 바뀐 비율).
+    0.05% 넘게 다르고 0.2–5 안이면 그 종목의 저장된 모든 줄에 곱한다. (표, 고친 종목 수)."""
+    use = {s: f for s, f in factors.items() if abs(f - 1) > DIV_TOL and 0.2 < f < 5}
+    if not use:
+        return old, 0
+    out = old.copy()
+    k = out["symbol"].map(use)
+    hit = k.notna()
+    out.loc[hit, "close"] = (out.loc[hit, "close"] * k[hit]).round(4)
+    out.loc[hit, "open"] = (out.loc[hit, "open"] * k[hit]).round(4)
+    return out, len(use)
+
+
 # ---------------------------------------------------------------- 점검 함수 (읽기만)
 def _count(mask):
     return int(mask.sum())
@@ -205,6 +380,26 @@ def unadjusted_splits(w, splits):
     return _count(((1 / (1 + m["ret"])) / m["splits"] - 1).abs() < 0.15)
 
 
+def audit_reuse(data=DATA, warehouse=None):
+    """코드 재사용: 표에 있는 '다른 회사' 판정 줄이 아직 이름표 없이 남았는지, 표에 없는 새 재사용 사례가 생겼는지."""
+    data = Path(data)
+    if not (data / "ticker_reuse.csv").exists():
+        return None
+    table = pd.read_csv(data / "ticker_reuse.csv", dtype={"ticker": str, "key": str})
+    res = {"reuse_cases": len(table), "different_company": _count(table["verdict"] == "different"), "same_business": _count(table["verdict"] == "same")}
+    unkeyed = 0
+    for name, tcol, ccol in REUSE_FILES:
+        p = data / name
+        if p.exists():
+            d = pd.read_csv(p, dtype={tcol: str}, usecols=[tcol, ccol], low_memory=False)
+            unkeyed += apply_reuse_keys(d, tcol, ccol, table)[1]
+    res["reuse_rows_without_key"] = unkeyed
+    fresh = build_reuse(data, warehouse)
+    old = set(zip(table["ticker"], table["cik"].astype("int64")))
+    res["new_reuse_cases_not_in_table"] = sum(1 for t, c in zip(fresh["ticker"], fresh["cik"].astype("int64")) if (t, c) not in old)
+    return res
+
+
 def run_audit(data=DATA, warehouse=None):
     """모든 점검을 돌려 {이름: {지표: 값}} 을 돌려준다. 자료 파일이 없으면 그 부분은 빠진다."""
     out = {}
@@ -225,6 +420,9 @@ def run_audit(data=DATA, warehouse=None):
     sp = Path(data) / "pit_universe_spans.csv.gz"
     if sp.exists():
         out["pit_universe_spans"] = audit_spans(pd.read_csv(sp), w)
+    ru = audit_reuse(data, warehouse)
+    if ru:
+        out["ticker_reuse"] = ru
     if warehouse is not None:
         wh = audit_warehouse(warehouse)
         if wh:
@@ -243,6 +441,7 @@ WATCH = {
     "delisted_events": ["events_without_ticker"],
     "universe_300m": ["below_300m", "missing_cap", "duplicate_symbols"],
     "pit_universe_spans": ["end_before_start"],
+    "ticker_reuse": ["reuse_rows_without_key", "new_reuse_cases_not_in_table"],
     "warehouse": ["weekly_unadjusted_splits", "duplicate_rows", "nonpositive_close", "nonpositive_adj_close", "absurd_adj_close", "master_listed_with_delist_date"],
 }
 
@@ -302,17 +501,54 @@ def fix_repo(data=DATA):
     return out
 
 
+def wh_root(a):
+    if a.no_warehouse:
+        return None
+    try:
+        from data_warehouse import config
+        return config.root()
+    except Exception:
+        return None
+
+
+def fix_dividends(warehouse, data=DATA):
+    """저장소 주간 가격을 창고 일봉의 수정종가(더 나중에 받아 배당이 더 반영됨)에 맞춘다. 창고가 없으면 아무것도 안 한다."""
+    p = Path(data) / "weekly_prices.csv.gz"
+    if warehouse is None or not p.exists() or not (Path(warehouse) / "us_prices_daily").exists():
+        return {"rows": 0, "symbols": 0}
+    import duckdb
+    ref = duckdb.connect().sql(f"select replace(ticker, '-', '.') symbol, cast(date as varchar) session, adj_close ref_close from read_parquet('{(Path(warehouse) / 'us_prices_daily' / '*.parquet').as_posix()}') where adj_close > 0 and date >= '2016-12-01'").df()
+    w = pd.read_csv(p, dtype={"symbol": str})
+    ref = ref.drop_duplicates(["symbol", "session"])
+    # 야후는 BRK-B 처럼 하이픈, 저장소는 BRK.B 처럼 점을 쓰는 종목: 두 이름 다 맞춰 본다
+    ref2 = ref.assign(symbol=ref["symbol"].str.replace(".", "-", regex=False))
+    w2, n, k = rescale_to_reference(w, pd.concat([ref, ref2]).drop_duplicates(["symbol", "session"]))
+    if n:
+        w2.to_csv(p, index=False, compression="gzip")
+    return {"rows": n, "symbols": k}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="자료 품질 점검·고침")
     ap.add_argument("--fix", action="store_true")
     ap.add_argument("--fix-warehouse", action="store_true")
     ap.add_argument("--save-baseline", action="store_true")
+    ap.add_argument("--build-reuse", action="store_true", help="코드 재사용 표(data/ticker_reuse.csv)를 새로 만들고 이름표를 적용")
+    ap.add_argument("--fix-dividends", action="store_true", help="주간 가격을 창고 일봉 수정종가에 맞춘다 (배당 뒤 어긋남)")
     ap.add_argument("--no-warehouse", action="store_true", help="창고 점검을 건너뜀")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if a.fix:
         print("고친 줄 수:", fix_repo())
+    if a.build_reuse or a.fix:
+        if a.build_reuse:
+            fresh = build_reuse(DATA, wh_root(a))
+            fresh.to_csv(REUSE_FILE, index=False, encoding="utf-8")
+            print("코드 재사용 표:", len(fresh), "줄")
+        print("이름표 적용:", fix_reuse_files())
+    if a.fix_dividends:
+        print("배당 어긋남 고침:", fix_dividends(wh_root(a)))
     wh = None
     if not a.no_warehouse:
         try:

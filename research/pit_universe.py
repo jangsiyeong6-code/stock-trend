@@ -294,6 +294,8 @@ def stage_recover(workers=3):
                 print("  ...", i + 1, flush=True)
     df = pd.DataFrame(rows)
     df["spac_or_fund"] = df["sic"].astype(str).isin(["6770", "6798"])
+    import data_quality
+    df, _ = data_quality.apply_reuse_keys(df, "ticker", "cik")     # 코드 재사용 이름표 (docs/DATA_QUALITY.md)
     df.to_csv(DATA / "pit_recovered_events.csv", index=False, encoding="utf-8")
     print(df.groupby(["still_listed", "reason"]).size().to_string())
     return df
@@ -435,6 +437,8 @@ def write_outputs(P):
         for a, b in spans(De[r.cik]):
             rows.append(("D", r.ticker if isinstance(r.ticker, str) else "", int(r.cik), a.date(), b.date(), f"{r.reason}|{r.src}"))
     sp = pd.DataFrame(rows, columns=["kind", "symbol", "cik", "start_week", "end_week", "method_or_reason"])
+    import data_quality
+    sp, _ = data_quality.apply_reuse_keys(sp, "symbol", "cik")     # 코드를 이어 쓴 다른 회사와 섞이지 않게 '코드@cik' 이름표 (docs/DATA_QUALITY.md)
     sp.to_csv(DATA / "pit_universe_spans.csv.gz", index=False, compression="gzip")
     xc = P["X_close"]
     first = P["X_elig"].apply(lambda s: s.idxmax())
