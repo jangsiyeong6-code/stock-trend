@@ -1,0 +1,24 @@
+{
+ "locked_on": "2026-12-27",
+ "note": "Written and committed BEFORE any volatility-targeting backtest was run. vol_targeting.py refuses to run if these values differ. Honest caveat: the author knows the broad shape of 1926-2026 market history, so this is a procedural lock, not a blind one. No parameter is tuned on results: the grid is fixed here, the primary is fixed here, and the only data-dependent choice (walk-forward target) uses data before each January 1.",
+ "rule": "weekly decision at Friday close using only data up to that close; exposure w = min(cap, target / (blend * sqrt(52))) is held over the NEXT week. blend = volatility blend of docs/PRICE_RANGES.md (sqrt(0.5*recent13^2 + 0.5*long52^2) of weekly log returns, min 40 weeks).",
+ "targets_annual_vol": [0.08, 0.10, 0.12, 0.15],
+ "caps": {"no_borrowing": 1.0, "leveraged_variant": 1.5},
+ "primary": {"target": 0.12, "cap_no_borrowing": 1.0, "cap_leveraged": 1.5},
+ "benchmarks": ["buy_and_hold", "ma40w (weekly close above 40-week simple average -> 100 percent, else cash)"],
+ "cash": "3-month T-bill: FRED DTB3 from 1954, Fama-French RF (T-bill) before 1954",
+ "borrow_spread_per_year_over_tbill": 0.01,
+ "headline_cost_bps_per_side": {"index_series": 10, "equal_weight_series": 25},
+ "cost_sensitivity_bps": [0, 5, 10, 25, 50],
+ "series": ["SP500_PRICE (^GSPC)", "USMKT_TR (Fama-French market, total return, 1926)", "SPY_TR (1993)", "NASDAQ (^IXIC, price)", "EW25_CRSP (average of 25 equal-weighted size/book portfolios incl. delistings, 1926)", "EW_PIT (equal-weight point-in-time universe incl. delisted, 2017-)"],
+ "bootstrap": {"mean_block_weeks": 26, "draws": 2000, "seed": 20261227},
+ "multiple_comparison": "Holm across series x primary variants (2) x metrics (3: Sharpe difference, mean return difference, max drawdown difference) = 36 tests; secondary family of all 8 grid variants + ma40w = 162 tests also reported",
+ "walk_forward": {"choose": "target (cap 1.0) with the best net Sharpe before each January 1", "min_years_history": {"long_series": 10, "EW_PIT": 3}},
+ "placebo": {"draws": 1000, "block_weeks": 13, "what": "shuffle blocks of the primary exposure path in time, keep its distribution; timing information is destroyed"},
+ "success_criteria": {
+  "beats_on_return": "net CAGR above buy-and-hold AND Holm p < 0.05 on mean return difference AND higher CAGR in at least 70 percent of decades with 5 or more years",
+  "beats_on_drawdown": "max drawdown at least 20 percent shallower (relative) AND Holm p < 0.05 AND shallower loss in at least 3 of 4 crash windows (2000-02, 2008, 2020, 2022; or every available window for shorter series)",
+  "beats_risk_adjusted": "Sharpe higher by at least 0.05 AND Holm p < 0.05 AND higher Sharpe in at least 60 percent of decades with 5 or more years AND higher walk-forward out-of-sample Sharpe than buy-and-hold on the same dates AND still higher with one extra week of execution delay"
+ },
+ "crash_windows": {"2000-02": ["2000-01-01", "2002-12-31"], "2008": ["2008-01-01", "2008-12-31"], "2020": ["2020-01-01", "2020-12-31"], "2022": ["2022-01-01", "2022-12-31"]}
+}
