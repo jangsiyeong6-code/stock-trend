@@ -413,6 +413,7 @@ def save(daily, out):
     old = old[~old["cik"].isin(set(w["cik"]))]
     import data_quality
     merged, _ = data_quality.clean_bad_ticks(pd.concat([old, w], ignore_index=True), order="week")   # 한 주짜리 잘못된 가격 고침
+    merged, _ = data_quality.apply_reuse_keys(merged, "symbol", "cik")
     merged.sort_values(["cik", "week"]).to_csv(f, index=False)
     from data_warehouse.collectors.us_delisted import COLS
     from data_warehouse.config import dataset_dir

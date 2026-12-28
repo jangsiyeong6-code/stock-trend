@@ -308,6 +308,9 @@ def stage_build():
     e["still_listed"] = e["current_tickers"].notna() & e["current_exchanges"].notna() & (e["current_tickers"].astype(str) != "") & (e["current_exchanges"].astype(str) != "")
     e["in_universe"] = e["float_max_3y"] >= FLOAT_MIN               # 폐지 전 3년 안에 한 번이라도 3억 이상 (실제로 어느 주가 대상인지는 재는 쪽에서 주마다 가린다)
     e["spac_or_fund"] = e["sic"].isin(["6770", "6798"]) | e["name"].str.contains(SKIP_NAME.pattern, case=False, regex=True, na=False)
+    sys.path.insert(0, str(ROOT))
+    import data_quality
+    e, _ = data_quality.apply_reuse_keys(e, "ticker", "cik")           # 같은 코드를 이어 쓴 다른 회사와 섞이지 않게 '코드@cik' 이름표 (docs/DATA_QUALITY.md)
     e.to_csv(DATA / "delisted_events.csv", index=False, encoding="utf-8")
     return e
 

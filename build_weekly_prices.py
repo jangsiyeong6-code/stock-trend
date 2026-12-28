@@ -5,7 +5,7 @@ Run:  python build_weekly_prices.py            (fetch tickers missing from data/
       python build_weekly_prices.py --extend   (weekly job: also append the newly completed weeks of tickers already stored)
 One row per ticker and completed Sunday-start week: session (last trading day of that week), open (first session's
 open), close (last session's close), volume (sum). Prices are split/dividend adjusted as of download day, so a later
-split makes old rows stale -> refresh periodically. Failed tickers go to data/weekly_prices_failed.csv.
+split or dividend changes the basis; --extend re-downloads the last stored week and rescales the stored history when it moved. Failed tickers go to data/weekly_prices_failed.csv.
 The similar-cases code (equity_history) uses these bars for peers instead of downloading daily history live.
 """
 
@@ -64,8 +64,10 @@ def download(symbols, start):
 
 def extend(old, symbols, today):
     """Weekly bars after each stored ticker's last session, for tickers already in `old`. Returns (new_rows, failed_symbols).
-    Prices are adjusted as of the download day, so the stored history is left as is (a split shows up only on --refresh)."""
+    Prices are adjusted as of the download day: the last stored week is re-downloaded and, if its close changed (a dividend or split since), the whole stored history of that ticker is rescaled by the ratio."""
     last = old.groupby("symbol")["session"].max()
+    last_close = old.sort_values("session").groupby("symbol")["close"].last()
+    factors = {}
     symbols = [s for s in symbols if s in last.index]
     frames, failed = [], []
     for i in range(0, len(symbols), BATCH):
@@ -80,9 +82,13 @@ def extend(old, symbols, today):
             except Exception:
                 failed.append(symbol)
                 continue
+            same = weekly[weekly["session"] == last[symbol]]
+            if len(same) == 1 and last_close[symbol] > 0 and same["close"].iloc[0] > 0:
+                factors[symbol] = float(same["close"].iloc[0] / last_close[symbol])      # 그 사이 배당·분할로 기준이 바뀐 비율
             frames.append(weekly[weekly["session"] > last[symbol]])
         print(f"extend {min(i + BATCH, len(symbols))}/{len(symbols)}", flush=True)
     new = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=COLUMNS)
+    extend.factors = factors
     return new, failed
 
 
@@ -133,6 +139,8 @@ def main(argv=None):
     out = pd.concat(frames, ignore_index=True)
     if args.extend and not args.refresh:
         new, ext_failed = extend(out, symbols, today)
+        out, rescaled = data_quality.rescale_for_overlap(out, extend.factors)    # 새로 받은 가격 기준에 맞춰 옛 줄 전체를 곱함
+        print(f"extend: {rescaled} tickers rescaled for dividends/splits since the last run")
         print(f"extend: {len(new)} new weekly rows, {len(ext_failed)} tickers without data")
         out = tidy_output(pd.concat([out, new], ignore_index=True))
         out.to_csv(OUT, index=False, compression="gzip")
