@@ -546,10 +546,37 @@ def unpriced_events(W):
     return g.reset_index(drop=True)
 
 
-def synthetic_events(W, thr, rule=None, last_week=LAST_WEEK):
+def bad_by_reason(g):
+    """사건 묶음 -> 1년·3년 안 나쁜 폐지 비율을 사유별로(파산 / 요건 미달·자진 / 기타). 결과를 아는 사건만 분모. 반환 {h: {사유: 비율, '사건': n}}."""
+    out = {}
+    for h in ("1y", "3y"):
+        s = g[g[f"ret_{h}"].notna()]
+        o = {"사건": int(len(s))}
+        for r in BAD:
+            o[r] = float(((s[f"bad_{h}"] == 1) & (s["delist_reason"] == r)).mean()) if len(s) else None
+        out[h] = o
+    return out
+
+
+def load_final_values():
+    """data/delisted_final_values.csv(research/bankrupt_prices.py) -> {cik: 마지막 값 비율(-1.0 = 주식 소각·0원)}. 확신도 높음·보통인 것만."""
+    f = DATA / "delisted_final_values.csv"
+    if not f.exists():
+        return {}
+    d = pd.read_csv(f)
+    d = d[d["final_value_pct"].notna() & d["confidence"].isin(["높음", "보통"])]
+    return {int(c): float(v) for c, v in zip(d["cik"], d["final_value_pct"])}
+
+
+def final_rule(reason, cik, rule, finals):
+    """폐지 때 마지막 값 비율: 서류로 확인된 값(주식 소각 -1.0)이 있으면 그것, 없으면 사유별 규칙."""
+    return finals.get(int(cik), rule.get(reason, rule["기타(사유 불명)"])) if finals is not None else rule.get(reason, rule["기타(사유 불명)"])
+
+
+def synthetic_events(W, thr, rule=None, last_week=LAST_WEEK, finals=None):
     """가격 없는 '나쁜 폐지'(파산·요건 미달·기타) 회사마다 이 기준의 하락 사건이 폐지 26주 전에 한 번 있었다고 두고 만든 사건 행.
     (가정: 3억 달러 이상 회사가 망하기 전에는 보통 고점에서 70% 넘게 빠져 있다. 사실이 아닐 수 있으니 '가격 있는 사건만'과 나란히 보여 준다.)
-    결과: 고점·절반 회복 없음, 폐지 규칙 수익(파산 -70% ...), 폐지는 1년·3년 안에 일어난 것으로. 폐지가 자료 끝 3년 안이면 3년 결과는 모른다."""
+    결과: 고점·절반 회복 없음, 폐지 규칙 수익(파산 -70% ...; 서류로 주식 소각이 확인된 회사는 -100%), 폐지는 1년·3년 안에 일어난 것으로. 폐지가 자료 끝 3년 안이면 3년 결과는 모른다."""
     rule = rule or dmz.TERMINAL
     u = unpriced_events(W)
     u = u[u["reason"].isin(BAD)]
@@ -558,11 +585,61 @@ def synthetic_events(W, thr, rule=None, last_week=LAST_WEEK):
         wk = min(max(r.delist_week - pd.Timedelta(weeks=SYNTH_LEAD_WEEKS), r.start), r.end)
         if wk < EVENTS_FROM:
             continue
+        fv = final_rule(r.reason, r.cik, rule, finals)
         row = {"col": f"U{r.cik}", "i": -1, "week": wk, "p0": np.nan, "hi": np.nan, "dd": -thr, "thr": thr, "kind": "U", "year": wk.year, "month": str(wk.to_period("M")), "delist_reason": r.reason}
         for h, tag in ((H1, "1y"), (H3, "3y")):
             known = wk + pd.Timedelta(weeks=h) <= last_week
-            row.update({f"rec_high_{tag}": 0.0 if known else np.nan, f"rec_half_{tag}": 0.0 if known else np.nan, f"ret_{tag}": rule[r.reason] if known else np.nan,
-                        f"min_ret_{tag}": rule[r.reason] if known else np.nan, f"bad_{tag}": 1.0 if known else np.nan, f"buyout_{tag}": 0.0 if known else np.nan})
+            row.update({f"rec_high_{tag}": 0.0 if known else np.nan, f"rec_half_{tag}": 0.0 if known else np.nan, f"ret_{tag}": fv if known else np.nan,
+                        f"min_ret_{tag}": fv if known else np.nan, f"bad_{tag}": 1.0 if known else np.nan, f"buyout_{tag}": 0.0 if known else np.nan})
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def confirmed_events(W, thr, rule=None, last_week=LAST_WEEK, finals=None):
+    """가격(일봉)은 없지만 SEC 내부자 거래(Form 4) 가격 점이 있는 나쁜 폐지 회사의 '확인된' 하락 사건.
+    사건 = 점이 있는 날 기준으로 직전 52주(그 점 포함) 점들의 최고가보다 thr 넘게 낮은 첫 점(2017년 말 이후, 목록에 든 주). 점이 드문드문하니 고점을 놓칠 수 있어 사건 수는 모자라게 잡힌다.
+    결과: 폐지가 h주 안이면 마지막 점 가격 x (1 + 마지막 값 비율) / 사건 가격 - 1, 폐지가 더 뒤면 '1년 안 나쁜 폐지 아님'(0)이고 수익률은 모른다(점이 드물어서).
+    고점 회복은 그 뒤 점 중 고점 이상이 있으면 1, 폐지가 h주 안인데 없으면 0, 그 밖은 모른다."""
+    rule = rule or dmz.TERMINAL
+    u = unpriced_events(W)
+    u = u[u["reason"].isin(BAD)]
+    f4 = pd.read_csv(DATA / "delisted_form4_px_full.csv.gz", parse_dates=["date"])
+    f4 = f4[(f4["price"] > 0) & f4["code"].isin(["P", "S", "F"])]     # 시장가: 공개시장 매수·매도, 세금 대납(F). 옵션 행사가(M)·보상(A) 등은 시장 가격이 아니라 뺀다
+    rows = []
+    for r in u.itertuples():
+        g = f4[(f4["cik"] == r.cik)].sort_values("date")
+        g = g[g["date"] <= r.delist_week + pd.Timedelta(days=6)]
+        if len(g) < 2:
+            continue
+        dts, px = g["date"].to_numpy("datetime64[D]"), g["price"].to_numpy(float)
+        ev_i = None
+        for i in range(1, len(px)):
+            lo = dts[i] - np.timedelta64(364, "D")
+            hi = px[(dts >= lo) & (dts <= dts[i])].max()
+            wk = pd.Timestamp(dts[i]).to_period("W-SAT").start_time
+            if px[i] / hi - 1 <= -thr and wk >= EVENTS_FROM and r.start <= wk <= r.end:
+                ev_i, ev_hi = i, hi
+                break
+        if ev_i is None:
+            continue
+        p0, wk = px[ev_i], pd.Timestamp(dts[ev_i]).to_period("W-SAT").start_time
+        fv = final_rule(r.reason, r.cik, rule, finals)
+        p_final = px[-1] * (1 + fv)
+        row = {"col": f"U{r.cik}", "i": -1, "week": wk, "p0": p0, "hi": ev_hi, "dd": p0 / ev_hi - 1, "thr": thr, "kind": "U", "year": wk.year, "month": str(wk.to_period("M")), "delist_reason": r.reason}
+        for h, tag in ((H1, "1y"), (H3, "3y")):
+            known = wk + pd.Timedelta(weeks=h) <= last_week
+            if not known:
+                row.update({f"{k}_{tag}": np.nan for k in ("rec_high", "rec_half", "ret", "min_ret", "bad", "buyout")})
+                continue
+            end = wk + pd.Timedelta(weeks=h)
+            inside = r.delist_week <= end
+            later = px[(dts > np.datetime64(wk.date())) & (dts <= np.datetime64(end.date()))]
+            top = later.max() if len(later) else np.nan
+            rec_h = 1.0 if (len(later) and top >= ev_hi) else (0.0 if inside else np.nan)
+            rec_f = 1.0 if (len(later) and top >= p0 + 0.5 * (ev_hi - p0)) else (0.0 if inside else np.nan)
+            row.update({f"rec_high_{tag}": rec_h, f"rec_half_{tag}": rec_f, f"bad_{tag}": 1.0 if inside else 0.0, f"buyout_{tag}": 0.0,
+                        f"ret_{tag}": p_final / p0 - 1 if inside else np.nan,
+                        f"min_ret_{tag}": min(p_final, later.min() if len(later) else p_final) / p0 - 1 if inside else np.nan})
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -766,12 +843,18 @@ def main():
     res = {"설명": "52주 고점에서 30·50·70% 넘게 빠진 뒤 (research/drop_recovery.py)", "기준(사전)": CRITERIA,
            "세계": {"열": int(W.close.shape[1]), "종류별": {k: int(sum(v == k for v in W.kind.values())) for k in "SXD"}, "폐지 가격 있음(들어옴)": W.n_priced, "폐지 가격 없음(빠짐)": W.n_unpriced}}
     res["표"] = {}
+    finals = load_final_values()
+    res["마지막 값을 서류로 확인한 회사(주식 소각 등, 확신도 높음·보통)"] = len(finals)
     for thr in THRESHOLDS:
         e = ev[ev["thr"] == thr]
         t = group_tables(e)
-        syn = synthetic_events(W, thr)
+        syn = synthetic_events(W, thr, finals=finals)
+        conf = confirmed_events(W, thr, finals=finals)
+        ec = pd.concat([e, conf], ignore_index=True)
         eb = pd.concat([e, syn], ignore_index=True)
         t["가격 없는 실패 종목을 사건으로 더한 경우"] = {"더한 사건": int(len(syn)), "전체": summarize(eb), "연도별": {str(k): summarize(g) for k, g in eb.groupby("year") if len(g) >= 15}}
+        t["내부자 거래 가격으로 확인된 사건만 더한 경우"] = {"더한 사건": int(len(conf)), "더한 회사": int(conf["col"].nunique()) if len(conf) else 0, "전체": summarize(ec)}
+        t["나쁜 폐지 사유별 비율"] = {"가격 있는 사건만": bad_by_reason(e), "내부자 거래 가격으로 확인된 사건 더함": bad_by_reason(ec), "가격 없는 실패 종목 모두 더함(가정)": bad_by_reason(eb)}
         first = e.sort_values("week").drop_duplicates("col")
         t["민감도: 종목마다 첫 사건만"] = summarize(first)
         res["표"][f"{thr:.0%}"] = t
@@ -783,4 +866,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import drop_recovery as _self      # 직접 실행해도 World 가 drop_recovery.World 로 저장되게(캐시 pickle 용)
+    _self.main()

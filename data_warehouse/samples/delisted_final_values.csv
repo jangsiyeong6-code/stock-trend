@@ -1,0 +1,21 @@
+﻿cik,ticker,name,reason,delist_date,final_value_pct,final_kind,confidence,final_source,bankruptcy_filed,form15,last_price,last_price_date,high_52w_before,fall_from_high,n_price_points,price_source,otc_symbol,otc_last_price,otc_last_date,note
+3116,AKRX,AKORN INC,파산,2020-06-19,,none,없음,,2020-05-21,True,0.25,2020-05-09,4.1,-0.9390243902439024,18,SEC Form 4 가격,,,,
+4447,HES,HESS CORP,기타(사유 불명),2019-02-10,,none,없음,,,True,54.14,2019-02-07,67.96,-0.20335491465567967,19,SEC Form 4 가격,,,,
+7332,SWN,SOUTHWESTERN ENERGY CO,기타(사유 불명),2018-01-26,,none,없음,,,True,6.21,2017-12-04,12.615,-0.5077288941736029,18,SEC Form 4 가격,,,,
+14195,BGG,BRIGGS & STRATTON CORP,파산,2020-08-14,-1.0,zero,높음,https://www.sec.gov/Archives/edgar/data/14195/000114036121000357/brhc10018697_8k.htm,2020-07-20,True,6.31,2019-09-12,14.92,-0.5770777479892761,14,SEC Form 4 가격,,,,"주식 소각·보상 없음: .01 per share (the ""existing common stock""), of the company were canceled for no consideration, and (ii) one new share of common stock of the company was issued to alan halperin, solely in his capacity as the plan admini"
+18349,,SYNOVUS FINANCIAL CORP,기타(사유 불명),2018-08-11,,none,없음,,,True,49.61,2018-08-10,50.93,-0.02591792656587477,15,SEC Form 4 가격,,,,
+20520,FTR,"Frontier Communications Parent, Inc.",기타(사유 불명),2018-07-09,,none,없음,,2020-04-15,True,8.6,2018-02-23,9.08,-0.052863436123348095,14,SEC Form 4 가격,,,,
+28412,CMA,COMERICA INC,기타(사유 불명),2018-11-23,,none,없음,,,True,96.29,2018-04-27,99.452,-0.03179423239351642,51,SEC Form 4 가격,,,,
+45876,HSC,ENVIRI LLC,기타(사유 불명),2017-12-15,,none,없음,,,True,17.35,2017-11-25,18.7,-0.0721925133689838,12,SEC Form 4 가격,,,,
+57725,LCI,LANNETT CO INC,상장 요건 미달·자진,2023-04-21,-1.0,zero,보통,https://www.sec.gov/Archives/edgar/data/57725/000110465923070880/tm2318549d1_8k.htm,2023-05-03,True,,,,,0,없음,,,,주식 소각·보상 없음: ilution) of the new common stock on same terms as proposed for others under the plan; and · holders of existing equity interests and warrants will receive no distribution. the debtors' emergence from bankruptcy is subjec
+73088,NWE,NORTHWESTERN CORP,상장 요건 미달·자진,2023-10-09,,none,없음,,2004-10-26,True,58.65,2023-05-16,58.65,0.0,11,SEC Form 4 가격,,,,
+73887,BRS,Bristow Group Inc,파산,2019-06-08,,none,없음,,2019-05-13,True,6.8235,2018-11-19,14.8382,-0.5401396395789246,9,SEC Form 4 가격,,,,
+91928,SJI,SOUTH JERSEY INDUSTRIES INC,기타(사유 불명),2021-04-25,,none,없음,,,True,25.11,2021-03-01,27.13,-0.07445632141540726,10,SEC Form 4 가격,,,,
+95552,SUP,SUPERIOR INDUSTRIES INTERNATIONAL INC,상장 요건 미달·자진,2025-06-20,,none,없음,,,True,,,,,0,없음,,,,
+278130,PIR,PIER 1 IMPORTS INC/DE,기타(사유 불명),2017-07-20,,none,없음,,2020-02-18,True,7.01,2017-04-25,7.01,0.0,6,SEC Form 4 가격,,,,
+314808,VAL,Valaris Ltd,파산,2020-09-14,,partial,낮음,https://www.sec.gov/Archives/edgar/data/314808/000110465921058903/tm2114630d1_8k.htm,2020-08-19,True,0.74,2020-08-28,5.11,-0.8551859099804305,28,SEC Form 4 가격,,,,"일부 보상 문구(최종 값 모름): .40 per share (the ""existing equity interests""), outstanding prior to the effective date received their pro rata share of the warrants to acquire new common shares in accordance with entitlements under the plan. debt sec"
+316253,ENZ,ENZO BIOCHEM INC,상장 요건 미달·자진,2025-04-22,,none,없음,,,True,,,,,0,없음,,,,
+320575,PES,PIONEER ENERGY SERVICES LLC,상장 요건 미달·자진,2019-09-08,,none,없음,,2020-03-02,True,1.39,2019-01-28,3.6,-0.6138888888888889,14,SEC Form 4 가격,,,,
+352998,TLGT,"Teligent, Inc.",파산,2021-10-22,,none,없음,,2021-10-15,False,,,,,0,없음,,,,
+708819,MDR,MCDERMOTT INTERNATIONAL INC,파산,2020-02-16,-1.0,zero,보통,https://www.sec.gov/Archives/edgar/data/708819/000119312520077117/d865218d8k.htm,2020-01-22,True,2.21,2019-10-16,9.9783,-0.7785193870699418,18,SEC Form 4 가격,,,,"주식 소각·보상 없음: ull in cash; • each existing equity interest in any of the debtors other than the company shall be reinstated or cancelled, released and extinguished without any distribution at the debtors' election and with the consent"
+719739,SIVB,SVB FINANCIAL GROUP,기타(사유 불명),2018-01-01,,none,없음,,2023-03-10,True,210.0189,2017-11-15,210.0189,0.0,46,SEC Form 4 가격,,,,

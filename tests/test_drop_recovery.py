@@ -104,3 +104,16 @@ def test_cluster_boot_interval_contains_mean():
     cl = np.r_[np.repeat(np.arange(10), 5), np.repeat(np.arange(10, 20), 5)]
     lo, hi = dr.cluster_boot_mean(x, cl, B=300)
     assert lo < 0.5 < hi
+
+
+def test_bad_by_reason_splits_by_cause_and_ignores_unknown_outcomes():
+    g = pd.DataFrame({"ret_1y": [0.1, -1.0, -0.3, np.nan], "bad_1y": [0.0, 1.0, 1.0, np.nan],
+                      "ret_3y": [0.2, -1.0, -0.3, np.nan], "bad_3y": [0.0, 1.0, 1.0, np.nan],
+                      "delist_reason": [None, "파산", "기타(사유 불명)", "파산"]})
+    r = dr.bad_by_reason(g)
+    assert r["1y"]["사건"] == 3 and abs(r["1y"]["파산"] - 1 / 3) < 1e-9 and abs(r["1y"]["기타(사유 불명)"] - 1 / 3) < 1e-9 and r["1y"]["상장 요건 미달·자진"] == 0
+
+
+def test_final_rule_uses_document_value_over_rule():
+    rule = {"파산": -0.7, "기타(사유 불명)": -0.3}
+    assert dr.final_rule("파산", 1, rule, {1: -1.0}) == -1.0 and dr.final_rule("파산", 2, rule, {1: -1.0}) == -0.7
