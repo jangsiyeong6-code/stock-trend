@@ -232,5 +232,7 @@ class NewDataStepsTest(unittest.TestCase):
 
     def test_steps_registered_in_order_and_isolated(self):
         names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
-        self.assertEqual(names[-3:], ["wikipedia", "macro", "warehouse"])
+        self.assertEqual(names[-4:], ["wikipedia", "macro", "warehouse", "ledger_check"])
+        self.assertEqual(names.index("ledger"), names.index("failure_risk") + 1)
+        self.assertLess(names.index("price_ranges"), names.index("ledger"))
         self.assertIn("paper", names)
