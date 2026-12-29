@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 01:04",
+ "generated": "2026-12-30 00:45",
  "warehouse_dir": "(STOCK_DATA_DIR 또는 C:\\stock-data)",
  "datasets": {
   "us_master": {
@@ -18,7 +18,7 @@
    "note": "",
    "status": "ok",
    "rows": 17641,
-   "size_bytes": 537527,
+   "size_bytes": 536131,
    "files": 1,
    "columns": [
     {
@@ -80,7 +80,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "us_ticker_history": {
    "name": "us_ticker_history",
@@ -99,7 +99,7 @@
    "note": "",
    "status": "ok",
    "rows": 11966,
-   "size_bytes": 114314,
+   "size_bytes": 115618,
    "files": 1,
    "columns": [
     {
@@ -129,7 +129,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "us_prices_daily": {
    "name": "us_prices_daily",
@@ -147,8 +147,8 @@
    "gaps": "야후 파이낸스에 없는 종목(상장폐지 대부분, 워런트·유닛 등)은 시세가 없다. 못 받은 종목은 us_no_data_tickers 표에 있다. 야후가 가끔 빈 날짜·분할 오류를 낸다.",
    "note": "",
    "status": "ok",
-   "rows": 42704547,
-   "size_bytes": 735084706,
+   "rows": 42571132,
+   "size_bytes": 733014326,
    "files": 382,
    "columns": [
     {
@@ -194,7 +194,7 @@
    ],
    "start": "1962-01-02",
    "end": "2026-12-24",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "etf_index_daily": {
    "name": "etf_index_daily",
@@ -399,7 +399,7 @@
    "note": "",
    "status": "ok",
    "rows": 348453,
-   "size_bytes": 7283028,
+   "size_bytes": 7283020,
    "files": 18,
    "columns": [
     {
@@ -880,6 +880,325 @@
    "end": "2026-12-23",
    "last_update": "2026-12-25"
   },
+  "financials": {
+   "name": "financials",
+   "group": "재무(SEC)",
+   "ko": "종목별 분기·연간 재무표(시점 정확): 매출·매출총이익·영업이익·순이익·EPS·주식 수, 자산·부채·자본·현금·재고·매출채권·빚, 영업현금흐름·설비투자·잉여현금흐름·배당·자사주 매입, 마진·성장률·부채비율·유동비율·ROE·PER·PSR. 정정공시는 별도 버전.",
+   "en": "Per-company quarterly and annual statements, point-in-time (one row per period and filing date): income, balance sheet, cash flow, ratios (margins, yoy growth, debt/equity, current ratio, ROE, P/E and P/S at the filing-date price). Amendments are separate versions.",
+   "source": "sec_facts(SEC companyfacts) + 주간 SEC companyfacts API, 가격은 us_prices_daily",
+   "freq": "공시 때마다(주간 갱신)",
+   "date_col": "filed",
+   "key": [
+    "cik",
+    "ptype",
+    "period_end",
+    "filed"
+   ],
+   "pit": "filed(공시일) 이후에만 알 수 있던 값. 같은 기간의 값이 정정·재작성되면 새 공시일 줄로 따로 남고, 각 줄은 그 날까지 알려진 모든 항목을 담는다(백테스트에는 filed <= 기준일 인 줄 중 가장 최근 것).",
+   "gaps": "XBRL 을 낸 회사만(2009년 이후). 4분기와 일부 분기 현금흐름은 연간·누적값의 차이(derived=True). 외국 회사(20-F·40-F, ifrs-full)는 연간 위주이고 통화가 달러가 아닐 수 있다(PER·PSR 은 달러만). 애널리스트 예상치·어닝 서프라이즈는 유료라 없다. 항목 대응표는 financials.py 의 FIELDS 와 docs/FINANCIALS.md.",
+   "note": "",
+   "status": "ok",
+   "rows": 689224,
+   "size_bytes": 84657790,
+   "files": 18,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "INTEGER"
+    },
+    {
+     "name": "ptype",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "period_end",
+     "type": "DATE"
+    },
+    {
+     "name": "filed",
+     "type": "DATE"
+    },
+    {
+     "name": "revenue",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cost_of_revenue",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "gross_profit",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "operating_income",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "net_income",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "eps_basic",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "eps_diluted",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "shares_basic",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "shares_diluted",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "total_assets",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "total_liabilities",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "equity",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cash",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "inventory",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "receivables",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "current_assets",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "current_liabilities",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "cfo",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "capex",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "dividends_paid",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "buybacks",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "form",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "accn",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "taxonomy",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "derived",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "fy",
+     "type": "INTEGER"
+    },
+    {
+     "name": "fp",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "currency",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "debt",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "fcf",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "price",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ttm_revenue",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ttm_net_income",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ttm_eps",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "rev_yoy",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ni_yoy",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "eps_yoy",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "gross_margin",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "op_margin",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "net_margin",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "fcf_margin",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "debt_to_equity",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "liab_to_equity",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "current_ratio",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "roe",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "pe",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "ps",
+     "type": "DOUBLE"
+    }
+   ],
+   "start": "2009-04-15",
+   "end": "2026-12-28",
+   "last_update": "2026-12-30"
+  },
+  "financials_facts": {
+   "name": "financials_facts",
+   "group": "재무(SEC)",
+   "ko": "financials 의 바탕이 되는 표준 항목별 사실(긴 표): 회사·항목·기간 종류·기간·값·공시일·서식·원래 태그·단위. 값이 달라진 버전만 남김.",
+   "en": "Long table of the standardized facts behind `financials` (company, field, period, value, filed, form, original XBRL tag, unit); only versions where the value changed.",
+   "source": "sec_facts(SEC companyfacts)",
+   "freq": "공시 때마다(주간 갱신)",
+   "date_col": "filed",
+   "key": [
+    "cik",
+    "field",
+    "period_start",
+    "period_end",
+    "filed"
+   ],
+   "pit": "filed(공시일) 이후에만 알 수 있던 값. 정정공시는 값이 같아도 남긴다.",
+   "gaps": "항목 대응표(financials.py FIELDS)에 없는 태그는 없다.",
+   "note": "",
+   "status": "ok",
+   "rows": 7433619,
+   "size_bytes": 51733715,
+   "files": 18,
+   "columns": [
+    {
+     "name": "cik",
+     "type": "INTEGER"
+    },
+    {
+     "name": "field",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "kind",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "ptype",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "period_start",
+     "type": "DATE"
+    },
+    {
+     "name": "period_end",
+     "type": "DATE"
+    },
+    {
+     "name": "value",
+     "type": "DOUBLE"
+    },
+    {
+     "name": "filed",
+     "type": "DATE"
+    },
+    {
+     "name": "accn",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "form",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "taxonomy",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "tag",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "unit",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "fy",
+     "type": "INTEGER"
+    },
+    {
+     "name": "fp",
+     "type": "VARCHAR"
+    }
+   ],
+   "start": "2009-04-15",
+   "end": "2026-12-28",
+   "last_update": "2026-12-30"
+  },
   "us_shares_outstanding": {
    "name": "us_shares_outstanding",
    "group": "미국 종목",
@@ -924,7 +1243,7 @@
    ],
    "start": "2009-04-15",
    "end": "2026-12-23",
-   "last_update": "2026-12-29"
+   "last_update": "2026-12-30"
   },
   "us_no_data_tickers": {
    "name": "us_no_data_tickers",
@@ -954,7 +1273,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-29"
+   "last_update": "2026-12-30"
   },
   "finra_short_volume_daily": {
    "name": "finra_short_volume_daily",
@@ -1332,7 +1651,7 @@
    ],
    "start": "2022-01-30",
    "end": "2026-12-06",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "news_returns": {
    "name": "news_returns",
@@ -1406,7 +1725,7 @@
    ],
    "start": "2022-01-30",
    "end": "2026-11-29",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "google_trends_weekly": {
    "name": "google_trends_weekly",
@@ -1444,7 +1763,7 @@
    ],
    "start": "2021-11-21",
    "end": "2026-12-13",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "trend_spike_weeks": {
    "name": "trend_spike_weeks",
@@ -1486,7 +1805,7 @@
    ],
    "start": "2022-02-06",
    "end": "2026-12-06",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "wikipedia_pageviews_weekly": {
    "name": "wikipedia_pageviews_weekly",
@@ -1520,7 +1839,7 @@
    ],
    "start": "2015-07-05",
    "end": "2026-12-13",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "short_interest": {
    "name": "short_interest",
@@ -1582,7 +1901,7 @@
    ],
    "start": "2017-12-29",
    "end": "2026-11-30",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "short_volume_weekly": {
    "name": "short_volume_weekly",
@@ -1624,7 +1943,7 @@
    ],
    "start": "2018-07-29",
    "end": "2026-12-20",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "insider_weekly": {
    "name": "insider_weekly",
@@ -1682,7 +2001,7 @@
    ],
    "start": "2006-01-01",
    "end": "2026-04-19",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "inst13f_quarterly": {
    "name": "inst13f_quarterly",
@@ -1732,7 +2051,7 @@
    ],
    "start": "2013-06-30",
    "end": "2026-09-30",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "filings_events_weekly": {
    "name": "filings_events_weekly",
@@ -1806,7 +2125,7 @@
    ],
    "start": "2016-01-03",
    "end": "2026-12-20",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "fundamentals_quarterly": {
    "name": "fundamentals_quarterly",
@@ -1904,7 +2223,7 @@
    ],
    "start": "2012-01-01",
    "end": "2026-12-03",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "shares_outstanding_repo": {
    "name": "shares_outstanding_repo",
@@ -1920,7 +2239,7 @@
    "note": "",
    "status": "ok",
    "rows": 116975,
-   "size_bytes": 1036085,
+   "size_bytes": 1036740,
    "files": 1,
    "columns": [
     {
@@ -1958,7 +2277,7 @@
    ],
    "start": "2009-03-27",
    "end": "2026-12-18",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "market_positioning_weekly": {
    "name": "market_positioning_weekly",
@@ -2024,7 +2343,7 @@
    ],
    "start": "2010-01-03",
    "end": "2026-12-20",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "macro_weekly": {
    "name": "macro_weekly",
@@ -2098,7 +2417,7 @@
    ],
    "start": "1999-01-03",
    "end": "2026-12-13",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "weekly_prices": {
    "name": "weekly_prices",
@@ -2114,7 +2433,7 @@
    "note": "",
    "status": "ok",
    "rows": 1389472,
-   "size_bytes": 16032700,
+   "size_bytes": 16039497,
    "files": 1,
    "columns": [
     {
@@ -2140,7 +2459,7 @@
    ],
    "start": "2016-12-09",
    "end": "2026-12-18",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_weekly_prices": {
    "name": "delisted_weekly_prices",
@@ -2194,7 +2513,7 @@
    "note": "",
    "status": "ok",
    "rows": 188,
-   "size_bytes": 27773,
+   "size_bytes": 27858,
    "files": 1,
    "columns": [
     {
@@ -2300,7 +2619,7 @@
    "note": "",
    "status": "ok",
    "rows": 2130,
-   "size_bytes": 129043,
+   "size_bytes": 129876,
    "files": 1,
    "columns": [
     {
@@ -2394,7 +2713,7 @@
    ],
    "start": "2017-01-13",
    "end": "2026-12-28",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_insider_weekly": {
    "name": "delisted_insider_weekly",
@@ -2410,7 +2729,7 @@
    "note": "",
    "status": "ok",
    "rows": 28928,
-   "size_bytes": 372485,
+   "size_bytes": 373062,
    "files": 1,
    "columns": [
     {
@@ -2468,7 +2787,7 @@
    ],
    "start": "2016-01-03",
    "end": "2026-04-12",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_short_interest": {
    "name": "delisted_short_interest",
@@ -2484,7 +2803,7 @@
    "note": "",
    "status": "ok",
    "rows": 54462,
-   "size_bytes": 1423579,
+   "size_bytes": 1424018,
    "files": 1,
    "columns": [
     {
@@ -2546,7 +2865,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_short_volume_weekly": {
    "name": "delisted_short_volume_weekly",
@@ -2562,7 +2881,7 @@
    "note": "",
    "status": "ok",
    "rows": 107425,
-   "size_bytes": 471058,
+   "size_bytes": 471440,
    "files": 1,
    "columns": [
     {
@@ -2604,7 +2923,7 @@
    ],
    "start": "2018-07-29",
    "end": "2026-11-22",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_inst13f_quarterly": {
    "name": "delisted_inst13f_quarterly",
@@ -2620,7 +2939,7 @@
    "note": "",
    "status": "ok",
    "rows": 10829,
-   "size_bytes": 123559,
+   "size_bytes": 124063,
    "files": 1,
    "columns": [
     {
@@ -2670,7 +2989,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "earnings_results": {
    "name": "earnings_results",
@@ -2736,7 +3055,7 @@
    ],
    "start": "2016-12-09",
    "end": "2027-05-13",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "earnings_dates": {
    "name": "earnings_dates",
@@ -2766,7 +3085,7 @@
    ],
    "start": "2001-11-01",
    "end": "2027-03-31",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "sp1500_members": {
    "name": "sp1500_members",
@@ -2804,7 +3123,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "ticker_profiles": {
    "name": "ticker_profiles",
@@ -2850,7 +3169,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "universe_300m": {
    "name": "universe_300m",
@@ -2908,7 +3227,7 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "failure_risk": {
    "name": "failure_risk",
@@ -2966,7 +3285,7 @@
    ],
    "start": "2026-12-26",
    "end": "2026-12-26",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "pit_universe_spans": {
    "name": "pit_universe_spans",
@@ -2982,7 +3301,7 @@
    "note": "",
    "status": "ok",
    "rows": 11147,
-   "size_bytes": 65530,
+   "size_bytes": 66348,
    "files": 1,
    "columns": [
     {
@@ -3012,7 +3331,7 @@
    ],
    "start": "2016-12-04",
    "end": "2026-12-06",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "pit_listings_finra": {
    "name": "pit_listings_finra",
@@ -3062,7 +3381,7 @@
    ],
    "start": "2017-12-29",
    "end": "2026-11-30",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "pit_recovered_events": {
    "name": "pit_recovered_events",
@@ -3128,7 +3447,7 @@
    ],
    "start": "2018-02-07",
    "end": "2026-10-22",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "pit_dow30_history": {
    "name": "pit_dow30_history",
@@ -3166,7 +3485,7 @@
    ],
    "start": "2017-12-31",
    "end": "2024-11-08",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "pit_extra_weekly_prices": {
    "name": "pit_extra_weekly_prices",
@@ -3200,7 +3519,7 @@
    ],
    "start": "2016-12-04",
    "end": "2026-12-06",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_filings_events_weekly": {
    "name": "delisted_filings_events_weekly",
@@ -3274,7 +3593,7 @@
    ],
    "start": "2016-01-03",
    "end": "2026-12-20",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_form4_prices": {
    "name": "delisted_form4_prices",
@@ -3312,7 +3631,7 @@
    ],
    "start": "2014-03-11",
    "end": "2026-10-05",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "delisted_fundamentals_quarterly": {
    "name": "delisted_fundamentals_quarterly",
@@ -3410,7 +3729,7 @@
    ],
    "start": "2012-01-01",
    "end": "2026-10-03",
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   },
   "paper_lab": {
    "name": "paper_lab",
@@ -3544,9 +3863,9 @@
    ],
    "start": null,
    "end": null,
-   "last_update": "2026-12-26"
+   "last_update": "2026-12-29"
   }
  },
- "total_bytes": 2190930840,
- "free_bytes": 37612490752
+ "total_bytes": 2325262955,
+ "free_bytes": 33837621248
 }

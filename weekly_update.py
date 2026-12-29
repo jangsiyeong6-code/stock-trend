@@ -18,6 +18,7 @@
   11. ledger_check 기간이 끝난 지난 예측을 실제 결과와 견줘 data/prediction_ledger_summary.* 작성 (맨 끝 단계, 테스트 앞)   check_prediction_ledger.py
   12. data_quality 자료 품질 점검: 가격·폐지·종목 목록·창고를 읽기만 하고 data/data_quality_report.* 를 씀, 새 문제는 경고 (맨 끝 단계, 테스트 앞)   data_quality.py
   9. warehouse   로컬 자료 창고(STOCK_DATA_DIR, 기본 C:\\stock-data; git 밖) 에 새 주 자료 덧붙이기   python -m data_warehouse weekly (창고가 없으면 건너뜀)
+  13. financials 재무제표(SEC XBRL): 새로 공시한 회사만 다시 받아 창고 financials 를 갱신하고 data/financials_summary.csv.gz 를 씀   collect_financials.py weekly (warehouse 바로 뒤, User-Agent·창고가 없으면 건너뜀)
 그다음 테스트를 돌리고, 통과했고 바뀐 파일이 허용 목록(data/**, docs/NEWS_V6.md)뿐이면 "weekly data update YYYY-MM-DD" 로 커밋해 main 에 올린다.
 아니면 auto/weekly-YYYYMMDD 브랜치로만 올리고 멈춘다 (force push 없음). 로그와 상태는 <복제본>/.weekly/ (git 밖).
 SEC User-Agent 는 환경 변수 STOCK_TREND_SEC_USER_AGENT 에서만 읽히고 이 스크립트는 값을 읽거나 기록하지 않는다 (로그에서도 가린다). AI/LLM 호출 없음.
@@ -41,7 +42,7 @@ ALLOWED_FILES = ("docs/NEWS_V6.md",)               # news_v6.py build 가 매번
 STATE_DIR = ".weekly"
 LOCK_MAX_AGE = 12 * 3600
 NEWS_MINUTES = 90
-STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60, "failure_risk": 15 * 60, "warehouse": 75 * 60, "price_ranges": 10 * 60, "ledger": 15 * 60, "ledger_check": 15 * 60, "data_quality": 20 * 60}
+STEP_TIMEOUT = {"prices": 60 * 60, "paper": 15 * 60, "tests": 30 * 60, "newdata_b": 60 * 60, "newdata_c": 60 * 60, "wikipedia": 50 * 60, "macro": 10 * 60, "failure_risk": 15 * 60, "warehouse": 75 * 60, "financials": 60 * 60, "price_ranges": 10 * 60, "ledger": 15 * 60, "ledger_check": 15 * 60, "data_quality": 20 * 60}
 UA_ENV = "STOCK_TREND_SEC_USER_AGENT"
 
 
@@ -280,6 +281,17 @@ def step_warehouse(ctx):
     return {"status": "ok" if rc == 0 else "failed", "detail": "" if rc == 0 else f"종료 코드 {rc}"}
 
 
+def step_financials(ctx):
+    """재무제표(collect_financials.py weekly): 지난 며칠 새 정기보고서를 낸 회사만 SEC 에서 다시 받아 창고 financials 를 바꿔 끼우고 data/financials_summary.csv.gz 를 다시 쓴다.
+    종료 코드 0 = 성공, 3 = User-Agent 나 창고가 없어 건너뜀, 그 밖 = 실패. 다른 단계와 격리돼 있고 시간 초과면 받은 것은 남고 다음 주에 이어서."""
+    rc, to = ctx.run([ctx.python, "collect_financials.py", "weekly", "--minutes", "45"], STEP_TIMEOUT["financials"], "financials")
+    if to:
+        return {"status": "skipped", "detail": "시간 초과 (받은 것은 그대로, 다음 주에 이어서)"}
+    if rc == 3:
+        return {"status": "skipped", "detail": f"환경 변수 {UA_ENV} 나 창고가 없어 건너뜀"}
+    return {"status": "ok" if rc == 0 else "failed", "detail": "" if rc == 0 else f"종료 코드 {rc}"}
+
+
 def step_failure_risk(ctx):
     """실패 위험 등급(failure_risk_score.py score): 위 공매도·13F·내부자·공시·재무 단계가 갱신한 표로 data/failure_risk.csv 를 다시 만든다. 실패하면 이전 파일 그대로."""
     rc, to = ctx.run([ctx.python, "failure_risk_score.py", "score"], STEP_TIMEOUT["failure_risk"], "failure_risk")
@@ -332,6 +344,7 @@ def build_steps(ctx):
             ("ledger", lambda: step_ledger(ctx)),
             ("wikipedia", lambda: step_wikipedia(ctx)), ("macro", lambda: step_macro(ctx)),
             ("warehouse", lambda: step_warehouse(ctx)),
+            ("financials", lambda: step_financials(ctx)),
             ("ledger_check", lambda: step_ledger_check(ctx)),
             ("data_quality", lambda: step_data_quality(ctx))]
 

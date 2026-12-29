@@ -222,6 +222,18 @@ class NewDataStepsTest(unittest.TestCase):
             wu.step_warehouse(ctx)
             self.assertEqual(ctx.calls[0][1][:3], ["-m", "data_warehouse", "weekly"])
 
+    def test_financials_step_maps_exit_codes_and_runs_after_warehouse(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(wu.step_financials(self.fake_ctx(d, [0]))["status"], "ok")
+            self.assertEqual(wu.step_financials(self.fake_ctx(d, [3]))["status"], "skipped")
+            self.assertEqual(wu.step_financials(self.fake_ctx(d, [1]))["status"], "failed")
+            ctx = self.fake_ctx(d, [0])
+            wu.step_financials(ctx)
+            self.assertEqual(ctx.calls[0][1][:2], ["collect_financials.py", "weekly"])
+        names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
+        self.assertLess(names.index("warehouse"), names.index("financials"))
+        self.assertLess(names.index("financials"), names.index("data_quality"))
+
     def test_data_quality_step_warns_but_never_fails_on_new_problems(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(wu.step_data_quality(self.fake_ctx(d, [0]))["status"], "ok")
@@ -243,7 +255,7 @@ class NewDataStepsTest(unittest.TestCase):
 
     def test_steps_registered_in_order_and_isolated(self):
         names = [n for n, _ in wu.build_steps(wu.Ctx(Path("."), True))]
-        self.assertEqual(names[-5:], ["wikipedia", "macro", "warehouse", "ledger_check", "data_quality"])
+        self.assertEqual(names[-6:], ["wikipedia", "macro", "warehouse", "financials", "ledger_check", "data_quality"])
         self.assertEqual(names.index("ledger"), names.index("failure_risk") + 1)
         self.assertLess(names.index("price_ranges"), names.index("ledger"))
         self.assertIn("paper", names)
