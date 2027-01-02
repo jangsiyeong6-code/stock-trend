@@ -1,16 +1,16 @@
-자료 품질 점검 2026-12-29  (설명: docs/DATA_QUALITY.md)
+자료 품질 점검 2027-01-02  (설명: docs/DATA_QUALITY.md)
 
 [weekly_prices]
-  rows: 1,389,472
+  rows: 1,392,644
   symbols: 3,194
   duplicate_weeks: 0
   nonpositive_open: 0
   nonpositive_close: 0
   missing_values: 0
   duplicate_calendar_weeks: 0
-  missing_weeks: 1
-  symbols_with_missing_weeks: 1
-  midweek_session_rows: 2
+  missing_weeks: 4
+  symbols_with_missing_weeks: 3
+  midweek_session_rows: 4
   split_like_jumps_2: 111
   split_like_jumps_3: 26
   split_like_jumps_4: 14
@@ -20,8 +20,8 @@
   split_like_rows_total: 176
   bad_tick_rows: 0
   bad_tick_symbols: 0
-  zero_volume_rows: 2,516
-  flat_close_rows: 12,819
+  zero_volume_rows: 2,520
+  flat_close_rows: 12,843
 [delisted_events]
   events: 2,130
   tickers_used_by_more_than_one_company: 21
@@ -55,18 +55,20 @@
   reuse_rows_without_key: 0
   new_reuse_cases_not_in_table: 0
 [warehouse]
-  rows: 42,571,132
-  tickers: 15,337
+  rows: 42,653,571
+  tickers: 15,360
   duplicate_rows: 0
   nonpositive_close: 5
   nonpositive_adj_close: 0
   absurd_adj_close: 0
   high_below_low: 6
-  close_outside_range: 351
-  master_rows: 17,641
+  close_outside_range: 354
+  master_rows: 16,794
   master_duplicate_tickers: 11
   master_listed_with_delist_date: 0
-  master_delisted_but_priced_400d_after: 90
+  master_delisted_but_priced_400d_after: 87
   weekly_unadjusted_splits: 0
 
-경고 없음 (새 문제 없음)
+경고 2건
+  - weekly_prices.missing_weeks: 4 (알려진 수준 1)
+  - weekly_prices.midweek_session_rows: 4 (알려진 수준 2)

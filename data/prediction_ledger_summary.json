@@ -1,28 +1,28 @@
 {
- "checked_through": "2026-12-18",
- "ledger_rows": 3190,
- "weeks": 1,
+ "checked_through": "2026-12-24",
+ "ledger_rows": 6381,
+ "weeks": 2,
  "first_as_of": "2026-12-18",
- "last_as_of": "2026-12-18",
+ "last_as_of": "2026-12-24",
  "horizons": {
   "1m": {
    "ready": 0,
-   "waiting": 3190,
+   "waiting": 6381,
    "first_results": "2027-01-15"
   },
   "12w": {
    "ready": 0,
-   "waiting": 3190,
+   "waiting": 6381,
    "first_results": "2027-03-12"
   },
   "6m": {
    "ready": 0,
-   "waiting": 3190,
+   "waiting": 6381,
    "first_results": "2027-06-18"
   },
   "1y": {
    "ready": 0,
-   "waiting": 3190,
+   "waiting": 6381,
    "first_results": "2027-12-17"
   }
  },
