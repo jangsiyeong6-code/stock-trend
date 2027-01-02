@@ -128,13 +128,20 @@ def job_finra(deadline=None, incremental_days=None, **_):
     return macro.finra_daily(deadline=deadline, months_back=1 if incremental_days else None)
 
 
+def job_financials(**_):
+    """재무제표(financials, financials_facts): sec_facts 에서 만든다. 인터넷 요청 없음, 이어하기 가능."""
+    import collect_financials
+    collect_financials.build()
+    collect_financials.write_summary()
+
+
 def job_imports(**_):
     from .collectors import imports
     return imports.run()
 
 
 JOBS = {"us_master": job_us_master, "us_prices": job_us_prices, "us_prices_retry": job_us_prices_retry, "sec": job_sec, "etf_index": job_etf_index, "korea": job_korea, "kr_naver": job_kr_naver, "us_delisted": job_us_delisted,
-        "crypto": job_crypto, "fred": job_fred, "treasury": job_treasury, "french": job_french, "cboe": job_cboe, "imports": job_imports, "finra": job_finra}
+        "crypto": job_crypto, "fred": job_fred, "treasury": job_treasury, "french": job_french, "cboe": job_cboe, "imports": job_imports, "financials": job_financials, "finra": job_finra}
 
 
 def run_job(name, **kw):

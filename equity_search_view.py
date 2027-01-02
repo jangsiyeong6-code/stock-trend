@@ -20,6 +20,7 @@ from official_news import EASTERN, fetch as news_fetch, Coverage, SEC_SOURCE, de
 from official_news_view import news_table, recent_by_source, show_comparison
 from md_text import no_strike
 from failure_risk_view import show_failure_risk
+from financials_view import show_financials
 from price_ranges_view import show_price_ranges
 import ui_style
 
@@ -143,6 +144,7 @@ def show_equity(listing, result):
         show_news(news, "최근 14일간 조회한 자료에 표시할 회사 발표나 관련 보도가 없습니다.")
 
     show_details(listing, checked, official, coverage, articles, bars, price_error, history)
+    show_financials(listing.symbol, listing.security, etf=listing.etf)         # 재무제표 카드: 맨 끝(앞 표들의 순서를 바꾸지 않으려고)
 
 
 def show_header(listing, bars, price_error, stats):
